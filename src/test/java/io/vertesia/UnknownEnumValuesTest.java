@@ -2,6 +2,7 @@ package io.vertesia;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonElement;
@@ -16,6 +17,7 @@ import io.vertesia.model.AgentRunStatus;
 import io.vertesia.model.AskUserWebhookConfiguration;
 import io.vertesia.model.AuditAction;
 import io.vertesia.model.AuditAdoptionFilter;
+import io.vertesia.model.AutonomousRunResponse;
 import io.vertesia.model.CompactMessage;
 import io.vertesia.model.EventDeliveryTarget;
 import io.vertesia.model.KnownAuditAction;
@@ -28,6 +30,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
@@ -118,6 +121,33 @@ class UnknownEnumValuesTest {
         EventDeliveryTarget union = JSON.deserialize(AGENT_TARGET, EventDeliveryTarget.class);
         assertInstanceOf(AgentEventDeliveryTarget.class, union.getActualInstance());
         assertWritesBack(AGENT_TARGET, union.toJson(), "statuses", "missing_thread");
+    }
+
+    @Test
+    void readsAPropertyAsTheJsonItWrites() {
+        AgentRunResponse union = JSON.deserialize(RUN, AgentRunResponse.class);
+        AutonomousRunResponse run = union.getAutonomousRunResponse();
+        assertEquals(AgentRunStatus.UNKNOWN_DEFAULT_OPEN_API, run.getStatus());
+        assertEquals(Optional.of("hibernating"), UnknownEnumValues.asString(run, "status"));
+        run.setStatus(AgentRunStatus.COMPLETED);
+        assertEquals(Optional.of("completed"), UnknownEnumValues.asString(run, "status"));
+
+        // A list keeps its unknown values in place, and a known value reads as is.
+        AgentEventDeliveryTarget target =
+                JSON.deserialize(AGENT_TARGET, AgentEventDeliveryTarget.class);
+        assertEquals(
+                Optional.of(member(AGENT_TARGET, "statuses")),
+                UnknownEnumValues.asJson(target, "statuses"));
+        assertEquals(Optional.of("queue"), UnknownEnumValues.asString(target, "missing_thread"));
+        target.setMissingThread(null);
+        assertEquals(Optional.empty(), UnknownEnumValues.asJson(target, "missing_thread"));
+
+        assertThrows(
+                IllegalStateException.class, () -> UnknownEnumValues.asString(target, "statuses"));
+        // Not an enum property, and a union rather than its variant.
+        assertThrows(IllegalArgumentException.class, () -> UnknownEnumValues.asJson(run, "id"));
+        assertThrows(
+                IllegalArgumentException.class, () -> UnknownEnumValues.asJson(union, "status"));
     }
 
     @Test

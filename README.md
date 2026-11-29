@@ -121,6 +121,17 @@ and a released client keeps decoding its responses:
   branch is an enum, such as `AuditAction` (`KnownAuditAction` or a string), decodes a value the
   enum does not declare with its next branch: `"c:reviewer"` is an `AssignableRoleName` holding a
   `String`, not `SystemRoles.UNKNOWN_DEFAULT_OPEN_API`.
+
+  To read the value itself, `UnknownEnumValues.asString(model, "status")` returns the JSON string the
+  model writes for a property, and `UnknownEnumValues.asJson(model, "statuses")` the JSON of a list or
+  map: the value received when it is unknown to this client, else the value set.
+
+  ```java
+  AutonomousRunResponse run = response.getAutonomousRunResponse();
+  if (run.getStatus() == AgentRunStatus.UNKNOWN_DEFAULT_OPEN_API) {
+      String status = UnknownEnumValues.asString(run, "status").orElseThrow(); // "hibernating"
+  }
+  ```
 - An unknown union variant is kept as the `JsonElement` it was received as: `getActualInstance()` and
   `getRaw()` return it, and serialization writes it back unchanged. `getRaw()` is `null` for a known
   variant. A union with a published discriminator does this only for a discriminator value it does
