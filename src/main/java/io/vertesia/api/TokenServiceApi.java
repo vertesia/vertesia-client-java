@@ -23,6 +23,7 @@ import io.vertesia.model.AppSessionTokenRequest;
 import io.vertesia.model.AppSessionTokenResponse;
 import io.vertesia.model.IssueTokenRequest;
 import io.vertesia.model.IssueTokenResponse;
+import io.vertesia.model.TokenUpgradeResponse;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -455,5 +456,215 @@ public class TokenServiceApi {
     public APImintAppSessionTokenRequest mintAppSessionToken(
             @jakarta.annotation.Nonnull AppSessionTokenRequest appSessionTokenRequest) {
         return new APImintAppSessionTokenRequest(appSessionTokenRequest);
+    }
+
+    private okhttp3.Call upgradeTokenCall(
+            @jakarta.annotation.Nullable Object body, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = body;
+
+        // create path and map variables
+        String localVarPath = "/token/upgrade";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "POST",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call upgradeTokenValidateBeforeCall(
+            @jakarta.annotation.Nullable Object body, final ApiCallback _callback)
+            throws ApiException {
+        return upgradeTokenCall(body, _callback);
+    }
+
+    private ApiResponse<TokenUpgradeResponse> upgradeTokenWithHttpInfo(
+            @jakarta.annotation.Nullable Object body) throws ApiException {
+        okhttp3.Call localVarCall = upgradeTokenValidateBeforeCall(body, null);
+        Type localVarReturnType = new TypeToken<TokenUpgradeResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call upgradeTokenAsync(
+            @jakarta.annotation.Nullable Object body,
+            final ApiCallback<TokenUpgradeResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = upgradeTokenValidateBeforeCall(body, _callback);
+        Type localVarReturnType = new TypeToken<TokenUpgradeResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupgradeTokenRequest {
+        @jakarta.annotation.Nullable private Object body;
+
+        private APIupgradeTokenRequest() {}
+
+        /**
+         * Set body
+         * @param body  (optional)
+         * @return APIupgradeTokenRequest
+         */
+        public APIupgradeTokenRequest body(@jakarta.annotation.Nullable Object body) {
+            this.body = body;
+            return this;
+        }
+
+        /**
+         * Build call for upgradeToken
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Current token, unchanged in preparation; replacement when conversion is implemented. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> Malformed request. Standard API validation error. </td><td>  -  </td></tr>
+         * <tr><td> 401 </td><td> TOKEN_REQUIRED, TOKEN_INVALID or TOKEN_EXPIRED. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Reserved for conversion: TOKEN_UPGRADE_FORBIDDEN. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> TOKEN_UPGRADE_UNSUPPORTED; TOKEN_UPGRADE_NOT_POSSIBLE is reserved for conversion. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Unexpected internal failure. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> TOKEN_UPGRADE_UNAVAILABLE; TOKEN_VERSION_TOO_NEW_FOR_SERVER is reserved for the later rollout. Retry-After is in seconds. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return upgradeTokenCall(body, _callback);
+        }
+
+        /**
+         * Execute upgradeToken request
+         * @return TokenUpgradeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Current token, unchanged in preparation; replacement when conversion is implemented. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> Malformed request. Standard API validation error. </td><td>  -  </td></tr>
+         * <tr><td> 401 </td><td> TOKEN_REQUIRED, TOKEN_INVALID or TOKEN_EXPIRED. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Reserved for conversion: TOKEN_UPGRADE_FORBIDDEN. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> TOKEN_UPGRADE_UNSUPPORTED; TOKEN_UPGRADE_NOT_POSSIBLE is reserved for conversion. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Unexpected internal failure. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> TOKEN_UPGRADE_UNAVAILABLE; TOKEN_VERSION_TOO_NEW_FOR_SERVER is reserved for the later rollout. Retry-After is in seconds. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public TokenUpgradeResponse execute() throws ApiException {
+            ApiResponse<TokenUpgradeResponse> localVarResp = upgradeTokenWithHttpInfo(body);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute upgradeToken request with HTTP info returned
+         * @return ApiResponse&lt;TokenUpgradeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Current token, unchanged in preparation; replacement when conversion is implemented. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> Malformed request. Standard API validation error. </td><td>  -  </td></tr>
+         * <tr><td> 401 </td><td> TOKEN_REQUIRED, TOKEN_INVALID or TOKEN_EXPIRED. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Reserved for conversion: TOKEN_UPGRADE_FORBIDDEN. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> TOKEN_UPGRADE_UNSUPPORTED; TOKEN_UPGRADE_NOT_POSSIBLE is reserved for conversion. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Unexpected internal failure. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> TOKEN_UPGRADE_UNAVAILABLE; TOKEN_VERSION_TOO_NEW_FOR_SERVER is reserved for the later rollout. Retry-After is in seconds. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<TokenUpgradeResponse> executeWithHttpInfo() throws ApiException {
+            return upgradeTokenWithHttpInfo(body);
+        }
+
+        /**
+         * Execute upgradeToken request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Current token, unchanged in preparation; replacement when conversion is implemented. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> Malformed request. Standard API validation error. </td><td>  -  </td></tr>
+         * <tr><td> 401 </td><td> TOKEN_REQUIRED, TOKEN_INVALID or TOKEN_EXPIRED. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Reserved for conversion: TOKEN_UPGRADE_FORBIDDEN. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> TOKEN_UPGRADE_UNSUPPORTED; TOKEN_UPGRADE_NOT_POSSIBLE is reserved for conversion. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Unexpected internal failure. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> TOKEN_UPGRADE_UNAVAILABLE; TOKEN_VERSION_TOO_NEW_FOR_SERVER is reserved for the later rollout. Retry-After is in seconds. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TokenUpgradeResponse> _callback)
+                throws ApiException {
+            return upgradeTokenAsync(body, _callback);
+        }
+    }
+
+    /**
+     * Upgrade a Vertesia JWT to the current JWT version
+     * This endpoint is only intended for migrations and JWT feature upgrades that change the token contract. It is not a general authentication, token issuance or lifetime-refresh endpoint, and callers should not invoke it periodically to keep credentials alive.  Authenticates the bearer JWT against this deployment&#39;s trusted STS issuers and audiences. The target is always the server&#39;s current JWT_VERSION; target_version is not accepted. It does not replace normal issuance or an OAuth refresh-token grant.  Preparation behavior (JWT version 0): - 200: the verified token is already current and is returned byte-for-byte unchanged. Missing version means 0; jwt_version in the response reports 0 without adding a claim to the signed token. expires_in is the remaining lifetime. - 400: malformed request, using the standard API validation error. The optional JSON body must be empty. - 401 TOKEN_REQUIRED: bearer credential missing. - 401 TOKEN_INVALID: malformed JWT/version claim, invalid signature, wrong issuer/audience, or missing required claims. Do not retry that credential. - 401 TOKEN_EXPIRED: the verified credential has expired. Obtain fresh credentials through normal issuance; upgrade cannot extend its lifetime. - 409 TOKEN_UPGRADE_UNSUPPORTED: the token version differs from the current version, including newer versions. No converters are implemented in preparation; no token is returned. - 503 TOKEN_UPGRADE_UNAVAILABLE: verification dependencies are temporarily unavailable. Retry with bounded backoff and Retry-After. - 500: unexpected internal failure, using the standard server error response.  Reserved for the later conversion implementation: - 200: a replacement JWT containing version: JWT_VERSION, with reconstructed authority, preserved scope/restrictions, and expiration no later than the original token&#39;s. - 403 TOKEN_UPGRADE_FORBIDDEN: identity/access revoked or credential ineligible for conversion. - 409 TOKEN_UPGRADE_NOT_POSSIBLE: insufficient verified context to reconstruct authority safely. - 503 TOKEN_VERSION_TOO_NEW_FOR_SERVER: a newer token encountered during a mixed-version rollout; retain it and retry with bounded backoff. Preparation uses TOKEN_UPGRADE_UNSUPPORTED for every differing version instead.  Same-version success does not reload permissions or revalidate database assignments; it only returns the credential already supplied. Expired credentials are never upgraded solely on possession of the expired JWT. Existing /token/refresh and /token/revoke routes remain removed.
+     * @return APIupgradeTokenRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Current token, unchanged in preparation; replacement when conversion is implemented. </td><td>  -  </td></tr>
+     * <tr><td> 400 </td><td> Malformed request. Standard API validation error. </td><td>  -  </td></tr>
+     * <tr><td> 401 </td><td> TOKEN_REQUIRED, TOKEN_INVALID or TOKEN_EXPIRED. </td><td>  -  </td></tr>
+     * <tr><td> 403 </td><td> Reserved for conversion: TOKEN_UPGRADE_FORBIDDEN. </td><td>  -  </td></tr>
+     * <tr><td> 409 </td><td> TOKEN_UPGRADE_UNSUPPORTED; TOKEN_UPGRADE_NOT_POSSIBLE is reserved for conversion. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Unexpected internal failure. </td><td>  -  </td></tr>
+     * <tr><td> 503 </td><td> TOKEN_UPGRADE_UNAVAILABLE; TOKEN_VERSION_TOO_NEW_FOR_SERVER is reserved for the later rollout. Retry-After is in seconds. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIupgradeTokenRequest upgradeToken() {
+        return new APIupgradeTokenRequest();
     }
 }

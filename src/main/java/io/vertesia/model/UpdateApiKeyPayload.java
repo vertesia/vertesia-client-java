@@ -136,7 +136,7 @@ public class UpdateApiKeyPayload {
     }
 
     /**
-     * Enables SCIM provisioning on an existing admin key. Only &#x60;true&#x60; is accepted: disable or delete the key to revoke it.
+     * Enables SCIM provisioning on an existing key whose role grants &#x60;account:admin&#x60;. Requires account-granted &#x60;account:admin&#x60;; change the role in a separate request. Only &#x60;true&#x60; is accepted: disable or delete the key to revoke it.
      * @return scimProvisioning
      */
     @jakarta.annotation.Nullable public Boolean getScimProvisioning() {

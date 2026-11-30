@@ -58,6 +58,14 @@ public enum SystemRoles {
 
     CONTENT_SUPERADMIN("content_superadmin"),
 
+    PROJECT_ADMIN("project_admin"),
+
+    PROJECT_APP_ADMIN("project_app_admin"),
+
+    PROJECT_AUDITOR("project_auditor"),
+
+    PROJECT_SUPPORT("project_support"),
+
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
