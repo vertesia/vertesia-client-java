@@ -37,7 +37,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
  */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.27.0")
+        comments = "Generator version: 7.28.0")
 public class CompositeAppConfig {
     public static final String SERIALIZED_NAME_EDIT_REVISION = "edit_revision";
 

@@ -33,7 +33,7 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.27.0")
+        comments = "Generator version: 7.28.0")
 public class BeginSharePointOrganizationLinkPayload {
     public static final String SERIALIZED_NAME_TENANT_ID = "tenant_id";
 
