@@ -106,6 +106,77 @@ public final class UnknownEnumValues {
         return model;
     }
 
+    /**
+     * Returns an enum property of a model as the JSON it writes, which holds the values a newer
+     * server sent that this client version does not declare.
+     *
+     * <p>The getter of such a property returns {@code UNKNOWN_DEFAULT_OPEN_API} for those values;
+     * this returns what the server sent, such as {@code "hibernating"} for a run status, and the
+     * value as is for a known value. A list or a map property is returned as a JSON array or object,
+     * with each unknown value as received. A value the caller set since is returned as set.
+     *
+     * <pre>{@code
+     * AutonomousRunResponse run = response.getAutonomousRunResponse();
+     * if (run.getStatus() == AgentRunStatus.UNKNOWN_DEFAULT_OPEN_API) {
+     *     String status = UnknownEnumValues.asString(run, "status").orElseThrow();
+     * }
+     * }</pre>
+     *
+     * @param model a generated model, such as a union's variant; not the union itself
+     * @param property the JSON name of one of its enum properties, such as {@code "status"}
+     * @return the property as JSON, or empty when the property is not set
+     * @throws IllegalArgumentException when the model has no enum property of that name
+     */
+    public static Optional<JsonElement> asJson(Object model, String property) {
+        Model type = model(model);
+        Field field = null;
+        for (Field candidate : type == null ? List.<Field>of() : type.properties) {
+            if (name(candidate).equals(property)) {
+                field = candidate;
+            }
+        }
+        if (field == null) {
+            throw new IllegalArgumentException(
+                    (model == null ? "null" : model.getClass().getSimpleName())
+                            + " has no enum property "
+                            + property);
+        }
+        Object current = get(field, model);
+        if (current == null) {
+            return Optional.empty();
+        }
+        JsonElement written = JSON.getGson().toJsonTree(current, field.getGenericType());
+        Object stored = get(type.store, model);
+        if (stored instanceof Kept) {
+            Kept kept = (Kept) stored;
+            JsonElement received = kept.received.get(property);
+            if (received != null) {
+                written = restored(received, kept.decoded.get(property), written, current);
+            }
+        }
+        return Optional.of(written.deepCopy());
+    }
+
+    /**
+     * Returns a string enum property of a model as the value it writes, which is the value a newer
+     * server sent when this client version does not declare it. See {@link #asJson}.
+     *
+     * @throws IllegalArgumentException when the model has no enum property of that name
+     * @throws IllegalStateException when the property is a list, a map or a number
+     */
+    public static Optional<String> asString(Object model, String property) {
+        return asJson(model, property)
+                .map(
+                        value -> {
+                            if (!value.isJsonPrimitive()
+                                    || !value.getAsJsonPrimitive().isString()) {
+                                throw new IllegalStateException(
+                                        property + " is not a string enum property: " + value);
+                            }
+                            return value.getAsString();
+                        });
+    }
+
     /** Writes back, into a model's JSON tree, the unknown enum values it was decoded from. */
     public static void restore(JsonElement tree, Object model) {
         Model type = model(model);
