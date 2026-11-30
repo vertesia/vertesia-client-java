@@ -100,6 +100,11 @@ public class DataStoreVersion {
     @SerializedName(SERIALIZED_NAME_SNAPSHOT_NAME)
     @jakarta.annotation.Nullable private String snapshotName;
 
+    public static final String SERIALIZED_NAME_RETAINED = "retained";
+
+    @SerializedName(SERIALIZED_NAME_RETAINED)
+    @jakarta.annotation.Nullable private Boolean retained;
+
     public DataStoreVersion() {}
 
     public DataStoreVersion id(@jakarta.annotation.Nonnull String id) {
@@ -306,6 +311,23 @@ public class DataStoreVersion {
         this.snapshotName = snapshotName;
     }
 
+    public DataStoreVersion retained(@jakarta.annotation.Nullable Boolean retained) {
+        this.retained = retained;
+        return this;
+    }
+
+    /**
+     * False for a data write that was not kept as a version: it is listed only while it is the current version, and cannot be restored once replaced. Absent on a kept version.
+     * @return retained
+     */
+    @jakarta.annotation.Nullable public Boolean getRetained() {
+        return retained;
+    }
+
+    public void setRetained(@jakarta.annotation.Nullable Boolean retained) {
+        this.retained = retained;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -325,7 +347,8 @@ public class DataStoreVersion {
                 && Objects.equals(this.gcsGeneration, dataStoreVersion.gcsGeneration)
                 && Objects.equals(this.gcsPathId, dataStoreVersion.gcsPathId)
                 && Objects.equals(this.isSnapshot, dataStoreVersion.isSnapshot)
-                && Objects.equals(this.snapshotName, dataStoreVersion.snapshotName);
+                && Objects.equals(this.snapshotName, dataStoreVersion.snapshotName)
+                && Objects.equals(this.retained, dataStoreVersion.retained);
     }
 
     @Override
@@ -341,7 +364,8 @@ public class DataStoreVersion {
                 gcsGeneration,
                 gcsPathId,
                 isSnapshot,
-                snapshotName);
+                snapshotName,
+                retained);
     }
 
     @Override
@@ -359,6 +383,7 @@ public class DataStoreVersion {
         sb.append("    gcsPathId: ").append(toIndentedString(gcsPathId)).append("\n");
         sb.append("    isSnapshot: ").append(toIndentedString(isSnapshot)).append("\n");
         sb.append("    snapshotName: ").append(toIndentedString(snapshotName)).append("\n");
+        sb.append("    retained: ").append(toIndentedString(retained)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -389,7 +414,8 @@ public class DataStoreVersion {
                                 "gcs_generation",
                                 "gcs_path_id",
                                 "is_snapshot",
-                                "snapshot_name"));
+                                "snapshot_name",
+                                "retained"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields =

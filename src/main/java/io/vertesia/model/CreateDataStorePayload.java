@@ -23,6 +23,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.vertesia.JSON;
 import io.vertesia.JsonOutput;
+import io.vertesia.UnknownEnumValues;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -52,6 +53,16 @@ public class CreateDataStorePayload {
 
     @SerializedName(SERIALIZED_NAME_TAGS)
     @jakarta.annotation.Nullable private List<String> tags = new ArrayList<>();
+
+    public static final String SERIALIZED_NAME_STORAGE_FORMAT = "storage_format";
+
+    @SerializedName(SERIALIZED_NAME_STORAGE_FORMAT)
+    @jakarta.annotation.Nullable private DataStoreStorageFormat storageFormat;
+
+    public static final String SERIALIZED_NAME_VERSIONING = "versioning";
+
+    @SerializedName(SERIALIZED_NAME_VERSIONING)
+    @jakarta.annotation.Nullable private DataStoreVersioning versioning;
 
     public CreateDataStorePayload() {}
 
@@ -115,6 +126,43 @@ public class CreateDataStorePayload {
         this.tags = tags;
     }
 
+    public CreateDataStorePayload storageFormat(
+            @jakarta.annotation.Nullable DataStoreStorageFormat storageFormat) {
+        this.storageFormat = storageFormat;
+        return this;
+    }
+
+    /**
+     * Storage format of the new store. Defaults to &#x60;duckdb&#x60;. It cannot be changed afterwards, and &#x60;ducklake&#x60; is refused where the environment does not offer it.
+     * @return storageFormat
+     */
+    @jakarta.annotation.Nullable public DataStoreStorageFormat getStorageFormat() {
+        return storageFormat;
+    }
+
+    public void setStorageFormat(
+            @jakarta.annotation.Nullable DataStoreStorageFormat storageFormat) {
+        this.storageFormat = storageFormat;
+    }
+
+    public CreateDataStorePayload versioning(
+            @jakarta.annotation.Nullable DataStoreVersioning versioning) {
+        this.versioning = versioning;
+        return this;
+    }
+
+    /**
+     * How the store versions its writes. Every data write is kept by default.
+     * @return versioning
+     */
+    @jakarta.annotation.Nullable public DataStoreVersioning getVersioning() {
+        return versioning;
+    }
+
+    public void setVersioning(@jakarta.annotation.Nullable DataStoreVersioning versioning) {
+        this.versioning = versioning;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -126,12 +174,14 @@ public class CreateDataStorePayload {
         CreateDataStorePayload createDataStorePayload = (CreateDataStorePayload) o;
         return Objects.equals(this.name, createDataStorePayload.name)
                 && Objects.equals(this.description, createDataStorePayload.description)
-                && Objects.equals(this.tags, createDataStorePayload.tags);
+                && Objects.equals(this.tags, createDataStorePayload.tags)
+                && Objects.equals(this.storageFormat, createDataStorePayload.storageFormat)
+                && Objects.equals(this.versioning, createDataStorePayload.versioning);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, description, tags);
+        return Objects.hash(name, description, tags, storageFormat, versioning);
     }
 
     @Override
@@ -141,6 +191,8 @@ public class CreateDataStorePayload {
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+        sb.append("    storageFormat: ").append(toIndentedString(storageFormat)).append("\n");
+        sb.append("    versioning: ").append(toIndentedString(versioning)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -153,12 +205,18 @@ public class CreateDataStorePayload {
         return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
+    // The values received for the enum properties that this client version does not know.
+    private transient Object receivedEnumValues;
+
     public static HashSet<String> openapiFields;
     public static HashSet<String> openapiRequiredFields;
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields = new HashSet<String>(Arrays.asList("name", "description", "tags"));
+        openapiFields =
+                new HashSet<String>(
+                        Arrays.asList(
+                                "name", "description", "tags", "storage_format", "versioning"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));
@@ -219,6 +277,14 @@ public class CreateDataStorePayload {
                             "Expected the field `tags` to be an array in the JSON string but got `%s`",
                             jsonObj.get("tags").toString()));
         }
+        // validate the optional field `storage_format`
+        if (jsonObj.get("storage_format") != null && !jsonObj.get("storage_format").isJsonNull()) {
+            DataStoreStorageFormat.validateJsonElement(jsonObj.get("storage_format"));
+        }
+        // validate the optional field `versioning`
+        if (jsonObj.get("versioning") != null && !jsonObj.get("versioning").isJsonNull()) {
+            DataStoreVersioning.validateJsonElement(jsonObj.get("versioning"));
+        }
     }
 
     public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
@@ -245,7 +311,8 @@ public class CreateDataStorePayload {
                         public CreateDataStorePayload read(JsonReader in) throws IOException {
                             JsonElement jsonElement = elementAdapter.read(in);
                             validateJsonElement(jsonElement);
-                            return thisAdapter.fromJsonTree(jsonElement);
+                            return UnknownEnumValues.keep(
+                                    jsonElement, thisAdapter.fromJsonTree(jsonElement));
                         }
                     }.nullSafe();
         }

@@ -44,6 +44,7 @@ import io.vertesia.model.DataStoreItem;
 import io.vertesia.model.DataStoreMutateRowsPayload;
 import io.vertesia.model.DataStoreMutateRowsResult;
 import io.vertesia.model.DataStoreSchemaResponse;
+import io.vertesia.model.DataStoreStorageFormat;
 import io.vertesia.model.DataStoreTableDetail;
 import io.vertesia.model.DataStoreTableDropResult;
 import io.vertesia.model.DataStoreVersion;
@@ -59,6 +60,7 @@ import io.vertesia.model.QueryResult;
 import io.vertesia.model.QueryValidationPayload;
 import io.vertesia.model.QueryValidationResult;
 import io.vertesia.model.UpdateDashboardPayload;
+import io.vertesia.model.UpdateDataStorePayload;
 import io.vertesia.model.UpdateSchemaPayload;
 import java.lang.reflect.Type;
 import java.math.BigDecimal;
@@ -1380,7 +1382,7 @@ public class DataApi {
 
     /**
      * Create a data store snapshot
-     * Creates a named snapshot for the current data store state.  **Required permissions:** &#x60;content:write&#x60;
+     * Creates a named snapshot for the current data store state. Refused with a 400 on a store in &#x60;ducklake&#x60; format, which keeps no versions.  **Required permissions:** &#x60;content:write&#x60;
      * @param storeId  (required)
      * @param createSnapshotPayload  (required)
      * @return APIcreateDataStoreSnapshotRequest
@@ -5323,6 +5325,177 @@ public class DataApi {
         return new APIlistDataStoreSchemaHistoryRequest(storeId);
     }
 
+    private okhttp3.Call listDataStoreStorageFormatsCall(final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/data/capabilities/storage-formats";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listDataStoreStorageFormatsValidateBeforeCall(final ApiCallback _callback)
+            throws ApiException {
+        return listDataStoreStorageFormatsCall(_callback);
+    }
+
+    private ApiResponse<List<DataStoreStorageFormat>> listDataStoreStorageFormatsWithHttpInfo()
+            throws ApiException {
+        okhttp3.Call localVarCall = listDataStoreStorageFormatsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<List<DataStoreStorageFormat>>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listDataStoreStorageFormatsAsync(
+            final ApiCallback<List<DataStoreStorageFormat>> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listDataStoreStorageFormatsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<List<DataStoreStorageFormat>>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistDataStoreStorageFormatsRequest {
+
+        private APIlistDataStoreStorageFormatsRequest() {}
+
+        /**
+         * Build call for listDataStoreStorageFormats
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Available storage formats. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listDataStoreStorageFormatsCall(_callback);
+        }
+
+        /**
+         * Execute listDataStoreStorageFormats request
+         * @return List&lt;DataStoreStorageFormat&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Available storage formats. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public List<DataStoreStorageFormat> execute() throws ApiException {
+            ApiResponse<List<DataStoreStorageFormat>> localVarResp =
+                    listDataStoreStorageFormatsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listDataStoreStorageFormats request with HTTP info returned
+         * @return ApiResponse&lt;List&lt;DataStoreStorageFormat&gt;&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Available storage formats. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<List<DataStoreStorageFormat>> executeWithHttpInfo() throws ApiException {
+            return listDataStoreStorageFormatsWithHttpInfo();
+        }
+
+        /**
+         * Execute listDataStoreStorageFormats request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Available storage formats. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<List<DataStoreStorageFormat>> _callback)
+                throws ApiException {
+            return listDataStoreStorageFormatsAsync(_callback);
+        }
+    }
+
+    /**
+     * List available data store storage formats
+     * **Required permissions:** &#x60;content:read&#x60;
+     * @return APIlistDataStoreStorageFormatsRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Available storage formats. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIlistDataStoreStorageFormatsRequest listDataStoreStorageFormats() {
+        return new APIlistDataStoreStorageFormatsRequest();
+    }
+
     private okhttp3.Call listDataStoreTablesCall(
             @jakarta.annotation.Nonnull String storeId, final ApiCallback _callback)
             throws ApiException {
@@ -7245,7 +7418,7 @@ public class DataApi {
 
     /**
      * Rollback a data store version
-     * Rolls a data store back to a previous version.  **Required permissions:** &#x60;content:write&#x60;
+     * Rolls a data store back to a previous version. Refused with a 400 on a store in &#x60;ducklake&#x60; format, which keeps no versions.  **Required permissions:** &#x60;content:write&#x60;
      * @param storeId  (required)
      * @param versionId The data store version ID, as 24 hexadecimal characters. (required)
      * @return APIrollbackDataStoreVersionRequest
@@ -7744,6 +7917,217 @@ public class DataApi {
             @jakarta.annotation.Nonnull String dashboardId,
             @jakarta.annotation.Nonnull UpdateDashboardPayload updateDashboardPayload) {
         return new APIupdateDashboardRequest(storeId, dashboardId, updateDashboardPayload);
+    }
+
+    private okhttp3.Call updateDataStoreCall(
+            @jakarta.annotation.Nonnull String storeId,
+            @jakarta.annotation.Nonnull UpdateDataStorePayload updateDataStorePayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateDataStorePayload;
+
+        // create path and map variables
+        String localVarPath =
+                "/data/{storeId}"
+                        .replace(
+                                "{" + "storeId" + "}",
+                                localVarApiClient.escapeString(storeId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "PUT",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateDataStoreValidateBeforeCall(
+            @jakarta.annotation.Nonnull String storeId,
+            @jakarta.annotation.Nonnull UpdateDataStorePayload updateDataStorePayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'storeId' is set
+        if (storeId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'storeId' when calling updateDataStore(Async)");
+        }
+
+        // verify the required parameter 'updateDataStorePayload' is set
+        if (updateDataStorePayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'updateDataStorePayload' when calling updateDataStore(Async)");
+        }
+
+        return updateDataStoreCall(storeId, updateDataStorePayload, _callback);
+    }
+
+    private ApiResponse<DataStore> updateDataStoreWithHttpInfo(
+            @jakarta.annotation.Nonnull String storeId,
+            @jakarta.annotation.Nonnull UpdateDataStorePayload updateDataStorePayload)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                updateDataStoreValidateBeforeCall(storeId, updateDataStorePayload, null);
+        Type localVarReturnType = new TypeToken<DataStore>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateDataStoreAsync(
+            @jakarta.annotation.Nonnull String storeId,
+            @jakarta.annotation.Nonnull UpdateDataStorePayload updateDataStorePayload,
+            final ApiCallback<DataStore> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                updateDataStoreValidateBeforeCall(storeId, updateDataStorePayload, _callback);
+        Type localVarReturnType = new TypeToken<DataStore>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateDataStoreRequest {
+        @jakarta.annotation.Nonnull private final String storeId;
+        @jakarta.annotation.Nonnull private final UpdateDataStorePayload updateDataStorePayload;
+
+        private APIupdateDataStoreRequest(
+                @jakarta.annotation.Nonnull String storeId,
+                @jakarta.annotation.Nonnull UpdateDataStorePayload updateDataStorePayload) {
+            this.storeId = storeId;
+            this.updateDataStorePayload = updateDataStorePayload;
+        }
+
+        /**
+         * Build call for updateDataStore
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The updated data store. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateDataStoreCall(storeId, updateDataStorePayload, _callback);
+        }
+
+        /**
+         * Execute updateDataStore request
+         * @return DataStore
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The updated data store. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public DataStore execute() throws ApiException {
+            ApiResponse<DataStore> localVarResp =
+                    updateDataStoreWithHttpInfo(storeId, updateDataStorePayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateDataStore request with HTTP info returned
+         * @return ApiResponse&lt;DataStore&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The updated data store. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<DataStore> executeWithHttpInfo() throws ApiException {
+            return updateDataStoreWithHttpInfo(storeId, updateDataStorePayload);
+        }
+
+        /**
+         * Execute updateDataStore request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The updated data store. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DataStore> _callback)
+                throws ApiException {
+            return updateDataStoreAsync(storeId, updateDataStorePayload, _callback);
+        }
+    }
+
+    /**
+     * Update a data store
+     * Changes the settings of a data store. A field left out keeps its current value. A change applies to the writes that start after it.  **Required permissions:** &#x60;content:write&#x60;
+     * @param storeId  (required)
+     * @param updateDataStorePayload  (required)
+     * @return APIupdateDataStoreRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> The updated data store. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIupdateDataStoreRequest updateDataStore(
+            @jakarta.annotation.Nonnull String storeId,
+            @jakarta.annotation.Nonnull UpdateDataStorePayload updateDataStorePayload) {
+        return new APIupdateDataStoreRequest(storeId, updateDataStorePayload);
     }
 
     private okhttp3.Call updateDataStoreSchemaCall(

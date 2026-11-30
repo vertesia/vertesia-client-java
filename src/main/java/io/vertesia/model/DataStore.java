@@ -116,6 +116,11 @@ public class DataStore {
     @jakarta.annotation.Nonnull
     private BigDecimal storageBytes;
 
+    public static final String SERIALIZED_NAME_STORAGE_FORMAT = "storage_format";
+
+    @SerializedName(SERIALIZED_NAME_STORAGE_FORMAT)
+    @jakarta.annotation.Nullable private DataStoreStorageFormat storageFormat;
+
     public static final String SERIALIZED_NAME_LAST_IMPORT_AT = "last_import_at";
 
     @SerializedName(SERIALIZED_NAME_LAST_IMPORT_AT)
@@ -131,6 +136,11 @@ public class DataStore {
 
     @SerializedName(SERIALIZED_NAME_CURRENT_VERSION)
     @jakarta.annotation.Nullable private String currentVersion;
+
+    public static final String SERIALIZED_NAME_VERSIONING = "versioning";
+
+    @SerializedName(SERIALIZED_NAME_VERSIONING)
+    @jakarta.annotation.Nullable private DataStoreVersioning versioning;
 
     public static final String SERIALIZED_NAME_SCHEMA = "schema";
 
@@ -393,6 +403,25 @@ public class DataStore {
         this.storageBytes = storageBytes;
     }
 
+    public DataStore storageFormat(
+            @jakarta.annotation.Nullable DataStoreStorageFormat storageFormat) {
+        this.storageFormat = storageFormat;
+        return this;
+    }
+
+    /**
+     * How the store keeps its data. A server that does not report it keeps stores in &#x60;duckdb&#x60; format.
+     * @return storageFormat
+     */
+    @jakarta.annotation.Nullable public DataStoreStorageFormat getStorageFormat() {
+        return storageFormat;
+    }
+
+    public void setStorageFormat(
+            @jakarta.annotation.Nullable DataStoreStorageFormat storageFormat) {
+        this.storageFormat = storageFormat;
+    }
+
     public DataStore lastImportAt(@jakarta.annotation.Nullable String lastImportAt) {
         this.lastImportAt = lastImportAt;
         return this;
@@ -443,6 +472,23 @@ public class DataStore {
 
     public void setCurrentVersion(@jakarta.annotation.Nullable String currentVersion) {
         this.currentVersion = currentVersion;
+    }
+
+    public DataStore versioning(@jakarta.annotation.Nullable DataStoreVersioning versioning) {
+        this.versioning = versioning;
+        return this;
+    }
+
+    /**
+     * How the store versions its writes. A server that does not report it keeps every write.
+     * @return versioning
+     */
+    @jakarta.annotation.Nullable public DataStoreVersioning getVersioning() {
+        return versioning;
+    }
+
+    public void setVersioning(@jakarta.annotation.Nullable DataStoreVersioning versioning) {
+        this.versioning = versioning;
     }
 
     public DataStore schema(@jakarta.annotation.Nonnull DataSchema schema) {
@@ -521,9 +567,11 @@ public class DataStore {
                 && Objects.equals(this.tableCount, dataStore.tableCount)
                 && Objects.equals(this.totalRows, dataStore.totalRows)
                 && Objects.equals(this.storageBytes, dataStore.storageBytes)
+                && Objects.equals(this.storageFormat, dataStore.storageFormat)
                 && Objects.equals(this.lastImportAt, dataStore.lastImportAt)
                 && Objects.equals(this.versionCount, dataStore.versionCount)
                 && Objects.equals(this.currentVersion, dataStore.currentVersion)
+                && Objects.equals(this.versioning, dataStore.versioning)
                 && Objects.equals(this.schema, dataStore.schema)
                 && Objects.equals(this.gcsBucket, dataStore.gcsBucket)
                 && Objects.equals(this.gcsPath, dataStore.gcsPath);
@@ -545,9 +593,11 @@ public class DataStore {
                 tableCount,
                 totalRows,
                 storageBytes,
+                storageFormat,
                 lastImportAt,
                 versionCount,
                 currentVersion,
+                versioning,
                 schema,
                 gcsBucket,
                 gcsPath);
@@ -570,9 +620,11 @@ public class DataStore {
         sb.append("    tableCount: ").append(toIndentedString(tableCount)).append("\n");
         sb.append("    totalRows: ").append(toIndentedString(totalRows)).append("\n");
         sb.append("    storageBytes: ").append(toIndentedString(storageBytes)).append("\n");
+        sb.append("    storageFormat: ").append(toIndentedString(storageFormat)).append("\n");
         sb.append("    lastImportAt: ").append(toIndentedString(lastImportAt)).append("\n");
         sb.append("    versionCount: ").append(toIndentedString(versionCount)).append("\n");
         sb.append("    currentVersion: ").append(toIndentedString(currentVersion)).append("\n");
+        sb.append("    versioning: ").append(toIndentedString(versioning)).append("\n");
         sb.append("    schema: ").append(toIndentedString(schema)).append("\n");
         sb.append("    gcsBucket: ").append(toIndentedString(gcsBucket)).append("\n");
         sb.append("    gcsPath: ").append(toIndentedString(gcsPath)).append("\n");
@@ -612,9 +664,11 @@ public class DataStore {
                                 "table_count",
                                 "total_rows",
                                 "storage_bytes",
+                                "storage_format",
                                 "last_import_at",
                                 "version_count",
                                 "current_version",
+                                "versioning",
                                 "schema",
                                 "gcs_bucket",
                                 "gcs_path"));
@@ -741,6 +795,10 @@ public class DataStore {
                             "Expected the field `schema_version` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("schema_version").toString()));
         }
+        // validate the optional field `storage_format`
+        if (jsonObj.get("storage_format") != null && !jsonObj.get("storage_format").isJsonNull()) {
+            DataStoreStorageFormat.validateJsonElement(jsonObj.get("storage_format"));
+        }
         if ((jsonObj.get("last_import_at") != null && !jsonObj.get("last_import_at").isJsonNull())
                 && !jsonObj.get("last_import_at").isJsonPrimitive()) {
             throw new IllegalArgumentException(
@@ -756,6 +814,10 @@ public class DataStore {
                             java.util.Locale.ROOT,
                             "Expected the field `current_version` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("current_version").toString()));
+        }
+        // validate the optional field `versioning`
+        if (jsonObj.get("versioning") != null && !jsonObj.get("versioning").isJsonNull()) {
+            DataStoreVersioning.validateJsonElement(jsonObj.get("versioning"));
         }
         // validate the required field `schema`
         DataSchema.validateJsonElement(jsonObj.get("schema"));

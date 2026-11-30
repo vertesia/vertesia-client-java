@@ -553,6 +553,7 @@ src/main/java/io/vertesia/model/DataSchema.java
 src/main/java/io/vertesia/model/DataSchemaForAI.java
 src/main/java/io/vertesia/model/DataStore.java
 src/main/java/io/vertesia/model/DataStoreArchiveResult.java
+src/main/java/io/vertesia/model/DataStoreDataWriteVersioning.java
 src/main/java/io/vertesia/model/DataStoreDownloadInfo.java
 src/main/java/io/vertesia/model/DataStoreFullSchemaResponse.java
 src/main/java/io/vertesia/model/DataStoreItem.java
@@ -560,10 +561,12 @@ src/main/java/io/vertesia/model/DataStoreMutateRowsPayload.java
 src/main/java/io/vertesia/model/DataStoreMutateRowsResult.java
 src/main/java/io/vertesia/model/DataStoreSchemaResponse.java
 src/main/java/io/vertesia/model/DataStoreStatus.java
+src/main/java/io/vertesia/model/DataStoreStorageFormat.java
 src/main/java/io/vertesia/model/DataStoreTableDetail.java
 src/main/java/io/vertesia/model/DataStoreTableDropResult.java
 src/main/java/io/vertesia/model/DataStoreVersion.java
 src/main/java/io/vertesia/model/DataStoreVersionTableState.java
+src/main/java/io/vertesia/model/DataStoreVersioning.java
 src/main/java/io/vertesia/model/DataTable.java
 src/main/java/io/vertesia/model/DataTableForAI.java
 src/main/java/io/vertesia/model/DataTableSemanticType.java
@@ -1260,6 +1263,7 @@ src/main/java/io/vertesia/model/UpdateContentObjectTypePayload.java
 src/main/java/io/vertesia/model/UpdateContentSourcePayload.java
 src/main/java/io/vertesia/model/UpdateCustomRolePayload.java
 src/main/java/io/vertesia/model/UpdateDashboardPayload.java
+src/main/java/io/vertesia/model/UpdateDataStorePayload.java
 src/main/java/io/vertesia/model/UpdateEmailRouteRequest.java
 src/main/java/io/vertesia/model/UpdateEmailRouteResponse.java
 src/main/java/io/vertesia/model/UpdateEventIngestChannelPayload.java

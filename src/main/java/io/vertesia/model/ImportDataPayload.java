@@ -117,6 +117,11 @@ public class ImportDataPayload {
     @jakarta.annotation.Nonnull
     private String message;
 
+    public static final String SERIALIZED_NAME_VERSION = "version";
+
+    @SerializedName(SERIALIZED_NAME_VERSION)
+    @jakarta.annotation.Nullable private Boolean version;
+
     public ImportDataPayload() {}
 
     public ImportDataPayload importId(@jakarta.annotation.Nullable String importId) {
@@ -199,6 +204,23 @@ public class ImportDataPayload {
         this.message = message;
     }
 
+    public ImportDataPayload version(@jakarta.annotation.Nullable Boolean version) {
+        this.version = version;
+        return this;
+    }
+
+    /**
+     * Keep this write as a version (&#x60;true&#x60;) or not (&#x60;false&#x60;). Defaults to the store&#39;s &#x60;versioning.data_writes&#x60;. A write that is not kept becomes current, but once replaced it is neither listed nor restorable. &#x60;true&#x60; is refused on a store in &#x60;ducklake&#x60; format, which keeps no versions. A server older than the field keeps every write.
+     * @return version
+     */
+    @jakarta.annotation.Nullable public Boolean getVersion() {
+        return version;
+    }
+
+    public void setVersion(@jakarta.annotation.Nullable Boolean version) {
+        this.version = version;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -211,12 +233,13 @@ public class ImportDataPayload {
         return Objects.equals(this.importId, importDataPayload.importId)
                 && Objects.equals(this.tables, importDataPayload.tables)
                 && Objects.equals(this.mode, importDataPayload.mode)
-                && Objects.equals(this.message, importDataPayload.message);
+                && Objects.equals(this.message, importDataPayload.message)
+                && Objects.equals(this.version, importDataPayload.version);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(importId, tables, mode, message);
+        return Objects.hash(importId, tables, mode, message, version);
     }
 
     @Override
@@ -227,6 +250,7 @@ public class ImportDataPayload {
         sb.append("    tables: ").append(toIndentedString(tables)).append("\n");
         sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
         sb.append("    message: ").append(toIndentedString(message)).append("\n");
+        sb.append("    version: ").append(toIndentedString(version)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -248,7 +272,8 @@ public class ImportDataPayload {
     static {
         // a set of all properties/fields (JSON key names)
         openapiFields =
-                new HashSet<String>(Arrays.asList("import_id", "tables", "mode", "message"));
+                new HashSet<String>(
+                        Arrays.asList("import_id", "tables", "mode", "message", "version"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("tables", "mode", "message"));

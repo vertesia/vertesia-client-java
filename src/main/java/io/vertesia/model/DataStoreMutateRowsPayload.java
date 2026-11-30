@@ -52,6 +52,11 @@ public class DataStoreMutateRowsPayload {
     @SerializedName(SERIALIZED_NAME_ALLOW_FULL_TABLE)
     @jakarta.annotation.Nullable private Boolean allowFullTable;
 
+    public static final String SERIALIZED_NAME_VERSION = "version";
+
+    @SerializedName(SERIALIZED_NAME_VERSION)
+    @jakarta.annotation.Nullable private Boolean version;
+
     public DataStoreMutateRowsPayload() {}
 
     public DataStoreMutateRowsPayload sql(@jakarta.annotation.Nonnull String sql) {
@@ -108,6 +113,23 @@ public class DataStoreMutateRowsPayload {
         this.allowFullTable = allowFullTable;
     }
 
+    public DataStoreMutateRowsPayload version(@jakarta.annotation.Nullable Boolean version) {
+        this.version = version;
+        return this;
+    }
+
+    /**
+     * Keep this write as a version (&#x60;true&#x60;) or not (&#x60;false&#x60;). Defaults to the store&#39;s &#x60;versioning.data_writes&#x60;. A write that is not kept becomes current, but once replaced it is neither listed nor restorable. &#x60;true&#x60; is refused on a store in &#x60;ducklake&#x60; format, which keeps no versions. A server older than the field keeps every write.
+     * @return version
+     */
+    @jakarta.annotation.Nullable public Boolean getVersion() {
+        return version;
+    }
+
+    public void setVersion(@jakarta.annotation.Nullable Boolean version) {
+        this.version = version;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -119,12 +141,13 @@ public class DataStoreMutateRowsPayload {
         DataStoreMutateRowsPayload dataStoreMutateRowsPayload = (DataStoreMutateRowsPayload) o;
         return Objects.equals(this.sql, dataStoreMutateRowsPayload.sql)
                 && Objects.equals(this.message, dataStoreMutateRowsPayload.message)
-                && Objects.equals(this.allowFullTable, dataStoreMutateRowsPayload.allowFullTable);
+                && Objects.equals(this.allowFullTable, dataStoreMutateRowsPayload.allowFullTable)
+                && Objects.equals(this.version, dataStoreMutateRowsPayload.version);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(sql, message, allowFullTable);
+        return Objects.hash(sql, message, allowFullTable, version);
     }
 
     @Override
@@ -134,6 +157,7 @@ public class DataStoreMutateRowsPayload {
         sb.append("    sql: ").append(toIndentedString(sql)).append("\n");
         sb.append("    message: ").append(toIndentedString(message)).append("\n");
         sb.append("    allowFullTable: ").append(toIndentedString(allowFullTable)).append("\n");
+        sb.append("    version: ").append(toIndentedString(version)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -151,7 +175,8 @@ public class DataStoreMutateRowsPayload {
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields = new HashSet<String>(Arrays.asList("sql", "message", "allow_full_table"));
+        openapiFields =
+                new HashSet<String>(Arrays.asList("sql", "message", "allow_full_table", "version"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("sql", "message"));
