@@ -94,6 +94,11 @@ public class AgentRunnerOptions {
     @SerializedName(SERIALIZED_NAME_BUDGET)
     @jakarta.annotation.Nullable private AgentBudgetConfiguration budget;
 
+    public static final String SERIALIZED_NAME_A2A = "a2a";
+
+    @SerializedName(SERIALIZED_NAME_A2A)
+    @jakarta.annotation.Nullable private AgentA2AOptions a2a;
+
     public AgentRunnerOptions() {}
 
     public AgentRunnerOptions isAgent(@jakarta.annotation.Nullable Boolean isAgent) {
@@ -296,6 +301,23 @@ public class AgentRunnerOptions {
         this.budget = budget;
     }
 
+    public AgentRunnerOptions a2a(@jakarta.annotation.Nullable AgentA2AOptions a2a) {
+        this.a2a = a2a;
+        return this;
+    }
+
+    /**
+     * A2A exposure of this agent. Only used when is_agent is true. An agent is not exposed unless &#x60;a2a.enabled&#x60; is true.
+     * @return a2a
+     */
+    @jakarta.annotation.Nullable public AgentA2AOptions getA2a() {
+        return a2a;
+    }
+
+    public void setA2a(@jakarta.annotation.Nullable AgentA2AOptions a2a) {
+        this.a2a = a2a;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -315,7 +337,8 @@ public class AgentRunnerOptions {
                 && Objects.equals(this.collectionId, agentRunnerOptions.collectionId)
                 && Objects.equals(this.requestTemplate, agentRunnerOptions.requestTemplate)
                 && Objects.equals(this.checkpoint, agentRunnerOptions.checkpoint)
-                && Objects.equals(this.budget, agentRunnerOptions.budget);
+                && Objects.equals(this.budget, agentRunnerOptions.budget)
+                && Objects.equals(this.a2a, agentRunnerOptions.a2a);
     }
 
     @Override
@@ -331,7 +354,8 @@ public class AgentRunnerOptions {
                 collectionId,
                 requestTemplate,
                 checkpoint,
-                budget);
+                budget,
+                a2a);
     }
 
     @Override
@@ -349,6 +373,7 @@ public class AgentRunnerOptions {
         sb.append("    requestTemplate: ").append(toIndentedString(requestTemplate)).append("\n");
         sb.append("    checkpoint: ").append(toIndentedString(checkpoint)).append("\n");
         sb.append("    budget: ").append(toIndentedString(budget)).append("\n");
+        sb.append("    a2a: ").append(toIndentedString(a2a)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -382,7 +407,8 @@ public class AgentRunnerOptions {
                                 "collection_id",
                                 "request_template",
                                 "checkpoint",
-                                "budget"));
+                                "budget",
+                                "a2a"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(0);
@@ -449,6 +475,10 @@ public class AgentRunnerOptions {
         // validate the optional field `budget`
         if (jsonObj.get("budget") != null && !jsonObj.get("budget").isJsonNull()) {
             AgentBudgetConfiguration.validateJsonElement(jsonObj.get("budget"));
+        }
+        // validate the optional field `a2a`
+        if (jsonObj.get("a2a") != null && !jsonObj.get("a2a").isJsonNull()) {
+            AgentA2AOptions.validateJsonElement(jsonObj.get("a2a"));
         }
     }
 

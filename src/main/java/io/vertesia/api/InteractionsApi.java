@@ -4805,7 +4805,7 @@ public class InteractionsApi {
 
     /**
      * List system catalog agents
-     * Searches the system agents, which are defined in code by the platform. Agents are the interactions configured with &#x60;agent_runner_options.is_agent&#x60;. Returns the matching agents with their tag counts and total. &#x60;model&#x60; and &#x60;prompt&#x60; only match stored agents.  **Required permissions:** &#x60;interaction:read&#x60;
+     * Searches the system agents, which are defined in code by the platform. Agents are the interactions configured with &#x60;agent_runner_options.is_agent&#x60;. Returns the matching agents with their tag counts and total. &#x60;model&#x60; and &#x60;prompt&#x60; only match stored agents. The &#x60;a2a&#x60; option of an agent is the one its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** &#x60;interaction:read&#x60;
      * @return APIlistCatalogSystemAgentsRequest
      * @http.response.details
      * <table border="1">

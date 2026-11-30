@@ -47,6 +47,11 @@ public class InteractionConfigurationRecord {
     @SerializedName(SERIALIZED_NAME_BUDGET)
     @jakarta.annotation.Nullable private AgentBudgetConfiguration budget;
 
+    public static final String SERIALIZED_NAME_A2A = "a2a";
+
+    @SerializedName(SERIALIZED_NAME_A2A)
+    @jakarta.annotation.Nullable private AgentA2AOptions a2a;
+
     public static final String SERIALIZED_NAME_ID = "id";
 
     @SerializedName(SERIALIZED_NAME_ID)
@@ -113,6 +118,23 @@ public class InteractionConfigurationRecord {
 
     public void setBudget(@jakarta.annotation.Nullable AgentBudgetConfiguration budget) {
         this.budget = budget;
+    }
+
+    public InteractionConfigurationRecord a2a(@jakarta.annotation.Nullable AgentA2AOptions a2a) {
+        this.a2a = a2a;
+        return this;
+    }
+
+    /**
+     * Project-scoped A2A exposure of the agent, which overrides the code-defined one field by field. Null restores the code-defined exposure; omission preserves the saved one.
+     * @return a2a
+     */
+    @jakarta.annotation.Nullable public AgentA2AOptions getA2a() {
+        return a2a;
+    }
+
+    public void setA2a(@jakarta.annotation.Nullable AgentA2AOptions a2a) {
+        this.a2a = a2a;
     }
 
     public InteractionConfigurationRecord id(@jakarta.annotation.Nonnull String id) {
@@ -221,6 +243,7 @@ public class InteractionConfigurationRecord {
         return Objects.equals(
                         this.inferenceProfile, interactionConfigurationRecord.inferenceProfile)
                 && Objects.equals(this.budget, interactionConfigurationRecord.budget)
+                && Objects.equals(this.a2a, interactionConfigurationRecord.a2a)
                 && Objects.equals(this.id, interactionConfigurationRecord.id)
                 && Objects.equals(this.project, interactionConfigurationRecord.project)
                 && Objects.equals(this.interaction, interactionConfigurationRecord.interaction)
@@ -240,7 +263,7 @@ public class InteractionConfigurationRecord {
     @Override
     public int hashCode() {
         return Objects.hash(
-                inferenceProfile, budget, id, project, interaction, createdAt, updatedAt);
+                inferenceProfile, budget, a2a, id, project, interaction, createdAt, updatedAt);
     }
 
     private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -256,6 +279,7 @@ public class InteractionConfigurationRecord {
         sb.append("class InteractionConfigurationRecord {\n");
         sb.append("    inferenceProfile: ").append(toIndentedString(inferenceProfile)).append("\n");
         sb.append("    budget: ").append(toIndentedString(budget)).append("\n");
+        sb.append("    a2a: ").append(toIndentedString(a2a)).append("\n");
         sb.append("    id: ").append(toIndentedString(id)).append("\n");
         sb.append("    project: ").append(toIndentedString(project)).append("\n");
         sb.append("    interaction: ").append(toIndentedString(interaction)).append("\n");
@@ -283,6 +307,7 @@ public class InteractionConfigurationRecord {
                         Arrays.asList(
                                 "inference_profile",
                                 "budget",
+                                "a2a",
                                 "id",
                                 "project",
                                 "interaction",
@@ -343,6 +368,10 @@ public class InteractionConfigurationRecord {
         // validate the optional field `budget`
         if (jsonObj.get("budget") != null && !jsonObj.get("budget").isJsonNull()) {
             AgentBudgetConfiguration.validateJsonElement(jsonObj.get("budget"));
+        }
+        // validate the optional field `a2a`
+        if (jsonObj.get("a2a") != null && !jsonObj.get("a2a").isJsonNull()) {
+            AgentA2AOptions.validateJsonElement(jsonObj.get("a2a"));
         }
         if (!jsonObj.get("id").isJsonPrimitive()) {
             throw new IllegalArgumentException(

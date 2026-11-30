@@ -93,6 +93,7 @@ src/main/java/io/vertesia/model/AceConditions.java
 src/main/java/io/vertesia/model/ActivityFetchSpec.java
 src/main/java/io/vertesia/model/ActivityTask.java
 src/main/java/io/vertesia/model/AdvanceProcessPayload.java
+src/main/java/io/vertesia/model/AgentA2AOptions.java
 src/main/java/io/vertesia/model/AgentArtifactContentResponse.java
 src/main/java/io/vertesia/model/AgentArtifactUrlResponse.java
 src/main/java/io/vertesia/model/AgentBudgetConfiguration.java

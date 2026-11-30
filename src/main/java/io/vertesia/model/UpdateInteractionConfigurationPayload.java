@@ -46,6 +46,11 @@ public class UpdateInteractionConfigurationPayload {
     @SerializedName(SERIALIZED_NAME_BUDGET)
     @jakarta.annotation.Nullable private AgentBudgetConfiguration budget;
 
+    public static final String SERIALIZED_NAME_A2A = "a2a";
+
+    @SerializedName(SERIALIZED_NAME_A2A)
+    @jakarta.annotation.Nullable private AgentA2AOptions a2a;
+
     public UpdateInteractionConfigurationPayload() {}
 
     public UpdateInteractionConfigurationPayload inferenceProfile(
@@ -84,6 +89,24 @@ public class UpdateInteractionConfigurationPayload {
         this.budget = budget;
     }
 
+    public UpdateInteractionConfigurationPayload a2a(
+            @jakarta.annotation.Nullable AgentA2AOptions a2a) {
+        this.a2a = a2a;
+        return this;
+    }
+
+    /**
+     * Project-scoped A2A exposure of the agent, which overrides the code-defined one field by field. Null restores the code-defined exposure; omission preserves the saved one.
+     * @return a2a
+     */
+    @jakarta.annotation.Nullable public AgentA2AOptions getA2a() {
+        return a2a;
+    }
+
+    public void setA2a(@jakarta.annotation.Nullable AgentA2AOptions a2a) {
+        this.a2a = a2a;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -97,7 +120,8 @@ public class UpdateInteractionConfigurationPayload {
         return Objects.equals(
                         this.inferenceProfile,
                         updateInteractionConfigurationPayload.inferenceProfile)
-                && Objects.equals(this.budget, updateInteractionConfigurationPayload.budget);
+                && Objects.equals(this.budget, updateInteractionConfigurationPayload.budget)
+                && Objects.equals(this.a2a, updateInteractionConfigurationPayload.a2a);
     }
 
     private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -111,7 +135,7 @@ public class UpdateInteractionConfigurationPayload {
 
     @Override
     public int hashCode() {
-        return Objects.hash(inferenceProfile, budget);
+        return Objects.hash(inferenceProfile, budget, a2a);
     }
 
     private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -127,6 +151,7 @@ public class UpdateInteractionConfigurationPayload {
         sb.append("class UpdateInteractionConfigurationPayload {\n");
         sb.append("    inferenceProfile: ").append(toIndentedString(inferenceProfile)).append("\n");
         sb.append("    budget: ").append(toIndentedString(budget)).append("\n");
+        sb.append("    a2a: ").append(toIndentedString(a2a)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -144,7 +169,7 @@ public class UpdateInteractionConfigurationPayload {
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields = new HashSet<String>(Arrays.asList("inference_profile", "budget"));
+        openapiFields = new HashSet<String>(Arrays.asList("inference_profile", "budget", "a2a"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("inference_profile"));
@@ -193,6 +218,10 @@ public class UpdateInteractionConfigurationPayload {
         // validate the optional field `budget`
         if (jsonObj.get("budget") != null && !jsonObj.get("budget").isJsonNull()) {
             AgentBudgetConfiguration.validateJsonElement(jsonObj.get("budget"));
+        }
+        // validate the optional field `a2a`
+        if (jsonObj.get("a2a") != null && !jsonObj.get("a2a").isJsonNull()) {
+            AgentA2AOptions.validateJsonElement(jsonObj.get("a2a"));
         }
     }
 

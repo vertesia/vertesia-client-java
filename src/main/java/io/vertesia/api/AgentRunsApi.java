@@ -3608,6 +3608,9 @@ public class AgentRunsApi {
             @jakarta.annotation.Nullable List<String> evaluationFlag,
             @jakarta.annotation.Nullable String feedbackRating,
             @jakarta.annotation.Nullable Boolean contradicted,
+            @jakarta.annotation.Nullable List<String> tags,
+            @jakarta.annotation.Nullable OffsetDateTime updatedSince,
+            @jakarta.annotation.Nullable String activityState,
             final ApiCallback _callback)
             throws ApiException {
         String basePath = null;
@@ -3719,6 +3722,21 @@ public class AgentRunsApi {
                     localVarApiClient.parameterToPair("contradicted", contradicted));
         }
 
+        if (tags != null) {
+            localVarCollectionQueryParams.addAll(
+                    localVarApiClient.parameterToPairs("multi", "tags", tags));
+        }
+
+        if (updatedSince != null) {
+            localVarQueryParams.addAll(
+                    localVarApiClient.parameterToPair("updated_since", updatedSince));
+        }
+
+        if (activityState != null) {
+            localVarQueryParams.addAll(
+                    localVarApiClient.parameterToPair("activity_state", activityState));
+        }
+
         final String[] localVarAccepts = {"application/json"};
         final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
         if (localVarAccept != null) {
@@ -3768,6 +3786,9 @@ public class AgentRunsApi {
             @jakarta.annotation.Nullable List<String> evaluationFlag,
             @jakarta.annotation.Nullable String feedbackRating,
             @jakarta.annotation.Nullable Boolean contradicted,
+            @jakarta.annotation.Nullable List<String> tags,
+            @jakarta.annotation.Nullable OffsetDateTime updatedSince,
+            @jakarta.annotation.Nullable String activityState,
             final ApiCallback _callback)
             throws ApiException {
         return listAgentRunsCall(
@@ -3790,6 +3811,9 @@ public class AgentRunsApi {
                 evaluationFlag,
                 feedbackRating,
                 contradicted,
+                tags,
+                updatedSince,
+                activityState,
                 _callback);
     }
 
@@ -3812,7 +3836,10 @@ public class AgentRunsApi {
             @jakarta.annotation.Nullable List<String> evaluationSeverity,
             @jakarta.annotation.Nullable List<String> evaluationFlag,
             @jakarta.annotation.Nullable String feedbackRating,
-            @jakarta.annotation.Nullable Boolean contradicted)
+            @jakarta.annotation.Nullable Boolean contradicted,
+            @jakarta.annotation.Nullable List<String> tags,
+            @jakarta.annotation.Nullable OffsetDateTime updatedSince,
+            @jakarta.annotation.Nullable String activityState)
             throws ApiException {
         okhttp3.Call localVarCall =
                 listAgentRunsValidateBeforeCall(
@@ -3835,6 +3862,9 @@ public class AgentRunsApi {
                         evaluationFlag,
                         feedbackRating,
                         contradicted,
+                        tags,
+                        updatedSince,
+                        activityState,
                         null);
         Type localVarReturnType = new TypeToken<ListAgentRunsResponse>() {}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -3860,6 +3890,9 @@ public class AgentRunsApi {
             @jakarta.annotation.Nullable List<String> evaluationFlag,
             @jakarta.annotation.Nullable String feedbackRating,
             @jakarta.annotation.Nullable Boolean contradicted,
+            @jakarta.annotation.Nullable List<String> tags,
+            @jakarta.annotation.Nullable OffsetDateTime updatedSince,
+            @jakarta.annotation.Nullable String activityState,
             final ApiCallback<ListAgentRunsResponse> _callback)
             throws ApiException {
 
@@ -3884,6 +3917,9 @@ public class AgentRunsApi {
                         evaluationFlag,
                         feedbackRating,
                         contradicted,
+                        tags,
+                        updatedSince,
+                        activityState,
                         _callback);
         Type localVarReturnType = new TypeToken<ListAgentRunsResponse>() {}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
@@ -3910,6 +3946,9 @@ public class AgentRunsApi {
         @jakarta.annotation.Nullable private List<String> evaluationFlag;
         @jakarta.annotation.Nullable private String feedbackRating;
         @jakarta.annotation.Nullable private Boolean contradicted;
+        @jakarta.annotation.Nullable private List<String> tags;
+        @jakarta.annotation.Nullable private OffsetDateTime updatedSince;
+        @jakarta.annotation.Nullable private String activityState;
 
         private APIlistAgentRunsRequest() {}
 
@@ -4109,6 +4148,38 @@ public class AgentRunsApi {
         }
 
         /**
+         * Set tags
+         * @param tags Only return runs that carry every one of these tags. A tag that contains a comma cannot be named (optional)
+         * @return APIlistAgentRunsRequest
+         */
+        public APIlistAgentRunsRequest tags(@jakarta.annotation.Nullable List<String> tags) {
+            this.tags = tags;
+            return this;
+        }
+
+        /**
+         * Set updatedSince
+         * @param updatedSince Only return runs updated at or after this date (optional)
+         * @return APIlistAgentRunsRequest
+         */
+        public APIlistAgentRunsRequest updatedSince(
+                @jakarta.annotation.Nullable OffsetDateTime updatedSince) {
+            this.updatedSince = updatedSince;
+            return this;
+        }
+
+        /**
+         * Set activityState
+         * @param activityState Filter by activity state: &#x60;idle&#x60; selects runs that wait for user input, &#x60;working&#x60; every other run (optional)
+         * @return APIlistAgentRunsRequest
+         */
+        public APIlistAgentRunsRequest activityState(
+                @jakarta.annotation.Nullable String activityState) {
+            this.activityState = activityState;
+            return this;
+        }
+
+        /**
          * Build call for listAgentRuns
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -4143,6 +4214,9 @@ public class AgentRunsApi {
                     evaluationFlag,
                     feedbackRating,
                     contradicted,
+                    tags,
+                    updatedSince,
+                    activityState,
                     _callback);
         }
 
@@ -4180,7 +4254,10 @@ public class AgentRunsApi {
                             evaluationSeverity,
                             evaluationFlag,
                             feedbackRating,
-                            contradicted);
+                            contradicted,
+                            tags,
+                            updatedSince,
+                            activityState);
             return localVarResp.getData();
         }
 
@@ -4217,7 +4294,10 @@ public class AgentRunsApi {
                     evaluationSeverity,
                     evaluationFlag,
                     feedbackRating,
-                    contradicted);
+                    contradicted,
+                    tags,
+                    updatedSince,
+                    activityState);
         }
 
         /**
@@ -4256,6 +4336,9 @@ public class AgentRunsApi {
                     evaluationFlag,
                     feedbackRating,
                     contradicted,
+                    tags,
+                    updatedSince,
+                    activityState,
                     _callback);
         }
     }
