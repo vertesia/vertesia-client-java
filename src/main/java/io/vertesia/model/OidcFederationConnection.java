@@ -222,6 +222,11 @@ public class OidcFederationConnection {
     @SerializedName(SERIALIZED_NAME_ALLOWED_SCOPES)
     @jakarta.annotation.Nullable private List<String> allowedScopes = new ArrayList<>();
 
+    public static final String SERIALIZED_NAME_APP_NAME = "app_name";
+
+    @SerializedName(SERIALIZED_NAME_APP_NAME)
+    @jakarta.annotation.Nullable private String appName;
+
     public static final String SERIALIZED_NAME_MAX_TOKEN_TTL_SECONDS = "max_token_ttl_seconds";
 
     @SerializedName(SERIALIZED_NAME_MAX_TOKEN_TTL_SECONDS)
@@ -525,6 +530,23 @@ public class OidcFederationConnection {
         this.allowedScopes = allowedScopes;
     }
 
+    public OidcFederationConnection appName(@jakarta.annotation.Nullable String appName) {
+        this.appName = appName;
+        return this;
+    }
+
+    /**
+     * The one app this connection is bound to: exchanged tokens are entitled to this app only, and users who cannot use the app are refused. Absent for a connection that is not bound to an app.
+     * @return appName
+     */
+    @jakarta.annotation.Nullable public String getAppName() {
+        return appName;
+    }
+
+    public void setAppName(@jakarta.annotation.Nullable String appName) {
+        this.appName = appName;
+    }
+
     public OidcFederationConnection maxTokenTtlSeconds(
             @jakarta.annotation.Nonnull Integer maxTokenTtlSeconds) {
         this.maxTokenTtlSeconds = maxTokenTtlSeconds;
@@ -645,6 +667,7 @@ public class OidcFederationConnection {
                         this.allowedProjectIds, oidcFederationConnection.allowedProjectIds)
                 && Objects.equals(this.allowedClientIds, oidcFederationConnection.allowedClientIds)
                 && Objects.equals(this.allowedScopes, oidcFederationConnection.allowedScopes)
+                && Objects.equals(this.appName, oidcFederationConnection.appName)
                 && Objects.equals(
                         this.maxTokenTtlSeconds, oidcFederationConnection.maxTokenTtlSeconds)
                 && Objects.equals(
@@ -670,6 +693,7 @@ public class OidcFederationConnection {
                 allowedProjectIds,
                 allowedClientIds,
                 allowedScopes,
+                appName,
                 maxTokenTtlSeconds,
                 maxSubjectTokenAgeSeconds,
                 enabled,
@@ -697,6 +721,7 @@ public class OidcFederationConnection {
                 .append("\n");
         sb.append("    allowedClientIds: ").append(toIndentedString(allowedClientIds)).append("\n");
         sb.append("    allowedScopes: ").append(toIndentedString(allowedScopes)).append("\n");
+        sb.append("    appName: ").append(toIndentedString(appName)).append("\n");
         sb.append("    maxTokenTtlSeconds: ")
                 .append(toIndentedString(maxTokenTtlSeconds))
                 .append("\n");
@@ -741,6 +766,7 @@ public class OidcFederationConnection {
                                 "allowed_project_ids",
                                 "allowed_client_ids",
                                 "allowed_scopes",
+                                "app_name",
                                 "max_token_ttl_seconds",
                                 "max_subject_token_age_seconds",
                                 "enabled",
@@ -885,6 +911,14 @@ public class OidcFederationConnection {
                             java.util.Locale.ROOT,
                             "Expected the field `allowed_scopes` to be an array in the JSON string but got `%s`",
                             jsonObj.get("allowed_scopes").toString()));
+        }
+        if ((jsonObj.get("app_name") != null && !jsonObj.get("app_name").isJsonNull())
+                && !jsonObj.get("app_name").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `app_name` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("app_name").toString()));
         }
         if (!jsonObj.get("id").isJsonPrimitive()) {
             throw new IllegalArgumentException(

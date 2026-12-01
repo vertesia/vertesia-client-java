@@ -34,6 +34,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * OidcFederationConnectionPayload
@@ -221,6 +222,11 @@ public class OidcFederationConnectionPayload {
 
     @SerializedName(SERIALIZED_NAME_ALLOWED_SCOPES)
     @jakarta.annotation.Nullable private List<String> allowedScopes = new ArrayList<>();
+
+    public static final String SERIALIZED_NAME_APP_NAME = "app_name";
+
+    @SerializedName(SERIALIZED_NAME_APP_NAME)
+    @jakarta.annotation.Nullable private String appName;
 
     public static final String SERIALIZED_NAME_MAX_TOKEN_TTL_SECONDS = "max_token_ttl_seconds";
 
@@ -514,6 +520,23 @@ public class OidcFederationConnectionPayload {
         this.allowedScopes = allowedScopes;
     }
 
+    public OidcFederationConnectionPayload appName(@jakarta.annotation.Nullable String appName) {
+        this.appName = appName;
+        return this;
+    }
+
+    /**
+     * Bind the connection to one app installed in this organization. Exchanged tokens are then entitled to this app only, and users who cannot use the app are refused. On create, omit it or send null for a connection that is not bound to an app. On update, null removes the binding and an omitted field keeps the current one.
+     * @return appName
+     */
+    @jakarta.annotation.Nullable public String getAppName() {
+        return appName;
+    }
+
+    public void setAppName(@jakarta.annotation.Nullable String appName) {
+        this.appName = appName;
+    }
+
     public OidcFederationConnectionPayload maxTokenTtlSeconds(
             @jakarta.annotation.Nonnull Integer maxTokenTtlSeconds) {
         this.maxTokenTtlSeconds = maxTokenTtlSeconds;
@@ -603,12 +626,22 @@ public class OidcFederationConnectionPayload {
                 && Objects.equals(
                         this.allowedClientIds, oidcFederationConnectionPayload.allowedClientIds)
                 && Objects.equals(this.allowedScopes, oidcFederationConnectionPayload.allowedScopes)
+                && Objects.equals(this.appName, oidcFederationConnectionPayload.appName)
                 && Objects.equals(
                         this.maxTokenTtlSeconds, oidcFederationConnectionPayload.maxTokenTtlSeconds)
                 && Objects.equals(
                         this.maxSubjectTokenAgeSeconds,
                         oidcFederationConnectionPayload.maxSubjectTokenAgeSeconds)
                 && Objects.equals(this.enabled, oidcFederationConnectionPayload.enabled);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
@@ -626,9 +659,17 @@ public class OidcFederationConnectionPayload {
                 allowedProjectIds,
                 allowedClientIds,
                 allowedScopes,
+                appName,
                 maxTokenTtlSeconds,
                 maxSubjectTokenAgeSeconds,
                 enabled);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -651,6 +692,7 @@ public class OidcFederationConnectionPayload {
                 .append("\n");
         sb.append("    allowedClientIds: ").append(toIndentedString(allowedClientIds)).append("\n");
         sb.append("    allowedScopes: ").append(toIndentedString(allowedScopes)).append("\n");
+        sb.append("    appName: ").append(toIndentedString(appName)).append("\n");
         sb.append("    maxTokenTtlSeconds: ")
                 .append(toIndentedString(maxTokenTtlSeconds))
                 .append("\n");
@@ -693,6 +735,7 @@ public class OidcFederationConnectionPayload {
                                 "allowed_project_ids",
                                 "allowed_client_ids",
                                 "allowed_scopes",
+                                "app_name",
                                 "max_token_ttl_seconds",
                                 "max_subject_token_age_seconds",
                                 "enabled"));
@@ -832,6 +875,14 @@ public class OidcFederationConnectionPayload {
                             java.util.Locale.ROOT,
                             "Expected the field `allowed_scopes` to be an array in the JSON string but got `%s`",
                             jsonObj.get("allowed_scopes").toString()));
+        }
+        if ((jsonObj.get("app_name") != null && !jsonObj.get("app_name").isJsonNull())
+                && !jsonObj.get("app_name").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `app_name` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("app_name").toString()));
         }
     }
 
