@@ -27,6 +27,7 @@ import io.vertesia.JSON;
 import io.vertesia.JsonOutput;
 import io.vertesia.UnknownEnumValues;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -301,6 +302,8 @@ public class SharePointLibraryConnection {
     public enum ReaderModeEnum {
         ORGANIZATION("organization"),
 
+        DELEGATED("delegated"),
+
         UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
         private String value;
@@ -351,6 +354,16 @@ public class SharePointLibraryConnection {
 
     @SerializedName(SERIALIZED_NAME_READER_MODE)
     @jakarta.annotation.Nullable private ReaderModeEnum readerMode;
+
+    public static final String SERIALIZED_NAME_IS_TRIAL = "is_trial";
+
+    @SerializedName(SERIALIZED_NAME_IS_TRIAL)
+    @jakarta.annotation.Nullable private Boolean isTrial;
+
+    public static final String SERIALIZED_NAME_TRIAL_EXPIRES_AT = "trial_expires_at";
+
+    @SerializedName(SERIALIZED_NAME_TRIAL_EXPIRES_AT)
+    @jakarta.annotation.Nullable private OffsetDateTime trialExpiresAt;
 
     public static final String SERIALIZED_NAME_ORGANIZATION_READER_AVAILABLE =
             "organization_reader_available";
@@ -644,6 +657,41 @@ public class SharePointLibraryConnection {
         this.readerMode = readerMode;
     }
 
+    public SharePointLibraryConnection isTrial(@jakarta.annotation.Nullable Boolean isTrial) {
+        this.isTrial = isTrial;
+        return this;
+    }
+
+    /**
+     * Get isTrial
+     * @return isTrial
+     */
+    @jakarta.annotation.Nullable public Boolean getIsTrial() {
+        return isTrial;
+    }
+
+    public void setIsTrial(@jakarta.annotation.Nullable Boolean isTrial) {
+        this.isTrial = isTrial;
+    }
+
+    public SharePointLibraryConnection trialExpiresAt(
+            @jakarta.annotation.Nullable OffsetDateTime trialExpiresAt) {
+        this.trialExpiresAt = trialExpiresAt;
+        return this;
+    }
+
+    /**
+     * Get trialExpiresAt
+     * @return trialExpiresAt
+     */
+    @jakarta.annotation.Nullable public OffsetDateTime getTrialExpiresAt() {
+        return trialExpiresAt;
+    }
+
+    public void setTrialExpiresAt(@jakarta.annotation.Nullable OffsetDateTime trialExpiresAt) {
+        this.trialExpiresAt = trialExpiresAt;
+    }
+
     public SharePointLibraryConnection organizationReaderAvailable(
             @jakarta.annotation.Nullable Boolean organizationReaderAvailable) {
         this.organizationReaderAvailable = organizationReaderAvailable;
@@ -785,6 +833,8 @@ public class SharePointLibraryConnection {
                 && Objects.equals(this.projectId, sharePointLibraryConnection.projectId)
                 && Objects.equals(this.projectMode, sharePointLibraryConnection.projectMode)
                 && Objects.equals(this.readerMode, sharePointLibraryConnection.readerMode)
+                && Objects.equals(this.isTrial, sharePointLibraryConnection.isTrial)
+                && Objects.equals(this.trialExpiresAt, sharePointLibraryConnection.trialExpiresAt)
                 && Objects.equals(
                         this.organizationReaderAvailable,
                         sharePointLibraryConnection.organizationReaderAvailable)
@@ -814,6 +864,8 @@ public class SharePointLibraryConnection {
                 projectId,
                 projectMode,
                 readerMode,
+                isTrial,
+                trialExpiresAt,
                 organizationReaderAvailable,
                 sourceId,
                 approval,
@@ -840,6 +892,8 @@ public class SharePointLibraryConnection {
         sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
         sb.append("    projectMode: ").append(toIndentedString(projectMode)).append("\n");
         sb.append("    readerMode: ").append(toIndentedString(readerMode)).append("\n");
+        sb.append("    isTrial: ").append(toIndentedString(isTrial)).append("\n");
+        sb.append("    trialExpiresAt: ").append(toIndentedString(trialExpiresAt)).append("\n");
         sb.append("    organizationReaderAvailable: ")
                 .append(toIndentedString(organizationReaderAvailable))
                 .append("\n");
@@ -887,6 +941,8 @@ public class SharePointLibraryConnection {
                                 "project_id",
                                 "project_mode",
                                 "reader_mode",
+                                "is_trial",
+                                "trial_expires_at",
                                 "organization_reader_available",
                                 "source_id",
                                 "approval",

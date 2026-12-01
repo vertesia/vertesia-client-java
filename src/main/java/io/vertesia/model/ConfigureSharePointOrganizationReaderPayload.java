@@ -17,12 +17,14 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.TypeAdapter;
 import com.google.gson.TypeAdapterFactory;
+import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.vertesia.JSON;
 import io.vertesia.JsonOutput;
+import io.vertesia.UnknownEnumValues;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -38,13 +40,72 @@ public class ConfigureSharePointOrganizationReaderPayload {
     public static final String SERIALIZED_NAME_CLIENT_ID = "client_id";
 
     @SerializedName(SERIALIZED_NAME_CLIENT_ID)
-    @jakarta.annotation.Nonnull
-    private String clientId;
+    @jakarta.annotation.Nullable private String clientId;
+
+    /**
+     * federated uses a customer-owned single-tenant Entra app with OIDC federation; managed uses Vertesia’s multi-tenant reader app consented once by a Microsoft administrator.
+     */
+    @JsonAdapter(ReaderKindEnum.Adapter.class)
+    public enum ReaderKindEnum {
+        FEDERATED("federated"),
+
+        MANAGED("managed"),
+
+        UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+        private String value;
+
+        ReaderKindEnum(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        public static ReaderKindEnum fromValue(String value) {
+            for (ReaderKindEnum b : ReaderKindEnum.values()) {
+                if (b.value.equals(value)) {
+                    return b;
+                }
+            }
+            return UNKNOWN_DEFAULT_OPEN_API;
+        }
+
+        public static class Adapter extends TypeAdapter<ReaderKindEnum> {
+            @Override
+            public void write(final JsonWriter jsonWriter, final ReaderKindEnum enumeration)
+                    throws IOException {
+                jsonWriter.value(enumeration.getValue());
+            }
+
+            @Override
+            public ReaderKindEnum read(final JsonReader jsonReader) throws IOException {
+                String value = jsonReader.nextString();
+                return ReaderKindEnum.fromValue(value);
+            }
+        }
+
+        public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+            String value = jsonElement.getAsString();
+            ReaderKindEnum.fromValue(value);
+        }
+    }
+
+    public static final String SERIALIZED_NAME_READER_KIND = "reader_kind";
+
+    @SerializedName(SERIALIZED_NAME_READER_KIND)
+    @jakarta.annotation.Nullable private ReaderKindEnum readerKind;
 
     public ConfigureSharePointOrganizationReaderPayload() {}
 
     public ConfigureSharePointOrganizationReaderPayload clientId(
-            @jakarta.annotation.Nonnull String clientId) {
+            @jakarta.annotation.Nullable String clientId) {
         this.clientId = clientId;
         return this;
     }
@@ -53,13 +114,30 @@ public class ConfigureSharePointOrganizationReaderPayload {
      * Get clientId
      * @return clientId
      */
-    @jakarta.annotation.Nonnull
-    public String getClientId() {
+    @jakarta.annotation.Nullable public String getClientId() {
         return clientId;
     }
 
-    public void setClientId(@jakarta.annotation.Nonnull String clientId) {
+    public void setClientId(@jakarta.annotation.Nullable String clientId) {
         this.clientId = clientId;
+    }
+
+    public ConfigureSharePointOrganizationReaderPayload readerKind(
+            @jakarta.annotation.Nullable ReaderKindEnum readerKind) {
+        this.readerKind = readerKind;
+        return this;
+    }
+
+    /**
+     * federated uses a customer-owned single-tenant Entra app with OIDC federation; managed uses Vertesia’s multi-tenant reader app consented once by a Microsoft administrator.
+     * @return readerKind
+     */
+    @jakarta.annotation.Nullable public ReaderKindEnum getReaderKind() {
+        return readerKind;
+    }
+
+    public void setReaderKind(@jakarta.annotation.Nullable ReaderKindEnum readerKind) {
+        this.readerKind = readerKind;
     }
 
     @Override
@@ -72,12 +150,14 @@ public class ConfigureSharePointOrganizationReaderPayload {
         }
         ConfigureSharePointOrganizationReaderPayload configureSharePointOrganizationReaderPayload =
                 (ConfigureSharePointOrganizationReaderPayload) o;
-        return Objects.equals(this.clientId, configureSharePointOrganizationReaderPayload.clientId);
+        return Objects.equals(this.clientId, configureSharePointOrganizationReaderPayload.clientId)
+                && Objects.equals(
+                        this.readerKind, configureSharePointOrganizationReaderPayload.readerKind);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(clientId);
+        return Objects.hash(clientId, readerKind);
     }
 
     @Override
@@ -85,6 +165,7 @@ public class ConfigureSharePointOrganizationReaderPayload {
         StringBuilder sb = new StringBuilder();
         sb.append("class ConfigureSharePointOrganizationReaderPayload {\n");
         sb.append("    clientId: ").append(toIndentedString(clientId)).append("\n");
+        sb.append("    readerKind: ").append(toIndentedString(readerKind)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -97,15 +178,18 @@ public class ConfigureSharePointOrganizationReaderPayload {
         return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
+    // The values received for the enum properties that this client version does not know.
+    private transient Object receivedEnumValues;
+
     public static HashSet<String> openapiFields;
     public static HashSet<String> openapiRequiredFields;
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields = new HashSet<String>(Arrays.asList("client_id"));
+        openapiFields = new HashSet<String>(Arrays.asList("client_id", "reader_kind"));
 
         // a set of required properties/fields (JSON key names)
-        openapiRequiredFields = new HashSet<String>(Arrays.asList("client_id"));
+        openapiRequiredFields = new HashSet<String>(0);
     }
 
     /**
@@ -126,26 +210,26 @@ public class ConfigureSharePointOrganizationReaderPayload {
                                         .toString()));
             }
         }
-
-        // check to make sure all required properties/fields are present in the JSON string
-        for (String requiredField :
-                ConfigureSharePointOrganizationReaderPayload.openapiRequiredFields) {
-            if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-                throw new IllegalArgumentException(
-                        String.format(
-                                java.util.Locale.ROOT,
-                                "The required field `%s` is not found in the JSON string: %s",
-                                requiredField,
-                                jsonElement.toString()));
-            }
-        }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-        if (!jsonObj.get("client_id").isJsonPrimitive()) {
+        if ((jsonObj.get("client_id") != null && !jsonObj.get("client_id").isJsonNull())
+                && !jsonObj.get("client_id").isJsonPrimitive()) {
             throw new IllegalArgumentException(
                     String.format(
                             java.util.Locale.ROOT,
                             "Expected the field `client_id` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("client_id").toString()));
+        }
+        if ((jsonObj.get("reader_kind") != null && !jsonObj.get("reader_kind").isJsonNull())
+                && !jsonObj.get("reader_kind").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `reader_kind` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("reader_kind").toString()));
+        }
+        // validate the optional field `reader_kind`
+        if (jsonObj.get("reader_kind") != null && !jsonObj.get("reader_kind").isJsonNull()) {
+            ReaderKindEnum.validateJsonElement(jsonObj.get("reader_kind"));
         }
     }
 
@@ -179,7 +263,8 @@ public class ConfigureSharePointOrganizationReaderPayload {
                                 throws IOException {
                             JsonElement jsonElement = elementAdapter.read(in);
                             validateJsonElement(jsonElement);
-                            return thisAdapter.fromJsonTree(jsonElement);
+                            return UnknownEnumValues.keep(
+                                    jsonElement, thisAdapter.fromJsonTree(jsonElement));
                         }
                     }.nullSafe();
         }

@@ -21,21 +21,37 @@ import io.vertesia.Configuration;
 import io.vertesia.Pair;
 import io.vertesia.model.ApproveSharePointLibraryPayload;
 import io.vertesia.model.BeginSharePointOrganizationLinkPayload;
+import io.vertesia.model.CompleteInteractiveSharePointLinkPayload;
 import io.vertesia.model.CompleteSharePointOrganizationLinkPayload;
 import io.vertesia.model.ConfigureSharePointLibraryReaderPayload;
 import io.vertesia.model.ConfigureSharePointOrganizationReaderPayload;
 import io.vertesia.model.ProjectSharePointLibraryResponse;
+import io.vertesia.model.SharePointEntryLibraryStatus;
+import io.vertesia.model.SharePointGrantSiteAccessPayload;
+import io.vertesia.model.SharePointGrantSiteAccessResponse;
 import io.vertesia.model.SharePointLibraryConnection;
 import io.vertesia.model.SharePointLibraryContext;
+import io.vertesia.model.SharePointLibraryQuickSearchPayload;
+import io.vertesia.model.SharePointLibraryQuickSearchResponse;
 import io.vertesia.model.SharePointLibraryReceipt;
 import io.vertesia.model.SharePointLibraryRequest;
 import io.vertesia.model.SharePointLibraryRequests;
+import io.vertesia.model.SharePointOnboardingCapabilities;
 import io.vertesia.model.SharePointOrganization;
 import io.vertesia.model.SharePointOrganizationLinkAttempt;
 import io.vertesia.model.SharePointOrganizations;
 import io.vertesia.model.SharePointRegion;
 import io.vertesia.model.SharePointRequestProject;
+import io.vertesia.model.SharePointSiteGrantCommands;
+import io.vertesia.model.SharePointTrialAuthorizeUrlResponse;
+import io.vertesia.model.SharePointTrialBootstrapPayload;
+import io.vertesia.model.SharePointTrialBootstrapResponse;
+import io.vertesia.model.SharePointTrialExchangePayload;
+import io.vertesia.model.SharePointTrialLibrariesResponse;
+import io.vertesia.model.SharePointTrialSession;
+import io.vertesia.model.SharePointTrialSitesResponse;
 import java.lang.reflect.Type;
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -512,6 +528,424 @@ public class SharePointOnboardingApi {
                     BeginSharePointOrganizationLinkPayload beginSharePointOrganizationLinkPayload) {
         return new APIbeginSharePointOrganizationLinkRequest(
                 beginSharePointOrganizationLinkPayload);
+    }
+
+    private okhttp3.Call bootstrapSharePointTrialCall(
+            @jakarta.annotation.Nonnull
+                    SharePointTrialBootstrapPayload sharePointTrialBootstrapPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sharePointTrialBootstrapPayload;
+
+        // create path and map variables
+        String localVarPath = "/sharepoint-onboarding/trial/bootstrap";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "POST",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call bootstrapSharePointTrialValidateBeforeCall(
+            @jakarta.annotation.Nonnull
+                    SharePointTrialBootstrapPayload sharePointTrialBootstrapPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'sharePointTrialBootstrapPayload' is set
+        if (sharePointTrialBootstrapPayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'sharePointTrialBootstrapPayload' when calling bootstrapSharePointTrial(Async)");
+        }
+
+        return bootstrapSharePointTrialCall(sharePointTrialBootstrapPayload, _callback);
+    }
+
+    private ApiResponse<SharePointTrialBootstrapResponse> bootstrapSharePointTrialWithHttpInfo(
+            @jakarta.annotation.Nonnull
+                    SharePointTrialBootstrapPayload sharePointTrialBootstrapPayload)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                bootstrapSharePointTrialValidateBeforeCall(sharePointTrialBootstrapPayload, null);
+        Type localVarReturnType = new TypeToken<SharePointTrialBootstrapResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call bootstrapSharePointTrialAsync(
+            @jakarta.annotation.Nonnull
+                    SharePointTrialBootstrapPayload sharePointTrialBootstrapPayload,
+            final ApiCallback<SharePointTrialBootstrapResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                bootstrapSharePointTrialValidateBeforeCall(
+                        sharePointTrialBootstrapPayload, _callback);
+        Type localVarReturnType = new TypeToken<SharePointTrialBootstrapResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIbootstrapSharePointTrialRequest {
+        @jakarta.annotation.Nonnull
+        private final SharePointTrialBootstrapPayload sharePointTrialBootstrapPayload;
+
+        private APIbootstrapSharePointTrialRequest(
+                @jakarta.annotation.Nonnull
+                        SharePointTrialBootstrapPayload sharePointTrialBootstrapPayload) {
+            this.sharePointTrialBootstrapPayload = sharePointTrialBootstrapPayload;
+        }
+
+        /**
+         * Build call for bootstrapSharePointTrial
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return bootstrapSharePointTrialCall(sharePointTrialBootstrapPayload, _callback);
+        }
+
+        /**
+         * Execute bootstrapSharePointTrial request
+         * @return SharePointTrialBootstrapResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public SharePointTrialBootstrapResponse execute() throws ApiException {
+            ApiResponse<SharePointTrialBootstrapResponse> localVarResp =
+                    bootstrapSharePointTrialWithHttpInfo(sharePointTrialBootstrapPayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute bootstrapSharePointTrial request with HTTP info returned
+         * @return ApiResponse&lt;SharePointTrialBootstrapResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<SharePointTrialBootstrapResponse> executeWithHttpInfo()
+                throws ApiException {
+            return bootstrapSharePointTrialWithHttpInfo(sharePointTrialBootstrapPayload);
+        }
+
+        /**
+         * Execute bootstrapSharePointTrial request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(
+                final ApiCallback<SharePointTrialBootstrapResponse> _callback) throws ApiException {
+            return bootstrapSharePointTrialAsync(sharePointTrialBootstrapPayload, _callback);
+        }
+    }
+
+    /**
+     * Create a self-service trial project, configure delegated SharePoint reading, and start a sample import
+     *
+     * @param sharePointTrialBootstrapPayload  (required)
+     * @return APIbootstrapSharePointTrialRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIbootstrapSharePointTrialRequest bootstrapSharePointTrial(
+            @jakarta.annotation.Nonnull
+                    SharePointTrialBootstrapPayload sharePointTrialBootstrapPayload) {
+        return new APIbootstrapSharePointTrialRequest(sharePointTrialBootstrapPayload);
+    }
+
+    private okhttp3.Call completeInteractiveSharePointOrganizationLinkCall(
+            @jakarta.annotation.Nonnull
+                    CompleteInteractiveSharePointLinkPayload
+                            completeInteractiveSharePointLinkPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = completeInteractiveSharePointLinkPayload;
+
+        // create path and map variables
+        String localVarPath = "/sharepoint-onboarding/organization/link-interactive";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "POST",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call completeInteractiveSharePointOrganizationLinkValidateBeforeCall(
+            @jakarta.annotation.Nonnull
+                    CompleteInteractiveSharePointLinkPayload
+                            completeInteractiveSharePointLinkPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'completeInteractiveSharePointLinkPayload' is set
+        if (completeInteractiveSharePointLinkPayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'completeInteractiveSharePointLinkPayload' when calling completeInteractiveSharePointOrganizationLink(Async)");
+        }
+
+        return completeInteractiveSharePointOrganizationLinkCall(
+                completeInteractiveSharePointLinkPayload, _callback);
+    }
+
+    private ApiResponse<SharePointOrganization>
+            completeInteractiveSharePointOrganizationLinkWithHttpInfo(
+                    @jakarta.annotation.Nonnull
+                            CompleteInteractiveSharePointLinkPayload
+                                    completeInteractiveSharePointLinkPayload)
+                    throws ApiException {
+        okhttp3.Call localVarCall =
+                completeInteractiveSharePointOrganizationLinkValidateBeforeCall(
+                        completeInteractiveSharePointLinkPayload, null);
+        Type localVarReturnType = new TypeToken<SharePointOrganization>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call completeInteractiveSharePointOrganizationLinkAsync(
+            @jakarta.annotation.Nonnull
+                    CompleteInteractiveSharePointLinkPayload
+                            completeInteractiveSharePointLinkPayload,
+            final ApiCallback<SharePointOrganization> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                completeInteractiveSharePointOrganizationLinkValidateBeforeCall(
+                        completeInteractiveSharePointLinkPayload, _callback);
+        Type localVarReturnType = new TypeToken<SharePointOrganization>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcompleteInteractiveSharePointOrganizationLinkRequest {
+        @jakarta.annotation.Nonnull
+        private final CompleteInteractiveSharePointLinkPayload
+                completeInteractiveSharePointLinkPayload;
+
+        private APIcompleteInteractiveSharePointOrganizationLinkRequest(
+                @jakarta.annotation.Nonnull
+                        CompleteInteractiveSharePointLinkPayload
+                                completeInteractiveSharePointLinkPayload) {
+            this.completeInteractiveSharePointLinkPayload =
+                    completeInteractiveSharePointLinkPayload;
+        }
+
+        /**
+         * Build call for completeInteractiveSharePointOrganizationLink
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return completeInteractiveSharePointOrganizationLinkCall(
+                    completeInteractiveSharePointLinkPayload, _callback);
+        }
+
+        /**
+         * Execute completeInteractiveSharePointOrganizationLink request
+         * @return SharePointOrganization
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public SharePointOrganization execute() throws ApiException {
+            ApiResponse<SharePointOrganization> localVarResp =
+                    completeInteractiveSharePointOrganizationLinkWithHttpInfo(
+                            completeInteractiveSharePointLinkPayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute completeInteractiveSharePointOrganizationLink request with HTTP info returned
+         * @return ApiResponse&lt;SharePointOrganization&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<SharePointOrganization> executeWithHttpInfo() throws ApiException {
+            return completeInteractiveSharePointOrganizationLinkWithHttpInfo(
+                    completeInteractiveSharePointLinkPayload);
+        }
+
+        /**
+         * Execute completeInteractiveSharePointOrganizationLink request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SharePointOrganization> _callback)
+                throws ApiException {
+            return completeInteractiveSharePointOrganizationLinkAsync(
+                    completeInteractiveSharePointLinkPayload, _callback);
+        }
+    }
+
+    /**
+     * Link a Microsoft Entra tenant in one click using an interactive Microsoft Global Administrator sign-in
+     * **Required permissions:** &#x60;account:admin&#x60;
+     * @param completeInteractiveSharePointLinkPayload  (required)
+     * @return APIcompleteInteractiveSharePointOrganizationLinkRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIcompleteInteractiveSharePointOrganizationLinkRequest
+            completeInteractiveSharePointOrganizationLink(
+                    @jakarta.annotation.Nonnull
+                            CompleteInteractiveSharePointLinkPayload
+                                    completeInteractiveSharePointLinkPayload) {
+        return new APIcompleteInteractiveSharePointOrganizationLinkRequest(
+                completeInteractiveSharePointLinkPayload);
     }
 
     private okhttp3.Call completeSharePointOrganizationLinkCall(
@@ -1561,6 +1995,206 @@ public class SharePointOnboardingApi {
         return new APIdiscoverSharePointRegionRequest();
     }
 
+    private okhttp3.Call exchangeSharePointTrialCodeCall(
+            @jakarta.annotation.Nonnull
+                    SharePointTrialExchangePayload sharePointTrialExchangePayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sharePointTrialExchangePayload;
+
+        // create path and map variables
+        String localVarPath = "/sharepoint-onboarding/trial/exchange";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "POST",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call exchangeSharePointTrialCodeValidateBeforeCall(
+            @jakarta.annotation.Nonnull
+                    SharePointTrialExchangePayload sharePointTrialExchangePayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'sharePointTrialExchangePayload' is set
+        if (sharePointTrialExchangePayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'sharePointTrialExchangePayload' when calling exchangeSharePointTrialCode(Async)");
+        }
+
+        return exchangeSharePointTrialCodeCall(sharePointTrialExchangePayload, _callback);
+    }
+
+    private ApiResponse<SharePointTrialSession> exchangeSharePointTrialCodeWithHttpInfo(
+            @jakarta.annotation.Nonnull
+                    SharePointTrialExchangePayload sharePointTrialExchangePayload)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                exchangeSharePointTrialCodeValidateBeforeCall(sharePointTrialExchangePayload, null);
+        Type localVarReturnType = new TypeToken<SharePointTrialSession>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call exchangeSharePointTrialCodeAsync(
+            @jakarta.annotation.Nonnull
+                    SharePointTrialExchangePayload sharePointTrialExchangePayload,
+            final ApiCallback<SharePointTrialSession> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                exchangeSharePointTrialCodeValidateBeforeCall(
+                        sharePointTrialExchangePayload, _callback);
+        Type localVarReturnType = new TypeToken<SharePointTrialSession>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIexchangeSharePointTrialCodeRequest {
+        @jakarta.annotation.Nonnull
+        private final SharePointTrialExchangePayload sharePointTrialExchangePayload;
+
+        private APIexchangeSharePointTrialCodeRequest(
+                @jakarta.annotation.Nonnull
+                        SharePointTrialExchangePayload sharePointTrialExchangePayload) {
+            this.sharePointTrialExchangePayload = sharePointTrialExchangePayload;
+        }
+
+        /**
+         * Build call for exchangeSharePointTrialCode
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return exchangeSharePointTrialCodeCall(sharePointTrialExchangePayload, _callback);
+        }
+
+        /**
+         * Execute exchangeSharePointTrialCode request
+         * @return SharePointTrialSession
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public SharePointTrialSession execute() throws ApiException {
+            ApiResponse<SharePointTrialSession> localVarResp =
+                    exchangeSharePointTrialCodeWithHttpInfo(sharePointTrialExchangePayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute exchangeSharePointTrialCode request with HTTP info returned
+         * @return ApiResponse&lt;SharePointTrialSession&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<SharePointTrialSession> executeWithHttpInfo() throws ApiException {
+            return exchangeSharePointTrialCodeWithHttpInfo(sharePointTrialExchangePayload);
+        }
+
+        /**
+         * Execute exchangeSharePointTrialCode request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SharePointTrialSession> _callback)
+                throws ApiException {
+            return exchangeSharePointTrialCodeAsync(sharePointTrialExchangePayload, _callback);
+        }
+    }
+
+    /**
+     * Exchange a Microsoft Entra authorization code for a short-lived SharePoint trial browsing session
+     *
+     * @param sharePointTrialExchangePayload  (required)
+     * @return APIexchangeSharePointTrialCodeRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIexchangeSharePointTrialCodeRequest exchangeSharePointTrialCode(
+            @jakarta.annotation.Nonnull
+                    SharePointTrialExchangePayload sharePointTrialExchangePayload) {
+        return new APIexchangeSharePointTrialCodeRequest(sharePointTrialExchangePayload);
+    }
+
     private okhttp3.Call findSharePointLibraryReceiptCall(
             @jakarta.annotation.Nonnull String siteHostname,
             @jakarta.annotation.Nonnull String siteCollectionId,
@@ -1994,6 +2628,274 @@ public class SharePointOnboardingApi {
      */
     public APIgetProjectSharePointLibraryRequest getProjectSharePointLibrary() {
         return new APIgetProjectSharePointLibraryRequest();
+    }
+
+    private okhttp3.Call getSharePointEntryLibraryStatusCall(
+            @jakarta.annotation.Nonnull String siteHostname,
+            @jakarta.annotation.Nonnull String siteCollectionId,
+            @jakarta.annotation.Nonnull String webId,
+            @jakarta.annotation.Nonnull String listId,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/sharepoint-entry/library-status";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (siteHostname != null) {
+            localVarQueryParams.addAll(
+                    localVarApiClient.parameterToPair("site_hostname", siteHostname));
+        }
+
+        if (siteCollectionId != null) {
+            localVarQueryParams.addAll(
+                    localVarApiClient.parameterToPair("site_collection_id", siteCollectionId));
+        }
+
+        if (webId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("web_id", webId));
+        }
+
+        if (listId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("list_id", listId));
+        }
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getSharePointEntryLibraryStatusValidateBeforeCall(
+            @jakarta.annotation.Nonnull String siteHostname,
+            @jakarta.annotation.Nonnull String siteCollectionId,
+            @jakarta.annotation.Nonnull String webId,
+            @jakarta.annotation.Nonnull String listId,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'siteHostname' is set
+        if (siteHostname == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'siteHostname' when calling getSharePointEntryLibraryStatus(Async)");
+        }
+
+        // verify the required parameter 'siteCollectionId' is set
+        if (siteCollectionId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'siteCollectionId' when calling getSharePointEntryLibraryStatus(Async)");
+        }
+
+        // verify the required parameter 'webId' is set
+        if (webId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'webId' when calling getSharePointEntryLibraryStatus(Async)");
+        }
+
+        // verify the required parameter 'listId' is set
+        if (listId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'listId' when calling getSharePointEntryLibraryStatus(Async)");
+        }
+
+        return getSharePointEntryLibraryStatusCall(
+                siteHostname, siteCollectionId, webId, listId, _callback);
+    }
+
+    private ApiResponse<SharePointEntryLibraryStatus> getSharePointEntryLibraryStatusWithHttpInfo(
+            @jakarta.annotation.Nonnull String siteHostname,
+            @jakarta.annotation.Nonnull String siteCollectionId,
+            @jakarta.annotation.Nonnull String webId,
+            @jakarta.annotation.Nonnull String listId)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                getSharePointEntryLibraryStatusValidateBeforeCall(
+                        siteHostname, siteCollectionId, webId, listId, null);
+        Type localVarReturnType = new TypeToken<SharePointEntryLibraryStatus>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getSharePointEntryLibraryStatusAsync(
+            @jakarta.annotation.Nonnull String siteHostname,
+            @jakarta.annotation.Nonnull String siteCollectionId,
+            @jakarta.annotation.Nonnull String webId,
+            @jakarta.annotation.Nonnull String listId,
+            final ApiCallback<SharePointEntryLibraryStatus> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                getSharePointEntryLibraryStatusValidateBeforeCall(
+                        siteHostname, siteCollectionId, webId, listId, _callback);
+        Type localVarReturnType = new TypeToken<SharePointEntryLibraryStatus>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetSharePointEntryLibraryStatusRequest {
+        @jakarta.annotation.Nonnull private final String siteHostname;
+        @jakarta.annotation.Nonnull private final String siteCollectionId;
+        @jakarta.annotation.Nonnull private final String webId;
+        @jakarta.annotation.Nonnull private final String listId;
+
+        private APIgetSharePointEntryLibraryStatusRequest(
+                @jakarta.annotation.Nonnull String siteHostname,
+                @jakarta.annotation.Nonnull String siteCollectionId,
+                @jakarta.annotation.Nonnull String webId,
+                @jakarta.annotation.Nonnull String listId) {
+            this.siteHostname = siteHostname;
+            this.siteCollectionId = siteCollectionId;
+            this.webId = webId;
+            this.listId = listId;
+        }
+
+        /**
+         * Build call for getSharePointEntryLibraryStatus
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 404 </td><td> No connected or trial library exists for this SharePoint caller. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getSharePointEntryLibraryStatusCall(
+                    siteHostname, siteCollectionId, webId, listId, _callback);
+        }
+
+        /**
+         * Execute getSharePointEntryLibraryStatus request
+         * @return SharePointEntryLibraryStatus
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 404 </td><td> No connected or trial library exists for this SharePoint caller. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public SharePointEntryLibraryStatus execute() throws ApiException {
+            ApiResponse<SharePointEntryLibraryStatus> localVarResp =
+                    getSharePointEntryLibraryStatusWithHttpInfo(
+                            siteHostname, siteCollectionId, webId, listId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSharePointEntryLibraryStatus request with HTTP info returned
+         * @return ApiResponse&lt;SharePointEntryLibraryStatus&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 404 </td><td> No connected or trial library exists for this SharePoint caller. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<SharePointEntryLibraryStatus> executeWithHttpInfo() throws ApiException {
+            return getSharePointEntryLibraryStatusWithHttpInfo(
+                    siteHostname, siteCollectionId, webId, listId);
+        }
+
+        /**
+         * Execute getSharePointEntryLibraryStatus request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 404 </td><td> No connected or trial library exists for this SharePoint caller. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SharePointEntryLibraryStatus> _callback)
+                throws ApiException {
+            return getSharePointEntryLibraryStatusAsync(
+                    siteHostname, siteCollectionId, webId, listId, _callback);
+        }
+    }
+
+    /**
+     * Read live sync, discovered types, and trial status for a SharePoint library
+     *
+     * @param siteHostname  (required)
+     * @param siteCollectionId  (required)
+     * @param webId  (required)
+     * @param listId  (required)
+     * @return APIgetSharePointEntryLibraryStatusRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 404 </td><td> No connected or trial library exists for this SharePoint caller. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIgetSharePointEntryLibraryStatusRequest getSharePointEntryLibraryStatus(
+            @jakarta.annotation.Nonnull String siteHostname,
+            @jakarta.annotation.Nonnull String siteCollectionId,
+            @jakarta.annotation.Nonnull String webId,
+            @jakarta.annotation.Nonnull String listId) {
+        return new APIgetSharePointEntryLibraryStatusRequest(
+                siteHostname, siteCollectionId, webId, listId);
     }
 
     private okhttp3.Call getSharePointLibraryCall(
@@ -2562,6 +3464,179 @@ public class SharePointOnboardingApi {
         return new APIgetSharePointLibraryRequestRequest(id);
     }
 
+    private okhttp3.Call getSharePointOnboardingCapabilitiesCall(final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/sharepoint-onboarding/capabilities";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getSharePointOnboardingCapabilitiesValidateBeforeCall(
+            final ApiCallback _callback) throws ApiException {
+        return getSharePointOnboardingCapabilitiesCall(_callback);
+    }
+
+    private ApiResponse<SharePointOnboardingCapabilities>
+            getSharePointOnboardingCapabilitiesWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getSharePointOnboardingCapabilitiesValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<SharePointOnboardingCapabilities>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getSharePointOnboardingCapabilitiesAsync(
+            final ApiCallback<SharePointOnboardingCapabilities> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall =
+                getSharePointOnboardingCapabilitiesValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<SharePointOnboardingCapabilities>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetSharePointOnboardingCapabilitiesRequest {
+
+        private APIgetSharePointOnboardingCapabilitiesRequest() {}
+
+        /**
+         * Build call for getSharePointOnboardingCapabilities
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getSharePointOnboardingCapabilitiesCall(_callback);
+        }
+
+        /**
+         * Execute getSharePointOnboardingCapabilities request
+         * @return SharePointOnboardingCapabilities
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public SharePointOnboardingCapabilities execute() throws ApiException {
+            ApiResponse<SharePointOnboardingCapabilities> localVarResp =
+                    getSharePointOnboardingCapabilitiesWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSharePointOnboardingCapabilities request with HTTP info returned
+         * @return ApiResponse&lt;SharePointOnboardingCapabilities&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<SharePointOnboardingCapabilities> executeWithHttpInfo()
+                throws ApiException {
+            return getSharePointOnboardingCapabilitiesWithHttpInfo();
+        }
+
+        /**
+         * Execute getSharePointOnboardingCapabilities request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(
+                final ApiCallback<SharePointOnboardingCapabilities> _callback) throws ApiException {
+            return getSharePointOnboardingCapabilitiesAsync(_callback);
+        }
+    }
+
+    /**
+     * Read SharePoint self-service trial and enterprise onboarding capabilities for this region
+     *
+     * @return APIgetSharePointOnboardingCapabilitiesRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIgetSharePointOnboardingCapabilitiesRequest getSharePointOnboardingCapabilities() {
+        return new APIgetSharePointOnboardingCapabilitiesRequest();
+    }
+
     private okhttp3.Call getSharePointOrganizationCall(
             @jakarta.annotation.Nonnull String tenantId, final ApiCallback _callback)
             throws ApiException {
@@ -2751,6 +3826,760 @@ public class SharePointOnboardingApi {
     public APIgetSharePointOrganizationRequest getSharePointOrganization(
             @jakarta.annotation.Nonnull String tenantId) {
         return new APIgetSharePointOrganizationRequest(tenantId);
+    }
+
+    private okhttp3.Call getSharePointSiteGrantCommandsCall(
+            @jakarta.annotation.Nonnull String tenantId,
+            @jakarta.annotation.Nullable String siteId,
+            @jakarta.annotation.Nullable String siteHostname,
+            @jakarta.annotation.Nullable String siteCollectionId,
+            @jakarta.annotation.Nullable String webId,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/sharepoint-onboarding/organization/site-grant-commands";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (tenantId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("tenant_id", tenantId));
+        }
+
+        if (siteId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("site_id", siteId));
+        }
+
+        if (siteHostname != null) {
+            localVarQueryParams.addAll(
+                    localVarApiClient.parameterToPair("site_hostname", siteHostname));
+        }
+
+        if (siteCollectionId != null) {
+            localVarQueryParams.addAll(
+                    localVarApiClient.parameterToPair("site_collection_id", siteCollectionId));
+        }
+
+        if (webId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("web_id", webId));
+        }
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getSharePointSiteGrantCommandsValidateBeforeCall(
+            @jakarta.annotation.Nonnull String tenantId,
+            @jakarta.annotation.Nullable String siteId,
+            @jakarta.annotation.Nullable String siteHostname,
+            @jakarta.annotation.Nullable String siteCollectionId,
+            @jakarta.annotation.Nullable String webId,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'tenantId' is set
+        if (tenantId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'tenantId' when calling getSharePointSiteGrantCommands(Async)");
+        }
+
+        return getSharePointSiteGrantCommandsCall(
+                tenantId, siteId, siteHostname, siteCollectionId, webId, _callback);
+    }
+
+    private ApiResponse<SharePointSiteGrantCommands> getSharePointSiteGrantCommandsWithHttpInfo(
+            @jakarta.annotation.Nonnull String tenantId,
+            @jakarta.annotation.Nullable String siteId,
+            @jakarta.annotation.Nullable String siteHostname,
+            @jakarta.annotation.Nullable String siteCollectionId,
+            @jakarta.annotation.Nullable String webId)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                getSharePointSiteGrantCommandsValidateBeforeCall(
+                        tenantId, siteId, siteHostname, siteCollectionId, webId, null);
+        Type localVarReturnType = new TypeToken<SharePointSiteGrantCommands>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getSharePointSiteGrantCommandsAsync(
+            @jakarta.annotation.Nonnull String tenantId,
+            @jakarta.annotation.Nullable String siteId,
+            @jakarta.annotation.Nullable String siteHostname,
+            @jakarta.annotation.Nullable String siteCollectionId,
+            @jakarta.annotation.Nullable String webId,
+            final ApiCallback<SharePointSiteGrantCommands> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                getSharePointSiteGrantCommandsValidateBeforeCall(
+                        tenantId, siteId, siteHostname, siteCollectionId, webId, _callback);
+        Type localVarReturnType = new TypeToken<SharePointSiteGrantCommands>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetSharePointSiteGrantCommandsRequest {
+        @jakarta.annotation.Nonnull private final String tenantId;
+        @jakarta.annotation.Nullable private String siteId;
+        @jakarta.annotation.Nullable private String siteHostname;
+        @jakarta.annotation.Nullable private String siteCollectionId;
+        @jakarta.annotation.Nullable private String webId;
+
+        private APIgetSharePointSiteGrantCommandsRequest(
+                @jakarta.annotation.Nonnull String tenantId) {
+            this.tenantId = tenantId;
+        }
+
+        /**
+         * Set siteId
+         * @param siteId  (optional)
+         * @return APIgetSharePointSiteGrantCommandsRequest
+         */
+        public APIgetSharePointSiteGrantCommandsRequest siteId(
+                @jakarta.annotation.Nullable String siteId) {
+            this.siteId = siteId;
+            return this;
+        }
+
+        /**
+         * Set siteHostname
+         * @param siteHostname  (optional)
+         * @return APIgetSharePointSiteGrantCommandsRequest
+         */
+        public APIgetSharePointSiteGrantCommandsRequest siteHostname(
+                @jakarta.annotation.Nullable String siteHostname) {
+            this.siteHostname = siteHostname;
+            return this;
+        }
+
+        /**
+         * Set siteCollectionId
+         * @param siteCollectionId  (optional)
+         * @return APIgetSharePointSiteGrantCommandsRequest
+         */
+        public APIgetSharePointSiteGrantCommandsRequest siteCollectionId(
+                @jakarta.annotation.Nullable String siteCollectionId) {
+            this.siteCollectionId = siteCollectionId;
+            return this;
+        }
+
+        /**
+         * Set webId
+         * @param webId  (optional)
+         * @return APIgetSharePointSiteGrantCommandsRequest
+         */
+        public APIgetSharePointSiteGrantCommandsRequest webId(
+                @jakarta.annotation.Nullable String webId) {
+            this.webId = webId;
+            return this;
+        }
+
+        /**
+         * Build call for getSharePointSiteGrantCommands
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getSharePointSiteGrantCommandsCall(
+                    tenantId, siteId, siteHostname, siteCollectionId, webId, _callback);
+        }
+
+        /**
+         * Execute getSharePointSiteGrantCommands request
+         * @return SharePointSiteGrantCommands
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public SharePointSiteGrantCommands execute() throws ApiException {
+            ApiResponse<SharePointSiteGrantCommands> localVarResp =
+                    getSharePointSiteGrantCommandsWithHttpInfo(
+                            tenantId, siteId, siteHostname, siteCollectionId, webId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSharePointSiteGrantCommands request with HTTP info returned
+         * @return ApiResponse&lt;SharePointSiteGrantCommands&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<SharePointSiteGrantCommands> executeWithHttpInfo() throws ApiException {
+            return getSharePointSiteGrantCommandsWithHttpInfo(
+                    tenantId, siteId, siteHostname, siteCollectionId, webId);
+        }
+
+        /**
+         * Execute getSharePointSiteGrantCommands request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SharePointSiteGrantCommands> _callback)
+                throws ApiException {
+            return getSharePointSiteGrantCommandsAsync(
+                    tenantId, siteId, siteHostname, siteCollectionId, webId, _callback);
+        }
+    }
+
+    /**
+     * Generate pre-filled PowerShell and Microsoft Graph CLI commands to grant Sites.Selected Read on a site
+     * **Required permissions:** &#x60;account:admin&#x60;
+     * @param tenantId  (required)
+     * @return APIgetSharePointSiteGrantCommandsRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIgetSharePointSiteGrantCommandsRequest getSharePointSiteGrantCommands(
+            @jakarta.annotation.Nonnull String tenantId) {
+        return new APIgetSharePointSiteGrantCommandsRequest(tenantId);
+    }
+
+    private okhttp3.Call getSharePointTrialAuthorizeUrlCall(
+            @jakarta.annotation.Nonnull URI redirectUri,
+            @jakarta.annotation.Nullable String purpose,
+            @jakarta.annotation.Nullable String tenantId,
+            @jakarta.annotation.Nullable String siteId,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/sharepoint-onboarding/trial/authorize-url";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (redirectUri != null) {
+            localVarQueryParams.addAll(
+                    localVarApiClient.parameterToPair("redirect_uri", redirectUri));
+        }
+
+        if (purpose != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("purpose", purpose));
+        }
+
+        if (tenantId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("tenant_id", tenantId));
+        }
+
+        if (siteId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("site_id", siteId));
+        }
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getSharePointTrialAuthorizeUrlValidateBeforeCall(
+            @jakarta.annotation.Nonnull URI redirectUri,
+            @jakarta.annotation.Nullable String purpose,
+            @jakarta.annotation.Nullable String tenantId,
+            @jakarta.annotation.Nullable String siteId,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'redirectUri' is set
+        if (redirectUri == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'redirectUri' when calling getSharePointTrialAuthorizeUrl(Async)");
+        }
+
+        return getSharePointTrialAuthorizeUrlCall(
+                redirectUri, purpose, tenantId, siteId, _callback);
+    }
+
+    private ApiResponse<SharePointTrialAuthorizeUrlResponse>
+            getSharePointTrialAuthorizeUrlWithHttpInfo(
+                    @jakarta.annotation.Nonnull URI redirectUri,
+                    @jakarta.annotation.Nullable String purpose,
+                    @jakarta.annotation.Nullable String tenantId,
+                    @jakarta.annotation.Nullable String siteId)
+                    throws ApiException {
+        okhttp3.Call localVarCall =
+                getSharePointTrialAuthorizeUrlValidateBeforeCall(
+                        redirectUri, purpose, tenantId, siteId, null);
+        Type localVarReturnType = new TypeToken<SharePointTrialAuthorizeUrlResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getSharePointTrialAuthorizeUrlAsync(
+            @jakarta.annotation.Nonnull URI redirectUri,
+            @jakarta.annotation.Nullable String purpose,
+            @jakarta.annotation.Nullable String tenantId,
+            @jakarta.annotation.Nullable String siteId,
+            final ApiCallback<SharePointTrialAuthorizeUrlResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                getSharePointTrialAuthorizeUrlValidateBeforeCall(
+                        redirectUri, purpose, tenantId, siteId, _callback);
+        Type localVarReturnType = new TypeToken<SharePointTrialAuthorizeUrlResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetSharePointTrialAuthorizeUrlRequest {
+        @jakarta.annotation.Nonnull private final URI redirectUri;
+        @jakarta.annotation.Nullable private String purpose;
+        @jakarta.annotation.Nullable private String tenantId;
+        @jakarta.annotation.Nullable private String siteId;
+
+        private APIgetSharePointTrialAuthorizeUrlRequest(
+                @jakarta.annotation.Nonnull URI redirectUri) {
+            this.redirectUri = redirectUri;
+        }
+
+        /**
+         * Set purpose
+         * @param purpose  (optional)
+         * @return APIgetSharePointTrialAuthorizeUrlRequest
+         */
+        public APIgetSharePointTrialAuthorizeUrlRequest purpose(
+                @jakarta.annotation.Nullable String purpose) {
+            this.purpose = purpose;
+            return this;
+        }
+
+        /**
+         * Set tenantId
+         * @param tenantId  (optional)
+         * @return APIgetSharePointTrialAuthorizeUrlRequest
+         */
+        public APIgetSharePointTrialAuthorizeUrlRequest tenantId(
+                @jakarta.annotation.Nullable String tenantId) {
+            this.tenantId = tenantId;
+            return this;
+        }
+
+        /**
+         * Set siteId
+         * @param siteId  (optional)
+         * @return APIgetSharePointTrialAuthorizeUrlRequest
+         */
+        public APIgetSharePointTrialAuthorizeUrlRequest siteId(
+                @jakarta.annotation.Nullable String siteId) {
+            this.siteId = siteId;
+            return this;
+        }
+
+        /**
+         * Build call for getSharePointTrialAuthorizeUrl
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getSharePointTrialAuthorizeUrlCall(
+                    redirectUri, purpose, tenantId, siteId, _callback);
+        }
+
+        /**
+         * Execute getSharePointTrialAuthorizeUrl request
+         * @return SharePointTrialAuthorizeUrlResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public SharePointTrialAuthorizeUrlResponse execute() throws ApiException {
+            ApiResponse<SharePointTrialAuthorizeUrlResponse> localVarResp =
+                    getSharePointTrialAuthorizeUrlWithHttpInfo(
+                            redirectUri, purpose, tenantId, siteId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSharePointTrialAuthorizeUrl request with HTTP info returned
+         * @return ApiResponse&lt;SharePointTrialAuthorizeUrlResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<SharePointTrialAuthorizeUrlResponse> executeWithHttpInfo()
+                throws ApiException {
+            return getSharePointTrialAuthorizeUrlWithHttpInfo(
+                    redirectUri, purpose, tenantId, siteId);
+        }
+
+        /**
+         * Execute getSharePointTrialAuthorizeUrl request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(
+                final ApiCallback<SharePointTrialAuthorizeUrlResponse> _callback)
+                throws ApiException {
+            return getSharePointTrialAuthorizeUrlAsync(
+                    redirectUri, purpose, tenantId, siteId, _callback);
+        }
+    }
+
+    /**
+     * Create a Microsoft Entra PKCE authorization URL for trial browsing, interactive org link, or site grant
+     *
+     * @param redirectUri  (required)
+     * @return APIgetSharePointTrialAuthorizeUrlRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIgetSharePointTrialAuthorizeUrlRequest getSharePointTrialAuthorizeUrl(
+            @jakarta.annotation.Nonnull URI redirectUri) {
+        return new APIgetSharePointTrialAuthorizeUrlRequest(redirectUri);
+    }
+
+    private okhttp3.Call grantSharePointSiteAccessCall(
+            @jakarta.annotation.Nonnull
+                    SharePointGrantSiteAccessPayload sharePointGrantSiteAccessPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sharePointGrantSiteAccessPayload;
+
+        // create path and map variables
+        String localVarPath = "/sharepoint-onboarding/organization/grant-site-access";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "POST",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call grantSharePointSiteAccessValidateBeforeCall(
+            @jakarta.annotation.Nonnull
+                    SharePointGrantSiteAccessPayload sharePointGrantSiteAccessPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'sharePointGrantSiteAccessPayload' is set
+        if (sharePointGrantSiteAccessPayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'sharePointGrantSiteAccessPayload' when calling grantSharePointSiteAccess(Async)");
+        }
+
+        return grantSharePointSiteAccessCall(sharePointGrantSiteAccessPayload, _callback);
+    }
+
+    private ApiResponse<SharePointGrantSiteAccessResponse> grantSharePointSiteAccessWithHttpInfo(
+            @jakarta.annotation.Nonnull
+                    SharePointGrantSiteAccessPayload sharePointGrantSiteAccessPayload)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                grantSharePointSiteAccessValidateBeforeCall(sharePointGrantSiteAccessPayload, null);
+        Type localVarReturnType = new TypeToken<SharePointGrantSiteAccessResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call grantSharePointSiteAccessAsync(
+            @jakarta.annotation.Nonnull
+                    SharePointGrantSiteAccessPayload sharePointGrantSiteAccessPayload,
+            final ApiCallback<SharePointGrantSiteAccessResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                grantSharePointSiteAccessValidateBeforeCall(
+                        sharePointGrantSiteAccessPayload, _callback);
+        Type localVarReturnType = new TypeToken<SharePointGrantSiteAccessResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgrantSharePointSiteAccessRequest {
+        @jakarta.annotation.Nonnull
+        private final SharePointGrantSiteAccessPayload sharePointGrantSiteAccessPayload;
+
+        private APIgrantSharePointSiteAccessRequest(
+                @jakarta.annotation.Nonnull
+                        SharePointGrantSiteAccessPayload sharePointGrantSiteAccessPayload) {
+            this.sharePointGrantSiteAccessPayload = sharePointGrantSiteAccessPayload;
+        }
+
+        /**
+         * Build call for grantSharePointSiteAccess
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return grantSharePointSiteAccessCall(sharePointGrantSiteAccessPayload, _callback);
+        }
+
+        /**
+         * Execute grantSharePointSiteAccess request
+         * @return SharePointGrantSiteAccessResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public SharePointGrantSiteAccessResponse execute() throws ApiException {
+            ApiResponse<SharePointGrantSiteAccessResponse> localVarResp =
+                    grantSharePointSiteAccessWithHttpInfo(sharePointGrantSiteAccessPayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute grantSharePointSiteAccess request with HTTP info returned
+         * @return ApiResponse&lt;SharePointGrantSiteAccessResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<SharePointGrantSiteAccessResponse> executeWithHttpInfo()
+                throws ApiException {
+            return grantSharePointSiteAccessWithHttpInfo(sharePointGrantSiteAccessPayload);
+        }
+
+        /**
+         * Execute grantSharePointSiteAccess request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(
+                final ApiCallback<SharePointGrantSiteAccessResponse> _callback)
+                throws ApiException {
+            return grantSharePointSiteAccessAsync(sharePointGrantSiteAccessPayload, _callback);
+        }
+    }
+
+    /**
+     * Grant the configured SharePoint reader Read access on a site using a one-time Microsoft admin authorization
+     * **Required permissions:** &#x60;account:admin&#x60;
+     * @param sharePointGrantSiteAccessPayload  (required)
+     * @return APIgrantSharePointSiteAccessRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIgrantSharePointSiteAccessRequest grantSharePointSiteAccess(
+            @jakarta.annotation.Nonnull
+                    SharePointGrantSiteAccessPayload sharePointGrantSiteAccessPayload) {
+        return new APIgrantSharePointSiteAccessRequest(sharePointGrantSiteAccessPayload);
     }
 
     private okhttp3.Call listSharePointLibrariesCall(final ApiCallback _callback)
@@ -3287,6 +5116,643 @@ public class SharePointOnboardingApi {
      */
     public APIlistSharePointOrganizationsRequest listSharePointOrganizations() {
         return new APIlistSharePointOrganizationsRequest();
+    }
+
+    private okhttp3.Call listSharePointTrialLibrariesCall(
+            @jakarta.annotation.Nonnull String sessionId,
+            @jakarta.annotation.Nonnull String siteId,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/sharepoint-onboarding/trial/libraries";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (sessionId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("session_id", sessionId));
+        }
+
+        if (siteId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("site_id", siteId));
+        }
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listSharePointTrialLibrariesValidateBeforeCall(
+            @jakarta.annotation.Nonnull String sessionId,
+            @jakarta.annotation.Nonnull String siteId,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'sessionId' is set
+        if (sessionId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'sessionId' when calling listSharePointTrialLibraries(Async)");
+        }
+
+        // verify the required parameter 'siteId' is set
+        if (siteId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'siteId' when calling listSharePointTrialLibraries(Async)");
+        }
+
+        return listSharePointTrialLibrariesCall(sessionId, siteId, _callback);
+    }
+
+    private ApiResponse<SharePointTrialLibrariesResponse> listSharePointTrialLibrariesWithHttpInfo(
+            @jakarta.annotation.Nonnull String sessionId, @jakarta.annotation.Nonnull String siteId)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                listSharePointTrialLibrariesValidateBeforeCall(sessionId, siteId, null);
+        Type localVarReturnType = new TypeToken<SharePointTrialLibrariesResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listSharePointTrialLibrariesAsync(
+            @jakarta.annotation.Nonnull String sessionId,
+            @jakarta.annotation.Nonnull String siteId,
+            final ApiCallback<SharePointTrialLibrariesResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                listSharePointTrialLibrariesValidateBeforeCall(sessionId, siteId, _callback);
+        Type localVarReturnType = new TypeToken<SharePointTrialLibrariesResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistSharePointTrialLibrariesRequest {
+        @jakarta.annotation.Nonnull private final String sessionId;
+        @jakarta.annotation.Nonnull private final String siteId;
+
+        private APIlistSharePointTrialLibrariesRequest(
+                @jakarta.annotation.Nonnull String sessionId,
+                @jakarta.annotation.Nonnull String siteId) {
+            this.sessionId = sessionId;
+            this.siteId = siteId;
+        }
+
+        /**
+         * Build call for listSharePointTrialLibraries
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listSharePointTrialLibrariesCall(sessionId, siteId, _callback);
+        }
+
+        /**
+         * Execute listSharePointTrialLibraries request
+         * @return SharePointTrialLibrariesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public SharePointTrialLibrariesResponse execute() throws ApiException {
+            ApiResponse<SharePointTrialLibrariesResponse> localVarResp =
+                    listSharePointTrialLibrariesWithHttpInfo(sessionId, siteId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listSharePointTrialLibraries request with HTTP info returned
+         * @return ApiResponse&lt;SharePointTrialLibrariesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<SharePointTrialLibrariesResponse> executeWithHttpInfo()
+                throws ApiException {
+            return listSharePointTrialLibrariesWithHttpInfo(sessionId, siteId);
+        }
+
+        /**
+         * Execute listSharePointTrialLibraries request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(
+                final ApiCallback<SharePointTrialLibrariesResponse> _callback) throws ApiException {
+            return listSharePointTrialLibrariesAsync(sessionId, siteId, _callback);
+        }
+    }
+
+    /**
+     * List document libraries in a SharePoint site for the signed-in Microsoft trial user
+     *
+     * @param sessionId  (required)
+     * @param siteId  (required)
+     * @return APIlistSharePointTrialLibrariesRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIlistSharePointTrialLibrariesRequest listSharePointTrialLibraries(
+            @jakarta.annotation.Nonnull String sessionId,
+            @jakarta.annotation.Nonnull String siteId) {
+        return new APIlistSharePointTrialLibrariesRequest(sessionId, siteId);
+    }
+
+    private okhttp3.Call listSharePointTrialSitesCall(
+            @jakarta.annotation.Nonnull String sessionId,
+            @jakarta.annotation.Nullable String search,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/sharepoint-onboarding/trial/sites";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (sessionId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("session_id", sessionId));
+        }
+
+        if (search != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("search", search));
+        }
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listSharePointTrialSitesValidateBeforeCall(
+            @jakarta.annotation.Nonnull String sessionId,
+            @jakarta.annotation.Nullable String search,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'sessionId' is set
+        if (sessionId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'sessionId' when calling listSharePointTrialSites(Async)");
+        }
+
+        return listSharePointTrialSitesCall(sessionId, search, _callback);
+    }
+
+    private ApiResponse<SharePointTrialSitesResponse> listSharePointTrialSitesWithHttpInfo(
+            @jakarta.annotation.Nonnull String sessionId,
+            @jakarta.annotation.Nullable String search)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                listSharePointTrialSitesValidateBeforeCall(sessionId, search, null);
+        Type localVarReturnType = new TypeToken<SharePointTrialSitesResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listSharePointTrialSitesAsync(
+            @jakarta.annotation.Nonnull String sessionId,
+            @jakarta.annotation.Nullable String search,
+            final ApiCallback<SharePointTrialSitesResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                listSharePointTrialSitesValidateBeforeCall(sessionId, search, _callback);
+        Type localVarReturnType = new TypeToken<SharePointTrialSitesResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistSharePointTrialSitesRequest {
+        @jakarta.annotation.Nonnull private final String sessionId;
+        @jakarta.annotation.Nullable private String search;
+
+        private APIlistSharePointTrialSitesRequest(@jakarta.annotation.Nonnull String sessionId) {
+            this.sessionId = sessionId;
+        }
+
+        /**
+         * Set search
+         * @param search  (optional)
+         * @return APIlistSharePointTrialSitesRequest
+         */
+        public APIlistSharePointTrialSitesRequest search(
+                @jakarta.annotation.Nullable String search) {
+            this.search = search;
+            return this;
+        }
+
+        /**
+         * Build call for listSharePointTrialSites
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listSharePointTrialSitesCall(sessionId, search, _callback);
+        }
+
+        /**
+         * Execute listSharePointTrialSites request
+         * @return SharePointTrialSitesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public SharePointTrialSitesResponse execute() throws ApiException {
+            ApiResponse<SharePointTrialSitesResponse> localVarResp =
+                    listSharePointTrialSitesWithHttpInfo(sessionId, search);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listSharePointTrialSites request with HTTP info returned
+         * @return ApiResponse&lt;SharePointTrialSitesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<SharePointTrialSitesResponse> executeWithHttpInfo() throws ApiException {
+            return listSharePointTrialSitesWithHttpInfo(sessionId, search);
+        }
+
+        /**
+         * Execute listSharePointTrialSites request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SharePointTrialSitesResponse> _callback)
+                throws ApiException {
+            return listSharePointTrialSitesAsync(sessionId, search, _callback);
+        }
+    }
+
+    /**
+     * List SharePoint sites accessible to the signed-in Microsoft trial user
+     *
+     * @param sessionId  (required)
+     * @return APIlistSharePointTrialSitesRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIlistSharePointTrialSitesRequest listSharePointTrialSites(
+            @jakarta.annotation.Nonnull String sessionId) {
+        return new APIlistSharePointTrialSitesRequest(sessionId);
+    }
+
+    private okhttp3.Call quickSearchSharePointLibraryCall(
+            @jakarta.annotation.Nonnull
+                    SharePointLibraryQuickSearchPayload sharePointLibraryQuickSearchPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sharePointLibraryQuickSearchPayload;
+
+        // create path and map variables
+        String localVarPath = "/sharepoint-entry/library-search";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "POST",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call quickSearchSharePointLibraryValidateBeforeCall(
+            @jakarta.annotation.Nonnull
+                    SharePointLibraryQuickSearchPayload sharePointLibraryQuickSearchPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'sharePointLibraryQuickSearchPayload' is set
+        if (sharePointLibraryQuickSearchPayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'sharePointLibraryQuickSearchPayload' when calling quickSearchSharePointLibrary(Async)");
+        }
+
+        return quickSearchSharePointLibraryCall(sharePointLibraryQuickSearchPayload, _callback);
+    }
+
+    private ApiResponse<SharePointLibraryQuickSearchResponse>
+            quickSearchSharePointLibraryWithHttpInfo(
+                    @jakarta.annotation.Nonnull
+                            SharePointLibraryQuickSearchPayload sharePointLibraryQuickSearchPayload)
+                    throws ApiException {
+        okhttp3.Call localVarCall =
+                quickSearchSharePointLibraryValidateBeforeCall(
+                        sharePointLibraryQuickSearchPayload, null);
+        Type localVarReturnType =
+                new TypeToken<SharePointLibraryQuickSearchResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call quickSearchSharePointLibraryAsync(
+            @jakarta.annotation.Nonnull
+                    SharePointLibraryQuickSearchPayload sharePointLibraryQuickSearchPayload,
+            final ApiCallback<SharePointLibraryQuickSearchResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                quickSearchSharePointLibraryValidateBeforeCall(
+                        sharePointLibraryQuickSearchPayload, _callback);
+        Type localVarReturnType =
+                new TypeToken<SharePointLibraryQuickSearchResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIquickSearchSharePointLibraryRequest {
+        @jakarta.annotation.Nonnull
+        private final SharePointLibraryQuickSearchPayload sharePointLibraryQuickSearchPayload;
+
+        private APIquickSearchSharePointLibraryRequest(
+                @jakarta.annotation.Nonnull
+                        SharePointLibraryQuickSearchPayload sharePointLibraryQuickSearchPayload) {
+            this.sharePointLibraryQuickSearchPayload = sharePointLibraryQuickSearchPayload;
+        }
+
+        /**
+         * Build call for quickSearchSharePointLibrary
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return quickSearchSharePointLibraryCall(sharePointLibraryQuickSearchPayload, _callback);
+        }
+
+        /**
+         * Execute quickSearchSharePointLibrary request
+         * @return SharePointLibraryQuickSearchResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public SharePointLibraryQuickSearchResponse execute() throws ApiException {
+            ApiResponse<SharePointLibraryQuickSearchResponse> localVarResp =
+                    quickSearchSharePointLibraryWithHttpInfo(sharePointLibraryQuickSearchPayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute quickSearchSharePointLibrary request with HTTP info returned
+         * @return ApiResponse&lt;SharePointLibraryQuickSearchResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<SharePointLibraryQuickSearchResponse> executeWithHttpInfo()
+                throws ApiException {
+            return quickSearchSharePointLibraryWithHttpInfo(sharePointLibraryQuickSearchPayload);
+        }
+
+        /**
+         * Execute quickSearchSharePointLibrary request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(
+                final ApiCallback<SharePointLibraryQuickSearchResponse> _callback)
+                throws ApiException {
+            return quickSearchSharePointLibraryAsync(
+                    sharePointLibraryQuickSearchPayload, _callback);
+        }
+    }
+
+    /**
+     * Search indexed documents and extracted properties inside the caller’s trial SharePoint library
+     *
+     * @param sharePointLibraryQuickSearchPayload  (required)
+     * @return APIquickSearchSharePointLibraryRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIquickSearchSharePointLibraryRequest quickSearchSharePointLibrary(
+            @jakarta.annotation.Nonnull
+                    SharePointLibraryQuickSearchPayload sharePointLibraryQuickSearchPayload) {
+        return new APIquickSearchSharePointLibraryRequest(sharePointLibraryQuickSearchPayload);
     }
 
     private okhttp3.Call refreshSharePointLibraryRequestCall(

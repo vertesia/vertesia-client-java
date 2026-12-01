@@ -17,12 +17,14 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.TypeAdapter;
 import com.google.gson.TypeAdapterFactory;
+import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.vertesia.JSON;
 import io.vertesia.JsonOutput;
+import io.vertesia.UnknownEnumValues;
 import java.io.IOException;
 import java.net.URI;
 import java.util.Arrays;
@@ -42,23 +44,80 @@ public class SharePointOrganizationReader {
     @jakarta.annotation.Nonnull
     private String clientId;
 
+    /**
+     * Gets or Sets readerKind
+     */
+    @JsonAdapter(ReaderKindEnum.Adapter.class)
+    public enum ReaderKindEnum {
+        FEDERATED("federated"),
+
+        MANAGED("managed"),
+
+        UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+        private String value;
+
+        ReaderKindEnum(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        public static ReaderKindEnum fromValue(String value) {
+            for (ReaderKindEnum b : ReaderKindEnum.values()) {
+                if (b.value.equals(value)) {
+                    return b;
+                }
+            }
+            return UNKNOWN_DEFAULT_OPEN_API;
+        }
+
+        public static class Adapter extends TypeAdapter<ReaderKindEnum> {
+            @Override
+            public void write(final JsonWriter jsonWriter, final ReaderKindEnum enumeration)
+                    throws IOException {
+                jsonWriter.value(enumeration.getValue());
+            }
+
+            @Override
+            public ReaderKindEnum read(final JsonReader jsonReader) throws IOException {
+                String value = jsonReader.nextString();
+                return ReaderKindEnum.fromValue(value);
+            }
+        }
+
+        public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+            String value = jsonElement.getAsString();
+            ReaderKindEnum.fromValue(value);
+        }
+    }
+
+    public static final String SERIALIZED_NAME_READER_KIND = "reader_kind";
+
+    @SerializedName(SERIALIZED_NAME_READER_KIND)
+    @jakarta.annotation.Nullable private ReaderKindEnum readerKind;
+
     public static final String SERIALIZED_NAME_ISSUER = "issuer";
 
     @SerializedName(SERIALIZED_NAME_ISSUER)
-    @jakarta.annotation.Nonnull
-    private URI issuer;
+    @jakarta.annotation.Nullable private URI issuer;
 
     public static final String SERIALIZED_NAME_SUBJECT = "subject";
 
     @SerializedName(SERIALIZED_NAME_SUBJECT)
-    @jakarta.annotation.Nonnull
-    private String subject;
+    @jakarta.annotation.Nullable private String subject;
 
     public static final String SERIALIZED_NAME_AUDIENCE = "audience";
 
     @SerializedName(SERIALIZED_NAME_AUDIENCE)
-    @jakarta.annotation.Nonnull
-    private String audience;
+    @jakarta.annotation.Nullable private String audience;
 
     public SharePointOrganizationReader() {}
 
@@ -80,7 +139,25 @@ public class SharePointOrganizationReader {
         this.clientId = clientId;
     }
 
-    public SharePointOrganizationReader issuer(@jakarta.annotation.Nonnull URI issuer) {
+    public SharePointOrganizationReader readerKind(
+            @jakarta.annotation.Nullable ReaderKindEnum readerKind) {
+        this.readerKind = readerKind;
+        return this;
+    }
+
+    /**
+     * Get readerKind
+     * @return readerKind
+     */
+    @jakarta.annotation.Nullable public ReaderKindEnum getReaderKind() {
+        return readerKind;
+    }
+
+    public void setReaderKind(@jakarta.annotation.Nullable ReaderKindEnum readerKind) {
+        this.readerKind = readerKind;
+    }
+
+    public SharePointOrganizationReader issuer(@jakarta.annotation.Nullable URI issuer) {
         this.issuer = issuer;
         return this;
     }
@@ -89,16 +166,15 @@ public class SharePointOrganizationReader {
      * Get issuer
      * @return issuer
      */
-    @jakarta.annotation.Nonnull
-    public URI getIssuer() {
+    @jakarta.annotation.Nullable public URI getIssuer() {
         return issuer;
     }
 
-    public void setIssuer(@jakarta.annotation.Nonnull URI issuer) {
+    public void setIssuer(@jakarta.annotation.Nullable URI issuer) {
         this.issuer = issuer;
     }
 
-    public SharePointOrganizationReader subject(@jakarta.annotation.Nonnull String subject) {
+    public SharePointOrganizationReader subject(@jakarta.annotation.Nullable String subject) {
         this.subject = subject;
         return this;
     }
@@ -107,16 +183,15 @@ public class SharePointOrganizationReader {
      * Get subject
      * @return subject
      */
-    @jakarta.annotation.Nonnull
-    public String getSubject() {
+    @jakarta.annotation.Nullable public String getSubject() {
         return subject;
     }
 
-    public void setSubject(@jakarta.annotation.Nonnull String subject) {
+    public void setSubject(@jakarta.annotation.Nullable String subject) {
         this.subject = subject;
     }
 
-    public SharePointOrganizationReader audience(@jakarta.annotation.Nonnull String audience) {
+    public SharePointOrganizationReader audience(@jakarta.annotation.Nullable String audience) {
         this.audience = audience;
         return this;
     }
@@ -125,12 +200,11 @@ public class SharePointOrganizationReader {
      * Get audience
      * @return audience
      */
-    @jakarta.annotation.Nonnull
-    public String getAudience() {
+    @jakarta.annotation.Nullable public String getAudience() {
         return audience;
     }
 
-    public void setAudience(@jakarta.annotation.Nonnull String audience) {
+    public void setAudience(@jakarta.annotation.Nullable String audience) {
         this.audience = audience;
     }
 
@@ -145,6 +219,7 @@ public class SharePointOrganizationReader {
         SharePointOrganizationReader sharePointOrganizationReader =
                 (SharePointOrganizationReader) o;
         return Objects.equals(this.clientId, sharePointOrganizationReader.clientId)
+                && Objects.equals(this.readerKind, sharePointOrganizationReader.readerKind)
                 && Objects.equals(this.issuer, sharePointOrganizationReader.issuer)
                 && Objects.equals(this.subject, sharePointOrganizationReader.subject)
                 && Objects.equals(this.audience, sharePointOrganizationReader.audience);
@@ -152,7 +227,7 @@ public class SharePointOrganizationReader {
 
     @Override
     public int hashCode() {
-        return Objects.hash(clientId, issuer, subject, audience);
+        return Objects.hash(clientId, readerKind, issuer, subject, audience);
     }
 
     @Override
@@ -160,6 +235,7 @@ public class SharePointOrganizationReader {
         StringBuilder sb = new StringBuilder();
         sb.append("class SharePointOrganizationReader {\n");
         sb.append("    clientId: ").append(toIndentedString(clientId)).append("\n");
+        sb.append("    readerKind: ").append(toIndentedString(readerKind)).append("\n");
         sb.append("    issuer: ").append(toIndentedString(issuer)).append("\n");
         sb.append("    subject: ").append(toIndentedString(subject)).append("\n");
         sb.append("    audience: ").append(toIndentedString(audience)).append("\n");
@@ -175,17 +251,20 @@ public class SharePointOrganizationReader {
         return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
+    // The values received for the enum properties that this client version does not know.
+    private transient Object receivedEnumValues;
+
     public static HashSet<String> openapiFields;
     public static HashSet<String> openapiRequiredFields;
 
     static {
         // a set of all properties/fields (JSON key names)
         openapiFields =
-                new HashSet<String>(Arrays.asList("client_id", "issuer", "subject", "audience"));
+                new HashSet<String>(
+                        Arrays.asList("client_id", "reader_kind", "issuer", "subject", "audience"));
 
         // a set of required properties/fields (JSON key names)
-        openapiRequiredFields =
-                new HashSet<String>(Arrays.asList("client_id", "issuer", "subject", "audience"));
+        openapiRequiredFields = new HashSet<String>(Arrays.asList("client_id"));
     }
 
     /**
@@ -225,21 +304,36 @@ public class SharePointOrganizationReader {
                             "Expected the field `client_id` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("client_id").toString()));
         }
-        if (!jsonObj.get("issuer").isJsonPrimitive()) {
+        if ((jsonObj.get("reader_kind") != null && !jsonObj.get("reader_kind").isJsonNull())
+                && !jsonObj.get("reader_kind").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `reader_kind` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("reader_kind").toString()));
+        }
+        // validate the optional field `reader_kind`
+        if (jsonObj.get("reader_kind") != null && !jsonObj.get("reader_kind").isJsonNull()) {
+            ReaderKindEnum.validateJsonElement(jsonObj.get("reader_kind"));
+        }
+        if ((jsonObj.get("issuer") != null && !jsonObj.get("issuer").isJsonNull())
+                && !jsonObj.get("issuer").isJsonPrimitive()) {
             throw new IllegalArgumentException(
                     String.format(
                             java.util.Locale.ROOT,
                             "Expected the field `issuer` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("issuer").toString()));
         }
-        if (!jsonObj.get("subject").isJsonPrimitive()) {
+        if ((jsonObj.get("subject") != null && !jsonObj.get("subject").isJsonNull())
+                && !jsonObj.get("subject").isJsonPrimitive()) {
             throw new IllegalArgumentException(
                     String.format(
                             java.util.Locale.ROOT,
                             "Expected the field `subject` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("subject").toString()));
         }
-        if (!jsonObj.get("audience").isJsonPrimitive()) {
+        if ((jsonObj.get("audience") != null && !jsonObj.get("audience").isJsonNull())
+                && !jsonObj.get("audience").isJsonPrimitive()) {
             throw new IllegalArgumentException(
                     String.format(
                             java.util.Locale.ROOT,
@@ -274,7 +368,8 @@ public class SharePointOrganizationReader {
                         public SharePointOrganizationReader read(JsonReader in) throws IOException {
                             JsonElement jsonElement = elementAdapter.read(in);
                             validateJsonElement(jsonElement);
-                            return thisAdapter.fromJsonTree(jsonElement);
+                            return UnknownEnumValues.keep(
+                                    jsonElement, thisAdapter.fromJsonTree(jsonElement));
                         }
                     }.nullSafe();
         }

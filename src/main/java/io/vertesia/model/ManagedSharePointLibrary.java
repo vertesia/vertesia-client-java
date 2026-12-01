@@ -26,6 +26,7 @@ import io.vertesia.JSON;
 import io.vertesia.JsonOutput;
 import io.vertesia.UnknownEnumValues;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Objects;
@@ -135,6 +136,8 @@ public class ManagedSharePointLibrary {
     public enum ReaderModeEnum {
         ORGANIZATION("organization"),
 
+        DELEGATED("delegated"),
+
         UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
         private String value;
@@ -185,6 +188,16 @@ public class ManagedSharePointLibrary {
 
     @SerializedName(SERIALIZED_NAME_READER_MODE)
     @jakarta.annotation.Nullable private ReaderModeEnum readerMode;
+
+    public static final String SERIALIZED_NAME_IS_TRIAL = "is_trial";
+
+    @SerializedName(SERIALIZED_NAME_IS_TRIAL)
+    @jakarta.annotation.Nullable private Boolean isTrial;
+
+    public static final String SERIALIZED_NAME_TRIAL_EXPIRES_AT = "trial_expires_at";
+
+    @SerializedName(SERIALIZED_NAME_TRIAL_EXPIRES_AT)
+    @jakarta.annotation.Nullable private OffsetDateTime trialExpiresAt;
 
     /**
      * Gets or Sets lifecycle
@@ -374,6 +387,41 @@ public class ManagedSharePointLibrary {
         this.readerMode = readerMode;
     }
 
+    public ManagedSharePointLibrary isTrial(@jakarta.annotation.Nullable Boolean isTrial) {
+        this.isTrial = isTrial;
+        return this;
+    }
+
+    /**
+     * Get isTrial
+     * @return isTrial
+     */
+    @jakarta.annotation.Nullable public Boolean getIsTrial() {
+        return isTrial;
+    }
+
+    public void setIsTrial(@jakarta.annotation.Nullable Boolean isTrial) {
+        this.isTrial = isTrial;
+    }
+
+    public ManagedSharePointLibrary trialExpiresAt(
+            @jakarta.annotation.Nullable OffsetDateTime trialExpiresAt) {
+        this.trialExpiresAt = trialExpiresAt;
+        return this;
+    }
+
+    /**
+     * Get trialExpiresAt
+     * @return trialExpiresAt
+     */
+    @jakarta.annotation.Nullable public OffsetDateTime getTrialExpiresAt() {
+        return trialExpiresAt;
+    }
+
+    public void setTrialExpiresAt(@jakarta.annotation.Nullable OffsetDateTime trialExpiresAt) {
+        this.trialExpiresAt = trialExpiresAt;
+    }
+
     public ManagedSharePointLibrary lifecycle(
             @jakarta.annotation.Nullable LifecycleEnum lifecycle) {
         this.lifecycle = lifecycle;
@@ -408,13 +456,24 @@ public class ManagedSharePointLibrary {
                 && Objects.equals(this.driveId, managedSharePointLibrary.driveId)
                 && Objects.equals(this.audience, managedSharePointLibrary.audience)
                 && Objects.equals(this.readerMode, managedSharePointLibrary.readerMode)
+                && Objects.equals(this.isTrial, managedSharePointLibrary.isTrial)
+                && Objects.equals(this.trialExpiresAt, managedSharePointLibrary.trialExpiresAt)
                 && Objects.equals(this.lifecycle, managedSharePointLibrary.lifecycle);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                id, tenantId, siteId, siteUrl, driveId, audience, readerMode, lifecycle);
+                id,
+                tenantId,
+                siteId,
+                siteUrl,
+                driveId,
+                audience,
+                readerMode,
+                isTrial,
+                trialExpiresAt,
+                lifecycle);
     }
 
     @Override
@@ -428,6 +487,8 @@ public class ManagedSharePointLibrary {
         sb.append("    driveId: ").append(toIndentedString(driveId)).append("\n");
         sb.append("    audience: ").append(toIndentedString(audience)).append("\n");
         sb.append("    readerMode: ").append(toIndentedString(readerMode)).append("\n");
+        sb.append("    isTrial: ").append(toIndentedString(isTrial)).append("\n");
+        sb.append("    trialExpiresAt: ").append(toIndentedString(trialExpiresAt)).append("\n");
         sb.append("    lifecycle: ").append(toIndentedString(lifecycle)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -459,6 +520,8 @@ public class ManagedSharePointLibrary {
                                 "drive_id",
                                 "audience",
                                 "reader_mode",
+                                "is_trial",
+                                "trial_expires_at",
                                 "lifecycle"));
 
         // a set of required properties/fields (JSON key names)

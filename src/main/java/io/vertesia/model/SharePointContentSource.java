@@ -170,11 +170,13 @@ public class SharePointContentSource {
     private TypeEnum type;
 
     /**
-     * The managed library uses its organization reader, without a project OAuth provider.
+     * The managed library uses its organization reader or a delegated trial reader, without a project OAuth provider.
      */
     @JsonAdapter(ReaderModeEnum.Adapter.class)
     public enum ReaderModeEnum {
         ORGANIZATION("organization"),
+
+        DELEGATED("delegated"),
 
         UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
@@ -536,7 +538,7 @@ public class SharePointContentSource {
     }
 
     /**
-     * The managed library uses its organization reader, without a project OAuth provider.
+     * The managed library uses its organization reader or a delegated trial reader, without a project OAuth provider.
      * @return readerMode
      */
     @jakarta.annotation.Nullable public ReaderModeEnum getReaderMode() {
