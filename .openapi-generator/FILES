@@ -219,6 +219,7 @@ src/main/java/io/vertesia/model/AppRepoRefs.java
 src/main/java/io/vertesia/model/AppRepoTree.java
 src/main/java/io/vertesia/model/AppRepoTreeEntry.java
 src/main/java/io/vertesia/model/AppScaffoldDevelopmentTask.java
+src/main/java/io/vertesia/model/AppScaffoldDevelopmentTaskRequest.java
 src/main/java/io/vertesia/model/AppScaffoldModule.java
 src/main/java/io/vertesia/model/AppScaffoldProgress.java
 src/main/java/io/vertesia/model/AppScaffoldProgressStatus.java

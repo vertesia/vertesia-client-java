@@ -2577,7 +2577,7 @@ public class AppsApi {
 
     /**
      * Get an app development task
-     * Returns the agent/_* Git branch and the latest matching App Builder parent run, when started.  **Required permissions:** &#x60;account:member&#x60;
+     * Returns the agent/_* Git branch, the latest matching App Builder parent run, when started, and whether the work of that run is done (&#x60;task_outcome&#x60;).  **Required permissions:** &#x60;account:member&#x60;
      * @param id  (required)
      * @param taskId  (required)
      * @return APIgetAppDevelopmentTaskRequest
@@ -9839,8 +9839,11 @@ public class AppsApi {
          * <table border="1">
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-         * <tr><td> 200 </td><td> The started App Builder parent run. </td><td>  -  </td></tr>
+         * <tr><td> 200 </td><td> The started App Builder agent run. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> The caller is not a person: an API key or a service account cannot start a development task, since its App Builder acts for the person who started it. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> A run of this development task is still working on its branch, or another start of it is under way. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> The runs of this development task could not be read, so nothing was started. Try again. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
          */
@@ -9857,8 +9860,11 @@ public class AppsApi {
          * <table border="1">
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-         * <tr><td> 200 </td><td> The started App Builder parent run. </td><td>  -  </td></tr>
+         * <tr><td> 200 </td><td> The started App Builder agent run. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> The caller is not a person: an API key or a service account cannot start a development task, since its App Builder acts for the person who started it. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> A run of this development task is still working on its branch, or another start of it is under way. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> The runs of this development task could not be read, so nothing was started. Try again. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
          */
@@ -9876,8 +9882,11 @@ public class AppsApi {
          * <table border="1">
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-         * <tr><td> 200 </td><td> The started App Builder parent run. </td><td>  -  </td></tr>
+         * <tr><td> 200 </td><td> The started App Builder agent run. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> The caller is not a person: an API key or a service account cannot start a development task, since its App Builder acts for the person who started it. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> A run of this development task is still working on its branch, or another start of it is under way. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> The runs of this development task could not be read, so nothing was started. Try again. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
          */
@@ -9894,8 +9903,11 @@ public class AppsApi {
          * <table border="1">
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-         * <tr><td> 200 </td><td> The started App Builder parent run. </td><td>  -  </td></tr>
+         * <tr><td> 200 </td><td> The started App Builder agent run. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> The caller is not a person: an API key or a service account cannot start a development task, since its App Builder acts for the person who started it. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> A run of this development task is still working on its branch, or another start of it is under way. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> The runs of this development task could not be read, so nothing was started. Try again. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
          */
@@ -9908,7 +9920,7 @@ public class AppsApi {
 
     /**
      * Start an app development task run
-     * Starts the policy-controlled App Builder parent on an existing agent/_* task branch. The server fixes the interaction, orchestration skill, implementation denylist, lifecycle data, and run tags.  **Required permissions:** &#x60;app:manage&#x60;
+     * Starts the App Builder agent on an existing agent/_* task branch. The server fixes the agent, its starting skill, the tools it may not use, the task data and the run tags; the environment and model default to the project&#39;s agent defaults.  **Required permissions:** &#x60;app:manage&#x60;
      * @param id  (required)
      * @param taskId  (required)
      * @param startAppDevelopmentTaskRequest  (required)
@@ -9917,8 +9929,11 @@ public class AppsApi {
      * <table border="1">
      * <caption>Response Details</caption>
      * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-     * <tr><td> 200 </td><td> The started App Builder parent run. </td><td>  -  </td></tr>
+     * <tr><td> 200 </td><td> The started App Builder agent run. </td><td>  -  </td></tr>
+     * <tr><td> 403 </td><td> The caller is not a person: an API key or a service account cannot start a development task, since its App Builder acts for the person who started it. </td><td>  -  </td></tr>
+     * <tr><td> 409 </td><td> A run of this development task is still working on its branch, or another start of it is under way. </td><td>  -  </td></tr>
      * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 503 </td><td> The runs of this development task could not be read, so nothing was started. Try again. </td><td>  -  </td></tr>
      * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
      * </table>
      */
@@ -10217,6 +10232,7 @@ public class AppsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The started app scaffold workflow. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> A development task was requested with neither a description nor a prompt, or for a scaffold that binds an existing repository. </td><td>  -  </td></tr>
          * <tr><td> 409 </td><td> The app name is not available: another app in the region already uses it. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
@@ -10235,6 +10251,7 @@ public class AppsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The started app scaffold workflow. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> A development task was requested with neither a description nor a prompt, or for a scaffold that binds an existing repository. </td><td>  -  </td></tr>
          * <tr><td> 409 </td><td> The app name is not available: another app in the region already uses it. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
@@ -10255,6 +10272,7 @@ public class AppsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The started app scaffold workflow. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> A development task was requested with neither a description nor a prompt, or for a scaffold that binds an existing repository. </td><td>  -  </td></tr>
          * <tr><td> 409 </td><td> The app name is not available: another app in the region already uses it. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
@@ -10274,6 +10292,7 @@ public class AppsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The started app scaffold workflow. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> A development task was requested with neither a description nor a prompt, or for a scaffold that binds an existing repository. </td><td>  -  </td></tr>
          * <tr><td> 409 </td><td> The app name is not available: another app in the region already uses it. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
@@ -10287,7 +10306,7 @@ public class AppsApi {
 
     /**
      * Start an app scaffold
-     * Starts a Temporal workflow that creates a source-backed Vertesia app, prepares the selected source repository, and optionally starts an initial version build.  **Required permissions:** &#x60;app:manage&#x60;
+     * Starts a Temporal workflow that creates a source-backed Vertesia app, prepares the selected source repository, and optionally starts an initial version build of the template and a first development task that builds what the description asks for.  **Required permissions:** &#x60;app:manage&#x60;
      * @param startAppScaffoldRequest  (required)
      * @return APIstartAppScaffoldRequest
      * @http.response.details
@@ -10295,6 +10314,7 @@ public class AppsApi {
      * <caption>Response Details</caption>
      * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
      * <tr><td> 200 </td><td> The started app scaffold workflow. </td><td>  -  </td></tr>
+     * <tr><td> 400 </td><td> A development task was requested with neither a description nor a prompt, or for a scaffold that binds an existing repository. </td><td>  -  </td></tr>
      * <tr><td> 409 </td><td> The app name is not available: another app in the region already uses it. </td><td>  -  </td></tr>
      * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>

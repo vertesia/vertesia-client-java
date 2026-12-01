@@ -44,14 +44,12 @@ public class StartAppDevelopmentTaskRequest {
     public static final String SERIALIZED_NAME_ENVIRONMENT = "environment";
 
     @SerializedName(SERIALIZED_NAME_ENVIRONMENT)
-    @jakarta.annotation.Nonnull
-    private String environment;
+    @jakarta.annotation.Nullable private String environment;
 
     public static final String SERIALIZED_NAME_MODEL = "model";
 
     @SerializedName(SERIALIZED_NAME_MODEL)
-    @jakarta.annotation.Nonnull
-    private String model;
+    @jakarta.annotation.Nullable private String model;
 
     public static final String SERIALIZED_NAME_BUILD_VERSION = "build_version";
 
@@ -71,7 +69,7 @@ public class StartAppDevelopmentTaskRequest {
     }
 
     /**
-     * Development request passed to the App Builder parent.
+     * Development request passed to the App Builder parent. It also sees the description of the app.
      * @return prompt
      */
     @jakarta.annotation.Nonnull
@@ -84,39 +82,37 @@ public class StartAppDevelopmentTaskRequest {
     }
 
     public StartAppDevelopmentTaskRequest environment(
-            @jakarta.annotation.Nonnull String environment) {
+            @jakarta.annotation.Nullable String environment) {
         this.environment = environment;
         return this;
     }
 
     /**
-     * Execution environment id for the App Builder run.
+     * Execution environment id for the App Builder run. Defaults to the project&#39;s agent default, as Studio and the CLI choose it.
      * @return environment
      */
-    @jakarta.annotation.Nonnull
-    public String getEnvironment() {
+    @jakarta.annotation.Nullable public String getEnvironment() {
         return environment;
     }
 
-    public void setEnvironment(@jakarta.annotation.Nonnull String environment) {
+    public void setEnvironment(@jakarta.annotation.Nullable String environment) {
         this.environment = environment;
     }
 
-    public StartAppDevelopmentTaskRequest model(@jakarta.annotation.Nonnull String model) {
+    public StartAppDevelopmentTaskRequest model(@jakarta.annotation.Nullable String model) {
         this.model = model;
         return this;
     }
 
     /**
-     * Model id for the App Builder run.
+     * Model id for the App Builder run. Defaults to the project&#39;s agent default model, or to the default model of the environment given.
      * @return model
      */
-    @jakarta.annotation.Nonnull
-    public String getModel() {
+    @jakarta.annotation.Nullable public String getModel() {
         return model;
     }
 
-    public void setModel(@jakarta.annotation.Nonnull String model) {
+    public void setModel(@jakarta.annotation.Nullable String model) {
         this.model = model;
     }
 
@@ -209,8 +205,7 @@ public class StartAppDevelopmentTaskRequest {
                         Arrays.asList("prompt", "environment", "model", "build_version", "budget"));
 
         // a set of required properties/fields (JSON key names)
-        openapiRequiredFields =
-                new HashSet<String>(Arrays.asList("prompt", "environment", "model"));
+        openapiRequiredFields = new HashSet<String>(Arrays.asList("prompt"));
     }
 
     /**
@@ -250,14 +245,16 @@ public class StartAppDevelopmentTaskRequest {
                             "Expected the field `prompt` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("prompt").toString()));
         }
-        if (!jsonObj.get("environment").isJsonPrimitive()) {
+        if ((jsonObj.get("environment") != null && !jsonObj.get("environment").isJsonNull())
+                && !jsonObj.get("environment").isJsonPrimitive()) {
             throw new IllegalArgumentException(
                     String.format(
                             java.util.Locale.ROOT,
                             "Expected the field `environment` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("environment").toString()));
         }
-        if (!jsonObj.get("model").isJsonPrimitive()) {
+        if ((jsonObj.get("model") != null && !jsonObj.get("model").isJsonNull())
+                && !jsonObj.get("model").isJsonPrimitive()) {
             throw new IllegalArgumentException(
                     String.format(
                             java.util.Locale.ROOT,

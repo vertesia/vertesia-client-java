@@ -74,6 +74,11 @@ public class StartAppScaffoldRequest {
     @SerializedName(SERIALIZED_NAME_CREATE_VERSION)
     @jakarta.annotation.Nullable private Boolean createVersion;
 
+    public static final String SERIALIZED_NAME_DEVELOPMENT_TASK = "development_task";
+
+    @SerializedName(SERIALIZED_NAME_DEVELOPMENT_TASK)
+    @jakarta.annotation.Nullable private AppScaffoldDevelopmentTaskRequest developmentTask;
+
     public static final String SERIALIZED_NAME_SOURCE_MODE = "source_mode";
 
     @SerializedName(SERIALIZED_NAME_SOURCE_MODE)
@@ -190,7 +195,7 @@ public class StartAppScaffoldRequest {
     }
 
     /**
-     * App permissions declared in generated source. Defaults to sign-in only.
+     * The permissions the new app is allowed (its OAuth scopes), held by its app record. Defaults to sign-in only (openid, profile, offline_access), plus content:read when the app is built from a description or a development task and the caller may allow it: only a Studio session of a user who holds content:read can. The response says which scopes the app got. Existing apps keep theirs.
      * @return oauthScopes
      */
     @jakarta.annotation.Nullable public List<String> getOauthScopes() {
@@ -235,6 +240,25 @@ public class StartAppScaffoldRequest {
 
     public void setCreateVersion(@jakarta.annotation.Nullable Boolean createVersion) {
         this.createVersion = createVersion;
+    }
+
+    public StartAppScaffoldRequest developmentTask(
+            @jakarta.annotation.Nullable AppScaffoldDevelopmentTaskRequest developmentTask) {
+        this.developmentTask = developmentTask;
+        return this;
+    }
+
+    /**
+     * Start the first development task once the source is pushed, building what the description asks for. Omit to only scaffold the template.
+     * @return developmentTask
+     */
+    @jakarta.annotation.Nullable public AppScaffoldDevelopmentTaskRequest getDevelopmentTask() {
+        return developmentTask;
+    }
+
+    public void setDevelopmentTask(
+            @jakarta.annotation.Nullable AppScaffoldDevelopmentTaskRequest developmentTask) {
+        this.developmentTask = developmentTask;
     }
 
     public StartAppScaffoldRequest sourceMode(
@@ -325,6 +349,7 @@ public class StartAppScaffoldRequest {
                 && Objects.equals(this.oauthScopes, startAppScaffoldRequest.oauthScopes)
                 && Objects.equals(this.appgenPackageSpec, startAppScaffoldRequest.appgenPackageSpec)
                 && Objects.equals(this.createVersion, startAppScaffoldRequest.createVersion)
+                && Objects.equals(this.developmentTask, startAppScaffoldRequest.developmentTask)
                 && Objects.equals(this.sourceMode, startAppScaffoldRequest.sourceMode)
                 && Objects.equals(this.source, startAppScaffoldRequest.source)
                 && Objects.equals(
@@ -344,6 +369,7 @@ public class StartAppScaffoldRequest {
                 oauthScopes,
                 appgenPackageSpec,
                 createVersion,
+                developmentTask,
                 sourceMode,
                 source,
                 githubConnectionId,
@@ -363,6 +389,7 @@ public class StartAppScaffoldRequest {
                 .append(toIndentedString(appgenPackageSpec))
                 .append("\n");
         sb.append("    createVersion: ").append(toIndentedString(createVersion)).append("\n");
+        sb.append("    developmentTask: ").append(toIndentedString(developmentTask)).append("\n");
         sb.append("    sourceMode: ").append(toIndentedString(sourceMode)).append("\n");
         sb.append("    source: ").append(toIndentedString(source)).append("\n");
         sb.append("    githubConnectionId: ")
@@ -401,6 +428,7 @@ public class StartAppScaffoldRequest {
                                 "oauth_scopes",
                                 "appgen_package_spec",
                                 "create_version",
+                                "development_task",
                                 "source_mode",
                                 "source",
                                 "github_connection_id",
@@ -491,6 +519,11 @@ public class StartAppScaffoldRequest {
                             java.util.Locale.ROOT,
                             "Expected the field `appgen_package_spec` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("appgen_package_spec").toString()));
+        }
+        // validate the optional field `development_task`
+        if (jsonObj.get("development_task") != null
+                && !jsonObj.get("development_task").isJsonNull()) {
+            AppScaffoldDevelopmentTaskRequest.validateJsonElement(jsonObj.get("development_task"));
         }
         // validate the optional field `source_mode`
         if (jsonObj.get("source_mode") != null && !jsonObj.get("source_mode").isJsonNull()) {
