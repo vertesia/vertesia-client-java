@@ -1287,6 +1287,12 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.AppDevelopmentTaskList.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.AppDevelopmentTaskOutcome.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.AppDevelopmentTaskRetry.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.AppDevelopmentTaskVersion.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.AppEventDeliveryTarget.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.AppEventDeliveryTargetInput.CustomTypeAdapterFactory());
@@ -1370,6 +1376,8 @@ public class JSON {
                 new io.vertesia.model.AppRepoTree.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.AppRepoTreeEntry.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.AppScaffoldDevelopmentTask.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.AppScaffoldProgress.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(

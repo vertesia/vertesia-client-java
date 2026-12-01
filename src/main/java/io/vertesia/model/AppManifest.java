@@ -311,6 +311,11 @@ public class AppManifest {
     @SerializedName(SERIALIZED_NAME_ACCOUNT)
     @jakarta.annotation.Nullable private String account;
 
+    public static final String SERIALIZED_NAME_CREATED_BY = "created_by";
+
+    @SerializedName(SERIALIZED_NAME_CREATED_BY)
+    @jakarta.annotation.Nullable private String createdBy;
+
     public static final String SERIALIZED_NAME_CREATED_AT = "created_at";
 
     @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -910,6 +915,23 @@ public class AppManifest {
         this.account = account;
     }
 
+    public AppManifest createdBy(@jakarta.annotation.Nullable String createdBy) {
+        this.createdBy = createdBy;
+        return this;
+    }
+
+    /**
+     * Who created the app, as a principal reference such as &#x60;user:&lt;id&gt;&#x60; or &#x60;apikey:&lt;id&gt;&#x60;. When an agent created it on a user&#39;s behalf, this is that user. Set by the server when the app is created and never changed: it is not part of a create or update request, and a request that sends it is rejected. Absent for apps whose creator was not recorded, and for apps the caller&#39;s account does not own.
+     * @return createdBy
+     */
+    @jakarta.annotation.Nullable public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(@jakarta.annotation.Nullable String createdBy) {
+        this.createdBy = createdBy;
+    }
+
     public AppManifest createdAt(@jakarta.annotation.Nonnull String createdAt) {
         this.createdAt = createdAt;
         return this;
@@ -1029,6 +1051,7 @@ public class AppManifest {
                 && Objects.equals(this.accessControl, appManifest.accessControl)
                 && Objects.equals(this.id, appManifest.id)
                 && Objects.equals(this.account, appManifest.account)
+                && Objects.equals(this.createdBy, appManifest.createdBy)
                 && Objects.equals(this.createdAt, appManifest.createdAt)
                 && Objects.equals(this.updatedAt, appManifest.updatedAt)
                 && Objects.equals(this.additionalProperties, appManifest.additionalProperties);
@@ -1066,6 +1089,7 @@ public class AppManifest {
                 accessControl,
                 id,
                 account,
+                createdBy,
                 createdAt,
                 updatedAt,
                 additionalProperties);
@@ -1110,6 +1134,7 @@ public class AppManifest {
         sb.append("    accessControl: ").append(toIndentedString(accessControl)).append("\n");
         sb.append("    id: ").append(toIndentedString(id)).append("\n");
         sb.append("    account: ").append(toIndentedString(account)).append("\n");
+        sb.append("    createdBy: ").append(toIndentedString(createdBy)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
         sb.append("    additionalProperties: ")
@@ -1167,6 +1192,7 @@ public class AppManifest {
                                 "access_control",
                                 "id",
                                 "account",
+                                "created_by",
                                 "created_at",
                                 "updated_at"));
 
@@ -1391,6 +1417,14 @@ public class AppManifest {
                             java.util.Locale.ROOT,
                             "Expected the field `account` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("account").toString()));
+        }
+        if ((jsonObj.get("created_by") != null && !jsonObj.get("created_by").isJsonNull())
+                && !jsonObj.get("created_by").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `created_by` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("created_by").toString()));
         }
         if (!jsonObj.get("created_at").isJsonPrimitive()) {
             throw new IllegalArgumentException(

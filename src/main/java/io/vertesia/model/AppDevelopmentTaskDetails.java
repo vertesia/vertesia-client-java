@@ -63,6 +63,11 @@ public class AppDevelopmentTaskDetails {
     @SerializedName(SERIALIZED_NAME_AGENT_RUN)
     @jakarta.annotation.Nullable private AgentRunSearchHit agentRun;
 
+    public static final String SERIALIZED_NAME_TASK_OUTCOME = "task_outcome";
+
+    @SerializedName(SERIALIZED_NAME_TASK_OUTCOME)
+    @jakarta.annotation.Nullable private AppDevelopmentTaskOutcome taskOutcome;
+
     public AppDevelopmentTaskDetails() {}
 
     public AppDevelopmentTaskDetails id(@jakarta.annotation.Nonnull String id) {
@@ -143,7 +148,7 @@ public class AppDevelopmentTaskDetails {
     }
 
     /**
-     * Latest App Builder parent run started for this task branch.
+     * Latest App Builder parent run started for this task branch. It is the conversation about the task, and can stay open after the work ended: read &#x60;task_outcome&#x60; for the work.
      * @return agentRun
      */
     @jakarta.annotation.Nullable public AgentRunSearchHit getAgentRun() {
@@ -152,6 +157,24 @@ public class AppDevelopmentTaskDetails {
 
     public void setAgentRun(@jakarta.annotation.Nullable AgentRunSearchHit agentRun) {
         this.agentRun = agentRun;
+    }
+
+    public AppDevelopmentTaskDetails taskOutcome(
+            @jakarta.annotation.Nullable AppDevelopmentTaskOutcome taskOutcome) {
+        this.taskOutcome = taskOutcome;
+        return this;
+    }
+
+    /**
+     * Whether the work of the latest run is done. Absent before the first run, and from older servers.
+     * @return taskOutcome
+     */
+    @jakarta.annotation.Nullable public AppDevelopmentTaskOutcome getTaskOutcome() {
+        return taskOutcome;
+    }
+
+    public void setTaskOutcome(@jakarta.annotation.Nullable AppDevelopmentTaskOutcome taskOutcome) {
+        this.taskOutcome = taskOutcome;
     }
 
     @Override
@@ -167,12 +190,13 @@ public class AppDevelopmentTaskDetails {
                 && Objects.equals(this.branch, appDevelopmentTaskDetails.branch)
                 && Objects.equals(this.sourceCommit, appDevelopmentTaskDetails.sourceCommit)
                 && Objects.equals(this.commitDate, appDevelopmentTaskDetails.commitDate)
-                && Objects.equals(this.agentRun, appDevelopmentTaskDetails.agentRun);
+                && Objects.equals(this.agentRun, appDevelopmentTaskDetails.agentRun)
+                && Objects.equals(this.taskOutcome, appDevelopmentTaskDetails.taskOutcome);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, branch, sourceCommit, commitDate, agentRun);
+        return Objects.hash(id, branch, sourceCommit, commitDate, agentRun, taskOutcome);
     }
 
     @Override
@@ -184,6 +208,7 @@ public class AppDevelopmentTaskDetails {
         sb.append("    sourceCommit: ").append(toIndentedString(sourceCommit)).append("\n");
         sb.append("    commitDate: ").append(toIndentedString(commitDate)).append("\n");
         sb.append("    agentRun: ").append(toIndentedString(agentRun)).append("\n");
+        sb.append("    taskOutcome: ").append(toIndentedString(taskOutcome)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -203,7 +228,13 @@ public class AppDevelopmentTaskDetails {
         // a set of all properties/fields (JSON key names)
         openapiFields =
                 new HashSet<String>(
-                        Arrays.asList("id", "branch", "source_commit", "commit_date", "agent_run"));
+                        Arrays.asList(
+                                "id",
+                                "branch",
+                                "source_commit",
+                                "commit_date",
+                                "agent_run",
+                                "task_outcome"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "branch", "source_commit"));
@@ -271,6 +302,10 @@ public class AppDevelopmentTaskDetails {
         // validate the optional field `agent_run`
         if (jsonObj.get("agent_run") != null && !jsonObj.get("agent_run").isJsonNull()) {
             AgentRunSearchHit.validateJsonElement(jsonObj.get("agent_run"));
+        }
+        // validate the optional field `task_outcome`
+        if (jsonObj.get("task_outcome") != null && !jsonObj.get("task_outcome").isJsonNull()) {
+            AppDevelopmentTaskOutcome.validateJsonElement(jsonObj.get("task_outcome"));
         }
     }
 

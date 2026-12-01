@@ -81,6 +81,11 @@ public class AppScaffoldProgress {
     @SerializedName(SERIALIZED_NAME_INITIAL_VERSION_BUILD)
     @jakarta.annotation.Nullable private StartAppBuildResponse initialVersionBuild;
 
+    public static final String SERIALIZED_NAME_DEVELOPMENT_TASK = "development_task";
+
+    @SerializedName(SERIALIZED_NAME_DEVELOPMENT_TASK)
+    @jakarta.annotation.Nullable private AppScaffoldDevelopmentTask developmentTask;
+
     public static final String SERIALIZED_NAME_ERROR = "error";
 
     @SerializedName(SERIALIZED_NAME_ERROR)
@@ -90,6 +95,11 @@ public class AppScaffoldProgress {
 
     @SerializedName(SERIALIZED_NAME_ERROR_DETAILS)
     @jakarta.annotation.Nullable private List<String> errorDetails = new ArrayList<>();
+
+    public static final String SERIALIZED_NAME_NEXT_STEP = "next_step";
+
+    @SerializedName(SERIALIZED_NAME_NEXT_STEP)
+    @jakarta.annotation.Nullable private String nextStep;
 
     public static final String SERIALIZED_NAME_UPDATED_AT = "updated_at";
 
@@ -240,6 +250,25 @@ public class AppScaffoldProgress {
         this.initialVersionBuild = initialVersionBuild;
     }
 
+    public AppScaffoldProgress developmentTask(
+            @jakarta.annotation.Nullable AppScaffoldDevelopmentTask developmentTask) {
+        this.developmentTask = developmentTask;
+        return this;
+    }
+
+    /**
+     * Get developmentTask
+     * @return developmentTask
+     */
+    @jakarta.annotation.Nullable public AppScaffoldDevelopmentTask getDevelopmentTask() {
+        return developmentTask;
+    }
+
+    public void setDevelopmentTask(
+            @jakarta.annotation.Nullable AppScaffoldDevelopmentTask developmentTask) {
+        this.developmentTask = developmentTask;
+    }
+
     public AppScaffoldProgress error(@jakarta.annotation.Nullable String error) {
         this.error = error;
         return this;
@@ -283,6 +312,23 @@ public class AppScaffoldProgress {
         this.errorDetails = errorDetails;
     }
 
+    public AppScaffoldProgress nextStep(@jakarta.annotation.Nullable String nextStep) {
+        this.nextStep = nextStep;
+        return this;
+    }
+
+    /**
+     * When the scaffold failed: whether it can be retried and how, in plain words. Absent from older servers.
+     * @return nextStep
+     */
+    @jakarta.annotation.Nullable public String getNextStep() {
+        return nextStep;
+    }
+
+    public void setNextStep(@jakarta.annotation.Nullable String nextStep) {
+        this.nextStep = nextStep;
+    }
+
     public AppScaffoldProgress updatedAt(@jakarta.annotation.Nonnull String updatedAt) {
         this.updatedAt = updatedAt;
         return this;
@@ -318,8 +364,10 @@ public class AppScaffoldProgress {
                 && Objects.equals(this.gitUrl, appScaffoldProgress.gitUrl)
                 && Objects.equals(this.files, appScaffoldProgress.files)
                 && Objects.equals(this.initialVersionBuild, appScaffoldProgress.initialVersionBuild)
+                && Objects.equals(this.developmentTask, appScaffoldProgress.developmentTask)
                 && Objects.equals(this.error, appScaffoldProgress.error)
                 && Objects.equals(this.errorDetails, appScaffoldProgress.errorDetails)
+                && Objects.equals(this.nextStep, appScaffoldProgress.nextStep)
                 && Objects.equals(this.updatedAt, appScaffoldProgress.updatedAt);
     }
 
@@ -334,8 +382,10 @@ public class AppScaffoldProgress {
                 gitUrl,
                 files,
                 initialVersionBuild,
+                developmentTask,
                 error,
                 errorDetails,
+                nextStep,
                 updatedAt);
     }
 
@@ -353,8 +403,10 @@ public class AppScaffoldProgress {
         sb.append("    initialVersionBuild: ")
                 .append(toIndentedString(initialVersionBuild))
                 .append("\n");
+        sb.append("    developmentTask: ").append(toIndentedString(developmentTask)).append("\n");
         sb.append("    error: ").append(toIndentedString(error)).append("\n");
         sb.append("    errorDetails: ").append(toIndentedString(errorDetails)).append("\n");
+        sb.append("    nextStep: ").append(toIndentedString(nextStep)).append("\n");
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -387,8 +439,10 @@ public class AppScaffoldProgress {
                                 "git_url",
                                 "files",
                                 "initial_version_build",
+                                "development_task",
                                 "error",
                                 "error_details",
+                                "next_step",
                                 "updated_at"));
 
         // a set of required properties/fields (JSON key names)
@@ -471,6 +525,11 @@ public class AppScaffoldProgress {
                 && !jsonObj.get("initial_version_build").isJsonNull()) {
             StartAppBuildResponse.validateJsonElement(jsonObj.get("initial_version_build"));
         }
+        // validate the optional field `development_task`
+        if (jsonObj.get("development_task") != null
+                && !jsonObj.get("development_task").isJsonNull()) {
+            AppScaffoldDevelopmentTask.validateJsonElement(jsonObj.get("development_task"));
+        }
         if ((jsonObj.get("error") != null && !jsonObj.get("error").isJsonNull())
                 && !jsonObj.get("error").isJsonPrimitive()) {
             throw new IllegalArgumentException(
@@ -488,6 +547,14 @@ public class AppScaffoldProgress {
                             java.util.Locale.ROOT,
                             "Expected the field `error_details` to be an array in the JSON string but got `%s`",
                             jsonObj.get("error_details").toString()));
+        }
+        if ((jsonObj.get("next_step") != null && !jsonObj.get("next_step").isJsonNull())
+                && !jsonObj.get("next_step").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `next_step` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("next_step").toString()));
         }
         if (!jsonObj.get("updated_at").isJsonPrimitive()) {
             throw new IllegalArgumentException(

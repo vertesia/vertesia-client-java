@@ -170,6 +170,10 @@ src/main/java/io/vertesia/model/AppDeploymentAliasTarget.java
 src/main/java/io/vertesia/model/AppDevelopmentTask.java
 src/main/java/io/vertesia/model/AppDevelopmentTaskDetails.java
 src/main/java/io/vertesia/model/AppDevelopmentTaskList.java
+src/main/java/io/vertesia/model/AppDevelopmentTaskOutcome.java
+src/main/java/io/vertesia/model/AppDevelopmentTaskOutcomeState.java
+src/main/java/io/vertesia/model/AppDevelopmentTaskRetry.java
+src/main/java/io/vertesia/model/AppDevelopmentTaskVersion.java
 src/main/java/io/vertesia/model/AppEventDeliveryTarget.java
 src/main/java/io/vertesia/model/AppEventDeliveryTargetInput.java
 src/main/java/io/vertesia/model/AppEventSubscriptionDefinition.java
@@ -214,6 +218,7 @@ src/main/java/io/vertesia/model/AppRepoRef.java
 src/main/java/io/vertesia/model/AppRepoRefs.java
 src/main/java/io/vertesia/model/AppRepoTree.java
 src/main/java/io/vertesia/model/AppRepoTreeEntry.java
+src/main/java/io/vertesia/model/AppScaffoldDevelopmentTask.java
 src/main/java/io/vertesia/model/AppScaffoldModule.java
 src/main/java/io/vertesia/model/AppScaffoldProgress.java
 src/main/java/io/vertesia/model/AppScaffoldProgressStatus.java

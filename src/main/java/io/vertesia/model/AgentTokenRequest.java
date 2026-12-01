@@ -150,6 +150,11 @@ public class AgentTokenRequest {
     @SerializedName(SERIALIZED_NAME_TTL_SECONDS)
     @jakarta.annotation.Nullable private Integer ttlSeconds;
 
+    public static final String SERIALIZED_NAME_APP_NAME = "app_name";
+
+    @SerializedName(SERIALIZED_NAME_APP_NAME)
+    @jakarta.annotation.Nullable private String appName;
+
     public AgentTokenRequest() {}
 
     public AgentTokenRequest type(@jakarta.annotation.Nonnull TypeEnum type) {
@@ -348,6 +353,23 @@ public class AgentTokenRequest {
         this.ttlSeconds = ttlSeconds;
     }
 
+    public AgentTokenRequest appName(@jakarta.annotation.Nullable String appName) {
+        this.appName = appName;
+        return this;
+    }
+
+    /**
+     * Issues, instead of an agent token, the session token that this account&#39;s app of that name gets when the same user signs in to it: limited to the permissions the app is allowed and the user holds. It is never wider than the agent token. Requires &#x60;on_behalf_of&#x60; to be a signed token that is not delegated.
+     * @return appName
+     */
+    @jakarta.annotation.Nullable public String getAppName() {
+        return appName;
+    }
+
+    public void setAppName(@jakarta.annotation.Nullable String appName) {
+        this.appName = appName;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -367,7 +389,8 @@ public class AgentTokenRequest {
                 && Objects.equals(this.projectId, agentTokenRequest.projectId)
                 && Objects.equals(this.name, agentTokenRequest.name)
                 && Objects.equals(this.onBehalfOf, agentTokenRequest.onBehalfOf)
-                && Objects.equals(this.ttlSeconds, agentTokenRequest.ttlSeconds);
+                && Objects.equals(this.ttlSeconds, agentTokenRequest.ttlSeconds)
+                && Objects.equals(this.appName, agentTokenRequest.appName);
     }
 
     @Override
@@ -383,7 +406,8 @@ public class AgentTokenRequest {
                 projectId,
                 name,
                 onBehalfOf,
-                ttlSeconds);
+                ttlSeconds,
+                appName);
     }
 
     @Override
@@ -407,6 +431,7 @@ public class AgentTokenRequest {
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
         sb.append("    onBehalfOf: ").append(toIndentedString(onBehalfOf)).append("\n");
         sb.append("    ttlSeconds: ").append(toIndentedString(ttlSeconds)).append("\n");
+        sb.append("    appName: ").append(toIndentedString(appName)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -440,7 +465,8 @@ public class AgentTokenRequest {
                                 "project_id",
                                 "name",
                                 "on_behalf_of",
-                                "ttl_seconds"));
+                                "ttl_seconds",
+                                "app_name"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields =
@@ -554,6 +580,14 @@ public class AgentTokenRequest {
                             java.util.Locale.ROOT,
                             "Expected the field `on_behalf_of` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("on_behalf_of").toString()));
+        }
+        if ((jsonObj.get("app_name") != null && !jsonObj.get("app_name").isJsonNull())
+                && !jsonObj.get("app_name").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `app_name` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("app_name").toString()));
         }
     }
 

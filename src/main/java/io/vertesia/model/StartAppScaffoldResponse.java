@@ -24,8 +24,10 @@ import com.google.gson.stream.JsonWriter;
 import io.vertesia.JSON;
 import io.vertesia.JsonOutput;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -68,6 +70,21 @@ public class StartAppScaffoldResponse {
     @SerializedName(SERIALIZED_NAME_CREATE_VERSION)
     @jakarta.annotation.Nonnull
     private Boolean createVersion;
+
+    public static final String SERIALIZED_NAME_DEVELOPMENT_TASK = "development_task";
+
+    @SerializedName(SERIALIZED_NAME_DEVELOPMENT_TASK)
+    @jakarta.annotation.Nullable private AppScaffoldDevelopmentTask developmentTask;
+
+    public static final String SERIALIZED_NAME_OAUTH_SCOPES = "oauth_scopes";
+
+    @SerializedName(SERIALIZED_NAME_OAUTH_SCOPES)
+    @jakarta.annotation.Nullable private List<String> oauthScopes = new ArrayList<>();
+
+    public static final String SERIALIZED_NAME_PERMISSIONS_NOTE = "permissions_note";
+
+    @SerializedName(SERIALIZED_NAME_PERMISSIONS_NOTE)
+    @jakarta.annotation.Nullable private String permissionsNote;
 
     public StartAppScaffoldResponse() {}
 
@@ -178,6 +195,69 @@ public class StartAppScaffoldResponse {
         this.createVersion = createVersion;
     }
 
+    public StartAppScaffoldResponse developmentTask(
+            @jakarta.annotation.Nullable AppScaffoldDevelopmentTask developmentTask) {
+        this.developmentTask = developmentTask;
+        return this;
+    }
+
+    /**
+     * The development task this scaffold starts once its source is pushed, when one was requested.
+     * @return developmentTask
+     */
+    @jakarta.annotation.Nullable public AppScaffoldDevelopmentTask getDevelopmentTask() {
+        return developmentTask;
+    }
+
+    public void setDevelopmentTask(
+            @jakarta.annotation.Nullable AppScaffoldDevelopmentTask developmentTask) {
+        this.developmentTask = developmentTask;
+    }
+
+    public StartAppScaffoldResponse oauthScopes(
+            @jakarta.annotation.Nullable List<String> oauthScopes) {
+        this.oauthScopes = oauthScopes;
+        return this;
+    }
+
+    public StartAppScaffoldResponse addOauthScopesItem(String oauthScopesItem) {
+        if (this.oauthScopes == null) {
+            this.oauthScopes = new ArrayList<>();
+        }
+        this.oauthScopes.add(oauthScopesItem);
+        return this;
+    }
+
+    /**
+     * The permissions the app is allowed (its OAuth scopes), as it was created.
+     * @return oauthScopes
+     */
+    @jakarta.annotation.Nullable public List<String> getOauthScopes() {
+        return oauthScopes;
+    }
+
+    public void setOauthScopes(@jakarta.annotation.Nullable List<String> oauthScopes) {
+        this.oauthScopes = oauthScopes;
+    }
+
+    public StartAppScaffoldResponse permissionsNote(
+            @jakarta.annotation.Nullable String permissionsNote) {
+        this.permissionsNote = permissionsNote;
+        return this;
+    }
+
+    /**
+     * Set when the app was created without a permission it is allowed by default: which one, why, and how its owner allows it in Studio.
+     * @return permissionsNote
+     */
+    @jakarta.annotation.Nullable public String getPermissionsNote() {
+        return permissionsNote;
+    }
+
+    public void setPermissionsNote(@jakarta.annotation.Nullable String permissionsNote) {
+        this.permissionsNote = permissionsNote;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -192,12 +272,24 @@ public class StartAppScaffoldResponse {
                 && Objects.equals(this.appId, startAppScaffoldResponse.appId)
                 && Objects.equals(this.appRecordId, startAppScaffoldResponse.appRecordId)
                 && Objects.equals(this.gitUrl, startAppScaffoldResponse.gitUrl)
-                && Objects.equals(this.createVersion, startAppScaffoldResponse.createVersion);
+                && Objects.equals(this.createVersion, startAppScaffoldResponse.createVersion)
+                && Objects.equals(this.developmentTask, startAppScaffoldResponse.developmentTask)
+                && Objects.equals(this.oauthScopes, startAppScaffoldResponse.oauthScopes)
+                && Objects.equals(this.permissionsNote, startAppScaffoldResponse.permissionsNote);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(workflowId, runId, appId, appRecordId, gitUrl, createVersion);
+        return Objects.hash(
+                workflowId,
+                runId,
+                appId,
+                appRecordId,
+                gitUrl,
+                createVersion,
+                developmentTask,
+                oauthScopes,
+                permissionsNote);
     }
 
     @Override
@@ -210,6 +302,9 @@ public class StartAppScaffoldResponse {
         sb.append("    appRecordId: ").append(toIndentedString(appRecordId)).append("\n");
         sb.append("    gitUrl: ").append(toIndentedString(gitUrl)).append("\n");
         sb.append("    createVersion: ").append(toIndentedString(createVersion)).append("\n");
+        sb.append("    developmentTask: ").append(toIndentedString(developmentTask)).append("\n");
+        sb.append("    oauthScopes: ").append(toIndentedString(oauthScopes)).append("\n");
+        sb.append("    permissionsNote: ").append(toIndentedString(permissionsNote)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -235,7 +330,10 @@ public class StartAppScaffoldResponse {
                                 "app_id",
                                 "app_record_id",
                                 "git_url",
-                                "create_version"));
+                                "create_version",
+                                "development_task",
+                                "oauth_scopes",
+                                "permissions_note"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields =
@@ -309,6 +407,30 @@ public class StartAppScaffoldResponse {
                             java.util.Locale.ROOT,
                             "Expected the field `git_url` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("git_url").toString()));
+        }
+        // validate the optional field `development_task`
+        if (jsonObj.get("development_task") != null
+                && !jsonObj.get("development_task").isJsonNull()) {
+            AppScaffoldDevelopmentTask.validateJsonElement(jsonObj.get("development_task"));
+        }
+        // ensure the optional json data is an array if present
+        if (jsonObj.get("oauth_scopes") != null
+                && !jsonObj.get("oauth_scopes").isJsonNull()
+                && !jsonObj.get("oauth_scopes").isJsonArray()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `oauth_scopes` to be an array in the JSON string but got `%s`",
+                            jsonObj.get("oauth_scopes").toString()));
+        }
+        if ((jsonObj.get("permissions_note") != null
+                        && !jsonObj.get("permissions_note").isJsonNull())
+                && !jsonObj.get("permissions_note").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `permissions_note` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("permissions_note").toString()));
         }
     }
 
