@@ -125,6 +125,11 @@ public class CompactMessage {
     @SerializedName(SERIALIZED_NAME_TS)
     @jakarta.annotation.Nullable private BigDecimal ts;
 
+    public static final String SERIALIZED_NAME_SEQ = "seq";
+
+    @SerializedName(SERIALIZED_NAME_SEQ)
+    @jakarta.annotation.Nullable private Integer seq;
+
     public static final String SERIALIZED_NAME_I = "i";
 
     @SerializedName(SERIALIZED_NAME_I)
@@ -235,6 +240,25 @@ public class CompactMessage {
         this.ts = ts;
     }
 
+    public CompactMessage seq(@jakarta.annotation.Nullable Integer seq) {
+        this.seq = seq;
+        return this;
+    }
+
+    /**
+     * Position of the message in its run, from 1, in the order the messages were stored. Only on messages stored since it was introduced; never on streaming chunks.
+     * minimum: -9007199254740991
+     * maximum: 9007199254740991
+     * @return seq
+     */
+    @jakarta.annotation.Nullable public Integer getSeq() {
+        return seq;
+    }
+
+    public void setSeq(@jakarta.annotation.Nullable Integer seq) {
+        this.seq = seq;
+    }
+
     public CompactMessage i(@jakarta.annotation.Nullable String i) {
         this.i = i;
         return this;
@@ -267,6 +291,7 @@ public class CompactMessage {
                 && Objects.equals(this.d, compactMessage.d)
                 && Objects.equals(this.f, compactMessage.f)
                 && Objects.equals(this.ts, compactMessage.ts)
+                && Objects.equals(this.seq, compactMessage.seq)
                 && Objects.equals(this.i, compactMessage.i);
     }
 
@@ -281,7 +306,7 @@ public class CompactMessage {
 
     @Override
     public int hashCode() {
-        return Objects.hash(t, m, w, d, f, ts, i);
+        return Objects.hash(t, m, w, d, f, ts, seq, i);
     }
 
     private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -301,6 +326,7 @@ public class CompactMessage {
         sb.append("    d: ").append(toIndentedString(d)).append("\n");
         sb.append("    f: ").append(toIndentedString(f)).append("\n");
         sb.append("    ts: ").append(toIndentedString(ts)).append("\n");
+        sb.append("    seq: ").append(toIndentedString(seq)).append("\n");
         sb.append("    i: ").append(toIndentedString(i)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -322,7 +348,8 @@ public class CompactMessage {
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields = new HashSet<String>(Arrays.asList("t", "m", "w", "d", "f", "ts", "i"));
+        openapiFields =
+                new HashSet<String>(Arrays.asList("t", "m", "w", "d", "f", "ts", "seq", "i"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("t"));
