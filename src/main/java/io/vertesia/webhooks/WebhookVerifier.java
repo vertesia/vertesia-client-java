@@ -84,16 +84,35 @@ public final class WebhookVerifier {
         Objects.requireNonNull(headers, "headers");
         Instant now = clock.instant();
         // Reject what fails without a key first, so that such requests never make the key source
-        // fetch.
+        // fetch: the headers, timestamp and tenant, then the shape of the signature, which the key
+        // check decodes only once it has the key (the reasons follow the TypeScript order).
         WebhookVerificationResult result = verify(body, headers, NO_KEYS, now);
         if (result.reason() != Reason.UNKNOWN_KEY) {
             return result;
+        }
+        String signature =
+                WebhookSignatures.splitSignature(
+                        WebhookSignatures.header(headers, HEADER_SIGNATURE), KEY_SIGNATURE_VERSION);
+        if (!wellFormedSignature(signature)) {
+            return WebhookVerificationResult.invalid(Reason.INVALID_SIGNATURE);
         }
         result = verify(body, headers, keys.keys(false), now);
         if (result.reason() != Reason.UNKNOWN_KEY) {
             return result;
         }
         return verify(body, headers, keys.keys(true), now);
+    }
+
+    /** Whether the signature is the base64url of 64 bytes, the {@code r || s} form of ES256. */
+    private static boolean wellFormedSignature(String signature) {
+        if (signature == null) {
+            return false;
+        }
+        try {
+            return WebhookSignatures.base64Url(signature).length == 64;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
     }
 
     private WebhookVerificationResult verify(

@@ -502,6 +502,36 @@ class WebhookVerifierTest {
     }
 
     @Test
+    void rejectsMalformedSignaturesBeforeFetching() throws Exception {
+        AtomicInteger fetches = new AtomicInteger();
+        WebhookJwksProvider provider =
+                WebhookJwksProvider.builder()
+                        .fetcher(
+                                () -> {
+                                    fetches.incrementAndGet();
+                                    throw new IOException("unavailable");
+                                })
+                        .build();
+        WebhookVerifier verifier =
+                WebhookVerifier.builder().keys(provider).expectedProjectId("project-1").build();
+        Signer signer = new Signer("sts:1");
+        byte[] body = "{}".getBytes(StandardCharsets.UTF_8);
+        long now = Instant.now().getEpochSecond();
+        for (String signature :
+                List.of(
+                        "v1a=***",
+                        "v1a="
+                                + Base64.getUrlEncoder()
+                                        .withoutPadding()
+                                        .encodeToString(new byte[63]))) {
+            Map<String, String> headers = new HashMap<>(signer.sign(body, now));
+            headers.put("X-Vertesia-Webhook-Signature", signature);
+            assertEquals(Reason.INVALID_SIGNATURE, verifier.verify(body, headers).reason());
+        }
+        assertEquals(0, fetches.get());
+    }
+
+    @Test
     void servesTheCacheDuringARefresh() throws Exception {
         Signer signer = new Signer("sts:1");
         MutableClock clock = new MutableClock(Instant.ofEpochSecond(NOW));
