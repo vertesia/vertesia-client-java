@@ -114,23 +114,25 @@ class WebhookVerifierTest {
                                 DynamicTest.dynamicTest(
                                         vector.get("name").getAsString(),
                                         () -> {
-                                            WebhookVerifier verifier =
+                                            WebhookVerifier.Builder builder =
                                                     WebhookVerifier.builder()
                                                             .keys(JWKS)
-                                                            .expectedProjectId(
-                                                                    optional(
-                                                                            vector,
-                                                                            "expected_project_id"))
-                                                            .expectedAccountId(
-                                                                    optional(
-                                                                            vector,
-                                                                            "expected_account_id"))
                                                             .tolerance(tolerance(vector))
                                                             .clock(
                                                                     fixed(
                                                                             vector.get("now")
-                                                                                    .getAsLong()))
-                                                            .build();
+                                                                                    .getAsLong()));
+                                            String project =
+                                                    optional(vector, "expected_project_id");
+                                            if (project != null) {
+                                                builder.expectedProjectId(project);
+                                            }
+                                            String account =
+                                                    optional(vector, "expected_account_id");
+                                            if (account != null) {
+                                                builder.expectedAccountId(account);
+                                            }
+                                            WebhookVerifier verifier = builder.build();
                                             byte[] body =
                                                     vector.get("body")
                                                             .getAsString()
@@ -500,12 +502,14 @@ class WebhookVerifierTest {
                         .clock(clock)
                         .build();
         provider.keys(false);
-        clock.now = clock.now.plus(WebhookJwksProvider.DEFAULT_MIN_REFRESH_INTERVAL);
+        // The cache expired: readers get the expired key set without waiting for the fetch in
+        // flight.
+        clock.now = clock.now.plus(WebhookJwksProvider.DEFAULT_CACHE_TTL);
         Thread refresh = new Thread(() -> provider.keys(true));
         refresh.start();
         try {
             assertTrue(entered.await(5, java.util.concurrent.TimeUnit.SECONDS));
-            // While the refresh waits on the STS, the cached key set is served at once.
+            // While the refresh waits on the STS, the expired key set is served at once.
             for (int i = 0; i < 100; i++) {
                 assertNotNull(provider.keys(false).findSigningKey("sts:1"));
             }
@@ -599,6 +603,15 @@ class WebhookVerifierTest {
         } finally {
             server.stop(0);
         }
+    }
+
+    @Test
+    void refusesNullTenantsAndNullFetches() {
+        WebhookVerifier.Builder builder = WebhookVerifier.builder();
+        assertThrows(NullPointerException.class, () -> builder.expectedProjectId(null));
+        assertThrows(NullPointerException.class, () -> builder.expectedAccountId(null));
+        WebhookJwksProvider provider = WebhookJwksProvider.builder().fetcher(() -> null).build();
+        assertThrows(WebhookJwksException.class, () -> provider.keys(false));
     }
 
     @Test

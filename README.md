@@ -325,11 +325,11 @@ WebhookVerifier verifier = WebhookVerifier.builder()
         .build();
 
 // In a servlet, for example; any framework works with the raw body and the request headers.
-if (request.getContentLengthLong() > 10 << 20) { // cap the body before reading it
+byte[] body = request.getInputStream().readNBytes((10 << 20) + 1); // cap unauthenticated bodies
+if (body.length > 10 << 20) {
     response.setStatus(413);
     return;
 }
-byte[] body = request.getInputStream().readNBytes(10 << 20); // a longer body fails verification
 WebhookVerificationResult result;
 try {
     result = verifier.verify(body, request::getHeader); // or a Map<String, String> / Map<String, List<String>>

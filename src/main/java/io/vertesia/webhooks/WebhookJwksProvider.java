@@ -9,6 +9,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Objects;
 import java.util.concurrent.locks.ReentrantLock;
+import java.util.function.LongSupplier;
 import okhttp3.CacheControl;
 import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
@@ -44,29 +45,50 @@ public final class WebhookJwksProvider implements WebhookKeySource {
         String fetch() throws IOException;
     }
 
-    /** The cache, replaced as a whole so that readers never lock. */
+    /**
+     * The cache, replaced as a whole so that readers never lock. Times are ticker nanoseconds; an
+     * attempt time of {@code null} means no attempt yet.
+     */
     private record State(
-            WebhookJwks jwks, Instant fetchedAt, Instant attemptedAt, WebhookJwksException error) {
-        static final State EMPTY = new State(null, null, null, null);
+            WebhookJwks jwks, long fetchedAt, Long attemptedAt, WebhookJwksException error) {
+        static final State EMPTY = new State(null, 0, null, null);
     }
 
     private final Fetcher fetcher;
     private final Duration cacheTtl;
     private final Duration minRefreshInterval;
     private final Duration maxStale;
-    private final Clock clock;
+
+    /**
+     * Elapsed time in nanoseconds: {@link System#nanoTime()}, so that a wall-clock correction neither
+     * suppresses fetches nor extends trust in old keys, unless a test sets a clock.
+     */
+    private final LongSupplier ticker;
+
     private final ReentrantLock fetchLock = new ReentrantLock();
     private volatile State state = State.EMPTY;
 
     private WebhookJwksProvider(Builder builder, Fetcher fetcher) {
         this.fetcher = fetcher;
         this.cacheTtl = builder.cacheTtl;
-        this.minRefreshInterval = builder.minRefreshInterval;
+        // A refresh never returns a key set older than the cache TTL, hence than the maximum
+        // staleness.
+        this.minRefreshInterval =
+                builder.minRefreshInterval.compareTo(builder.cacheTtl) > 0
+                        ? builder.cacheTtl
+                        : builder.minRefreshInterval;
         this.maxStale =
                 builder.maxStale.compareTo(builder.cacheTtl) < 0
                         ? builder.cacheTtl
                         : builder.maxStale;
-        this.clock = builder.clock;
+        Clock clock = builder.clock;
+        this.ticker =
+                clock == null
+                        ? System::nanoTime
+                        : () -> {
+                            Instant now = clock.instant();
+                            return now.getEpochSecond() * 1_000_000_000L + now.getNano();
+                        };
     }
 
     /** A provider of the key set of an STS, such as {@code https://sts.us1.vertesia.io}. */
@@ -107,10 +129,9 @@ public final class WebhookJwksProvider implements WebhookKeySource {
             if (cached != null) {
                 return cached;
             }
-            Instant now = clock.instant();
+            long now = ticker.getAsLong();
             if (current.attemptedAt != null
-                    && Duration.between(current.attemptedAt, now).compareTo(minRefreshInterval)
-                            < 0) {
+                    && now - current.attemptedAt < minRefreshInterval.toNanos()) {
                 if (refresh && current.error != null) {
                     throw current.error;
                 }
@@ -121,7 +142,7 @@ public final class WebhookJwksProvider implements WebhookKeySource {
             }
             try {
                 WebhookJwks jwks = load();
-                state = new State(jwks, clock.instant(), now, null);
+                state = new State(jwks, ticker.getAsLong(), now, null);
                 return jwks;
             } catch (WebhookJwksException e) {
                 State failed = new State(current.jwks, current.fetchedAt, now, e);
@@ -145,16 +166,16 @@ public final class WebhookJwksProvider implements WebhookKeySource {
         if (current.jwks == null) {
             return null;
         }
-        Duration age = Duration.between(current.fetchedAt, clock.instant());
-        return age.compareTo(refresh ? minRefreshInterval : cacheTtl) < 0 ? current.jwks : null;
+        long age = ticker.getAsLong() - current.fetchedAt;
+        return age < (refresh ? minRefreshInterval : cacheTtl).toNanos() ? current.jwks : null;
     }
 
     private WebhookJwks usable(State current) {
         if (current.jwks == null) {
             return null;
         }
-        Duration age = Duration.between(current.fetchedAt, clock.instant());
-        return age.compareTo(maxStale) < 0 ? current.jwks : null;
+        long age = ticker.getAsLong() - current.fetchedAt;
+        return age < maxStale.toNanos() ? current.jwks : null;
     }
 
     private WebhookJwks usableOrThrow(State current) {
@@ -169,6 +190,9 @@ public final class WebhookJwksProvider implements WebhookKeySource {
         String json;
         try {
             json = fetcher.fetch();
+            if (json == null) {
+                throw new WebhookJwksException("Could not fetch the JWKS: no content");
+            }
         } catch (IOException | RuntimeException e) {
             if (e instanceof WebhookJwksException jwksException) {
                 throw jwksException;
@@ -179,14 +203,14 @@ public final class WebhookJwksProvider implements WebhookKeySource {
     }
 
     /**
-     * Whether a key set may be read from the URL: over HTTPS, or plain HTTP to a loopback address
-     * for local tests.
+     * Whether a key set may be read from the URL: over HTTPS, or, when the configured URL itself is
+     * plain HTTP to a loopback address (local tests), over plain HTTP to a loopback address.
      */
-    static boolean trustedUrl(HttpUrl url) {
-        if (url.isHttps()) {
-            return true;
-        }
-        String host = url.host();
+    static boolean trustedUrl(HttpUrl url, boolean allowLoopbackHttp) {
+        return url.isHttps() || (allowLoopbackHttp && isLoopback(url.host()));
+    }
+
+    private static boolean isLoopback(String host) {
         if (host.equals("localhost")) {
             return true;
         }
@@ -206,7 +230,7 @@ public final class WebhookJwksProvider implements WebhookKeySource {
         private Duration cacheTtl = DEFAULT_CACHE_TTL;
         private Duration minRefreshInterval = DEFAULT_MIN_REFRESH_INTERVAL;
         private Duration maxStale = DEFAULT_MAX_STALE;
-        private Clock clock = Clock.systemUTC();
+        private Clock clock;
         private OkHttpClient httpClient;
         private String jwksUrl;
 
@@ -259,6 +283,7 @@ public final class WebhookJwksProvider implements WebhookKeySource {
             return this;
         }
 
+        /** Measures the cache age, for tests; by default the provider uses {@link System#nanoTime()}. */
         public Builder clock(Clock clock) {
             this.clock = Objects.requireNonNull(clock);
             return this;
@@ -275,8 +300,9 @@ public final class WebhookJwksProvider implements WebhookKeySource {
                     throw new IllegalStateException("Set stsUrl, jwksUrl or fetcher");
                 }
                 HttpUrl url = HttpUrl.get(jwksUrl);
-                if (!trustedUrl(url)) {
-                    throw new IllegalArgumentException("The JWKS URL must use HTTPS: " + jwksUrl);
+                // The message leaves the URL out: a custom one may carry credentials.
+                if (!trustedUrl(url, true)) {
+                    throw new IllegalArgumentException("The JWKS URL must use HTTPS");
                 }
                 OkHttpClient client =
                         httpClient != null
@@ -290,7 +316,22 @@ public final class WebhookJwksProvider implements WebhookKeySource {
             return new WebhookJwksProvider(this, built);
         }
 
-        private static Fetcher httpFetcher(OkHttpClient client, HttpUrl url) {
+        private static Fetcher httpFetcher(OkHttpClient base, HttpUrl url) {
+            boolean allowLoopbackHttp = !url.isHttps();
+            // Check every hop, redirects included, before it is sent: a plain HTTP hop could choose
+            // the server whose keys are trusted. A copy, so that the caller's client is left as is.
+            OkHttpClient client =
+                    base.newBuilder()
+                            .addNetworkInterceptor(
+                                    chain -> {
+                                        if (!trustedUrl(chain.request().url(), allowLoopbackHttp)) {
+                                            throw new WebhookJwksException(
+                                                    "The JWKS was redirected to a URL that does not"
+                                                            + " use HTTPS");
+                                        }
+                                        return chain.proceed(chain.request());
+                                    })
+                            .build();
             Request request =
                     new Request.Builder()
                             .url(url)
@@ -301,13 +342,6 @@ public final class WebhookJwksProvider implements WebhookKeySource {
                             .build();
             return () -> {
                 try (Response response = client.newCall(request).execute()) {
-                    // A redirect must not downgrade the key set to an unauthenticated connection.
-                    HttpUrl finalUrl = response.request().url();
-                    if (!trustedUrl(finalUrl)) {
-                        throw new WebhookJwksException(
-                                "The JWKS was redirected to a URL that does not use HTTPS: "
-                                        + finalUrl.redact());
-                    }
                     if (response.code() != 200) {
                         throw new WebhookJwksException(
                                 "Could not fetch the JWKS: HTTP " + response.code());

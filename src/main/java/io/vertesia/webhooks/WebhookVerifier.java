@@ -198,16 +198,17 @@ public final class WebhookVerifier {
 
         /**
          * Rejects a request signed for another project. Strongly recommended: every Vertesia
-         * project's webhooks are signed by the same regional key.
+         * project's webhooks are signed by the same regional key. Null is refused, so that a missing
+         * setting cannot silently turn the check off: to skip it, do not call this method.
          */
         public Builder expectedProjectId(String expectedProjectId) {
-            this.expectedProjectId = expectedProjectId;
+            this.expectedProjectId = Objects.requireNonNull(expectedProjectId, "expectedProjectId");
             return this;
         }
 
-        /** Rejects a request signed for another account. */
+        /** Rejects a request signed for another account. Null is refused. */
         public Builder expectedAccountId(String expectedAccountId) {
-            this.expectedAccountId = expectedAccountId;
+            this.expectedAccountId = Objects.requireNonNull(expectedAccountId, "expectedAccountId");
             return this;
         }
 
