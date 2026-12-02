@@ -453,6 +453,29 @@ class WebhookVerifierTest {
     }
 
     @Test
+    void aShortCacheTtlKeepsTheRateLimit() throws Exception {
+        Signer signer = new Signer("sts:1");
+        AtomicInteger fetches = new AtomicInteger();
+        MutableClock clock = new MutableClock(Instant.ofEpochSecond(NOW));
+        WebhookJwksProvider provider =
+                WebhookJwksProvider.builder()
+                        .fetcher(
+                                () -> {
+                                    fetches.incrementAndGet();
+                                    return jwks(signer);
+                                })
+                        .cacheTtl(Duration.ZERO)
+                        .clock(clock)
+                        .build();
+        for (int i = 0; i < 3; i++) {
+            clock.now = clock.now.plusSeconds(1);
+            provider.keys(false);
+            provider.keys(true);
+        }
+        assertEquals(1, fetches.get());
+    }
+
+    @Test
     void checksHeadersBeforeFetching() throws Exception {
         AtomicInteger fetches = new AtomicInteger();
         WebhookJwksProvider provider =

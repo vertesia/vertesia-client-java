@@ -71,12 +71,7 @@ public final class WebhookJwksProvider implements WebhookKeySource {
     private WebhookJwksProvider(Builder builder, Fetcher fetcher) {
         this.fetcher = fetcher;
         this.cacheTtl = builder.cacheTtl;
-        // A refresh never returns a key set older than the cache TTL, hence than the maximum
-        // staleness.
-        this.minRefreshInterval =
-                builder.minRefreshInterval.compareTo(builder.cacheTtl) > 0
-                        ? builder.cacheTtl
-                        : builder.minRefreshInterval;
+        this.minRefreshInterval = builder.minRefreshInterval;
         this.maxStale =
                 builder.maxStale.compareTo(builder.cacheTtl) < 0
                         ? builder.cacheTtl
@@ -135,9 +130,6 @@ public final class WebhookJwksProvider implements WebhookKeySource {
                 if (refresh && current.error != null) {
                     throw current.error;
                 }
-                if (refresh && current.jwks != null) {
-                    return current.jwks;
-                }
                 return usableOrThrow(current);
             }
             try {
@@ -160,14 +152,21 @@ public final class WebhookJwksProvider implements WebhookKeySource {
 
     /**
      * The key set when it can be used without fetching: younger than the cache TTL, or, for a
-     * refresh, than the minimum refresh interval.
+     * refresh, fetched successfully less than the minimum refresh interval ago (and younger than the
+     * maximum staleness).
      */
     private WebhookJwks cached(State current, boolean refresh) {
         if (current.jwks == null) {
             return null;
         }
         long age = ticker.getAsLong() - current.fetchedAt;
-        return age < (refresh ? minRefreshInterval : cacheTtl).toNanos() ? current.jwks : null;
+        boolean fresh =
+                refresh
+                        ? current.error == null
+                                && age < minRefreshInterval.toNanos()
+                                && age < maxStale.toNanos()
+                        : age < cacheTtl.toNanos();
+        return fresh ? current.jwks : null;
     }
 
     private WebhookJwks usable(State current) {
