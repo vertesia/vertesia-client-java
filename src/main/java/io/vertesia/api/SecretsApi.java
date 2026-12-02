@@ -23,6 +23,7 @@ import io.vertesia.model.CreateSecretRequest;
 import io.vertesia.model.DeleteSecretResponse;
 import io.vertesia.model.ListSecretsResponse;
 import io.vertesia.model.SecretRecord;
+import io.vertesia.model.ToolSecretApprovalTargetsResponse;
 import io.vertesia.model.UpdateSecretRequest;
 import io.vertesia.model.WebsiteCredentialFillRequest;
 import io.vertesia.model.WebsiteCredentialFillResponse;
@@ -197,6 +198,7 @@ public class SecretsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> Created secret metadata. </td><td>  -  </td></tr>
+         * <tr><td> 404 </td><td> The project is unavailable for tool secret creation. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -214,6 +216,7 @@ public class SecretsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> Created secret metadata. </td><td>  -  </td></tr>
+         * <tr><td> 404 </td><td> The project is unavailable for tool secret creation. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -233,6 +236,7 @@ public class SecretsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> Created secret metadata. </td><td>  -  </td></tr>
+         * <tr><td> 404 </td><td> The project is unavailable for tool secret creation. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -251,6 +255,7 @@ public class SecretsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> Created secret metadata. </td><td>  -  </td></tr>
+         * <tr><td> 404 </td><td> The project is unavailable for tool secret creation. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -263,7 +268,7 @@ public class SecretsApi {
 
     /**
      * Create secret
-     * Creates a project-scoped website_credential secret. Secret values are encrypted and never returned.  **Required permissions:** &#x60;project:admin&#x60;
+     * Creates a project-scoped website_credential or tool_secret secret. Secret values are encrypted and never returned.  **Required permissions:** &#x60;project:admin&#x60;
      * @param createSecretRequest  (required)
      * @return APIcreateSecretRequest
      * @http.response.details
@@ -271,6 +276,7 @@ public class SecretsApi {
      * <caption>Response Details</caption>
      * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
      * <tr><td> 200 </td><td> Created secret metadata. </td><td>  -  </td></tr>
+     * <tr><td> 404 </td><td> The project is unavailable for tool secret creation. </td><td>  -  </td></tr>
      * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
      * </table>
@@ -1118,7 +1124,7 @@ public class SecretsApi {
 
         /**
          * Set kind
-         * @param kind  (optional)
+         * @param kind The kind to list; website_credential when omitted. tool_secret is listed to project admins only. (optional)
          * @return APIlistSecretsRequest
          */
         public APIlistSecretsRequest kind(@jakarta.annotation.Nullable String kind) {
@@ -1222,7 +1228,7 @@ public class SecretsApi {
 
     /**
      * List secrets
-     * Lists project-scoped secrets. This version returns website_credential secrets. Secret values are never returned.
+     * Lists project-scoped secrets of one kind: website_credential when kind is omitted. tool_secret is listed to project admins only. A host filter applies to website_credential secrets only. Secret values are never returned.
      * @return APIlistSecretsRequest
      * @http.response.details
      * <table border="1">
@@ -1235,6 +1241,202 @@ public class SecretsApi {
      */
     public APIlistSecretsRequest listSecrets() {
         return new APIlistSecretsRequest();
+    }
+
+    private okhttp3.Call listToolSecretApprovalTargetsCall(
+            @jakarta.annotation.Nullable String projectId, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/secrets/tool-secret-targets";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (projectId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("project_id", projectId));
+        }
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listToolSecretApprovalTargetsValidateBeforeCall(
+            @jakarta.annotation.Nullable String projectId, final ApiCallback _callback)
+            throws ApiException {
+        return listToolSecretApprovalTargetsCall(projectId, _callback);
+    }
+
+    private ApiResponse<ToolSecretApprovalTargetsResponse>
+            listToolSecretApprovalTargetsWithHttpInfo(@jakarta.annotation.Nullable String projectId)
+                    throws ApiException {
+        okhttp3.Call localVarCall =
+                listToolSecretApprovalTargetsValidateBeforeCall(projectId, null);
+        Type localVarReturnType = new TypeToken<ToolSecretApprovalTargetsResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listToolSecretApprovalTargetsAsync(
+            @jakarta.annotation.Nullable String projectId,
+            final ApiCallback<ToolSecretApprovalTargetsResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                listToolSecretApprovalTargetsValidateBeforeCall(projectId, _callback);
+        Type localVarReturnType = new TypeToken<ToolSecretApprovalTargetsResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistToolSecretApprovalTargetsRequest {
+        @jakarta.annotation.Nullable private String projectId;
+
+        private APIlistToolSecretApprovalTargetsRequest() {}
+
+        /**
+         * Set projectId
+         * @param projectId Project scope for top-level secret APIs. Must match the authenticated project context. (optional)
+         * @return APIlistToolSecretApprovalTargetsRequest
+         */
+        public APIlistToolSecretApprovalTargetsRequest projectId(
+                @jakarta.annotation.Nullable String projectId) {
+            this.projectId = projectId;
+            return this;
+        }
+
+        /**
+         * Build call for listToolSecretApprovalTargets
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The visible apps and their current destinations. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listToolSecretApprovalTargetsCall(projectId, _callback);
+        }
+
+        /**
+         * Execute listToolSecretApprovalTargets request
+         * @return ToolSecretApprovalTargetsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The visible apps and their current destinations. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ToolSecretApprovalTargetsResponse execute() throws ApiException {
+            ApiResponse<ToolSecretApprovalTargetsResponse> localVarResp =
+                    listToolSecretApprovalTargetsWithHttpInfo(projectId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listToolSecretApprovalTargets request with HTTP info returned
+         * @return ApiResponse&lt;ToolSecretApprovalTargetsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The visible apps and their current destinations. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<ToolSecretApprovalTargetsResponse> executeWithHttpInfo()
+                throws ApiException {
+            return listToolSecretApprovalTargetsWithHttpInfo(projectId);
+        }
+
+        /**
+         * Execute listToolSecretApprovalTargets request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The visible apps and their current destinations. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(
+                final ApiCallback<ToolSecretApprovalTargetsResponse> _callback)
+                throws ApiException {
+            return listToolSecretApprovalTargetsAsync(projectId, _callback);
+        }
+    }
+
+    /**
+     * List current tool secret approval destinations
+     * **Required permissions:** &#x60;project:admin&#x60;
+     * @return APIlistToolSecretApprovalTargetsRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> The visible apps and their current destinations. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIlistToolSecretApprovalTargetsRequest listToolSecretApprovalTargets() {
+        return new APIlistToolSecretApprovalTargetsRequest();
     }
 
     private okhttp3.Call updateSecretCall(
@@ -1403,6 +1605,7 @@ public class SecretsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> Updated secret metadata. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> The tool secret was changed after the caller read it. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -1420,6 +1623,7 @@ public class SecretsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> Updated secret metadata. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> The tool secret was changed after the caller read it. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -1439,6 +1643,7 @@ public class SecretsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> Updated secret metadata. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> The tool secret was changed after the caller read it. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -1457,6 +1662,7 @@ public class SecretsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> Updated secret metadata. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> The tool secret was changed after the caller read it. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -1478,6 +1684,7 @@ public class SecretsApi {
      * <caption>Response Details</caption>
      * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
      * <tr><td> 200 </td><td> Updated secret metadata. </td><td>  -  </td></tr>
+     * <tr><td> 409 </td><td> The tool secret was changed after the caller read it. </td><td>  -  </td></tr>
      * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
      * </table>

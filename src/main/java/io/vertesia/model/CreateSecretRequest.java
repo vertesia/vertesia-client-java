@@ -45,13 +45,17 @@ public class CreateSecretRequest {
     public static final String SERIALIZED_NAME_METADATA = "metadata";
 
     @SerializedName(SERIALIZED_NAME_METADATA)
-    @jakarta.annotation.Nonnull
-    private WebsiteCredentialMetadata metadata;
+    @jakarta.annotation.Nullable private WebsiteCredentialMetadata metadata;
 
     public static final String SERIALIZED_NAME_SECRET = "secret";
 
     @SerializedName(SERIALIZED_NAME_SECRET)
     @jakarta.annotation.Nullable private WebsiteCredentialSecretInput secret;
+
+    public static final String SERIALIZED_NAME_TOOL_SECRET = "tool_secret";
+
+    @SerializedName(SERIALIZED_NAME_TOOL_SECRET)
+    @jakarta.annotation.Nullable private CreateToolSecret toolSecret;
 
     public CreateSecretRequest() {}
 
@@ -74,21 +78,20 @@ public class CreateSecretRequest {
     }
 
     public CreateSecretRequest metadata(
-            @jakarta.annotation.Nonnull WebsiteCredentialMetadata metadata) {
+            @jakarta.annotation.Nullable WebsiteCredentialMetadata metadata) {
         this.metadata = metadata;
         return this;
     }
 
     /**
-     * Get metadata
+     * Required for website_credential, refused for tool_secret.
      * @return metadata
      */
-    @jakarta.annotation.Nonnull
-    public WebsiteCredentialMetadata getMetadata() {
+    @jakarta.annotation.Nullable public WebsiteCredentialMetadata getMetadata() {
         return metadata;
     }
 
-    public void setMetadata(@jakarta.annotation.Nonnull WebsiteCredentialMetadata metadata) {
+    public void setMetadata(@jakarta.annotation.Nullable WebsiteCredentialMetadata metadata) {
         this.metadata = metadata;
     }
 
@@ -110,6 +113,24 @@ public class CreateSecretRequest {
         this.secret = secret;
     }
 
+    public CreateSecretRequest toolSecret(
+            @jakarta.annotation.Nullable CreateToolSecret toolSecret) {
+        this.toolSecret = toolSecret;
+        return this;
+    }
+
+    /**
+     * Required for tool_secret, refused for website_credential.
+     * @return toolSecret
+     */
+    @jakarta.annotation.Nullable public CreateToolSecret getToolSecret() {
+        return toolSecret;
+    }
+
+    public void setToolSecret(@jakarta.annotation.Nullable CreateToolSecret toolSecret) {
+        this.toolSecret = toolSecret;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -121,12 +142,13 @@ public class CreateSecretRequest {
         CreateSecretRequest createSecretRequest = (CreateSecretRequest) o;
         return Objects.equals(this.kind, createSecretRequest.kind)
                 && Objects.equals(this.metadata, createSecretRequest.metadata)
-                && Objects.equals(this.secret, createSecretRequest.secret);
+                && Objects.equals(this.secret, createSecretRequest.secret)
+                && Objects.equals(this.toolSecret, createSecretRequest.toolSecret);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(kind, metadata, secret);
+        return Objects.hash(kind, metadata, secret, toolSecret);
     }
 
     @Override
@@ -136,6 +158,7 @@ public class CreateSecretRequest {
         sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
         sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
         sb.append("    secret: ").append(toIndentedString(secret)).append("\n");
+        sb.append("    toolSecret: ").append(toIndentedString(toolSecret)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -156,10 +179,11 @@ public class CreateSecretRequest {
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields = new HashSet<String>(Arrays.asList("kind", "metadata", "secret"));
+        openapiFields =
+                new HashSet<String>(Arrays.asList("kind", "metadata", "secret", "tool_secret"));
 
         // a set of required properties/fields (JSON key names)
-        openapiRequiredFields = new HashSet<String>(Arrays.asList("kind", "metadata"));
+        openapiRequiredFields = new HashSet<String>(Arrays.asList("kind"));
     }
 
     /**
@@ -194,11 +218,17 @@ public class CreateSecretRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
         // validate the required field `kind`
         SecretKind.validateJsonElement(jsonObj.get("kind"));
-        // validate the required field `metadata`
-        WebsiteCredentialMetadata.validateJsonElement(jsonObj.get("metadata"));
+        // validate the optional field `metadata`
+        if (jsonObj.get("metadata") != null && !jsonObj.get("metadata").isJsonNull()) {
+            WebsiteCredentialMetadata.validateJsonElement(jsonObj.get("metadata"));
+        }
         // validate the optional field `secret`
         if (jsonObj.get("secret") != null && !jsonObj.get("secret").isJsonNull()) {
             WebsiteCredentialSecretInput.validateJsonElement(jsonObj.get("secret"));
+        }
+        // validate the optional field `tool_secret`
+        if (jsonObj.get("tool_secret") != null && !jsonObj.get("tool_secret").isJsonNull()) {
+            CreateToolSecret.validateJsonElement(jsonObj.get("tool_secret"));
         }
     }
 

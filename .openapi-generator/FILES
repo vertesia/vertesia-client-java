@@ -505,6 +505,7 @@ src/main/java/io/vertesia/model/CreateSnapshotPayload.java
 src/main/java/io/vertesia/model/CreateTablePayload.java
 src/main/java/io/vertesia/model/CreateTablesPayload.java
 src/main/java/io/vertesia/model/CreateTaskPayload.java
+src/main/java/io/vertesia/model/CreateToolSecret.java
 src/main/java/io/vertesia/model/CreateUploadSessionPayload.java
 src/main/java/io/vertesia/model/CreateUserGroupPayload.java
 src/main/java/io/vertesia/model/CreateUserPayload.java
@@ -1258,6 +1259,9 @@ src/main/java/io/vertesia/model/ToolInspection.java
 src/main/java/io/vertesia/model/ToolReference.java
 src/main/java/io/vertesia/model/ToolResult.java
 src/main/java/io/vertesia/model/ToolResultMeta.java
+src/main/java/io/vertesia/model/ToolSecretApprovalTarget.java
+src/main/java/io/vertesia/model/ToolSecretApprovalTargetsResponse.java
+src/main/java/io/vertesia/model/ToolSecretDetails.java
 src/main/java/io/vertesia/model/ToolSource.java
 src/main/java/io/vertesia/model/ToolTokenUsage.java
 src/main/java/io/vertesia/model/ToolUsage.java
@@ -1307,6 +1311,7 @@ src/main/java/io/vertesia/model/UpdateProjectPayload.java
 src/main/java/io/vertesia/model/UpdateSchemaPayload.java
 src/main/java/io/vertesia/model/UpdateSecretRequest.java
 src/main/java/io/vertesia/model/UpdateTaskPayload.java
+src/main/java/io/vertesia/model/UpdateToolSecret.java
 src/main/java/io/vertesia/model/UpdateUserGroupPayload.java
 src/main/java/io/vertesia/model/UpdateUserPayload.java
 src/main/java/io/vertesia/model/UpdateViewExperienceRequest.java

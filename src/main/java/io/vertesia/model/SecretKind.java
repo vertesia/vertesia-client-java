@@ -20,11 +20,13 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 
 /**
- * Gets or Sets SecretKind
+ * website_credential: a login a browser-use agent fills into a page. tool_secret: an opaque value the platform delivers to the tools of the allowed apps when an agent calls them; nobody can read it back.
  */
 @JsonAdapter(SecretKind.Adapter.class)
 public enum SecretKind {
     WEBSITE_CREDENTIAL("website_credential"),
+
+    TOOL_SECRET("tool_secret"),
 
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 

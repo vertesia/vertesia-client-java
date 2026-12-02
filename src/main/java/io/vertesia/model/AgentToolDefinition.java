@@ -92,6 +92,11 @@ public class AgentToolDefinition {
     @SerializedName(SERIALIZED_NAME_APPROVAL_CLASS)
     @jakarta.annotation.Nullable private AgentToolApprovalClass approvalClass;
 
+    public static final String SERIALIZED_NAME_REQUIRED_SECRETS = "required_secrets";
+
+    @SerializedName(SERIALIZED_NAME_REQUIRED_SECRETS)
+    @jakarta.annotation.Nullable private List<String> requiredSecrets = new ArrayList<>();
+
     public AgentToolDefinition() {}
 
     public AgentToolDefinition name(@jakarta.annotation.Nonnull String name) {
@@ -294,6 +299,32 @@ public class AgentToolDefinition {
         this.approvalClass = approvalClass;
     }
 
+    public AgentToolDefinition requiredSecrets(
+            @jakarta.annotation.Nullable List<String> requiredSecrets) {
+        this.requiredSecrets = requiredSecrets;
+        return this;
+    }
+
+    public AgentToolDefinition addRequiredSecretsItem(String requiredSecretsItem) {
+        if (this.requiredSecrets == null) {
+            this.requiredSecrets = new ArrayList<>();
+        }
+        this.requiredSecrets.add(requiredSecretsItem);
+        return this;
+    }
+
+    /**
+     * Names of the project tool secrets this tool reads from &#x60;metadata.secrets&#x60;. Only these are sent to it, and a call is refused before it is sent while one of them is missing or not shared with the app.
+     * @return requiredSecrets
+     */
+    @jakarta.annotation.Nullable public List<String> getRequiredSecrets() {
+        return requiredSecrets;
+    }
+
+    public void setRequiredSecrets(@jakarta.annotation.Nullable List<String> requiredSecrets) {
+        this.requiredSecrets = requiredSecrets;
+    }
+
     /**
      * A container for additional, undeclared properties.
      * This is a holder for any undeclared properties as specified with
@@ -358,6 +389,7 @@ public class AgentToolDefinition {
                 && Objects.equals(this.tools, agentToolDefinition.tools)
                 && Objects.equals(this.annotations, agentToolDefinition.annotations)
                 && Objects.equals(this.approvalClass, agentToolDefinition.approvalClass)
+                && Objects.equals(this.requiredSecrets, agentToolDefinition.requiredSecrets)
                 && Objects.equals(
                         this.additionalProperties, agentToolDefinition.additionalProperties);
     }
@@ -375,6 +407,7 @@ public class AgentToolDefinition {
                 tools,
                 annotations,
                 approvalClass,
+                requiredSecrets,
                 additionalProperties);
     }
 
@@ -392,6 +425,7 @@ public class AgentToolDefinition {
         sb.append("    tools: ").append(toIndentedString(tools)).append("\n");
         sb.append("    annotations: ").append(toIndentedString(annotations)).append("\n");
         sb.append("    approvalClass: ").append(toIndentedString(approvalClass)).append("\n");
+        sb.append("    requiredSecrets: ").append(toIndentedString(requiredSecrets)).append("\n");
         sb.append("    additionalProperties: ")
                 .append(toIndentedString(additionalProperties))
                 .append("\n");
@@ -427,7 +461,8 @@ public class AgentToolDefinition {
                                 "default",
                                 "tools",
                                 "annotations",
-                                "approval_class"));
+                                "approval_class",
+                                "required_secrets"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "input_schema"));
@@ -511,6 +546,16 @@ public class AgentToolDefinition {
         // validate the optional field `approval_class`
         if (jsonObj.get("approval_class") != null && !jsonObj.get("approval_class").isJsonNull()) {
             AgentToolApprovalClass.validateJsonElement(jsonObj.get("approval_class"));
+        }
+        // ensure the optional json data is an array if present
+        if (jsonObj.get("required_secrets") != null
+                && !jsonObj.get("required_secrets").isJsonNull()
+                && !jsonObj.get("required_secrets").isJsonArray()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `required_secrets` to be an array in the JSON string but got `%s`",
+                            jsonObj.get("required_secrets").toString()));
         }
     }
 

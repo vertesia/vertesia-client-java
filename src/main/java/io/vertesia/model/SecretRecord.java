@@ -102,6 +102,11 @@ public class SecretRecord {
     @SerializedName(SERIALIZED_NAME_DETAILS)
     @jakarta.annotation.Nullable private WebsiteCredentialRecord details;
 
+    public static final String SERIALIZED_NAME_TOOL_SECRET = "tool_secret";
+
+    @SerializedName(SERIALIZED_NAME_TOOL_SECRET)
+    @jakarta.annotation.Nullable private ToolSecretDetails toolSecret;
+
     public SecretRecord() {}
 
     public SecretRecord id(@jakarta.annotation.Nonnull String id) {
@@ -312,6 +317,23 @@ public class SecretRecord {
         this.details = details;
     }
 
+    public SecretRecord toolSecret(@jakarta.annotation.Nullable ToolSecretDetails toolSecret) {
+        this.toolSecret = toolSecret;
+        return this;
+    }
+
+    /**
+     * Get toolSecret
+     * @return toolSecret
+     */
+    @jakarta.annotation.Nullable public ToolSecretDetails getToolSecret() {
+        return toolSecret;
+    }
+
+    public void setToolSecret(@jakarta.annotation.Nullable ToolSecretDetails toolSecret) {
+        this.toolSecret = toolSecret;
+    }
+
     /**
      * A container for additional, undeclared properties.
      * This is a holder for any undeclared properties as specified with
@@ -377,6 +399,7 @@ public class SecretRecord {
                 && Objects.equals(this.createdAt, secretRecord.createdAt)
                 && Objects.equals(this.updatedAt, secretRecord.updatedAt)
                 && Objects.equals(this.details, secretRecord.details)
+                && Objects.equals(this.toolSecret, secretRecord.toolSecret)
                 && Objects.equals(this.additionalProperties, secretRecord.additionalProperties);
     }
 
@@ -403,6 +426,7 @@ public class SecretRecord {
                 createdAt,
                 updatedAt,
                 details,
+                toolSecret,
                 additionalProperties);
     }
 
@@ -428,6 +452,7 @@ public class SecretRecord {
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
         sb.append("    details: ").append(toIndentedString(details)).append("\n");
+        sb.append("    toolSecret: ").append(toIndentedString(toolSecret)).append("\n");
         sb.append("    additionalProperties: ")
                 .append(toIndentedString(additionalProperties))
                 .append("\n");
@@ -464,7 +489,8 @@ public class SecretRecord {
                                 "properties",
                                 "created_at",
                                 "updated_at",
-                                "details"));
+                                "details",
+                                "tool_secret"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields =
@@ -560,6 +586,10 @@ public class SecretRecord {
         // validate the optional field `details`
         if (jsonObj.get("details") != null && !jsonObj.get("details").isJsonNull()) {
             WebsiteCredentialRecord.validateJsonElement(jsonObj.get("details"));
+        }
+        // validate the optional field `tool_secret`
+        if (jsonObj.get("tool_secret") != null && !jsonObj.get("tool_secret").isJsonNull()) {
+            ToolSecretDetails.validateJsonElement(jsonObj.get("tool_secret"));
         }
     }
 
