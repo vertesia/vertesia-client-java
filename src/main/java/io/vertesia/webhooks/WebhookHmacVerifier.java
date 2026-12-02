@@ -70,6 +70,11 @@ public final class WebhookHmacVerifier {
         if (timestamp instanceof Reason reason) {
             return WebhookVerificationResult.invalid(reason);
         }
+        // A delivery id never holds a dot, and one would make the boundary between it and the body
+        // ambiguous.
+        if (deliveryId.indexOf('.') >= 0) {
+            return WebhookVerificationResult.invalid(Reason.INVALID_SIGNATURE);
+        }
         byte[] provided;
         try {
             provided = HexFormat.of().parseHex(signature);

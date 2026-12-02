@@ -368,7 +368,17 @@ class WebhookVerifierTest {
         fail[0] = true;
         assertNotNull(provider.keys(false).findSigningKey("sts:1"));
         assertEquals(2, fetches.get());
+        // A refresh right after the failed fetch reports its error without fetching again.
         assertThrows(WebhookJwksException.class, () -> provider.keys(true));
+        assertEquals(2, fetches.get());
+        clock.now = clock.now.plus(WebhookJwksProvider.DEFAULT_MIN_REFRESH_INTERVAL);
+        assertThrows(WebhookJwksException.class, () -> provider.keys(true));
+        assertEquals(3, fetches.get());
+
+        // Past the maximum staleness, the key set is no longer used.
+        clock.now = clock.now.plus(WebhookJwksProvider.DEFAULT_MAX_STALE);
+        assertThrows(WebhookJwksException.class, () -> provider.keys(false));
+        assertEquals(4, fetches.get());
 
         WebhookJwksProvider invalid =
                 WebhookJwksProvider.builder().fetcher(() -> "{\"not\":\"a jwks\"}").build();
@@ -415,5 +425,188 @@ class WebhookVerifierTest {
         } finally {
             server.stop(0);
         }
+    }
+
+    @Test
+    void rateLimitsFailedFetches() {
+        AtomicInteger fetches = new AtomicInteger();
+        MutableClock clock = new MutableClock(Instant.ofEpochSecond(NOW));
+        WebhookJwksProvider provider =
+                WebhookJwksProvider.builder()
+                        .fetcher(
+                                () -> {
+                                    fetches.incrementAndGet();
+                                    return "{\"not\":\"a jwks\"}";
+                                })
+                        .clock(clock)
+                        .build();
+        for (int i = 0; i < 3; i++) {
+            assertThrows(WebhookJwksException.class, () -> provider.keys(false));
+            assertThrows(WebhookJwksException.class, () -> provider.keys(true));
+        }
+        assertEquals(1, fetches.get());
+        clock.now = clock.now.plus(WebhookJwksProvider.DEFAULT_MIN_REFRESH_INTERVAL);
+        assertThrows(WebhookJwksException.class, () -> provider.keys(false));
+        assertEquals(2, fetches.get());
+    }
+
+    @Test
+    void checksHeadersBeforeFetching() throws Exception {
+        AtomicInteger fetches = new AtomicInteger();
+        WebhookJwksProvider provider =
+                WebhookJwksProvider.builder()
+                        .fetcher(
+                                () -> {
+                                    fetches.incrementAndGet();
+                                    throw new IOException("unavailable");
+                                })
+                        .build();
+        Signer signer = new Signer("sts:1");
+        byte[] body = "{}".getBytes(StandardCharsets.UTF_8);
+        long now = Instant.now().getEpochSecond();
+        WebhookVerifier verifier =
+                WebhookVerifier.builder().keys(provider).expectedProjectId("project-1").build();
+        assertEquals(Reason.MISSING_HEADER, verifier.verify(body, Map.of()).reason());
+        WebhookVerifier other =
+                WebhookVerifier.builder().keys(provider).expectedProjectId("project-2").build();
+        assertEquals(Reason.PROJECT_MISMATCH, other.verify(body, signer.sign(body, now)).reason());
+        assertEquals(0, fetches.get());
+        // A well-formed request needs the key set: its fetch error is thrown.
+        Map<String, String> signed = signer.sign(body, now);
+        assertThrows(WebhookJwksException.class, () -> verifier.verify(body, signed));
+    }
+
+    @Test
+    void servesTheCacheDuringARefresh() throws Exception {
+        Signer signer = new Signer("sts:1");
+        MutableClock clock = new MutableClock(Instant.ofEpochSecond(NOW));
+        java.util.concurrent.CountDownLatch entered = new java.util.concurrent.CountDownLatch(1);
+        java.util.concurrent.CountDownLatch release = new java.util.concurrent.CountDownLatch(1);
+        AtomicInteger fetches = new AtomicInteger();
+        WebhookJwksProvider provider =
+                WebhookJwksProvider.builder()
+                        .fetcher(
+                                () -> {
+                                    if (fetches.incrementAndGet() > 1) {
+                                        entered.countDown();
+                                        try {
+                                            release.await();
+                                        } catch (InterruptedException e) {
+                                            throw new IOException(e);
+                                        }
+                                    }
+                                    return jwks(signer);
+                                })
+                        .clock(clock)
+                        .build();
+        provider.keys(false);
+        clock.now = clock.now.plus(WebhookJwksProvider.DEFAULT_MIN_REFRESH_INTERVAL);
+        Thread refresh = new Thread(() -> provider.keys(true));
+        refresh.start();
+        try {
+            assertTrue(entered.await(5, java.util.concurrent.TimeUnit.SECONDS));
+            // While the refresh waits on the STS, the cached key set is served at once.
+            for (int i = 0; i < 100; i++) {
+                assertNotNull(provider.keys(false).findSigningKey("sts:1"));
+            }
+        } finally {
+            release.countDown();
+            refresh.join(5000);
+        }
+        assertEquals(2, fetches.get());
+    }
+
+    @Test
+    void requiresHttps() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> WebhookJwksProvider.forSts("http://sts.example.com"));
+        for (String url :
+                List.of(
+                        "https://sts.us1.vertesia.io",
+                        "http://127.0.0.1:8080",
+                        "http://[::1]:8080",
+                        "http://localhost")) {
+            assertNotNull(WebhookJwksProvider.forSts(url));
+        }
+    }
+
+    @Test
+    void refusesARedirectToPlainHttpAndOversizedKeySets() throws Exception {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        int port = server.getAddress().getPort();
+        byte[] payload = jwks(new Signer("sts:1")).getBytes(StandardCharsets.UTF_8);
+        server.createContext(
+                "/jwks",
+                exchange -> {
+                    exchange.sendResponseHeaders(200, payload.length);
+                    try (OutputStream out = exchange.getResponseBody()) {
+                        out.write(payload);
+                    }
+                });
+        server.createContext(
+                "/redirect",
+                exchange -> {
+                    // Plain HTTP to a host that is not a loopback address, which the test DNS
+                    // resolves to this server.
+                    exchange.getResponseHeaders()
+                            .add("Location", "http://sts.example.invalid:" + port + "/jwks");
+                    exchange.sendResponseHeaders(302, -1);
+                    exchange.close();
+                });
+        server.createContext(
+                "/large",
+                exchange -> {
+                    // Chunked: no announced length.
+                    exchange.sendResponseHeaders(200, 0);
+                    try (OutputStream out = exchange.getResponseBody()) {
+                        byte[] chunk = new byte[64 * 1024];
+                        java.util.Arrays.fill(chunk, (byte) ' ');
+                        for (int i = 0; i < 20; i++) {
+                            out.write(chunk);
+                        }
+                    } catch (IOException ignored) {
+                        // The client stops reading.
+                    }
+                });
+        server.start();
+        try {
+            String base = "http://127.0.0.1:" + server.getAddress().getPort();
+            okhttp3.OkHttpClient following = new okhttp3.OkHttpClient.Builder().build();
+            WebhookJwksProvider redirected =
+                    WebhookJwksProvider.builder()
+                            .jwksUrl(base + "/redirect")
+                            .httpClient(
+                                    following
+                                            .newBuilder()
+                                            .dns(
+                                                    hostname ->
+                                                            List.of(
+                                                                    java.net.InetAddress
+                                                                            .getLoopbackAddress()))
+                                            .build())
+                            .build();
+            WebhookJwksException redirectError =
+                    assertThrows(WebhookJwksException.class, () -> redirected.keys(false));
+            assertTrue(
+                    redirectError.getMessage().contains("redirected"), redirectError.getMessage());
+
+            WebhookJwksProvider large =
+                    WebhookJwksProvider.builder().jwksUrl(base + "/large").build();
+            WebhookJwksException largeError =
+                    assertThrows(WebhookJwksException.class, () -> large.keys(false));
+            assertTrue(largeError.getMessage().contains("too large"), largeError.getMessage());
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
+    void eachBuildUsesTheBuildersCurrentUrl() {
+        WebhookJwksProvider.Builder builder = WebhookJwksProvider.builder();
+        builder.jwksUrl("https://sts.us1.vertesia.io/.well-known/jwks.json").build();
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> builder.jwksUrl("http://sts.example.com/.well-known/jwks.json").build());
     }
 }

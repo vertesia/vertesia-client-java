@@ -18,6 +18,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
@@ -42,6 +43,8 @@ import java.util.function.Function;
  * verify. A verifier is thread-safe.
  */
 public final class WebhookVerifier {
+    private static final WebhookJwks NO_KEYS = new WebhookJwks(List.of());
+
     private final WebhookKeySource keys;
     private final String expectedProjectId;
     private final String expectedAccountId;
@@ -80,7 +83,13 @@ public final class WebhookVerifier {
         Objects.requireNonNull(body, "body");
         Objects.requireNonNull(headers, "headers");
         Instant now = clock.instant();
-        WebhookVerificationResult result = verify(body, headers, keys.keys(false), now);
+        // Reject what fails without a key first, so that such requests never make the key source
+        // fetch.
+        WebhookVerificationResult result = verify(body, headers, NO_KEYS, now);
+        if (result.reason() != Reason.UNKNOWN_KEY) {
+            return result;
+        }
+        result = verify(body, headers, keys.keys(false), now);
         if (result.reason() != Reason.UNKNOWN_KEY) {
             return result;
         }

@@ -309,6 +309,10 @@ Every webhook Vertesia sends, event-subscription deliveries and workflow notific
 `io.vertesia.webhooks` package verifies that signature with the public keys the STS publishes; it
 needs no secret and uses only `java.security`.
 
+Requests sent before your region signs webhooks carry no signature headers and fail with
+`missing_header`: check that your deliveries carry `X-Vertesia-Webhook-Signature` before you turn
+the check on.
+
 ```java
 import io.vertesia.webhooks.WebhookJwksException;
 import io.vertesia.webhooks.WebhookJwksProvider;
@@ -321,7 +325,11 @@ WebhookVerifier verifier = WebhookVerifier.builder()
         .build();
 
 // In a servlet, for example; any framework works with the raw body and the request headers.
-byte[] body = request.getInputStream().readAllBytes();
+if (request.getContentLengthLong() > 10 << 20) { // cap the body before reading it
+    response.setStatus(413);
+    return;
+}
+byte[] body = request.getInputStream().readNBytes(10 << 20); // a longer body fails verification
 WebhookVerificationResult result;
 try {
     result = verifier.verify(body, request::getHeader); // or a Map<String, String> / Map<String, List<String>>
@@ -342,7 +350,9 @@ if (!result.valid()) { // result.reason(): MISSING_HEADER, PROJECT_MISMATCH, INV
   Vertesia.
 - Timestamps more than 15 minutes from your clock are rejected; set `tolerance(...)` to change that.
 - `WebhookJwksProvider` caches the key set for an hour and fetches it again when a request names a
-  key it does not know (the STS rotates its keys), at most once every 30 seconds. Use the STS of
+  key it does not know (the STS rotates its keys), at most once every 30 seconds, failed attempts included. While the STS cannot be reached it keeps using
+  the last key set for up to 24 hours. It reads the key set over HTTPS only (or plain HTTP to a
+  loopback address). Use the STS of
   your region, such as `https://sts.us1.vertesia.io`. Use `WebhookJwksProvider.builder().fetcher(...)`
   to supply the key set yourself, or pass a fixed `WebhookJwks.parse(json)` as `keys` in tests.
 
