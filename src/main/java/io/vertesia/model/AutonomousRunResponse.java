@@ -386,6 +386,16 @@ public class AutonomousRunResponse {
     @SerializedName(SERIALIZED_NAME_ENVIRONMENT_REF)
     @jakarta.annotation.Nullable private ResourceRef environmentRef;
 
+    public static final String SERIALIZED_NAME_RESOLVED_ENVIRONMENT = "resolved_environment";
+
+    @SerializedName(SERIALIZED_NAME_RESOLVED_ENVIRONMENT)
+    @jakarta.annotation.Nullable private String resolvedEnvironment;
+
+    public static final String SERIALIZED_NAME_RESOLVED_MODEL = "resolved_model";
+
+    @SerializedName(SERIALIZED_NAME_RESOLVED_MODEL)
+    @jakarta.annotation.Nullable private String resolvedModel;
+
     public static final String SERIALIZED_NAME_TOPIC = "topic";
 
     @SerializedName(SERIALIZED_NAME_TOPIC)
@@ -1289,7 +1299,7 @@ public class AutonomousRunResponse {
     }
 
     /**
-     * Resolved environment reference (name resolved from &#x60;config.environment&#x60; id). Populated by the list endpoint; may be absent on other endpoints or when the id cannot be resolved, in which case consumers should fall back to &#x60;config.environment&#x60;.
+     * Resolved environment reference (name resolved from the &#x60;config.environment&#x60; id, or from &#x60;resolved_environment&#x60; when the run did not name one). Populated by the list endpoint; may be absent on other endpoints or when the id cannot be resolved, in which case consumers should fall back to &#x60;config.environment&#x60; or &#x60;resolved_environment&#x60;.
      * @return environmentRef
      */
     @jakarta.annotation.Nullable public ResourceRef getEnvironmentRef() {
@@ -1298,6 +1308,41 @@ public class AutonomousRunResponse {
 
     public void setEnvironmentRef(@jakarta.annotation.Nullable ResourceRef environmentRef) {
         this.environmentRef = environmentRef;
+    }
+
+    public AutonomousRunResponse resolvedEnvironment(
+            @jakarta.annotation.Nullable String resolvedEnvironment) {
+        this.resolvedEnvironment = resolvedEnvironment;
+        return this;
+    }
+
+    /**
+     * Environment the run resolved to when it started, for example from an inference profile when &#x60;config&#x60; names no environment. Absent until the run has started, and on runs started before it was recorded.
+     * @return resolvedEnvironment
+     */
+    @jakarta.annotation.Nullable public String getResolvedEnvironment() {
+        return resolvedEnvironment;
+    }
+
+    public void setResolvedEnvironment(@jakarta.annotation.Nullable String resolvedEnvironment) {
+        this.resolvedEnvironment = resolvedEnvironment;
+    }
+
+    public AutonomousRunResponse resolvedModel(@jakarta.annotation.Nullable String resolvedModel) {
+        this.resolvedModel = resolvedModel;
+        return this;
+    }
+
+    /**
+     * Model the run resolved to when it started, for example from an inference profile when &#x60;config&#x60; names no model. Absent until the run has started, and on runs started before it was recorded. &#x60;config.model&#x60;, when set, is the model of later turns.
+     * @return resolvedModel
+     */
+    @jakarta.annotation.Nullable public String getResolvedModel() {
+        return resolvedModel;
+    }
+
+    public void setResolvedModel(@jakarta.annotation.Nullable String resolvedModel) {
+        this.resolvedModel = resolvedModel;
     }
 
     public AutonomousRunResponse topic(@jakarta.annotation.Nullable String topic) {
@@ -1610,6 +1655,9 @@ public class AutonomousRunResponse {
                 && Objects.equals(this.interactionName, autonomousRunResponse.interactionName)
                 && Objects.equals(this.interactionRef, autonomousRunResponse.interactionRef)
                 && Objects.equals(this.environmentRef, autonomousRunResponse.environmentRef)
+                && Objects.equals(
+                        this.resolvedEnvironment, autonomousRunResponse.resolvedEnvironment)
+                && Objects.equals(this.resolvedModel, autonomousRunResponse.resolvedModel)
                 && Objects.equals(this.topic, autonomousRunResponse.topic)
                 && Objects.equals(this.generateTopic, autonomousRunResponse.generateTopic)
                 && Objects.equals(this.generateLessons, autonomousRunResponse.generateLessons)
@@ -1672,6 +1720,8 @@ public class AutonomousRunResponse {
                 interactionName,
                 interactionRef,
                 environmentRef,
+                resolvedEnvironment,
+                resolvedModel,
                 topic,
                 generateTopic,
                 generateLessons,
@@ -1740,6 +1790,10 @@ public class AutonomousRunResponse {
         sb.append("    interactionName: ").append(toIndentedString(interactionName)).append("\n");
         sb.append("    interactionRef: ").append(toIndentedString(interactionRef)).append("\n");
         sb.append("    environmentRef: ").append(toIndentedString(environmentRef)).append("\n");
+        sb.append("    resolvedEnvironment: ")
+                .append(toIndentedString(resolvedEnvironment))
+                .append("\n");
+        sb.append("    resolvedModel: ").append(toIndentedString(resolvedModel)).append("\n");
         sb.append("    topic: ").append(toIndentedString(topic)).append("\n");
         sb.append("    generateTopic: ").append(toIndentedString(generateTopic)).append("\n");
         sb.append("    generateLessons: ").append(toIndentedString(generateLessons)).append("\n");
@@ -1821,6 +1875,8 @@ public class AutonomousRunResponse {
                                 "interaction_name",
                                 "interactionRef",
                                 "environmentRef",
+                                "resolved_environment",
+                                "resolved_model",
                                 "topic",
                                 "generate_topic",
                                 "generate_lessons",
@@ -2145,6 +2201,23 @@ public class AutonomousRunResponse {
         // validate the optional field `environmentRef`
         if (jsonObj.get("environmentRef") != null && !jsonObj.get("environmentRef").isJsonNull()) {
             ResourceRef.validateJsonElement(jsonObj.get("environmentRef"));
+        }
+        if ((jsonObj.get("resolved_environment") != null
+                        && !jsonObj.get("resolved_environment").isJsonNull())
+                && !jsonObj.get("resolved_environment").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `resolved_environment` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("resolved_environment").toString()));
+        }
+        if ((jsonObj.get("resolved_model") != null && !jsonObj.get("resolved_model").isJsonNull())
+                && !jsonObj.get("resolved_model").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `resolved_model` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("resolved_model").toString()));
         }
         if ((jsonObj.get("topic") != null && !jsonObj.get("topic").isJsonNull())
                 && !jsonObj.get("topic").isJsonPrimitive()) {
