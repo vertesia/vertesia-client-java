@@ -304,73 +304,31 @@ unknown remote codes remain redacted. Default one-shot calls reuse a shared HTTP
 
 ## Verify webhooks from Vertesia
 
-Every webhook Vertesia sends, event-subscription deliveries and workflow notifications
-(`notify_endpoints`) alike, is signed with the key of the region's token server (STS). The
-`io.vertesia.webhooks` package verifies that signature with the public keys the STS publishes; it
-needs no secret and uses only `java.security`.
+Vertesia signs webhooks with [Standard Webhooks](https://www.standardwebhooks.com): the deliveries of event
+subscriptions with signing enabled, and workflow notifications (`notify_endpoints`) sent to a registered notification
+endpoint. Verify them with the Standard Webhooks library and the `whsec_` secret Vertesia returned when the
+subscription or the endpoint was created or its secret rotated. During a rotation a request carries one signature per
+active secret, and either verifies.
 
-Requests sent before your region signs webhooks carry no signature headers and fail with
-`missing_header`: check that your deliveries carry `X-Vertesia-Webhook-Signature` before you turn
-the check on.
-
-```java
-import io.vertesia.webhooks.WebhookJwksException;
-import io.vertesia.webhooks.WebhookJwksProvider;
-import io.vertesia.webhooks.WebhookVerificationResult;
-import io.vertesia.webhooks.WebhookVerifier;
-
-WebhookVerifier verifier = WebhookVerifier.builder()
-        .keys(WebhookJwksProvider.forSts("https://sts.us1.vertesia.io"))
-        .expectedProjectId("your-project-id")
-        .build();
-
-// In a servlet, for example; any framework works with the raw body and the request headers.
-byte[] body = request.getInputStream().readNBytes((10 << 20) + 1); // cap unauthenticated bodies
-if (body.length > 10 << 20) {
-    response.setStatus(413);
-    return;
-}
-WebhookVerificationResult result;
-try {
-    result = verifier.verify(body, request::getHeader); // or a Map<String, String> / Map<String, List<String>>
-} catch (WebhookJwksException e) { // the key set could not be fetched: let Vertesia retry
-    response.setStatus(503);
-    return;
-}
-if (!result.valid()) { // result.reason(): MISSING_HEADER, PROJECT_MISMATCH, INVALID_SIGNATURE...
-    response.setStatus(401);
-    return;
-}
-// result.deliveryId() is stable across retries: deduplicate on it. Parse body only now.
-```
-
-- Pass the raw body bytes. JSON that was parsed and serialized again does not verify.
-- Set `expectedProjectId` (and `expectedAccountId` if you like): every Vertesia project's webhooks are
-  signed by the same regional key, so a valid signature alone only proves the request came from
-  Vertesia.
-- Timestamps more than 15 minutes from your clock are rejected; set `tolerance(...)` to change that.
-- `WebhookJwksProvider` caches the key set for an hour and fetches it again when a request names a
-  key it does not know (the STS rotates its keys), at most once every 30 seconds, failed attempts included. While the STS cannot be reached it keeps using
-  the last key set for up to 24 hours. It reads the key set over HTTPS only (or plain HTTP to a
-  loopback address). Use the STS of
-  your region, such as `https://sts.us1.vertesia.io`. Use `WebhookJwksProvider.builder().fetcher(...)`
-  to supply the key set yourself, or pass a fixed `WebhookJwks.parse(json)` as `keys` in tests.
-
-The signature is ES256 (the 64-byte `r || s` form, base64url) over
-`v1a.<X-Vertesia-Webhook-Timestamp>.<X-Vertesia-Delivery-Id>.<X-Vertesia-Account-Id>.<X-Vertesia-Project-Id>.<hex SHA-256 of the body>`,
-by the JWKS key named by `X-Vertesia-Webhook-Key-Id`. The verifier converts it to the DER form
-`SHA256withECDSA` expects.
-
-### HMAC signature of signed event subscriptions
-
-An event subscription with signing enabled also carries `X-Vertesia-Signature: v1=<hex>`, the
-HMAC-SHA256 of `<X-Vertesia-Timestamp>.<X-Vertesia-Delivery-Id>.<raw body>` keyed by the subscription
-signing secret, exactly as Vertesia showed it (`whsec_` prefix included):
+See the [Java library](https://github.com/standard-webhooks/standard-webhooks/tree/main/libraries/java) for its
+Maven coordinates.
 
 ```java
-WebhookVerificationResult result = WebhookHmacVerifier.of(secret).verify(body, request::getHeader);
+import com.standardwebhooks.Webhook;
+
+Webhook webhook = new Webhook(System.getenv("VERTESIA_WEBHOOK_SECRET")); // whsec_...
+
+String challenge = request.getHeader("webhook-challenge");
+if (challenge != null) {
+    // Endpoint verification, not a webhook: answer the challenge and ignore the body.
+    response.setHeader("webhook-challenge-response", webhook.endpointVerificationResponse(challenge));
+    response.setStatus(204);
+    return;
+}
+// Throws WebhookVerificationException when the signature or the timestamp is not valid.
+webhook.verify(rawBody, headers);
 ```
 
-`WebhookVerifierTest` checks both schemes against the test vectors shared by the Vertesia SDKs
-(`src/test/resources/io/vertesia/webhooks/webhook-signature-vectors.json`, generated in
-`vertesia/composableai`).
+Pass the raw request body exactly as received. The `webhook-id` header stays the same across retries, so deduplicate
+on it. To check a notification endpoint, Vertesia sends a signed request with a `webhook-challenge` header; answer it
+as above, then nothing else is needed.
