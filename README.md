@@ -310,8 +310,9 @@ endpoint. Verify them with the Standard Webhooks library and the `whsec_` secret
 subscription or the endpoint was created or its secret rotated. During a rotation a request carries one signature per
 active secret, and either verifies.
 
-See the [Java library](https://github.com/standard-webhooks/standard-webhooks/tree/main/libraries/java) for its
-Maven coordinates.
+Use `com.standardwebhooks:standardwebhooks` 1.3.0 or later: earlier versions verify deliveries but have no
+`endpointVerificationResponse` for the challenge. See the
+[Java library](https://github.com/standard-webhooks/standard-webhooks/tree/main/libraries/java).
 
 ```java
 import com.standardwebhooks.Webhook;
