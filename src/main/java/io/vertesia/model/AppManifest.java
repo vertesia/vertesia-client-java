@@ -316,6 +316,11 @@ public class AppManifest {
     @SerializedName(SERIALIZED_NAME_CREATED_BY)
     @jakarta.annotation.Nullable private String createdBy;
 
+    public static final String SERIALIZED_NAME_UPDATED_BY = "updated_by";
+
+    @SerializedName(SERIALIZED_NAME_UPDATED_BY)
+    @jakarta.annotation.Nullable private String updatedBy;
+
     public static final String SERIALIZED_NAME_CREATED_AT = "created_at";
 
     @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -932,6 +937,23 @@ public class AppManifest {
         this.createdBy = createdBy;
     }
 
+    public AppManifest updatedBy(@jakarta.annotation.Nullable String updatedBy) {
+        this.updatedBy = updatedBy;
+        return this;
+    }
+
+    /**
+     * Who last changed the app record (its manifest, a promotion or a deployment alias), as a principal reference such as &#x60;user:&lt;id&gt;&#x60; or &#x60;apikey:&lt;id&gt;&#x60;. Set by the server: it is not part of a create or update request. Absent when no change was attributed, and for apps the caller&#39;s account does not own.
+     * @return updatedBy
+     */
+    @jakarta.annotation.Nullable public String getUpdatedBy() {
+        return updatedBy;
+    }
+
+    public void setUpdatedBy(@jakarta.annotation.Nullable String updatedBy) {
+        this.updatedBy = updatedBy;
+    }
+
     public AppManifest createdAt(@jakarta.annotation.Nonnull String createdAt) {
         this.createdAt = createdAt;
         return this;
@@ -1052,6 +1074,7 @@ public class AppManifest {
                 && Objects.equals(this.id, appManifest.id)
                 && Objects.equals(this.account, appManifest.account)
                 && Objects.equals(this.createdBy, appManifest.createdBy)
+                && Objects.equals(this.updatedBy, appManifest.updatedBy)
                 && Objects.equals(this.createdAt, appManifest.createdAt)
                 && Objects.equals(this.updatedAt, appManifest.updatedAt)
                 && Objects.equals(this.additionalProperties, appManifest.additionalProperties);
@@ -1090,6 +1113,7 @@ public class AppManifest {
                 id,
                 account,
                 createdBy,
+                updatedBy,
                 createdAt,
                 updatedAt,
                 additionalProperties);
@@ -1135,6 +1159,7 @@ public class AppManifest {
         sb.append("    id: ").append(toIndentedString(id)).append("\n");
         sb.append("    account: ").append(toIndentedString(account)).append("\n");
         sb.append("    createdBy: ").append(toIndentedString(createdBy)).append("\n");
+        sb.append("    updatedBy: ").append(toIndentedString(updatedBy)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
         sb.append("    additionalProperties: ")
@@ -1193,6 +1218,7 @@ public class AppManifest {
                                 "id",
                                 "account",
                                 "created_by",
+                                "updated_by",
                                 "created_at",
                                 "updated_at"));
 
@@ -1425,6 +1451,14 @@ public class AppManifest {
                             java.util.Locale.ROOT,
                             "Expected the field `created_by` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("created_by").toString()));
+        }
+        if ((jsonObj.get("updated_by") != null && !jsonObj.get("updated_by").isJsonNull())
+                && !jsonObj.get("updated_by").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `updated_by` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("updated_by").toString()));
         }
         if (!jsonObj.get("created_at").isJsonPrimitive()) {
             throw new IllegalArgumentException(
