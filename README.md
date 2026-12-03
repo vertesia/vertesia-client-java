@@ -305,17 +305,16 @@ unknown remote codes remain redacted. Default one-shot calls reuse a shared HTTP
 ## Verify webhooks from Vertesia
 
 Vertesia signs webhooks with [Standard Webhooks](https://www.standardwebhooks.com): the deliveries of event
-subscriptions with signing enabled, and workflow notifications (`notify_endpoints`) sent to a registered notification
-endpoint. Verify them with the Standard Webhooks library and the `whsec_` secret Vertesia returned when the
-subscription or the endpoint was created or its secret rotated. During a rotation a request carries one signature per
-active secret, and either verifies.
+subscriptions with signing enabled, and the workflow notifications (`notify_endpoints`) of a project that signs its
+notifications. Verify them with the Standard Webhooks library and the `whsec_` secret Vertesia returned when the
+subscription was created or the secret rotated; a project's notifications all share the project's notification
+secret. During a rotation a request carries one signature per active secret, and either verifies.
 
 An event subscription signed before Vertesia adopted Standard Webhooks keeps its earlier `X-Vertesia-Signature`
 header until its secret is rotated, and that first rotation switches formats at once, with no overlap: deploy a
 receiver that accepts either format before rotating.
 
-Use `com.standardwebhooks:standardwebhooks` 1.3.0 or later: earlier versions verify deliveries but have no
-`endpointVerificationResponse` for the challenge. See the
+Use `com.standardwebhooks:standardwebhooks`; see the
 [Java library](https://github.com/standard-webhooks/standard-webhooks/tree/main/libraries/java).
 
 ```java
@@ -323,17 +322,9 @@ import com.standardwebhooks.Webhook;
 
 Webhook webhook = new Webhook(System.getenv("VERTESIA_WEBHOOK_SECRET")); // whsec_...
 
-String challenge = request.getHeader("webhook-challenge");
-if (challenge != null) {
-    // Endpoint verification, not a webhook: answer the challenge and ignore the body.
-    response.setHeader("webhook-challenge-response", webhook.endpointVerificationResponse(challenge));
-    response.setStatus(204);
-    return;
-}
 // Throws WebhookVerificationException when the signature or the timestamp is not valid.
 webhook.verify(rawBody, headers);
 ```
 
 Pass the raw request body exactly as received. The `webhook-id` header stays the same across retries, so deduplicate
-on it. To check a notification endpoint, Vertesia sends a signed request with a `webhook-challenge` header; answer it
-as above, then nothing else is needed.
+on it.
