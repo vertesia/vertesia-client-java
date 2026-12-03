@@ -310,6 +310,10 @@ endpoint. Verify them with the Standard Webhooks library and the `whsec_` secret
 subscription or the endpoint was created or its secret rotated. During a rotation a request carries one signature per
 active secret, and either verifies.
 
+An event subscription signed before Vertesia adopted Standard Webhooks keeps its earlier `X-Vertesia-Signature`
+header until its secret is rotated, and that first rotation switches formats at once, with no overlap: deploy a
+receiver that accepts either format before rotating.
+
 Use `com.standardwebhooks:standardwebhooks` 1.3.0 or later: earlier versions verify deliveries but have no
 `endpointVerificationResponse` for the challenge. See the
 [Java library](https://github.com/standard-webhooks/standard-webhooks/tree/main/libraries/java).
