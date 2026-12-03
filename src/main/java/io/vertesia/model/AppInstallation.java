@@ -197,6 +197,16 @@ public class AppInstallation {
     @SerializedName(SERIALIZED_NAME_ACCESS_CONTROL)
     @jakarta.annotation.Nullable private AppAccessControl accessControl;
 
+    public static final String SERIALIZED_NAME_CREATED_BY = "created_by";
+
+    @SerializedName(SERIALIZED_NAME_CREATED_BY)
+    @jakarta.annotation.Nullable private String createdBy;
+
+    public static final String SERIALIZED_NAME_UPDATED_BY = "updated_by";
+
+    @SerializedName(SERIALIZED_NAME_UPDATED_BY)
+    @jakarta.annotation.Nullable private String updatedBy;
+
     public static final String SERIALIZED_NAME_CREATED_AT = "created_at";
 
     @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -621,6 +631,40 @@ public class AppInstallation {
         this.accessControl = accessControl;
     }
 
+    public AppInstallation createdBy(@jakarta.annotation.Nullable String createdBy) {
+        this.createdBy = createdBy;
+        return this;
+    }
+
+    /**
+     * Who installed the app, as a principal reference such as &#x60;user:&lt;id&gt;&#x60; or &#x60;apikey:&lt;id&gt;&#x60;. Set by the server. Absent for installations created before it was recorded.
+     * @return createdBy
+     */
+    @jakarta.annotation.Nullable public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(@jakarta.annotation.Nullable String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public AppInstallation updatedBy(@jakarta.annotation.Nullable String updatedBy) {
+        this.updatedBy = updatedBy;
+        return this;
+    }
+
+    /**
+     * Who last changed the installation, as a principal reference. Set by the server. Absent when no change was attributed.
+     * @return updatedBy
+     */
+    @jakarta.annotation.Nullable public String getUpdatedBy() {
+        return updatedBy;
+    }
+
+    public void setUpdatedBy(@jakarta.annotation.Nullable String updatedBy) {
+        this.updatedBy = updatedBy;
+    }
+
     public AppInstallation createdAt(@jakarta.annotation.Nonnull String createdAt) {
         this.createdAt = createdAt;
         return this;
@@ -731,6 +775,8 @@ public class AppInstallation {
                 && Objects.equals(this.oauthBindings, appInstallation.oauthBindings)
                 && Objects.equals(this.providerBindings, appInstallation.providerBindings)
                 && Objects.equals(this.accessControl, appInstallation.accessControl)
+                && Objects.equals(this.createdBy, appInstallation.createdBy)
+                && Objects.equals(this.updatedBy, appInstallation.updatedBy)
                 && Objects.equals(this.createdAt, appInstallation.createdAt)
                 && Objects.equals(this.updatedAt, appInstallation.updatedAt)
                 && Objects.equals(this.additionalProperties, appInstallation.additionalProperties);
@@ -767,6 +813,8 @@ public class AppInstallation {
                 oauthBindings,
                 providerBindings,
                 accessControl,
+                createdBy,
+                updatedBy,
                 createdAt,
                 updatedAt,
                 additionalProperties);
@@ -812,6 +860,8 @@ public class AppInstallation {
         sb.append("    oauthBindings: ").append(toIndentedString(oauthBindings)).append("\n");
         sb.append("    providerBindings: ").append(toIndentedString(providerBindings)).append("\n");
         sb.append("    accessControl: ").append(toIndentedString(accessControl)).append("\n");
+        sb.append("    createdBy: ").append(toIndentedString(createdBy)).append("\n");
+        sb.append("    updatedBy: ").append(toIndentedString(updatedBy)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
         sb.append("    additionalProperties: ")
@@ -859,6 +909,8 @@ public class AppInstallation {
                                 "oauth_bindings",
                                 "provider_bindings",
                                 "access_control",
+                                "created_by",
+                                "updated_by",
                                 "created_at",
                                 "updated_at"));
 
@@ -1049,6 +1101,22 @@ public class AppInstallation {
         // validate the optional field `access_control`
         if (jsonObj.get("access_control") != null && !jsonObj.get("access_control").isJsonNull()) {
             AppAccessControl.validateJsonElement(jsonObj.get("access_control"));
+        }
+        if ((jsonObj.get("created_by") != null && !jsonObj.get("created_by").isJsonNull())
+                && !jsonObj.get("created_by").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `created_by` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("created_by").toString()));
+        }
+        if ((jsonObj.get("updated_by") != null && !jsonObj.get("updated_by").isJsonNull())
+                && !jsonObj.get("updated_by").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `updated_by` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("updated_by").toString()));
         }
         if (!jsonObj.get("created_at").isJsonPrimitive()) {
             throw new IllegalArgumentException(

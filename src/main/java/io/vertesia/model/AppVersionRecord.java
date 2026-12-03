@@ -195,6 +195,11 @@ public class AppVersionRecord {
     @SerializedName(SERIALIZED_NAME_CREATED_BY)
     @jakarta.annotation.Nullable private String createdBy;
 
+    public static final String SERIALIZED_NAME_UPDATED_BY = "updated_by";
+
+    @SerializedName(SERIALIZED_NAME_UPDATED_BY)
+    @jakarta.annotation.Nullable private String updatedBy;
+
     public static final String SERIALIZED_NAME_CREATED_AT = "created_at";
 
     @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -750,7 +755,7 @@ public class AppVersionRecord {
     }
 
     /**
-     * Get createdBy
+     * Who recorded the version, as a principal reference. For a build an agent ran on a user&#39;s behalf, that user. Older versions may hold the build agent&#39;s token ref instead, which names that user after its fourth &#x60;:&#x60;.
      * @return createdBy
      */
     @jakarta.annotation.Nullable public String getCreatedBy() {
@@ -759,6 +764,23 @@ public class AppVersionRecord {
 
     public void setCreatedBy(@jakarta.annotation.Nullable String createdBy) {
         this.createdBy = createdBy;
+    }
+
+    public AppVersionRecord updatedBy(@jakarta.annotation.Nullable String updatedBy) {
+        this.updatedBy = updatedBy;
+        return this;
+    }
+
+    /**
+     * Who last changed the version record (a promotion, for example), as a principal reference. Absent when no change was attributed.
+     * @return updatedBy
+     */
+    @jakarta.annotation.Nullable public String getUpdatedBy() {
+        return updatedBy;
+    }
+
+    public void setUpdatedBy(@jakarta.annotation.Nullable String updatedBy) {
+        this.updatedBy = updatedBy;
     }
 
     public AppVersionRecord createdAt(@jakarta.annotation.Nonnull String createdAt) {
@@ -931,6 +953,7 @@ public class AppVersionRecord {
                 && Objects.equals(this.screenshotArtifact, appVersionRecord.screenshotArtifact)
                 && Objects.equals(this.checks, appVersionRecord.checks)
                 && Objects.equals(this.createdBy, appVersionRecord.createdBy)
+                && Objects.equals(this.updatedBy, appVersionRecord.updatedBy)
                 && Objects.equals(this.createdAt, appVersionRecord.createdAt)
                 && Objects.equals(this.updatedAt, appVersionRecord.updatedAt)
                 && Objects.equals(this.builtAt, appVersionRecord.builtAt)
@@ -980,6 +1003,7 @@ public class AppVersionRecord {
                 screenshotArtifact,
                 checks,
                 createdBy,
+                updatedBy,
                 createdAt,
                 updatedAt,
                 builtAt,
@@ -1034,6 +1058,7 @@ public class AppVersionRecord {
                 .append("\n");
         sb.append("    checks: ").append(toIndentedString(checks)).append("\n");
         sb.append("    createdBy: ").append(toIndentedString(createdBy)).append("\n");
+        sb.append("    updatedBy: ").append(toIndentedString(updatedBy)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
         sb.append("    builtAt: ").append(toIndentedString(builtAt)).append("\n");
@@ -1094,6 +1119,7 @@ public class AppVersionRecord {
                                 "screenshot_artifact",
                                 "checks",
                                 "created_by",
+                                "updated_by",
                                 "created_at",
                                 "updated_at",
                                 "built_at",
@@ -1325,6 +1351,14 @@ public class AppVersionRecord {
                             java.util.Locale.ROOT,
                             "Expected the field `created_by` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("created_by").toString()));
+        }
+        if ((jsonObj.get("updated_by") != null && !jsonObj.get("updated_by").isJsonNull())
+                && !jsonObj.get("updated_by").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `updated_by` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("updated_by").toString()));
         }
         if (!jsonObj.get("created_at").isJsonPrimitive()) {
             throw new IllegalArgumentException(

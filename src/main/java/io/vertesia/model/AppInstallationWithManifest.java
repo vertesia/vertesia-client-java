@@ -191,6 +191,16 @@ public class AppInstallationWithManifest {
     @SerializedName(SERIALIZED_NAME_ACCESS_CONTROL)
     @jakarta.annotation.Nullable private AppAccessControl accessControl;
 
+    public static final String SERIALIZED_NAME_CREATED_BY = "created_by";
+
+    @SerializedName(SERIALIZED_NAME_CREATED_BY)
+    @jakarta.annotation.Nullable private String createdBy;
+
+    public static final String SERIALIZED_NAME_UPDATED_BY = "updated_by";
+
+    @SerializedName(SERIALIZED_NAME_UPDATED_BY)
+    @jakarta.annotation.Nullable private String updatedBy;
+
     public static final String SERIALIZED_NAME_CREATED_AT = "created_at";
 
     @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -617,6 +627,40 @@ public class AppInstallationWithManifest {
         this.accessControl = accessControl;
     }
 
+    public AppInstallationWithManifest createdBy(@jakarta.annotation.Nullable String createdBy) {
+        this.createdBy = createdBy;
+        return this;
+    }
+
+    /**
+     * Who installed the app, as a principal reference such as &#x60;user:&lt;id&gt;&#x60; or &#x60;apikey:&lt;id&gt;&#x60;. Set by the server. Absent for installations created before it was recorded.
+     * @return createdBy
+     */
+    @jakarta.annotation.Nullable public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(@jakarta.annotation.Nullable String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public AppInstallationWithManifest updatedBy(@jakarta.annotation.Nullable String updatedBy) {
+        this.updatedBy = updatedBy;
+        return this;
+    }
+
+    /**
+     * Who last changed the installation, as a principal reference. Set by the server. Absent when no change was attributed.
+     * @return updatedBy
+     */
+    @jakarta.annotation.Nullable public String getUpdatedBy() {
+        return updatedBy;
+    }
+
+    public void setUpdatedBy(@jakarta.annotation.Nullable String updatedBy) {
+        this.updatedBy = updatedBy;
+    }
+
     public AppInstallationWithManifest createdAt(@jakarta.annotation.Nonnull String createdAt) {
         this.createdAt = createdAt;
         return this;
@@ -778,6 +822,8 @@ public class AppInstallationWithManifest {
                 && Objects.equals(
                         this.providerBindings, appInstallationWithManifest.providerBindings)
                 && Objects.equals(this.accessControl, appInstallationWithManifest.accessControl)
+                && Objects.equals(this.createdBy, appInstallationWithManifest.createdBy)
+                && Objects.equals(this.updatedBy, appInstallationWithManifest.updatedBy)
                 && Objects.equals(this.createdAt, appInstallationWithManifest.createdAt)
                 && Objects.equals(this.updatedAt, appInstallationWithManifest.updatedAt)
                 && Objects.equals(this.manifest, appInstallationWithManifest.manifest)
@@ -818,6 +864,8 @@ public class AppInstallationWithManifest {
                 oauthBindings,
                 providerBindings,
                 accessControl,
+                createdBy,
+                updatedBy,
                 createdAt,
                 updatedAt,
                 manifest,
@@ -864,6 +912,8 @@ public class AppInstallationWithManifest {
         sb.append("    oauthBindings: ").append(toIndentedString(oauthBindings)).append("\n");
         sb.append("    providerBindings: ").append(toIndentedString(providerBindings)).append("\n");
         sb.append("    accessControl: ").append(toIndentedString(accessControl)).append("\n");
+        sb.append("    createdBy: ").append(toIndentedString(createdBy)).append("\n");
+        sb.append("    updatedBy: ").append(toIndentedString(updatedBy)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
         sb.append("    manifest: ").append(toIndentedString(manifest)).append("\n");
@@ -914,6 +964,8 @@ public class AppInstallationWithManifest {
                                 "oauth_bindings",
                                 "provider_bindings",
                                 "access_control",
+                                "created_by",
+                                "updated_by",
                                 "created_at",
                                 "updated_at",
                                 "manifest",
@@ -1099,6 +1151,22 @@ public class AppInstallationWithManifest {
         // validate the optional field `access_control`
         if (jsonObj.get("access_control") != null && !jsonObj.get("access_control").isJsonNull()) {
             AppAccessControl.validateJsonElement(jsonObj.get("access_control"));
+        }
+        if ((jsonObj.get("created_by") != null && !jsonObj.get("created_by").isJsonNull())
+                && !jsonObj.get("created_by").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `created_by` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("created_by").toString()));
+        }
+        if ((jsonObj.get("updated_by") != null && !jsonObj.get("updated_by").isJsonNull())
+                && !jsonObj.get("updated_by").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `updated_by` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("updated_by").toString()));
         }
         if (!jsonObj.get("created_at").isJsonPrimitive()) {
             throw new IllegalArgumentException(
