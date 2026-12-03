@@ -124,6 +124,22 @@ public class WebhookEventDeliveryTargetInput {
     @SerializedName(SERIALIZED_NAME_SECRET_LABEL)
     @jakarta.annotation.Nullable private String secretLabel;
 
+    public static final String SERIALIZED_NAME_SECRET_GENERATION = "secret_generation";
+
+    @SerializedName(SERIALIZED_NAME_SECRET_GENERATION)
+    @jakarta.annotation.Nullable private BigDecimal secretGeneration;
+
+    public static final String SERIALIZED_NAME_PREVIOUS_SECRET_GENERATION =
+            "previous_secret_generation";
+
+    @SerializedName(SERIALIZED_NAME_PREVIOUS_SECRET_GENERATION)
+    @jakarta.annotation.Nullable private BigDecimal previousSecretGeneration;
+
+    public static final String SERIALIZED_NAME_PREVIOUS_SECRET_UNTIL = "previous_secret_until";
+
+    @SerializedName(SERIALIZED_NAME_PREVIOUS_SECRET_UNTIL)
+    @jakarta.annotation.Nullable private String previousSecretUntil;
+
     public static final String SERIALIZED_NAME_SIGNING_MODE = "signing_mode";
 
     @SerializedName(SERIALIZED_NAME_SIGNING_MODE)
@@ -168,7 +184,7 @@ public class WebhookEventDeliveryTargetInput {
     }
 
     /**
-     * Request rotation of the stored signing secret on update.
+     * Request a new signing secret on update. The previous one keeps signing beside it for a day, so the receiver can switch without missing a delivery. A subscription still signed in the earlier format (&#x60;X-Vertesia-Signature&#x60; header) moves to Standard Webhooks at once, with no overlap: have the receiver accept both formats before rotating.
      * @return rotateSigningSecret
      */
     @jakarta.annotation.Nullable public Boolean getRotateSigningSecret() {
@@ -249,6 +265,61 @@ public class WebhookEventDeliveryTargetInput {
 
     public void setSecretLabel(@jakarta.annotation.Nullable String secretLabel) {
         this.secretLabel = secretLabel;
+    }
+
+    public WebhookEventDeliveryTargetInput secretGeneration(
+            @jakarta.annotation.Nullable BigDecimal secretGeneration) {
+        this.secretGeneration = secretGeneration;
+        return this;
+    }
+
+    /**
+     * Server-managed: ignored on write.
+     * @return secretGeneration
+     */
+    @jakarta.annotation.Nullable public BigDecimal getSecretGeneration() {
+        return secretGeneration;
+    }
+
+    public void setSecretGeneration(@jakarta.annotation.Nullable BigDecimal secretGeneration) {
+        this.secretGeneration = secretGeneration;
+    }
+
+    public WebhookEventDeliveryTargetInput previousSecretGeneration(
+            @jakarta.annotation.Nullable BigDecimal previousSecretGeneration) {
+        this.previousSecretGeneration = previousSecretGeneration;
+        return this;
+    }
+
+    /**
+     * Server-managed: ignored on write.
+     * @return previousSecretGeneration
+     */
+    @jakarta.annotation.Nullable public BigDecimal getPreviousSecretGeneration() {
+        return previousSecretGeneration;
+    }
+
+    public void setPreviousSecretGeneration(
+            @jakarta.annotation.Nullable BigDecimal previousSecretGeneration) {
+        this.previousSecretGeneration = previousSecretGeneration;
+    }
+
+    public WebhookEventDeliveryTargetInput previousSecretUntil(
+            @jakarta.annotation.Nullable String previousSecretUntil) {
+        this.previousSecretUntil = previousSecretUntil;
+        return this;
+    }
+
+    /**
+     * Server-managed: ignored on write.
+     * @return previousSecretUntil
+     */
+    @jakarta.annotation.Nullable public String getPreviousSecretUntil() {
+        return previousSecretUntil;
+    }
+
+    public void setPreviousSecretUntil(@jakarta.annotation.Nullable String previousSecretUntil) {
+        this.previousSecretUntil = previousSecretUntil;
     }
 
     public WebhookEventDeliveryTargetInput signingMode(
@@ -455,6 +526,14 @@ public class WebhookEventDeliveryTargetInput {
                 && Objects.equals(this.url, webhookEventDeliveryTargetInput.url)
                 && Objects.equals(this.hasSecret, webhookEventDeliveryTargetInput.hasSecret)
                 && Objects.equals(this.secretLabel, webhookEventDeliveryTargetInput.secretLabel)
+                && Objects.equals(
+                        this.secretGeneration, webhookEventDeliveryTargetInput.secretGeneration)
+                && Objects.equals(
+                        this.previousSecretGeneration,
+                        webhookEventDeliveryTargetInput.previousSecretGeneration)
+                && Objects.equals(
+                        this.previousSecretUntil,
+                        webhookEventDeliveryTargetInput.previousSecretUntil)
                 && Objects.equals(this.signingMode, webhookEventDeliveryTargetInput.signingMode)
                 && Objects.equals(this.payloadMode, webhookEventDeliveryTargetInput.payloadMode)
                 && Objects.equals(this.headers, webhookEventDeliveryTargetInput.headers)
@@ -485,6 +564,9 @@ public class WebhookEventDeliveryTargetInput {
                 url,
                 hasSecret,
                 secretLabel,
+                secretGeneration,
+                previousSecretGeneration,
+                previousSecretUntil,
                 signingMode,
                 payloadMode,
                 headers,
@@ -513,6 +595,13 @@ public class WebhookEventDeliveryTargetInput {
         sb.append("    url: ").append(toIndentedString(url)).append("\n");
         sb.append("    hasSecret: ").append(toIndentedString(hasSecret)).append("\n");
         sb.append("    secretLabel: ").append(toIndentedString(secretLabel)).append("\n");
+        sb.append("    secretGeneration: ").append(toIndentedString(secretGeneration)).append("\n");
+        sb.append("    previousSecretGeneration: ")
+                .append(toIndentedString(previousSecretGeneration))
+                .append("\n");
+        sb.append("    previousSecretUntil: ")
+                .append(toIndentedString(previousSecretUntil))
+                .append("\n");
         sb.append("    signingMode: ").append(toIndentedString(signingMode)).append("\n");
         sb.append("    payloadMode: ").append(toIndentedString(payloadMode)).append("\n");
         sb.append("    headers: ").append(toIndentedString(headers)).append("\n");
@@ -551,6 +640,9 @@ public class WebhookEventDeliveryTargetInput {
                                 "url",
                                 "has_secret",
                                 "secret_label",
+                                "secret_generation",
+                                "previous_secret_generation",
+                                "previous_secret_until",
                                 "signing_mode",
                                 "payload_mode",
                                 "headers",
@@ -616,6 +708,15 @@ public class WebhookEventDeliveryTargetInput {
                             java.util.Locale.ROOT,
                             "Expected the field `secret_label` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("secret_label").toString()));
+        }
+        if ((jsonObj.get("previous_secret_until") != null
+                        && !jsonObj.get("previous_secret_until").isJsonNull())
+                && !jsonObj.get("previous_secret_until").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `previous_secret_until` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("previous_secret_until").toString()));
         }
         // validate the optional field `signing_mode`
         if (jsonObj.get("signing_mode") != null && !jsonObj.get("signing_mode").isJsonNull()) {

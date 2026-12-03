@@ -28,6 +28,7 @@ import io.vertesia.JsonOutput;
 import io.vertesia.UnknownEnumValues;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.time.OffsetDateTime;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -119,6 +120,22 @@ public class WebhookEventDeliveryTarget {
 
     @SerializedName(SERIALIZED_NAME_SECRET_LABEL)
     @jakarta.annotation.Nullable private String secretLabel;
+
+    public static final String SERIALIZED_NAME_SECRET_GENERATION = "secret_generation";
+
+    @SerializedName(SERIALIZED_NAME_SECRET_GENERATION)
+    @jakarta.annotation.Nullable private Integer secretGeneration;
+
+    public static final String SERIALIZED_NAME_PREVIOUS_SECRET_GENERATION =
+            "previous_secret_generation";
+
+    @SerializedName(SERIALIZED_NAME_PREVIOUS_SECRET_GENERATION)
+    @jakarta.annotation.Nullable private Integer previousSecretGeneration;
+
+    public static final String SERIALIZED_NAME_PREVIOUS_SECRET_UNTIL = "previous_secret_until";
+
+    @SerializedName(SERIALIZED_NAME_PREVIOUS_SECRET_UNTIL)
+    @jakarta.annotation.Nullable private OffsetDateTime previousSecretUntil;
 
     public static final String SERIALIZED_NAME_SIGNING_MODE = "signing_mode";
 
@@ -226,6 +243,66 @@ public class WebhookEventDeliveryTarget {
 
     public void setSecretLabel(@jakarta.annotation.Nullable String secretLabel) {
         this.secretLabel = secretLabel;
+    }
+
+    public WebhookEventDeliveryTarget secretGeneration(
+            @jakarta.annotation.Nullable Integer secretGeneration) {
+        this.secretGeneration = secretGeneration;
+        return this;
+    }
+
+    /**
+     * Server-managed: the generation of the current signing secret, which signs every delivery.
+     * minimum: 0
+     * maximum: 9007199254740991
+     * @return secretGeneration
+     */
+    @jakarta.annotation.Nullable public Integer getSecretGeneration() {
+        return secretGeneration;
+    }
+
+    public void setSecretGeneration(@jakarta.annotation.Nullable Integer secretGeneration) {
+        this.secretGeneration = secretGeneration;
+    }
+
+    public WebhookEventDeliveryTarget previousSecretGeneration(
+            @jakarta.annotation.Nullable Integer previousSecretGeneration) {
+        this.previousSecretGeneration = previousSecretGeneration;
+        return this;
+    }
+
+    /**
+     * Server-managed: the generation a rotation replaced, which also signs until &#x60;previous_secret_until&#x60;.
+     * minimum: 0
+     * maximum: 9007199254740991
+     * @return previousSecretGeneration
+     */
+    @jakarta.annotation.Nullable public Integer getPreviousSecretGeneration() {
+        return previousSecretGeneration;
+    }
+
+    public void setPreviousSecretGeneration(
+            @jakarta.annotation.Nullable Integer previousSecretGeneration) {
+        this.previousSecretGeneration = previousSecretGeneration;
+    }
+
+    public WebhookEventDeliveryTarget previousSecretUntil(
+            @jakarta.annotation.Nullable OffsetDateTime previousSecretUntil) {
+        this.previousSecretUntil = previousSecretUntil;
+        return this;
+    }
+
+    /**
+     * Server-managed: until when the previous secret also signs, after a rotation.
+     * @return previousSecretUntil
+     */
+    @jakarta.annotation.Nullable public OffsetDateTime getPreviousSecretUntil() {
+        return previousSecretUntil;
+    }
+
+    public void setPreviousSecretUntil(
+            @jakarta.annotation.Nullable OffsetDateTime previousSecretUntil) {
+        this.previousSecretUntil = previousSecretUntil;
     }
 
     public WebhookEventDeliveryTarget signingMode(
@@ -426,6 +503,13 @@ public class WebhookEventDeliveryTarget {
                 && Objects.equals(this.url, webhookEventDeliveryTarget.url)
                 && Objects.equals(this.hasSecret, webhookEventDeliveryTarget.hasSecret)
                 && Objects.equals(this.secretLabel, webhookEventDeliveryTarget.secretLabel)
+                && Objects.equals(
+                        this.secretGeneration, webhookEventDeliveryTarget.secretGeneration)
+                && Objects.equals(
+                        this.previousSecretGeneration,
+                        webhookEventDeliveryTarget.previousSecretGeneration)
+                && Objects.equals(
+                        this.previousSecretUntil, webhookEventDeliveryTarget.previousSecretUntil)
                 && Objects.equals(this.signingMode, webhookEventDeliveryTarget.signingMode)
                 && Objects.equals(this.payloadMode, webhookEventDeliveryTarget.payloadMode)
                 && Objects.equals(this.headers, webhookEventDeliveryTarget.headers)
@@ -454,6 +538,9 @@ public class WebhookEventDeliveryTarget {
                 url,
                 hasSecret,
                 secretLabel,
+                secretGeneration,
+                previousSecretGeneration,
+                previousSecretUntil,
                 signingMode,
                 payloadMode,
                 headers,
@@ -479,6 +566,13 @@ public class WebhookEventDeliveryTarget {
         sb.append("    url: ").append(toIndentedString(url)).append("\n");
         sb.append("    hasSecret: ").append(toIndentedString(hasSecret)).append("\n");
         sb.append("    secretLabel: ").append(toIndentedString(secretLabel)).append("\n");
+        sb.append("    secretGeneration: ").append(toIndentedString(secretGeneration)).append("\n");
+        sb.append("    previousSecretGeneration: ")
+                .append(toIndentedString(previousSecretGeneration))
+                .append("\n");
+        sb.append("    previousSecretUntil: ")
+                .append(toIndentedString(previousSecretUntil))
+                .append("\n");
         sb.append("    signingMode: ").append(toIndentedString(signingMode)).append("\n");
         sb.append("    payloadMode: ").append(toIndentedString(payloadMode)).append("\n");
         sb.append("    headers: ").append(toIndentedString(headers)).append("\n");
@@ -516,6 +610,9 @@ public class WebhookEventDeliveryTarget {
                                 "url",
                                 "has_secret",
                                 "secret_label",
+                                "secret_generation",
+                                "previous_secret_generation",
+                                "previous_secret_until",
                                 "signing_mode",
                                 "payload_mode",
                                 "headers",

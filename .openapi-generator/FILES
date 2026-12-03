@@ -36,6 +36,7 @@ src/main/java/io/vertesia/api/FilesApi.java
 src/main/java/io/vertesia/api/InferenceProfilesApi.java
 src/main/java/io/vertesia/api/InteractionRunsApi.java
 src/main/java/io/vertesia/api/InteractionsApi.java
+src/main/java/io/vertesia/api/NotificationSigningApi.java
 src/main/java/io/vertesia/api/NotificationsApi.java
 src/main/java/io/vertesia/api/OAuthApi.java
 src/main/java/io/vertesia/api/OAuthClientsApi.java
@@ -891,6 +892,8 @@ src/main/java/io/vertesia/model/NotificationOccurrenceAck.java
 src/main/java/io/vertesia/model/NotificationPayload.java
 src/main/java/io/vertesia/model/NotificationPreferences.java
 src/main/java/io/vertesia/model/NotificationRef.java
+src/main/java/io/vertesia/model/NotificationSigning.java
+src/main/java/io/vertesia/model/NotificationSigningMutationResponse.java
 src/main/java/io/vertesia/model/NotificationUpdateResult.java
 src/main/java/io/vertesia/model/NovaCanvasOptions.java
 src/main/java/io/vertesia/model/OAuthAuthStatus.java
