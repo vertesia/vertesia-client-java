@@ -20,6 +20,25 @@ API_CLIENT = pathlib.Path("src/main/java/io/vertesia/ApiClient.java")
 
 CERTIFICATE_EXCEPTION_IMPORT = "import java.security.cert.CertificateException;\n"
 
+JAVADOC_MARKER = re.compile(r"^\s*\*(?!/)", re.MULTILINE)
+
+
+def _code_shape(text: str) -> str:
+    """Reduce Java source to its tokens, so a patch already applied is found after Spotless reformats it.
+
+    Spotless rewraps line comments and Javadoc, so the committed source no longer contains a patch verbatim.
+    Line comments are dropped and Javadoc continuation markers removed only inside /** */ blocks. A `//` in a
+    string literal also starts a dropped comment, so patch snippets must not hold one.
+    """
+    text = re.sub(r"/\*\*.*?\*/", lambda javadoc: JAVADOC_MARKER.sub("", javadoc.group()), text, flags=re.DOTALL)
+    text = re.sub(r"//[^\n]*", "", text)
+    return " ".join(text.split())
+
+
+def _already_applied(patch: str, text: str) -> bool:
+    return _code_shape(patch) in _code_shape(text)
+
+
 SET_VERIFYING_SSL_OLD = re.compile(
     r"""    /\*\*
      \* Configure whether to verify certificate and hostname when making https requests\.
@@ -118,7 +137,7 @@ APPLY_SSL_SETTINGS_SAFE_START = """    protected void applySslSettings() {
 
 
 def patch_set_verifying_ssl(text: str) -> tuple[str, bool]:
-    if SET_VERIFYING_SSL_NEW in text:
+    if _already_applied(SET_VERIFYING_SSL_NEW, text):
         return text, False
 
     patched, count = SET_VERIFYING_SSL_OLD.subn(SET_VERIFYING_SSL_NEW, text, count=1)
@@ -128,7 +147,7 @@ def patch_set_verifying_ssl(text: str) -> tuple[str, bool]:
 
 
 def patch_apply_ssl_settings(text: str) -> tuple[str, bool]:
-    if APPLY_SSL_SETTINGS_SAFE_START in text:
+    if _already_applied(APPLY_SSL_SETTINGS_SAFE_START, text):
         return text, False
 
     match = APPLY_SSL_SETTINGS_START.search(text)
@@ -203,7 +222,7 @@ def patch_set_bearer_token(text: str) -> tuple[str, bool]:
     The generated helper sets the first HttpBearerAuth in a HashMap. With OAuth2 generated as a bearer scheme
     there are two, and OAuth2 iterates first, so operations that only accept bearerAuth would get no token.
     """
-    if BEARER_SCHEME_SETTER in text:
+    if _already_applied(BEARER_SCHEME_SETTER, text):
         return text, False
     patched, count = FIRST_BEARER_SCHEME_SETTER.subn(BEARER_SCHEME_SETTER, text)
     if count != 1:
@@ -218,7 +237,7 @@ def patch_set_access_token(text: str) -> tuple[str, bool]:
     Callers used it to send a bearer token through the OAuth2 scheme, so set that scheme's token: the
     operations keep their OAuth2 entry, ordered before bearerAuth, so scope and precedence are unchanged.
     """
-    if ACCESS_TOKEN_SETTER in text:
+    if _already_applied(ACCESS_TOKEN_SETTER, text):
         return text, False
     patched, count = SET_ACCESS_TOKEN_WITHOUT_OAUTH.subn(ACCESS_TOKEN_SETTER, text)
     if count == 1:
