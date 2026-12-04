@@ -29,7 +29,8 @@ jobs:
           java-version: "17"
           cache: maven
 
-      # The patch scripts run on raw generator output in the sync job, not on these formatted sources.
+      # The patch scripts run on raw generator output in the sync job and again on these Spotless-formatted sources
+      # in the release job, so they must be no-ops on both.
       - run: python3 -m unittest discover -s scripts -p 'test_*.py'
 
       # Exercise patch changes before the next generated client refresh.

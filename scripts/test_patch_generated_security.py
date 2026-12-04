@@ -12,7 +12,15 @@ import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from patch_generated_security import patch_set_access_token, patch_set_bearer_token  # noqa: E402
+from patch_generated_security import (  # noqa: E402
+    API_CLIENT,
+    patch_apply_ssl_settings,
+    patch_set_access_token,
+    patch_set_bearer_token,
+    patch_set_verifying_ssl,
+)
+
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # Shapes of the openapi-generator v7 okhttp-gson ApiClient before Spotless runs. Without an oauth2-typed scheme,
 # setAccessToken only throws.
@@ -109,6 +117,30 @@ class PatchSetBearerTokenTest(unittest.TestCase):
     def test_fails_on_an_unknown_shape(self) -> None:
         with self.assertRaises(RuntimeError):
             patch_set_bearer_token("    public void setBearerToken(Supplier<String> tokenSupplier) {\n    }\n")
+
+    def test_finds_the_patch_after_spotless_rewraps_its_comment(self) -> None:
+        patched, _ = patch_set_bearer_token(SET_BEARER_TOKEN)
+        formatted = patched.replace(
+            "must not take this token.\n",
+            "must not take this\n        // token.\n",
+        )
+        self.assertNotEqual(patched, formatted)
+        again, changed = patch_set_bearer_token(formatted)
+        self.assertFalse(changed)
+        self.assertEqual(formatted, again)
+
+
+class CommittedApiClientTest(unittest.TestCase):
+    """The release workflow runs post_generate.sh on the committed, Spotless-formatted source: a no-op there."""
+
+    def test_every_patch_is_already_applied(self) -> None:
+        text = (REPO_ROOT / API_CLIENT).read_text()
+        patches = (patch_set_verifying_ssl, patch_apply_ssl_settings, patch_set_access_token, patch_set_bearer_token)
+        for patch in patches:
+            with self.subTest(patch=patch.__name__):
+                patched, changed = patch(text)
+                self.assertFalse(changed)
+                self.assertEqual(text, patched)
 
 
 if __name__ == "__main__":
