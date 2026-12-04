@@ -1536,6 +1536,9 @@ public class JSON {
                 new io.vertesia.model.BeginSharePointOrganizationLinkPayload
                         .CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.BindIamUserFederationIdentityPayload
+                        .CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.BoxContentSource.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.BranchDefinition.CustomTypeAdapterFactory());
@@ -2350,6 +2353,8 @@ public class JSON {
                 new io.vertesia.model.HumanTaskDefinition.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ICreateProjectPayload.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.IamFederationIdentity.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ImageResult.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(

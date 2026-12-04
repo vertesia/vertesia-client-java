@@ -310,6 +310,7 @@ src/main/java/io/vertesia/model/BedrockNovaOptions.java
 src/main/java/io/vertesia/model/BedrockPalmyraOptions.java
 src/main/java/io/vertesia/model/BeginSharePointOrganizationLinkPayload.java
 src/main/java/io/vertesia/model/BillingMethod.java
+src/main/java/io/vertesia/model/BindIamUserFederationIdentityPayload.java
 src/main/java/io/vertesia/model/BoxContentSource.java
 src/main/java/io/vertesia/model/BranchDefinition.java
 src/main/java/io/vertesia/model/BranchJoinPolicy.java
@@ -743,6 +744,7 @@ src/main/java/io/vertesia/model/HeldMcpReconnect.java
 src/main/java/io/vertesia/model/HttpTimeoutOptions.java
 src/main/java/io/vertesia/model/HumanTaskDefinition.java
 src/main/java/io/vertesia/model/ICreateProjectPayload.java
+src/main/java/io/vertesia/model/IamFederationIdentity.java
 src/main/java/io/vertesia/model/ImageResult.java
 src/main/java/io/vertesia/model/ImagenMaskMode.java
 src/main/java/io/vertesia/model/ImagenOptions.java
