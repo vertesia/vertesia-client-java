@@ -30,7 +30,7 @@ import java.util.HashSet;
 import java.util.Objects;
 
 /**
- * CreateDelegationGrantPayload
+ * Deprecated: the platform creates a schedule’s grant when the schedule is saved. Removed in the next release.
  */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",

@@ -105,7 +105,7 @@ public class DelegationGrantsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] {"bearerAuth"};
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
         return localVarApiClient.buildCall(
                 basePath,
                 localVarPath,
@@ -120,6 +120,7 @@ public class DelegationGrantsApi {
                 _callback);
     }
 
+    @Deprecated
     @SuppressWarnings("rawtypes")
     private okhttp3.Call createDelegationGrantValidateBeforeCall(
             @jakarta.annotation.Nonnull CreateDelegationGrantPayload createDelegationGrantPayload,
@@ -175,10 +176,13 @@ public class DelegationGrantsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 410 </td><td> Always: a schedule’s grant is created with the schedule. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
+         * @deprecated
          */
+        @Deprecated
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
             return createDelegationGrantCall(createDelegationGrantPayload, _callback);
         }
@@ -192,10 +196,13 @@ public class DelegationGrantsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 410 </td><td> Always: a schedule’s grant is created with the schedule. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
+         * @deprecated
          */
+        @Deprecated
         public DelegationGrant execute() throws ApiException {
             ApiResponse<DelegationGrant> localVarResp =
                     createDelegationGrantWithHttpInfo(createDelegationGrantPayload);
@@ -211,10 +218,13 @@ public class DelegationGrantsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 410 </td><td> Always: a schedule’s grant is created with the schedule. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
+         * @deprecated
          */
+        @Deprecated
         public ApiResponse<DelegationGrant> executeWithHttpInfo() throws ApiException {
             return createDelegationGrantWithHttpInfo(createDelegationGrantPayload);
         }
@@ -229,10 +239,13 @@ public class DelegationGrantsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 410 </td><td> Always: a schedule’s grant is created with the schedule. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
+         * @deprecated
          */
+        @Deprecated
         public okhttp3.Call executeAsync(final ApiCallback<DelegationGrant> _callback)
                 throws ApiException {
             return createDelegationGrantAsync(createDelegationGrantPayload, _callback);
@@ -241,7 +254,7 @@ public class DelegationGrantsApi {
 
     /**
      * Authorize a scheduled user execution
-     * **Required permissions:** &#x60;schedule:delegate&#x60;
+     * Deprecated: the platform creates a schedule’s grant when the schedule is saved, and this route answers 410. Removed in the next release.
      * @param createDelegationGrantPayload  (required)
      * @return APIcreateDelegationGrantRequest
      * @http.response.details
@@ -249,10 +262,13 @@ public class DelegationGrantsApi {
      * <caption>Response Details</caption>
      * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
      * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 410 </td><td> Always: a schedule’s grant is created with the schedule. </td><td>  -  </td></tr>
      * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
      * </table>
+     * @deprecated
      */
+    @Deprecated
     public APIcreateDelegationGrantRequest createDelegationGrant(
             @jakarta.annotation.Nonnull CreateDelegationGrantPayload createDelegationGrantPayload) {
         return new APIcreateDelegationGrantRequest(createDelegationGrantPayload);
