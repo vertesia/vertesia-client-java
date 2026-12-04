@@ -23,6 +23,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.vertesia.JSON;
 import io.vertesia.JsonOutput;
+import io.vertesia.UnknownEnumValues;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -60,6 +61,11 @@ public class StartAppDevelopmentTaskRequest {
 
     @SerializedName(SERIALIZED_NAME_BUDGET)
     @jakarta.annotation.Nullable private AgentBudgetConfiguration budget;
+
+    public static final String SERIALIZED_NAME_TOOL_APPROVAL_MODE = "tool_approval_mode";
+
+    @SerializedName(SERIALIZED_NAME_TOOL_APPROVAL_MODE)
+    @jakarta.annotation.Nullable private AgentToolApprovalMode toolApprovalMode;
 
     public StartAppDevelopmentTaskRequest() {}
 
@@ -152,6 +158,25 @@ public class StartAppDevelopmentTaskRequest {
         this.budget = budget;
     }
 
+    public StartAppDevelopmentTaskRequest toolApprovalMode(
+            @jakarta.annotation.Nullable AgentToolApprovalMode toolApprovalMode) {
+        this.toolApprovalMode = toolApprovalMode;
+        return this;
+    }
+
+    /**
+     * How the App Builder run approves side-effecting tool actions. Defaults to the platform default for interactive runs; it can be changed while the run is open.
+     * @return toolApprovalMode
+     */
+    @jakarta.annotation.Nullable public AgentToolApprovalMode getToolApprovalMode() {
+        return toolApprovalMode;
+    }
+
+    public void setToolApprovalMode(
+            @jakarta.annotation.Nullable AgentToolApprovalMode toolApprovalMode) {
+        this.toolApprovalMode = toolApprovalMode;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -166,12 +191,14 @@ public class StartAppDevelopmentTaskRequest {
                 && Objects.equals(this.environment, startAppDevelopmentTaskRequest.environment)
                 && Objects.equals(this.model, startAppDevelopmentTaskRequest.model)
                 && Objects.equals(this.buildVersion, startAppDevelopmentTaskRequest.buildVersion)
-                && Objects.equals(this.budget, startAppDevelopmentTaskRequest.budget);
+                && Objects.equals(this.budget, startAppDevelopmentTaskRequest.budget)
+                && Objects.equals(
+                        this.toolApprovalMode, startAppDevelopmentTaskRequest.toolApprovalMode);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(prompt, environment, model, buildVersion, budget);
+        return Objects.hash(prompt, environment, model, buildVersion, budget, toolApprovalMode);
     }
 
     @Override
@@ -183,6 +210,7 @@ public class StartAppDevelopmentTaskRequest {
         sb.append("    model: ").append(toIndentedString(model)).append("\n");
         sb.append("    buildVersion: ").append(toIndentedString(buildVersion)).append("\n");
         sb.append("    budget: ").append(toIndentedString(budget)).append("\n");
+        sb.append("    toolApprovalMode: ").append(toIndentedString(toolApprovalMode)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -195,6 +223,9 @@ public class StartAppDevelopmentTaskRequest {
         return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
+    // The values received for the enum properties that this client version does not know.
+    private transient Object receivedEnumValues;
+
     public static HashSet<String> openapiFields;
     public static HashSet<String> openapiRequiredFields;
 
@@ -202,7 +233,13 @@ public class StartAppDevelopmentTaskRequest {
         // a set of all properties/fields (JSON key names)
         openapiFields =
                 new HashSet<String>(
-                        Arrays.asList("prompt", "environment", "model", "build_version", "budget"));
+                        Arrays.asList(
+                                "prompt",
+                                "environment",
+                                "model",
+                                "build_version",
+                                "budget",
+                                "tool_approval_mode"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("prompt"));
@@ -265,6 +302,11 @@ public class StartAppDevelopmentTaskRequest {
         if (jsonObj.get("budget") != null && !jsonObj.get("budget").isJsonNull()) {
             AgentBudgetConfiguration.validateJsonElement(jsonObj.get("budget"));
         }
+        // validate the optional field `tool_approval_mode`
+        if (jsonObj.get("tool_approval_mode") != null
+                && !jsonObj.get("tool_approval_mode").isJsonNull()) {
+            AgentToolApprovalMode.validateJsonElement(jsonObj.get("tool_approval_mode"));
+        }
     }
 
     public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
@@ -294,7 +336,8 @@ public class StartAppDevelopmentTaskRequest {
                                 throws IOException {
                             JsonElement jsonElement = elementAdapter.read(in);
                             validateJsonElement(jsonElement);
-                            return thisAdapter.fromJsonTree(jsonElement);
+                            return UnknownEnumValues.keep(
+                                    jsonElement, thisAdapter.fromJsonTree(jsonElement));
                         }
                     }.nullSafe();
         }
