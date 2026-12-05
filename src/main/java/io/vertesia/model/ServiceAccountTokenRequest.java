@@ -136,6 +136,11 @@ public class ServiceAccountTokenRequest {
     @SerializedName(SERIALIZED_NAME_EMAIL)
     @jakarta.annotation.Nullable private String email;
 
+    public static final String SERIALIZED_NAME_EXPIRES_AT = "expires_at";
+
+    @SerializedName(SERIALIZED_NAME_EXPIRES_AT)
+    @jakarta.annotation.Nullable private Integer expiresAt;
+
     public ServiceAccountTokenRequest() {}
 
     public ServiceAccountTokenRequest type(@jakarta.annotation.Nonnull TypeEnum type) {
@@ -286,6 +291,25 @@ public class ServiceAccountTokenRequest {
         this.email = email;
     }
 
+    public ServiceAccountTokenRequest expiresAt(@jakarta.annotation.Nullable Integer expiresAt) {
+        this.expiresAt = expiresAt;
+        return this;
+    }
+
+    /**
+     * Latest expiry of the token, in seconds since the epoch. The token expires at this time or at the end of the default service account token lifetime, whichever comes first.
+     * minimum: 0
+     * maximum: 9007199254740991
+     * @return expiresAt
+     */
+    @jakarta.annotation.Nullable public Integer getExpiresAt() {
+        return expiresAt;
+    }
+
+    public void setExpiresAt(@jakarta.annotation.Nullable Integer expiresAt) {
+        this.expiresAt = expiresAt;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -302,12 +326,14 @@ public class ServiceAccountTokenRequest {
                 && Objects.equals(this.projectId, serviceAccountTokenRequest.projectId)
                 && Objects.equals(this.roles, serviceAccountTokenRequest.roles)
                 && Objects.equals(this.name, serviceAccountTokenRequest.name)
-                && Objects.equals(this.email, serviceAccountTokenRequest.email);
+                && Objects.equals(this.email, serviceAccountTokenRequest.email)
+                && Objects.equals(this.expiresAt, serviceAccountTokenRequest.expiresAt);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(type, audience, algorithm, accountId, projectId, roles, name, email);
+        return Objects.hash(
+                type, audience, algorithm, accountId, projectId, roles, name, email, expiresAt);
     }
 
     @Override
@@ -322,6 +348,7 @@ public class ServiceAccountTokenRequest {
         sb.append("    roles: ").append(toIndentedString(roles)).append("\n");
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
         sb.append("    email: ").append(toIndentedString(email)).append("\n");
+        sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -352,7 +379,8 @@ public class ServiceAccountTokenRequest {
                                 "project_id",
                                 "roles",
                                 "name",
-                                "email"));
+                                "email",
+                                "expires_at"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields =
