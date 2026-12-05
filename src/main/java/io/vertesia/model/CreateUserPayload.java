@@ -82,6 +82,11 @@ public class CreateUserPayload {
     @SerializedName(SERIALIZED_NAME_GROUPS)
     @jakarta.annotation.Nullable private List<String> groups = new ArrayList<>();
 
+    public static final String SERIALIZED_NAME_FEDERATION_IDENTITY = "federation_identity";
+
+    @SerializedName(SERIALIZED_NAME_FEDERATION_IDENTITY)
+    @jakarta.annotation.Nullable private IamFederationIdentity federationIdentity;
+
     public CreateUserPayload() {}
 
     public CreateUserPayload name(@jakarta.annotation.Nullable String name) {
@@ -246,6 +251,25 @@ public class CreateUserPayload {
         this.groups = groups;
     }
 
+    public CreateUserPayload federationIdentity(
+            @jakarta.annotation.Nullable IamFederationIdentity federationIdentity) {
+        this.federationIdentity = federationIdentity;
+        return this;
+    }
+
+    /**
+     * Get federationIdentity
+     * @return federationIdentity
+     */
+    @jakarta.annotation.Nullable public IamFederationIdentity getFederationIdentity() {
+        return federationIdentity;
+    }
+
+    public void setFederationIdentity(
+            @jakarta.annotation.Nullable IamFederationIdentity federationIdentity) {
+        this.federationIdentity = federationIdentity;
+    }
+
     /**
      * A container for additional, undeclared properties.
      * This is a holder for any undeclared properties as specified with
@@ -308,6 +332,7 @@ public class CreateUserPayload {
                 && Objects.equals(this.compartments, createUserPayload.compartments)
                 && Objects.equals(this.email, createUserPayload.email)
                 && Objects.equals(this.groups, createUserPayload.groups)
+                && Objects.equals(this.federationIdentity, createUserPayload.federationIdentity)
                 && Objects.equals(
                         this.additionalProperties, createUserPayload.additionalProperties);
     }
@@ -323,6 +348,7 @@ public class CreateUserPayload {
                 compartments,
                 email,
                 groups,
+                federationIdentity,
                 additionalProperties);
     }
 
@@ -338,6 +364,9 @@ public class CreateUserPayload {
         sb.append("    compartments: ").append(toIndentedString(compartments)).append("\n");
         sb.append("    email: ").append(toIndentedString(email)).append("\n");
         sb.append("    groups: ").append(toIndentedString(groups)).append("\n");
+        sb.append("    federationIdentity: ")
+                .append(toIndentedString(federationIdentity))
+                .append("\n");
         sb.append("    additionalProperties: ")
                 .append(toIndentedString(additionalProperties))
                 .append("\n");
@@ -368,7 +397,8 @@ public class CreateUserPayload {
                                 "clearance",
                                 "compartments",
                                 "email",
-                                "groups"));
+                                "groups",
+                                "federation_identity"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("email"));
@@ -454,6 +484,11 @@ public class CreateUserPayload {
                             java.util.Locale.ROOT,
                             "Expected the field `groups` to be an array in the JSON string but got `%s`",
                             jsonObj.get("groups").toString()));
+        }
+        // validate the optional field `federation_identity`
+        if (jsonObj.get("federation_identity") != null
+                && !jsonObj.get("federation_identity").isJsonNull()) {
+            IamFederationIdentity.validateJsonElement(jsonObj.get("federation_identity"));
         }
     }
 
