@@ -182,6 +182,7 @@ public class OidcFederationApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> The connection created by the provisioning request was modified or deleted. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -199,6 +200,7 @@ public class OidcFederationApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> The connection created by the provisioning request was modified or deleted. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -218,6 +220,7 @@ public class OidcFederationApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> The connection created by the provisioning request was modified or deleted. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -236,6 +239,7 @@ public class OidcFederationApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> The connection created by the provisioning request was modified or deleted. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -248,7 +252,7 @@ public class OidcFederationApi {
 
     /**
      * Create an OIDC federation connection
-     * GitHub Actions, GitLab.com and Google issuers require a recognized immutable signed tenant or application binding in required_claims, such as repository_id, namespace_id or azp.  **Required permissions:** &#x60;account:admin&#x60;
+     * Organization administrator sessions require &#x60;account:admin&#x60;. An account provisioning token can also create a connection in the account it was issued for. Repeating the same provisioning policy returns the original connection. GitHub Actions, GitLab.com and Google issuers require a recognized immutable signed tenant or application binding in required_claims, such as repository_id, namespace_id or azp.  **Required permissions:** &#x60;account:admin&#x60;
      * @param oidcFederationConnectionPayload  (required)
      * @return APIcreateOidcFederationConnectionRequest
      * @http.response.details
@@ -256,6 +260,7 @@ public class OidcFederationApi {
      * <caption>Response Details</caption>
      * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
      * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 409 </td><td> The connection created by the provisioning request was modified or deleted. </td><td>  -  </td></tr>
      * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
      * </table>
