@@ -63,6 +63,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.math.BigDecimal;
+import java.net.URI;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -469,6 +470,7 @@ class GeneratedContractLiveTest {
         if (type == List.class) return Collections.emptyList();
         if (type == Map.class) return Collections.emptyMap();
         if (type == OffsetDateTime.class) return OffsetDateTime.parse("1970-01-01T00:00:00Z");
+        if (type == URI.class) return URI.create("https://example.com/resource");
         if (type == Object.class) return Collections.emptyMap();
         if (type.isEnum()) return type.getEnumConstants()[0];
 
