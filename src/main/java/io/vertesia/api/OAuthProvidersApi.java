@@ -29,6 +29,7 @@ import io.vertesia.model.OAuthProviderTokenRequest;
 import io.vertesia.model.SuccessResponse;
 import io.vertesia.model.UpdateOAuthProviderPayload;
 import java.lang.reflect.Type;
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -72,7 +73,9 @@ public class OAuthProvidersApi {
     }
 
     private okhttp3.Call authorizeOAuthProviderCall(
-            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable URI resource,
+            final ApiCallback _callback)
             throws ApiException {
         String basePath = null;
         // Operation Servers
@@ -99,6 +102,10 @@ public class OAuthProvidersApi {
         Map<String, String> localVarHeaderParams = new HashMap<String, String>();
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (resource != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("resource", resource));
+        }
 
         final String[] localVarAccepts = {"application/json"};
         final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
@@ -130,7 +137,9 @@ public class OAuthProvidersApi {
 
     @SuppressWarnings("rawtypes")
     private okhttp3.Call authorizeOAuthProviderValidateBeforeCall(
-            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable URI resource,
+            final ApiCallback _callback)
             throws ApiException {
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -138,22 +147,25 @@ public class OAuthProvidersApi {
                     "Missing the required parameter 'id' when calling authorizeOAuthProvider(Async)");
         }
 
-        return authorizeOAuthProviderCall(id, _callback);
+        return authorizeOAuthProviderCall(id, resource, _callback);
     }
 
     private ApiResponse<OAuthProviderAuthorizeResponse> authorizeOAuthProviderWithHttpInfo(
-            @jakarta.annotation.Nonnull String id) throws ApiException {
-        okhttp3.Call localVarCall = authorizeOAuthProviderValidateBeforeCall(id, null);
+            @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable URI resource)
+            throws ApiException {
+        okhttp3.Call localVarCall = authorizeOAuthProviderValidateBeforeCall(id, resource, null);
         Type localVarReturnType = new TypeToken<OAuthProviderAuthorizeResponse>() {}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     private okhttp3.Call authorizeOAuthProviderAsync(
             @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable URI resource,
             final ApiCallback<OAuthProviderAuthorizeResponse> _callback)
             throws ApiException {
 
-        okhttp3.Call localVarCall = authorizeOAuthProviderValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall =
+                authorizeOAuthProviderValidateBeforeCall(id, resource, _callback);
         Type localVarReturnType = new TypeToken<OAuthProviderAuthorizeResponse>() {}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -161,9 +173,21 @@ public class OAuthProvidersApi {
 
     public class APIauthorizeOAuthProviderRequest {
         @jakarta.annotation.Nonnull private final String id;
+        @jakarta.annotation.Nullable private URI resource;
 
         private APIauthorizeOAuthProviderRequest(@jakarta.annotation.Nonnull String id) {
             this.id = id;
+        }
+
+        /**
+         * Set resource
+         * @param resource The RFC 8707 resource of the grant, such as the endpoint of a remote agent that only accepts tokens issued for it. A grant made for a resource is kept apart from the provider&#39;s other grants: authorizing makes it, and the status and disconnect of the same resource read and remove it. Without it, the provider&#39;s shared grant. (optional)
+         * @return APIauthorizeOAuthProviderRequest
+         */
+        public APIauthorizeOAuthProviderRequest resource(
+                @jakarta.annotation.Nullable URI resource) {
+            this.resource = resource;
+            return this;
         }
 
         /**
@@ -181,7 +205,7 @@ public class OAuthProvidersApi {
          * </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return authorizeOAuthProviderCall(id, _callback);
+            return authorizeOAuthProviderCall(id, resource, _callback);
         }
 
         /**
@@ -199,7 +223,7 @@ public class OAuthProvidersApi {
          */
         public OAuthProviderAuthorizeResponse execute() throws ApiException {
             ApiResponse<OAuthProviderAuthorizeResponse> localVarResp =
-                    authorizeOAuthProviderWithHttpInfo(id);
+                    authorizeOAuthProviderWithHttpInfo(id, resource);
             return localVarResp.getData();
         }
 
@@ -218,7 +242,7 @@ public class OAuthProvidersApi {
          */
         public ApiResponse<OAuthProviderAuthorizeResponse> executeWithHttpInfo()
                 throws ApiException {
-            return authorizeOAuthProviderWithHttpInfo(id);
+            return authorizeOAuthProviderWithHttpInfo(id, resource);
         }
 
         /**
@@ -237,13 +261,13 @@ public class OAuthProvidersApi {
          */
         public okhttp3.Call executeAsync(
                 final ApiCallback<OAuthProviderAuthorizeResponse> _callback) throws ApiException {
-            return authorizeOAuthProviderAsync(id, _callback);
+            return authorizeOAuthProviderAsync(id, resource, _callback);
         }
     }
 
     /**
      * Initiate OAuth provider authorization
-     * Starts the OAuth 2.0 authorization flow for the current user.
+     * Starts the OAuth 2.0 authorization flow for the current user. With &#x60;resource&#x60;, the grant is made for that RFC 8707 resource and kept apart from the provider&#39;s other grants.
      * @param id The OAuth provider ID, as 24 hexadecimal characters. (required)
      * @return APIauthorizeOAuthProviderRequest
      * @http.response.details
@@ -994,7 +1018,7 @@ public class OAuthProvidersApi {
 
     /**
      * Disconnect an OAuth provider
-     * Revokes and deletes stored tokens for an OAuth provider.
+     * Revokes and deletes stored tokens for an OAuth provider: the project token of a client credentials provider, the user&#39;s grant bound to no resource otherwise.
      * @param id The OAuth provider ID, as 24 hexadecimal characters. (required)
      * @return APIdisconnectOAuthProviderRequest
      * @http.response.details
@@ -1009,6 +1033,216 @@ public class OAuthProvidersApi {
     public APIdisconnectOAuthProviderRequest disconnectOAuthProvider(
             @jakarta.annotation.Nonnull String id) {
         return new APIdisconnectOAuthProviderRequest(id);
+    }
+
+    private okhttp3.Call disconnectOAuthProviderResourceGrantCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull URI resource,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/oauth-providers/{id}/resource-grant"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (resource != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("resource", resource));
+        }
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "DELETE",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call disconnectOAuthProviderResourceGrantValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull URI resource,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling disconnectOAuthProviderResourceGrant(Async)");
+        }
+
+        // verify the required parameter 'resource' is set
+        if (resource == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'resource' when calling disconnectOAuthProviderResourceGrant(Async)");
+        }
+
+        return disconnectOAuthProviderResourceGrantCall(id, resource, _callback);
+    }
+
+    private ApiResponse<SuccessResponse> disconnectOAuthProviderResourceGrantWithHttpInfo(
+            @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull URI resource)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                disconnectOAuthProviderResourceGrantValidateBeforeCall(id, resource, null);
+        Type localVarReturnType = new TypeToken<SuccessResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call disconnectOAuthProviderResourceGrantAsync(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull URI resource,
+            final ApiCallback<SuccessResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                disconnectOAuthProviderResourceGrantValidateBeforeCall(id, resource, _callback);
+        Type localVarReturnType = new TypeToken<SuccessResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdisconnectOAuthProviderResourceGrantRequest {
+        @jakarta.annotation.Nonnull private final String id;
+        @jakarta.annotation.Nonnull private final URI resource;
+
+        private APIdisconnectOAuthProviderResourceGrantRequest(
+                @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull URI resource) {
+            this.id = id;
+            this.resource = resource;
+        }
+
+        /**
+         * Build call for disconnectOAuthProviderResourceGrant
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> OAuth provider disconnect result. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return disconnectOAuthProviderResourceGrantCall(id, resource, _callback);
+        }
+
+        /**
+         * Execute disconnectOAuthProviderResourceGrant request
+         * @return SuccessResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> OAuth provider disconnect result. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public SuccessResponse execute() throws ApiException {
+            ApiResponse<SuccessResponse> localVarResp =
+                    disconnectOAuthProviderResourceGrantWithHttpInfo(id, resource);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute disconnectOAuthProviderResourceGrant request with HTTP info returned
+         * @return ApiResponse&lt;SuccessResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> OAuth provider disconnect result. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<SuccessResponse> executeWithHttpInfo() throws ApiException {
+            return disconnectOAuthProviderResourceGrantWithHttpInfo(id, resource);
+        }
+
+        /**
+         * Execute disconnectOAuthProviderResourceGrant request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> OAuth provider disconnect result. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SuccessResponse> _callback)
+                throws ApiException {
+            return disconnectOAuthProviderResourceGrantAsync(id, resource, _callback);
+        }
+    }
+
+    /**
+     * Disconnect the grant of an OAuth provider made for a resource
+     * Revokes and deletes the user&#39;s grant made for &#x60;resource&#x60;, leaving the provider&#39;s other grants. Only for a per-user OAuth provider.
+     * @param id The OAuth provider ID, as 24 hexadecimal characters. (required)
+     * @param resource The RFC 8707 resource whose grant is removed, leaving the provider&#39;s other grants. (required)
+     * @return APIdisconnectOAuthProviderResourceGrantRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> OAuth provider disconnect result. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIdisconnectOAuthProviderResourceGrantRequest disconnectOAuthProviderResourceGrant(
+            @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull URI resource) {
+        return new APIdisconnectOAuthProviderResourceGrantRequest(id, resource);
     }
 
     private okhttp3.Call exchangeOAuthProviderCodeCall(
@@ -1392,7 +1626,9 @@ public class OAuthProvidersApi {
     }
 
     private okhttp3.Call getOAuthProviderStatusCall(
-            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable URI resource,
+            final ApiCallback _callback)
             throws ApiException {
         String basePath = null;
         // Operation Servers
@@ -1419,6 +1655,10 @@ public class OAuthProvidersApi {
         Map<String, String> localVarHeaderParams = new HashMap<String, String>();
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (resource != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("resource", resource));
+        }
 
         final String[] localVarAccepts = {"application/json"};
         final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
@@ -1450,7 +1690,9 @@ public class OAuthProvidersApi {
 
     @SuppressWarnings("rawtypes")
     private okhttp3.Call getOAuthProviderStatusValidateBeforeCall(
-            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable URI resource,
+            final ApiCallback _callback)
             throws ApiException {
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1458,22 +1700,25 @@ public class OAuthProvidersApi {
                     "Missing the required parameter 'id' when calling getOAuthProviderStatus(Async)");
         }
 
-        return getOAuthProviderStatusCall(id, _callback);
+        return getOAuthProviderStatusCall(id, resource, _callback);
     }
 
     private ApiResponse<OAuthProviderAuthStatus> getOAuthProviderStatusWithHttpInfo(
-            @jakarta.annotation.Nonnull String id) throws ApiException {
-        okhttp3.Call localVarCall = getOAuthProviderStatusValidateBeforeCall(id, null);
+            @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable URI resource)
+            throws ApiException {
+        okhttp3.Call localVarCall = getOAuthProviderStatusValidateBeforeCall(id, resource, null);
         Type localVarReturnType = new TypeToken<OAuthProviderAuthStatus>() {}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     private okhttp3.Call getOAuthProviderStatusAsync(
             @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable URI resource,
             final ApiCallback<OAuthProviderAuthStatus> _callback)
             throws ApiException {
 
-        okhttp3.Call localVarCall = getOAuthProviderStatusValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall =
+                getOAuthProviderStatusValidateBeforeCall(id, resource, _callback);
         Type localVarReturnType = new TypeToken<OAuthProviderAuthStatus>() {}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1481,9 +1726,21 @@ public class OAuthProvidersApi {
 
     public class APIgetOAuthProviderStatusRequest {
         @jakarta.annotation.Nonnull private final String id;
+        @jakarta.annotation.Nullable private URI resource;
 
         private APIgetOAuthProviderStatusRequest(@jakarta.annotation.Nonnull String id) {
             this.id = id;
+        }
+
+        /**
+         * Set resource
+         * @param resource The RFC 8707 resource of the grant, such as the endpoint of a remote agent that only accepts tokens issued for it. A grant made for a resource is kept apart from the provider&#39;s other grants: authorizing makes it, and the status and disconnect of the same resource read and remove it. Without it, the provider&#39;s shared grant. (optional)
+         * @return APIgetOAuthProviderStatusRequest
+         */
+        public APIgetOAuthProviderStatusRequest resource(
+                @jakarta.annotation.Nullable URI resource) {
+            this.resource = resource;
+            return this;
         }
 
         /**
@@ -1501,7 +1758,7 @@ public class OAuthProvidersApi {
          * </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getOAuthProviderStatusCall(id, _callback);
+            return getOAuthProviderStatusCall(id, resource, _callback);
         }
 
         /**
@@ -1519,7 +1776,7 @@ public class OAuthProvidersApi {
          */
         public OAuthProviderAuthStatus execute() throws ApiException {
             ApiResponse<OAuthProviderAuthStatus> localVarResp =
-                    getOAuthProviderStatusWithHttpInfo(id);
+                    getOAuthProviderStatusWithHttpInfo(id, resource);
             return localVarResp.getData();
         }
 
@@ -1537,7 +1794,7 @@ public class OAuthProvidersApi {
          * </table>
          */
         public ApiResponse<OAuthProviderAuthStatus> executeWithHttpInfo() throws ApiException {
-            return getOAuthProviderStatusWithHttpInfo(id);
+            return getOAuthProviderStatusWithHttpInfo(id, resource);
         }
 
         /**
@@ -1556,13 +1813,13 @@ public class OAuthProvidersApi {
          */
         public okhttp3.Call executeAsync(final ApiCallback<OAuthProviderAuthStatus> _callback)
                 throws ApiException {
-            return getOAuthProviderStatusAsync(id, _callback);
+            return getOAuthProviderStatusAsync(id, resource, _callback);
         }
     }
 
     /**
      * Get OAuth provider status
-     * Returns authentication status for the provider in the current project or user context.
+     * Returns authentication status for the provider in the current project or user context. With &#x60;resource&#x60;, the status of the user&#39;s grant made for that resource.
      * @param id The OAuth provider ID, as 24 hexadecimal characters. (required)
      * @return APIgetOAuthProviderStatusRequest
      * @http.response.details

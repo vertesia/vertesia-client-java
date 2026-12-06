@@ -50,6 +50,11 @@ public class OAuthProviderAuthorizeResponse {
     @SerializedName(SERIALIZED_NAME_CONNECTED)
     @jakarta.annotation.Nullable private Boolean connected;
 
+    public static final String SERIALIZED_NAME_RESOURCE = "resource";
+
+    @SerializedName(SERIALIZED_NAME_RESOURCE)
+    @jakarta.annotation.Nullable private String resource;
+
     public OAuthProviderAuthorizeResponse() {}
 
     public OAuthProviderAuthorizeResponse authorizationUrl(
@@ -105,6 +110,23 @@ public class OAuthProviderAuthorizeResponse {
         this.connected = connected;
     }
 
+    public OAuthProviderAuthorizeResponse resource(@jakarta.annotation.Nullable String resource) {
+        this.resource = resource;
+        return this;
+    }
+
+    /**
+     * The RFC 8707 resource the grant is made for, echoed when one was requested. A server that does not bind grants to a resource omits it: a client that asked for one must then not start the flow.
+     * @return resource
+     */
+    @jakarta.annotation.Nullable public String getResource() {
+        return resource;
+    }
+
+    public void setResource(@jakarta.annotation.Nullable String resource) {
+        this.resource = resource;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -118,12 +140,13 @@ public class OAuthProviderAuthorizeResponse {
         return Objects.equals(
                         this.authorizationUrl, oauthProviderAuthorizeResponse.authorizationUrl)
                 && Objects.equals(this.state, oauthProviderAuthorizeResponse.state)
-                && Objects.equals(this.connected, oauthProviderAuthorizeResponse.connected);
+                && Objects.equals(this.connected, oauthProviderAuthorizeResponse.connected)
+                && Objects.equals(this.resource, oauthProviderAuthorizeResponse.resource);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(authorizationUrl, state, connected);
+        return Objects.hash(authorizationUrl, state, connected, resource);
     }
 
     @Override
@@ -133,6 +156,7 @@ public class OAuthProviderAuthorizeResponse {
         sb.append("    authorizationUrl: ").append(toIndentedString(authorizationUrl)).append("\n");
         sb.append("    state: ").append(toIndentedString(state)).append("\n");
         sb.append("    connected: ").append(toIndentedString(connected)).append("\n");
+        sb.append("    resource: ").append(toIndentedString(resource)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -151,7 +175,8 @@ public class OAuthProviderAuthorizeResponse {
     static {
         // a set of all properties/fields (JSON key names)
         openapiFields =
-                new HashSet<String>(Arrays.asList("authorization_url", "state", "connected"));
+                new HashSet<String>(
+                        Arrays.asList("authorization_url", "state", "connected", "resource"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(0);
@@ -191,6 +216,14 @@ public class OAuthProviderAuthorizeResponse {
                             java.util.Locale.ROOT,
                             "Expected the field `state` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("state").toString()));
+        }
+        if ((jsonObj.get("resource") != null && !jsonObj.get("resource").isJsonNull())
+                && !jsonObj.get("resource").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `resource` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("resource").toString()));
         }
     }
 

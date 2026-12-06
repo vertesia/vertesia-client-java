@@ -19,11 +19,15 @@ import io.vertesia.ApiException;
 import io.vertesia.ApiResponse;
 import io.vertesia.Configuration;
 import io.vertesia.Pair;
+import io.vertesia.model.A2AAgentCardSummary;
+import io.vertesia.model.A2AConnection;
 import io.vertesia.model.AccountApiKey;
 import io.vertesia.model.AccountApiKeyWithValue;
+import io.vertesia.model.ApproveA2AConnectionPayload;
 import io.vertesia.model.CreateAccountApiKeyPayload;
 import io.vertesia.model.CustomRoleDefinition;
 import io.vertesia.model.DeleteOperationResult;
+import io.vertesia.model.FetchA2AAgentCardPayload;
 import io.vertesia.model.Permission;
 import io.vertesia.model.UpdateAccountApiKeyPayload;
 import io.vertesia.model.UpdateCustomRolePayload;
@@ -68,6 +72,246 @@ public class DefaultApi {
 
     public void setCustomBaseUrl(String customBaseUrl) {
         this.localCustomBaseUrl = customBaseUrl;
+    }
+
+    private okhttp3.Call approveA2AConnectionCall(
+            @jakarta.annotation.Nonnull String appInstallId,
+            @jakarta.annotation.Nonnull String collectionId,
+            @jakarta.annotation.Nonnull ApproveA2AConnectionPayload approveA2AConnectionPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = approveA2AConnectionPayload;
+
+        // create path and map variables
+        String localVarPath =
+                "/a2a-connections/{app_install_id}/{collection_id}/approve"
+                        .replace(
+                                "{" + "app_install_id" + "}",
+                                localVarApiClient.escapeString(appInstallId.toString()))
+                        .replace(
+                                "{" + "collection_id" + "}",
+                                localVarApiClient.escapeString(collectionId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "POST",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call approveA2AConnectionValidateBeforeCall(
+            @jakarta.annotation.Nonnull String appInstallId,
+            @jakarta.annotation.Nonnull String collectionId,
+            @jakarta.annotation.Nonnull ApproveA2AConnectionPayload approveA2AConnectionPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'appInstallId' is set
+        if (appInstallId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'appInstallId' when calling approveA2AConnection(Async)");
+        }
+
+        // verify the required parameter 'collectionId' is set
+        if (collectionId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'collectionId' when calling approveA2AConnection(Async)");
+        }
+
+        // verify the required parameter 'approveA2AConnectionPayload' is set
+        if (approveA2AConnectionPayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'approveA2AConnectionPayload' when calling approveA2AConnection(Async)");
+        }
+
+        return approveA2AConnectionCall(
+                appInstallId, collectionId, approveA2AConnectionPayload, _callback);
+    }
+
+    private ApiResponse<A2AConnection> approveA2AConnectionWithHttpInfo(
+            @jakarta.annotation.Nonnull String appInstallId,
+            @jakarta.annotation.Nonnull String collectionId,
+            @jakarta.annotation.Nonnull ApproveA2AConnectionPayload approveA2AConnectionPayload)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                approveA2AConnectionValidateBeforeCall(
+                        appInstallId, collectionId, approveA2AConnectionPayload, null);
+        Type localVarReturnType = new TypeToken<A2AConnection>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call approveA2AConnectionAsync(
+            @jakarta.annotation.Nonnull String appInstallId,
+            @jakarta.annotation.Nonnull String collectionId,
+            @jakarta.annotation.Nonnull ApproveA2AConnectionPayload approveA2AConnectionPayload,
+            final ApiCallback<A2AConnection> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                approveA2AConnectionValidateBeforeCall(
+                        appInstallId, collectionId, approveA2AConnectionPayload, _callback);
+        Type localVarReturnType = new TypeToken<A2AConnection>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIapproveA2AConnectionRequest {
+        @jakarta.annotation.Nonnull private final String appInstallId;
+        @jakarta.annotation.Nonnull private final String collectionId;
+
+        @jakarta.annotation.Nonnull
+        private final ApproveA2AConnectionPayload approveA2AConnectionPayload;
+
+        private APIapproveA2AConnectionRequest(
+                @jakarta.annotation.Nonnull String appInstallId,
+                @jakarta.annotation.Nonnull String collectionId,
+                @jakarta.annotation.Nonnull
+                        ApproveA2AConnectionPayload approveA2AConnectionPayload) {
+            this.appInstallId = appInstallId;
+            this.collectionId = collectionId;
+            this.approveA2AConnectionPayload = approveA2AConnectionPayload;
+        }
+
+        /**
+         * Build call for approveA2AConnection
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The approved connection. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return approveA2AConnectionCall(
+                    appInstallId, collectionId, approveA2AConnectionPayload, _callback);
+        }
+
+        /**
+         * Execute approveA2AConnection request
+         * @return A2AConnection
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The approved connection. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public A2AConnection execute() throws ApiException {
+            ApiResponse<A2AConnection> localVarResp =
+                    approveA2AConnectionWithHttpInfo(
+                            appInstallId, collectionId, approveA2AConnectionPayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute approveA2AConnection request with HTTP info returned
+         * @return ApiResponse&lt;A2AConnection&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The approved connection. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<A2AConnection> executeWithHttpInfo() throws ApiException {
+            return approveA2AConnectionWithHttpInfo(
+                    appInstallId, collectionId, approveA2AConnectionPayload);
+        }
+
+        /**
+         * Execute approveA2AConnection request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The approved connection. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<A2AConnection> _callback)
+                throws ApiException {
+            return approveA2AConnectionAsync(
+                    appInstallId, collectionId, approveA2AConnectionPayload, _callback);
+        }
+    }
+
+    /**
+     * Approve the endpoint of a remote A2A agent
+     * Reads the agent card again and approves the JSON-RPC endpoint it advertises, which must be the one the manager reviewed. Process runs call only an approved endpoint, and credentials are issued only for it.  **Required permissions:** &#x60;app:manage&#x60;
+     * @param appInstallId  (required)
+     * @param collectionId  (required)
+     * @param approveA2AConnectionPayload  (required)
+     * @return APIapproveA2AConnectionRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> The approved connection. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIapproveA2AConnectionRequest approveA2AConnection(
+            @jakarta.annotation.Nonnull String appInstallId,
+            @jakarta.annotation.Nonnull String collectionId,
+            @jakarta.annotation.Nonnull ApproveA2AConnectionPayload approveA2AConnectionPayload) {
+        return new APIapproveA2AConnectionRequest(
+                appInstallId, collectionId, approveA2AConnectionPayload);
     }
 
     private okhttp3.Call createAccountApiKeyCall(
@@ -826,6 +1070,198 @@ public class DefaultApi {
         return new APIdeleteCustomRoleRequest(name);
     }
 
+    private okhttp3.Call fetchA2AAgentCardCall(
+            @jakarta.annotation.Nonnull FetchA2AAgentCardPayload fetchA2AAgentCardPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = fetchA2AAgentCardPayload;
+
+        // create path and map variables
+        String localVarPath = "/a2a-connections/card";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "POST",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call fetchA2AAgentCardValidateBeforeCall(
+            @jakarta.annotation.Nonnull FetchA2AAgentCardPayload fetchA2AAgentCardPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'fetchA2AAgentCardPayload' is set
+        if (fetchA2AAgentCardPayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'fetchA2AAgentCardPayload' when calling fetchA2AAgentCard(Async)");
+        }
+
+        return fetchA2AAgentCardCall(fetchA2AAgentCardPayload, _callback);
+    }
+
+    private ApiResponse<A2AAgentCardSummary> fetchA2AAgentCardWithHttpInfo(
+            @jakarta.annotation.Nonnull FetchA2AAgentCardPayload fetchA2AAgentCardPayload)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                fetchA2AAgentCardValidateBeforeCall(fetchA2AAgentCardPayload, null);
+        Type localVarReturnType = new TypeToken<A2AAgentCardSummary>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call fetchA2AAgentCardAsync(
+            @jakarta.annotation.Nonnull FetchA2AAgentCardPayload fetchA2AAgentCardPayload,
+            final ApiCallback<A2AAgentCardSummary> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                fetchA2AAgentCardValidateBeforeCall(fetchA2AAgentCardPayload, _callback);
+        Type localVarReturnType = new TypeToken<A2AAgentCardSummary>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIfetchA2AAgentCardRequest {
+        @jakarta.annotation.Nonnull private final FetchA2AAgentCardPayload fetchA2AAgentCardPayload;
+
+        private APIfetchA2AAgentCardRequest(
+                @jakarta.annotation.Nonnull FetchA2AAgentCardPayload fetchA2AAgentCardPayload) {
+            this.fetchA2AAgentCardPayload = fetchA2AAgentCardPayload;
+        }
+
+        /**
+         * Build call for fetchA2AAgentCard
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> What the card says about the agent. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return fetchA2AAgentCardCall(fetchA2AAgentCardPayload, _callback);
+        }
+
+        /**
+         * Execute fetchA2AAgentCard request
+         * @return A2AAgentCardSummary
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> What the card says about the agent. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public A2AAgentCardSummary execute() throws ApiException {
+            ApiResponse<A2AAgentCardSummary> localVarResp =
+                    fetchA2AAgentCardWithHttpInfo(fetchA2AAgentCardPayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute fetchA2AAgentCard request with HTTP info returned
+         * @return ApiResponse&lt;A2AAgentCardSummary&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> What the card says about the agent. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<A2AAgentCardSummary> executeWithHttpInfo() throws ApiException {
+            return fetchA2AAgentCardWithHttpInfo(fetchA2AAgentCardPayload);
+        }
+
+        /**
+         * Execute fetchA2AAgentCard request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> What the card says about the agent. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<A2AAgentCardSummary> _callback)
+                throws ApiException {
+            return fetchA2AAgentCardAsync(fetchA2AAgentCardPayload, _callback);
+        }
+    }
+
+    /**
+     * Read the card of a remote A2A agent
+     * Reads the public agent card at a URL and summarizes it: name, description, skills, and the JSON-RPC endpoint Vertesia would call. Used to fill an A2A collection of an app manifest.  **Required permissions:** &#x60;app:manage&#x60;
+     * @param fetchA2AAgentCardPayload  (required)
+     * @return APIfetchA2AAgentCardRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> What the card says about the agent. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIfetchA2AAgentCardRequest fetchA2AAgentCard(
+            @jakarta.annotation.Nonnull FetchA2AAgentCardPayload fetchA2AAgentCardPayload) {
+        return new APIfetchA2AAgentCardRequest(fetchA2AAgentCardPayload);
+    }
+
     private okhttp3.Call getAccountApiKeyCall(
             @jakarta.annotation.Nonnull String keyId, final ApiCallback _callback)
             throws ApiException {
@@ -1011,6 +1447,196 @@ public class DefaultApi {
      */
     public APIgetAccountApiKeyRequest getAccountApiKey(@jakarta.annotation.Nonnull String keyId) {
         return new APIgetAccountApiKeyRequest(keyId);
+    }
+
+    private okhttp3.Call listA2AConnectionsCall(
+            @jakarta.annotation.Nonnull String appInstallId, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/a2a-connections/{app_install_id}"
+                        .replace(
+                                "{" + "app_install_id" + "}",
+                                localVarApiClient.escapeString(appInstallId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listA2AConnectionsValidateBeforeCall(
+            @jakarta.annotation.Nonnull String appInstallId, final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'appInstallId' is set
+        if (appInstallId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'appInstallId' when calling listA2AConnections(Async)");
+        }
+
+        return listA2AConnectionsCall(appInstallId, _callback);
+    }
+
+    private ApiResponse<List<A2AConnection>> listA2AConnectionsWithHttpInfo(
+            @jakarta.annotation.Nonnull String appInstallId) throws ApiException {
+        okhttp3.Call localVarCall = listA2AConnectionsValidateBeforeCall(appInstallId, null);
+        Type localVarReturnType = new TypeToken<List<A2AConnection>>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listA2AConnectionsAsync(
+            @jakarta.annotation.Nonnull String appInstallId,
+            final ApiCallback<List<A2AConnection>> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = listA2AConnectionsValidateBeforeCall(appInstallId, _callback);
+        Type localVarReturnType = new TypeToken<List<A2AConnection>>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistA2AConnectionsRequest {
+        @jakarta.annotation.Nonnull private final String appInstallId;
+
+        private APIlistA2AConnectionsRequest(@jakarta.annotation.Nonnull String appInstallId) {
+            this.appInstallId = appInstallId;
+        }
+
+        /**
+         * Build call for listA2AConnections
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The A2A connections of the installation. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listA2AConnectionsCall(appInstallId, _callback);
+        }
+
+        /**
+         * Execute listA2AConnections request
+         * @return List&lt;A2AConnection&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The A2A connections of the installation. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public List<A2AConnection> execute() throws ApiException {
+            ApiResponse<List<A2AConnection>> localVarResp =
+                    listA2AConnectionsWithHttpInfo(appInstallId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listA2AConnections request with HTTP info returned
+         * @return ApiResponse&lt;List&lt;A2AConnection&gt;&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The A2A connections of the installation. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<List<A2AConnection>> executeWithHttpInfo() throws ApiException {
+            return listA2AConnectionsWithHttpInfo(appInstallId);
+        }
+
+        /**
+         * Execute listA2AConnections request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The A2A connections of the installation. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<List<A2AConnection>> _callback)
+                throws ApiException {
+            return listA2AConnectionsAsync(appInstallId, _callback);
+        }
+    }
+
+    /**
+     * List the A2A connections of an app installation
+     * One entry per A2A collection of the installed app, with the endpoint approved for it, if any.
+     * @param appInstallId  (required)
+     * @return APIlistA2AConnectionsRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> The A2A connections of the installation. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIlistA2AConnectionsRequest listA2AConnections(
+            @jakarta.annotation.Nonnull String appInstallId) {
+        return new APIlistA2AConnectionsRequest(appInstallId);
     }
 
     private okhttp3.Call listAccountApiKeysCall(final ApiCallback _callback) throws ApiException {
@@ -1518,6 +2144,220 @@ public class DefaultApi {
      */
     public APIlistCustomRolesRequest listCustomRoles() {
         return new APIlistCustomRolesRequest();
+    }
+
+    private okhttp3.Call revokeA2AConnectionCall(
+            @jakarta.annotation.Nonnull String appInstallId,
+            @jakarta.annotation.Nonnull String collectionId,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/a2a-connections/{app_install_id}/{collection_id}/approve"
+                        .replace(
+                                "{" + "app_install_id" + "}",
+                                localVarApiClient.escapeString(appInstallId.toString()))
+                        .replace(
+                                "{" + "collection_id" + "}",
+                                localVarApiClient.escapeString(collectionId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "DELETE",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call revokeA2AConnectionValidateBeforeCall(
+            @jakarta.annotation.Nonnull String appInstallId,
+            @jakarta.annotation.Nonnull String collectionId,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'appInstallId' is set
+        if (appInstallId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'appInstallId' when calling revokeA2AConnection(Async)");
+        }
+
+        // verify the required parameter 'collectionId' is set
+        if (collectionId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'collectionId' when calling revokeA2AConnection(Async)");
+        }
+
+        return revokeA2AConnectionCall(appInstallId, collectionId, _callback);
+    }
+
+    private ApiResponse<A2AConnection> revokeA2AConnectionWithHttpInfo(
+            @jakarta.annotation.Nonnull String appInstallId,
+            @jakarta.annotation.Nonnull String collectionId)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                revokeA2AConnectionValidateBeforeCall(appInstallId, collectionId, null);
+        Type localVarReturnType = new TypeToken<A2AConnection>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call revokeA2AConnectionAsync(
+            @jakarta.annotation.Nonnull String appInstallId,
+            @jakarta.annotation.Nonnull String collectionId,
+            final ApiCallback<A2AConnection> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                revokeA2AConnectionValidateBeforeCall(appInstallId, collectionId, _callback);
+        Type localVarReturnType = new TypeToken<A2AConnection>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIrevokeA2AConnectionRequest {
+        @jakarta.annotation.Nonnull private final String appInstallId;
+        @jakarta.annotation.Nonnull private final String collectionId;
+
+        private APIrevokeA2AConnectionRequest(
+                @jakarta.annotation.Nonnull String appInstallId,
+                @jakarta.annotation.Nonnull String collectionId) {
+            this.appInstallId = appInstallId;
+            this.collectionId = collectionId;
+        }
+
+        /**
+         * Build call for revokeA2AConnection
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The connection, no longer approved. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return revokeA2AConnectionCall(appInstallId, collectionId, _callback);
+        }
+
+        /**
+         * Execute revokeA2AConnection request
+         * @return A2AConnection
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The connection, no longer approved. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public A2AConnection execute() throws ApiException {
+            ApiResponse<A2AConnection> localVarResp =
+                    revokeA2AConnectionWithHttpInfo(appInstallId, collectionId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute revokeA2AConnection request with HTTP info returned
+         * @return ApiResponse&lt;A2AConnection&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The connection, no longer approved. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<A2AConnection> executeWithHttpInfo() throws ApiException {
+            return revokeA2AConnectionWithHttpInfo(appInstallId, collectionId);
+        }
+
+        /**
+         * Execute revokeA2AConnection request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The connection, no longer approved. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<A2AConnection> _callback)
+                throws ApiException {
+            return revokeA2AConnectionAsync(appInstallId, collectionId, _callback);
+        }
+    }
+
+    /**
+     * Withdraw the approval of a remote A2A agent
+     * Process runs can no longer call the agent until its endpoint is approved again.  **Required permissions:** &#x60;app:manage&#x60;
+     * @param appInstallId  (required)
+     * @param collectionId  (required)
+     * @return APIrevokeA2AConnectionRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> The connection, no longer approved. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIrevokeA2AConnectionRequest revokeA2AConnection(
+            @jakarta.annotation.Nonnull String appInstallId,
+            @jakarta.annotation.Nonnull String collectionId) {
+        return new APIrevokeA2AConnectionRequest(appInstallId, collectionId);
     }
 
     private okhttp3.Call updateAccountApiKeyCall(

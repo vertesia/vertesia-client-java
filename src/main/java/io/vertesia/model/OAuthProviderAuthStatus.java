@@ -63,6 +63,11 @@ public class OAuthProviderAuthStatus {
     @SerializedName(SERIALIZED_NAME_SCOPE)
     @jakarta.annotation.Nullable private String scope;
 
+    public static final String SERIALIZED_NAME_RESOURCE = "resource";
+
+    @SerializedName(SERIALIZED_NAME_RESOURCE)
+    @jakarta.annotation.Nullable private String resource;
+
     public OAuthProviderAuthStatus() {}
 
     public OAuthProviderAuthStatus oauthProviderId(
@@ -156,6 +161,23 @@ public class OAuthProviderAuthStatus {
         this.scope = scope;
     }
 
+    public OAuthProviderAuthStatus resource(@jakarta.annotation.Nullable String resource) {
+        this.resource = resource;
+        return this;
+    }
+
+    /**
+     * The RFC 8707 resource the grant was bound to when it was made, if any.
+     * @return resource
+     */
+    @jakarta.annotation.Nullable public String getResource() {
+        return resource;
+    }
+
+    public void setResource(@jakarta.annotation.Nullable String resource) {
+        this.resource = resource;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -169,12 +191,14 @@ public class OAuthProviderAuthStatus {
                 && Objects.equals(this.oauthProviderName, oauthProviderAuthStatus.oauthProviderName)
                 && Objects.equals(this.authenticated, oauthProviderAuthStatus.authenticated)
                 && Objects.equals(this.expiresAt, oauthProviderAuthStatus.expiresAt)
-                && Objects.equals(this.scope, oauthProviderAuthStatus.scope);
+                && Objects.equals(this.scope, oauthProviderAuthStatus.scope)
+                && Objects.equals(this.resource, oauthProviderAuthStatus.resource);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(oauthProviderId, oauthProviderName, authenticated, expiresAt, scope);
+        return Objects.hash(
+                oauthProviderId, oauthProviderName, authenticated, expiresAt, scope, resource);
     }
 
     @Override
@@ -188,6 +212,7 @@ public class OAuthProviderAuthStatus {
         sb.append("    authenticated: ").append(toIndentedString(authenticated)).append("\n");
         sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
         sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
+        sb.append("    resource: ").append(toIndentedString(resource)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -212,7 +237,8 @@ public class OAuthProviderAuthStatus {
                                 "oauth_provider_name",
                                 "authenticated",
                                 "expires_at",
-                                "scope"));
+                                "scope",
+                                "resource"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields =
@@ -279,6 +305,14 @@ public class OAuthProviderAuthStatus {
                             java.util.Locale.ROOT,
                             "Expected the field `scope` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("scope").toString()));
+        }
+        if ((jsonObj.get("resource") != null && !jsonObj.get("resource").isJsonNull())
+                && !jsonObj.get("resource").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `resource` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("resource").toString()));
         }
     }
 

@@ -43,12 +43,14 @@ import io.vertesia.model.AppRepoRefs;
 import io.vertesia.model.AppRepoTree;
 import io.vertesia.model.AppScaffoldProgress;
 import io.vertesia.model.AppToolCollection;
+import io.vertesia.model.AppVanityNameRecord;
 import io.vertesia.model.AppVersionLaunchTarget;
 import io.vertesia.model.AppVersionRecord;
 import io.vertesia.model.CountResult;
 import io.vertesia.model.CreateAppRepoBranchRequest;
 import io.vertesia.model.CreateAppVersionLaunchRequest;
 import io.vertesia.model.CreateAppVersionLaunchResponse;
+import io.vertesia.model.DeleteAppVanityNameResponse;
 import io.vertesia.model.DeleteAppVersionResponse;
 import io.vertesia.model.ExchangeAppGithubAuthorizationRequest;
 import io.vertesia.model.ExchangeAppGithubAuthorizationResponse;
@@ -1328,6 +1330,213 @@ public class AppsApi {
      */
     public APIdeleteAppRequest deleteApp(@jakarta.annotation.Nonnull String id) {
         return new APIdeleteAppRequest(id);
+    }
+
+    private okhttp3.Call deleteAppVanityNameCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String name,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/apps/{id}/vanity-names/{name}"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()))
+                        .replace(
+                                "{" + "name" + "}",
+                                localVarApiClient.escapeString(name.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "DELETE",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteAppVanityNameValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String name,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling deleteAppVanityName(Async)");
+        }
+
+        // verify the required parameter 'name' is set
+        if (name == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'name' when calling deleteAppVanityName(Async)");
+        }
+
+        return deleteAppVanityNameCall(id, name, _callback);
+    }
+
+    private ApiResponse<DeleteAppVanityNameResponse> deleteAppVanityNameWithHttpInfo(
+            @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull String name)
+            throws ApiException {
+        okhttp3.Call localVarCall = deleteAppVanityNameValidateBeforeCall(id, name, null);
+        Type localVarReturnType = new TypeToken<DeleteAppVanityNameResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteAppVanityNameAsync(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String name,
+            final ApiCallback<DeleteAppVanityNameResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = deleteAppVanityNameValidateBeforeCall(id, name, _callback);
+        Type localVarReturnType = new TypeToken<DeleteAppVanityNameResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteAppVanityNameRequest {
+        @jakarta.annotation.Nonnull private final String id;
+        @jakarta.annotation.Nonnull private final String name;
+
+        private APIdeleteAppVanityNameRequest(
+                @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull String name) {
+            this.id = id;
+            this.name = name;
+        }
+
+        /**
+         * Build call for deleteAppVanityName
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Whether a name was removed. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteAppVanityNameCall(id, name, _callback);
+        }
+
+        /**
+         * Execute deleteAppVanityName request
+         * @return DeleteAppVanityNameResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Whether a name was removed. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public DeleteAppVanityNameResponse execute() throws ApiException {
+            ApiResponse<DeleteAppVanityNameResponse> localVarResp =
+                    deleteAppVanityNameWithHttpInfo(id, name);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteAppVanityName request with HTTP info returned
+         * @return ApiResponse&lt;DeleteAppVanityNameResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Whether a name was removed. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<DeleteAppVanityNameResponse> executeWithHttpInfo() throws ApiException {
+            return deleteAppVanityNameWithHttpInfo(id, name);
+        }
+
+        /**
+         * Execute deleteAppVanityName request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Whether a name was removed. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteAppVanityNameResponse> _callback)
+                throws ApiException {
+            return deleteAppVanityNameAsync(id, name, _callback);
+        }
+    }
+
+    /**
+     * Remove a vanity name of an app
+     * Removes the name from the app in the current project. No host answers to it any more, and only the same app in the same project can take it again. A name the app does not hold is left alone.  **Required permissions:** &#x60;app:manage&#x60;
+     * @param id The app ID or name. (required)
+     * @param name The vanity name: 3 to 40 lowercase letters, numbers, or inner hyphens. (required)
+     * @return APIdeleteAppVanityNameRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Whether a name was removed. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIdeleteAppVanityNameRequest deleteAppVanityName(
+            @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull String name) {
+        return new APIdeleteAppVanityNameRequest(id, name);
     }
 
     private okhttp3.Call deleteAppVersionCall(
@@ -7889,6 +8098,193 @@ public class AppsApi {
         return new APIlistAppInstallationsRequest();
     }
 
+    private okhttp3.Call listAppVanityNamesCall(
+            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/apps/{id}/vanity-names"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listAppVanityNamesValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling listAppVanityNames(Async)");
+        }
+
+        return listAppVanityNamesCall(id, _callback);
+    }
+
+    private ApiResponse<List<AppVanityNameRecord>> listAppVanityNamesWithHttpInfo(
+            @jakarta.annotation.Nonnull String id) throws ApiException {
+        okhttp3.Call localVarCall = listAppVanityNamesValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<List<AppVanityNameRecord>>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listAppVanityNamesAsync(
+            @jakarta.annotation.Nonnull String id,
+            final ApiCallback<List<AppVanityNameRecord>> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = listAppVanityNamesValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<List<AppVanityNameRecord>>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistAppVanityNamesRequest {
+        @jakarta.annotation.Nonnull private final String id;
+
+        private APIlistAppVanityNamesRequest(@jakarta.annotation.Nonnull String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for listAppVanityNames
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The vanity names of the app in this project. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listAppVanityNamesCall(id, _callback);
+        }
+
+        /**
+         * Execute listAppVanityNames request
+         * @return List&lt;AppVanityNameRecord&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The vanity names of the app in this project. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public List<AppVanityNameRecord> execute() throws ApiException {
+            ApiResponse<List<AppVanityNameRecord>> localVarResp =
+                    listAppVanityNamesWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listAppVanityNames request with HTTP info returned
+         * @return ApiResponse&lt;List&lt;AppVanityNameRecord&gt;&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The vanity names of the app in this project. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<List<AppVanityNameRecord>> executeWithHttpInfo() throws ApiException {
+            return listAppVanityNamesWithHttpInfo(id);
+        }
+
+        /**
+         * Execute listAppVanityNames request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The vanity names of the app in this project. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<List<AppVanityNameRecord>> _callback)
+                throws ApiException {
+            return listAppVanityNamesAsync(id, _callback);
+        }
+    }
+
+    /**
+     * List the vanity names of an app
+     * The vanity names of the app in the current project. &#x60;id&#x60; is the app ID or name.  **Required permissions:** &#x60;app:manage&#x60;
+     * @param id  (required)
+     * @return APIlistAppVanityNamesRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> The vanity names of the app in this project. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIlistAppVanityNamesRequest listAppVanityNames(@jakarta.annotation.Nonnull String id) {
+        return new APIlistAppVanityNamesRequest(id);
+    }
+
     private okhttp3.Call listAppVersionLaunchTargetsCall(
             @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
             throws ApiException {
@@ -9016,6 +9412,227 @@ public class AppsApi {
     public APIremoveAppVersionAliasRequest removeAppVersionAlias(
             @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull String alias) {
         return new APIremoveAppVersionAliasRequest(id, alias);
+    }
+
+    private okhttp3.Call setAppVanityNameCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String name,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/apps/{id}/vanity-names/{name}"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()))
+                        .replace(
+                                "{" + "name" + "}",
+                                localVarApiClient.escapeString(name.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "PUT",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setAppVanityNameValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String name,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling setAppVanityName(Async)");
+        }
+
+        // verify the required parameter 'name' is set
+        if (name == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'name' when calling setAppVanityName(Async)");
+        }
+
+        return setAppVanityNameCall(id, name, _callback);
+    }
+
+    private ApiResponse<AppVanityNameRecord> setAppVanityNameWithHttpInfo(
+            @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull String name)
+            throws ApiException {
+        okhttp3.Call localVarCall = setAppVanityNameValidateBeforeCall(id, name, null);
+        Type localVarReturnType = new TypeToken<AppVanityNameRecord>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call setAppVanityNameAsync(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String name,
+            final ApiCallback<AppVanityNameRecord> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = setAppVanityNameValidateBeforeCall(id, name, _callback);
+        Type localVarReturnType = new TypeToken<AppVanityNameRecord>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIsetAppVanityNameRequest {
+        @jakarta.annotation.Nonnull private final String id;
+        @jakarta.annotation.Nonnull private final String name;
+
+        private APIsetAppVanityNameRequest(
+                @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull String name) {
+            this.id = id;
+            this.name = name;
+        }
+
+        /**
+         * Build call for setAppVanityName
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The vanity name. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> The name is reserved or has the shape of a generated app host name. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, or the project has no default installation of the app. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> Another request is claiming the same name; retry after the &#x60;Retry-After&#x60; delay. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return setAppVanityNameCall(id, name, _callback);
+        }
+
+        /**
+         * Execute setAppVanityName request
+         * @return AppVanityNameRecord
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The vanity name. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> The name is reserved or has the shape of a generated app host name. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, or the project has no default installation of the app. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> Another request is claiming the same name; retry after the &#x60;Retry-After&#x60; delay. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public AppVanityNameRecord execute() throws ApiException {
+            ApiResponse<AppVanityNameRecord> localVarResp = setAppVanityNameWithHttpInfo(id, name);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute setAppVanityName request with HTTP info returned
+         * @return ApiResponse&lt;AppVanityNameRecord&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The vanity name. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> The name is reserved or has the shape of a generated app host name. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, or the project has no default installation of the app. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> Another request is claiming the same name; retry after the &#x60;Retry-After&#x60; delay. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<AppVanityNameRecord> executeWithHttpInfo() throws ApiException {
+            return setAppVanityNameWithHttpInfo(id, name);
+        }
+
+        /**
+         * Execute setAppVanityName request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The vanity name. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> The name is reserved or has the shape of a generated app host name. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, or the project has no default installation of the app. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> Another request is claiming the same name; retry after the &#x60;Retry-After&#x60; delay. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AppVanityNameRecord> _callback)
+                throws ApiException {
+            return setAppVanityNameAsync(id, name, _callback);
+        }
+    }
+
+    /**
+     * Give an app a vanity name
+     * Gives the app a short host name of its own in the current project, so it answers at &#x60;&lt;name&gt;.&lt;region&gt;.vertesia.app&#x60;. The name serves what the app&#39;s installation in the project follows. The project must have the default installation of the app. Repeating the request returns the same name. A name stays bound to its app and project: once removed, only the same app in the same project can take it again.  **Required permissions:** &#x60;app:manage&#x60;
+     * @param id The app ID or name. (required)
+     * @param name The vanity name: 3 to 40 lowercase letters, numbers, or inner hyphens. (required)
+     * @return APIsetAppVanityNameRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> The vanity name. </td><td>  -  </td></tr>
+     * <tr><td> 400 </td><td> The name is reserved or has the shape of a generated app host name. </td><td>  -  </td></tr>
+     * <tr><td> 409 </td><td> Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, or the project has no default installation of the app. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 503 </td><td> Another request is claiming the same name; retry after the &#x60;Retry-After&#x60; delay. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIsetAppVanityNameRequest setAppVanityName(
+            @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull String name) {
+        return new APIsetAppVanityNameRequest(id, name);
     }
 
     private okhttp3.Call setInstallationMcpApiKeyCall(

@@ -51,6 +51,10 @@ import io.vertesia.model.ListWorkflowRunsResponse;
 import io.vertesia.model.ObjectIntakeCostResponse;
 import io.vertesia.model.ObjectSearchResponse;
 import io.vertesia.model.ProjectedContentObjectApiResponse;
+import io.vertesia.model.ResolveCitationsPayload;
+import io.vertesia.model.ResolveCitationsResponse;
+import io.vertesia.model.SearchEvidencePayload;
+import io.vertesia.model.SearchEvidenceResponse;
 import io.vertesia.model.SetObjectEmbeddingsResponse;
 import io.vertesia.model.SetObjectTextPayload;
 import io.vertesia.model.StartContentObjectExportRequest;
@@ -5044,6 +5048,409 @@ public class ObjectsApi {
     public APIlistObjectWorkflowRunsRequest listObjectWorkflowRuns(
             @jakarta.annotation.Nonnull String objectId) {
         return new APIlistObjectWorkflowRunsRequest(objectId);
+    }
+
+    private okhttp3.Call resolveObjectCitationsCall(
+            @jakarta.annotation.Nonnull String objectId,
+            @jakarta.annotation.Nonnull ResolveCitationsPayload resolveCitationsPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = resolveCitationsPayload;
+
+        // create path and map variables
+        String localVarPath =
+                "/objects/{objectId}/citations/resolve"
+                        .replace(
+                                "{" + "objectId" + "}",
+                                localVarApiClient.escapeString(objectId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "POST",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call resolveObjectCitationsValidateBeforeCall(
+            @jakarta.annotation.Nonnull String objectId,
+            @jakarta.annotation.Nonnull ResolveCitationsPayload resolveCitationsPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'objectId' is set
+        if (objectId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'objectId' when calling resolveObjectCitations(Async)");
+        }
+
+        // verify the required parameter 'resolveCitationsPayload' is set
+        if (resolveCitationsPayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'resolveCitationsPayload' when calling resolveObjectCitations(Async)");
+        }
+
+        return resolveObjectCitationsCall(objectId, resolveCitationsPayload, _callback);
+    }
+
+    private ApiResponse<ResolveCitationsResponse> resolveObjectCitationsWithHttpInfo(
+            @jakarta.annotation.Nonnull String objectId,
+            @jakarta.annotation.Nonnull ResolveCitationsPayload resolveCitationsPayload)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                resolveObjectCitationsValidateBeforeCall(objectId, resolveCitationsPayload, null);
+        Type localVarReturnType = new TypeToken<ResolveCitationsResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call resolveObjectCitationsAsync(
+            @jakarta.annotation.Nonnull String objectId,
+            @jakarta.annotation.Nonnull ResolveCitationsPayload resolveCitationsPayload,
+            final ApiCallback<ResolveCitationsResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                resolveObjectCitationsValidateBeforeCall(
+                        objectId, resolveCitationsPayload, _callback);
+        Type localVarReturnType = new TypeToken<ResolveCitationsResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIresolveObjectCitationsRequest {
+        @jakarta.annotation.Nonnull private final String objectId;
+        @jakarta.annotation.Nonnull private final ResolveCitationsPayload resolveCitationsPayload;
+
+        private APIresolveObjectCitationsRequest(
+                @jakarta.annotation.Nonnull String objectId,
+                @jakarta.annotation.Nonnull ResolveCitationsPayload resolveCitationsPayload) {
+            this.objectId = objectId;
+            this.resolveCitationsPayload = resolveCitationsPayload;
+        }
+
+        /**
+         * Build call for resolveObjectCitations
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> One resolved citation per requested citation, in order. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return resolveObjectCitationsCall(objectId, resolveCitationsPayload, _callback);
+        }
+
+        /**
+         * Execute resolveObjectCitations request
+         * @return ResolveCitationsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> One resolved citation per requested citation, in order. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ResolveCitationsResponse execute() throws ApiException {
+            ApiResponse<ResolveCitationsResponse> localVarResp =
+                    resolveObjectCitationsWithHttpInfo(objectId, resolveCitationsPayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute resolveObjectCitations request with HTTP info returned
+         * @return ApiResponse&lt;ResolveCitationsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> One resolved citation per requested citation, in order. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<ResolveCitationsResponse> executeWithHttpInfo() throws ApiException {
+            return resolveObjectCitationsWithHttpInfo(objectId, resolveCitationsPayload);
+        }
+
+        /**
+         * Execute resolveObjectCitations request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> One resolved citation per requested citation, in order. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ResolveCitationsResponse> _callback)
+                throws ApiException {
+            return resolveObjectCitationsAsync(objectId, resolveCitationsPayload, _callback);
+        }
+    }
+
+    /**
+     * Resolve citations to page regions
+     * Resolves citations of a document, by block IDs from an evidence search, by quote, or both, to a page and regions on the PDF the viewer shows: the content for a PDF, the &#x60;PDF&#x60; rendition for a Word or PowerPoint file. Each citation says how precisely it was located. Citations made on other content than the current one, or on a document with no text layout, keep at most their page.  **Required permissions:** &#x60;content:read&#x60;
+     * @param objectId  (required)
+     * @param resolveCitationsPayload  (required)
+     * @return APIresolveObjectCitationsRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> One resolved citation per requested citation, in order. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIresolveObjectCitationsRequest resolveObjectCitations(
+            @jakarta.annotation.Nonnull String objectId,
+            @jakarta.annotation.Nonnull ResolveCitationsPayload resolveCitationsPayload) {
+        return new APIresolveObjectCitationsRequest(objectId, resolveCitationsPayload);
+    }
+
+    private okhttp3.Call searchEvidenceCall(
+            @jakarta.annotation.Nonnull SearchEvidencePayload searchEvidencePayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = searchEvidencePayload;
+
+        // create path and map variables
+        String localVarPath = "/objects/evidence/search";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "POST",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call searchEvidenceValidateBeforeCall(
+            @jakarta.annotation.Nonnull SearchEvidencePayload searchEvidencePayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'searchEvidencePayload' is set
+        if (searchEvidencePayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'searchEvidencePayload' when calling searchEvidence(Async)");
+        }
+
+        return searchEvidenceCall(searchEvidencePayload, _callback);
+    }
+
+    private ApiResponse<SearchEvidenceResponse> searchEvidenceWithHttpInfo(
+            @jakarta.annotation.Nonnull SearchEvidencePayload searchEvidencePayload)
+            throws ApiException {
+        okhttp3.Call localVarCall = searchEvidenceValidateBeforeCall(searchEvidencePayload, null);
+        Type localVarReturnType = new TypeToken<SearchEvidenceResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call searchEvidenceAsync(
+            @jakarta.annotation.Nonnull SearchEvidencePayload searchEvidencePayload,
+            final ApiCallback<SearchEvidenceResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                searchEvidenceValidateBeforeCall(searchEvidencePayload, _callback);
+        Type localVarReturnType = new TypeToken<SearchEvidenceResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIsearchEvidenceRequest {
+        @jakarta.annotation.Nonnull private final SearchEvidencePayload searchEvidencePayload;
+
+        private APIsearchEvidenceRequest(
+                @jakarta.annotation.Nonnull SearchEvidencePayload searchEvidencePayload) {
+            this.searchEvidencePayload = searchEvidencePayload;
+        }
+
+        /**
+         * Build call for searchEvidence
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Ranked blocks. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return searchEvidenceCall(searchEvidencePayload, _callback);
+        }
+
+        /**
+         * Execute searchEvidence request
+         * @return SearchEvidenceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Ranked blocks. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public SearchEvidenceResponse execute() throws ApiException {
+            ApiResponse<SearchEvidenceResponse> localVarResp =
+                    searchEvidenceWithHttpInfo(searchEvidencePayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute searchEvidence request with HTTP info returned
+         * @return ApiResponse&lt;SearchEvidenceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Ranked blocks. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<SearchEvidenceResponse> executeWithHttpInfo() throws ApiException {
+            return searchEvidenceWithHttpInfo(searchEvidencePayload);
+        }
+
+        /**
+         * Execute searchEvidence request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Ranked blocks. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SearchEvidenceResponse> _callback)
+                throws ApiException {
+            return searchEvidenceAsync(searchEvidencePayload, _callback);
+        }
+    }
+
+    /**
+     * Search the evidence of documents
+     * Ranks the blocks of text of the given documents for a query, best first. Each block names its page and is cited by &#x60;object_id&#x60; and &#x60;block_id&#x60;. Documents the caller cannot read, or with no text layout for their current content, are listed in &#x60;unavailable&#x60;.  **Required permissions:** &#x60;content:read&#x60;
+     * @param searchEvidencePayload  (required)
+     * @return APIsearchEvidenceRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Ranked blocks. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIsearchEvidenceRequest searchEvidence(
+            @jakarta.annotation.Nonnull SearchEvidencePayload searchEvidencePayload) {
+        return new APIsearchEvidenceRequest(searchEvidencePayload);
     }
 
     private okhttp3.Call searchObjectsCall(

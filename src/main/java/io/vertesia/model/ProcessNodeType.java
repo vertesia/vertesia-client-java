@@ -36,6 +36,8 @@ public enum ProcessNodeType {
 
     HUMAN_TASK("human_task"),
 
+    A2A("a2a"),
+
     FOREACH("foreach"),
 
     BRANCH("branch"),

@@ -121,6 +121,11 @@ public class ContentTypeIntakePolicy {
     @SerializedName(SERIALIZED_NAME_TEXT_CONVERSION)
     @jakarta.annotation.Nullable private ContentTypeIntakePolicyTextConversion textConversion;
 
+    public static final String SERIALIZED_NAME_TEXT_LAYOUT = "text_layout";
+
+    @SerializedName(SERIALIZED_NAME_TEXT_LAYOUT)
+    @jakarta.annotation.Nullable private ContentTypeIntakePolicyTextLayout textLayout;
+
     public static final String SERIALIZED_NAME_EXTRACTION = "extraction";
 
     @SerializedName(SERIALIZED_NAME_EXTRACTION)
@@ -301,6 +306,25 @@ public class ContentTypeIntakePolicy {
         this.textConversion = textConversion;
     }
 
+    public ContentTypeIntakePolicy textLayout(
+            @jakarta.annotation.Nullable ContentTypeIntakePolicyTextLayout textLayout) {
+        this.textLayout = textLayout;
+        return this;
+    }
+
+    /**
+     * Get textLayout
+     * @return textLayout
+     */
+    @jakarta.annotation.Nullable public ContentTypeIntakePolicyTextLayout getTextLayout() {
+        return textLayout;
+    }
+
+    public void setTextLayout(
+            @jakarta.annotation.Nullable ContentTypeIntakePolicyTextLayout textLayout) {
+        this.textLayout = textLayout;
+    }
+
     public ContentTypeIntakePolicy extraction(
             @jakarta.annotation.Nullable ContentTypeIntakePolicyExtraction extraction) {
         this.extraction = extraction;
@@ -450,6 +474,7 @@ public class ContentTypeIntakePolicy {
                 && Objects.equals(this.identification, contentTypeIntakePolicy.identification)
                 && Objects.equals(this.locate, contentTypeIntakePolicy.locate)
                 && Objects.equals(this.textConversion, contentTypeIntakePolicy.textConversion)
+                && Objects.equals(this.textLayout, contentTypeIntakePolicy.textLayout)
                 && Objects.equals(this.extraction, contentTypeIntakePolicy.extraction)
                 && Objects.equals(this.renderingTemplate, contentTypeIntakePolicy.renderingTemplate)
                 && Objects.equals(this.embeddings, contentTypeIntakePolicy.embeddings)
@@ -467,6 +492,7 @@ public class ContentTypeIntakePolicy {
                 identification,
                 locate,
                 textConversion,
+                textLayout,
                 extraction,
                 renderingTemplate,
                 embeddings,
@@ -484,6 +510,7 @@ public class ContentTypeIntakePolicy {
         sb.append("    identification: ").append(toIndentedString(identification)).append("\n");
         sb.append("    locate: ").append(toIndentedString(locate)).append("\n");
         sb.append("    textConversion: ").append(toIndentedString(textConversion)).append("\n");
+        sb.append("    textLayout: ").append(toIndentedString(textLayout)).append("\n");
         sb.append("    extraction: ").append(toIndentedString(extraction)).append("\n");
         sb.append("    renderingTemplate: ")
                 .append(toIndentedString(renderingTemplate))
@@ -522,6 +549,7 @@ public class ContentTypeIntakePolicy {
                                 "identification",
                                 "locate",
                                 "text_conversion",
+                                "text_layout",
                                 "extraction",
                                 "rendering_template",
                                 "embeddings",
@@ -580,6 +608,10 @@ public class ContentTypeIntakePolicy {
                 && !jsonObj.get("text_conversion").isJsonNull()) {
             ContentTypeIntakePolicyTextConversion.validateJsonElement(
                     jsonObj.get("text_conversion"));
+        }
+        // validate the optional field `text_layout`
+        if (jsonObj.get("text_layout") != null && !jsonObj.get("text_layout").isJsonNull()) {
+            ContentTypeIntakePolicyTextLayout.validateJsonElement(jsonObj.get("text_layout"));
         }
         // validate the optional field `extraction`
         if (jsonObj.get("extraction") != null && !jsonObj.get("extraction").isJsonNull()) {

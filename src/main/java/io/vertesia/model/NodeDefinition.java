@@ -200,6 +200,11 @@ public class NodeDefinition {
     @SerializedName(SERIALIZED_NAME_TASK)
     @jakarta.annotation.Nullable private HumanTaskDefinition task;
 
+    public static final String SERIALIZED_NAME_A2A = "a2a";
+
+    @SerializedName(SERIALIZED_NAME_A2A)
+    @jakarta.annotation.Nullable private A2ANodeConfig a2a;
+
     public static final String SERIALIZED_NAME_FOREACH = "foreach";
 
     @SerializedName(SERIALIZED_NAME_FOREACH)
@@ -310,7 +315,7 @@ public class NodeDefinition {
     }
 
     /**
-     * Script execution timeout in seconds. Defaults to 300 and is capped at 600.
+     * Timeout in seconds. Script nodes: execution timeout, default 300, capped at 600. &#x60;a2a&#x60; nodes: one deadline across waiting on the remote agent and on people, default 3600, capped at 604800.
      * @return timeout
      */
     @jakarta.annotation.Nullable public BigDecimal getTimeout() {
@@ -843,6 +848,23 @@ public class NodeDefinition {
         this.task = task;
     }
 
+    public NodeDefinition a2a(@jakarta.annotation.Nullable A2ANodeConfig a2a) {
+        this.a2a = a2a;
+        return this;
+    }
+
+    /**
+     * Get a2a
+     * @return a2a
+     */
+    @jakarta.annotation.Nullable public A2ANodeConfig getA2a() {
+        return a2a;
+    }
+
+    public void setA2a(@jakarta.annotation.Nullable A2ANodeConfig a2a) {
+        this.a2a = a2a;
+    }
+
     public NodeDefinition foreach(@jakarta.annotation.Nullable String foreach) {
         this.foreach = foreach;
         return this;
@@ -1109,6 +1131,7 @@ public class NodeDefinition {
                 && Objects.equals(this.model, nodeDefinition.model)
                 && Objects.equals(this.modelOptions, nodeDefinition.modelOptions)
                 && Objects.equals(this.task, nodeDefinition.task)
+                && Objects.equals(this.a2a, nodeDefinition.a2a)
                 && Objects.equals(this.foreach, nodeDefinition.foreach)
                 && Objects.equals(this.as, nodeDefinition.as)
                 && Objects.equals(this.itemId, nodeDefinition.itemId)
@@ -1165,6 +1188,7 @@ public class NodeDefinition {
                 model,
                 modelOptions,
                 task,
+                a2a,
                 foreach,
                 as,
                 itemId,
@@ -1222,6 +1246,7 @@ public class NodeDefinition {
         sb.append("    model: ").append(toIndentedString(model)).append("\n");
         sb.append("    modelOptions: ").append(toIndentedString(modelOptions)).append("\n");
         sb.append("    task: ").append(toIndentedString(task)).append("\n");
+        sb.append("    a2a: ").append(toIndentedString(a2a)).append("\n");
         sb.append("    foreach: ").append(toIndentedString(foreach)).append("\n");
         sb.append("    as: ").append(toIndentedString(as)).append("\n");
         sb.append("    itemId: ").append(toIndentedString(itemId)).append("\n");
@@ -1289,6 +1314,7 @@ public class NodeDefinition {
                                 "model",
                                 "model_options",
                                 "task",
+                                "a2a",
                                 "foreach",
                                 "as",
                                 "item_id",
@@ -1509,6 +1535,10 @@ public class NodeDefinition {
         // validate the optional field `task`
         if (jsonObj.get("task") != null && !jsonObj.get("task").isJsonNull()) {
             HumanTaskDefinition.validateJsonElement(jsonObj.get("task"));
+        }
+        // validate the optional field `a2a`
+        if (jsonObj.get("a2a") != null && !jsonObj.get("a2a").isJsonNull()) {
+            A2ANodeConfig.validateJsonElement(jsonObj.get("a2a"));
         }
         if ((jsonObj.get("foreach") != null && !jsonObj.get("foreach").isJsonNull())
                 && !jsonObj.get("foreach").isJsonPrimitive()) {

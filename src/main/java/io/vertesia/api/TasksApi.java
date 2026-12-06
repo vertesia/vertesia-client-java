@@ -1044,6 +1044,7 @@ public class TasksApi {
             @jakarta.annotation.Nullable String assignee,
             @jakarta.annotation.Nullable String runId,
             @jakarta.annotation.Nullable String sourceType,
+            @jakarta.annotation.Nullable String requestKey,
             @jakarta.annotation.Nullable BigDecimal limit,
             @jakarta.annotation.Nullable BigDecimal offset,
             final ApiCallback _callback)
@@ -1090,6 +1091,11 @@ public class TasksApi {
                     localVarApiClient.parameterToPair("source_type", sourceType));
         }
 
+        if (requestKey != null) {
+            localVarQueryParams.addAll(
+                    localVarApiClient.parameterToPair("request_key", requestKey));
+        }
+
         if (limit != null) {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
         }
@@ -1132,11 +1138,13 @@ public class TasksApi {
             @jakarta.annotation.Nullable String assignee,
             @jakarta.annotation.Nullable String runId,
             @jakarta.annotation.Nullable String sourceType,
+            @jakarta.annotation.Nullable String requestKey,
             @jakarta.annotation.Nullable BigDecimal limit,
             @jakarta.annotation.Nullable BigDecimal offset,
             final ApiCallback _callback)
             throws ApiException {
-        return listTasksCall(status, assignee, runId, sourceType, limit, offset, _callback);
+        return listTasksCall(
+                status, assignee, runId, sourceType, requestKey, limit, offset, _callback);
     }
 
     private ApiResponse<List<Task>> listTasksWithHttpInfo(
@@ -1144,12 +1152,13 @@ public class TasksApi {
             @jakarta.annotation.Nullable String assignee,
             @jakarta.annotation.Nullable String runId,
             @jakarta.annotation.Nullable String sourceType,
+            @jakarta.annotation.Nullable String requestKey,
             @jakarta.annotation.Nullable BigDecimal limit,
             @jakarta.annotation.Nullable BigDecimal offset)
             throws ApiException {
         okhttp3.Call localVarCall =
                 listTasksValidateBeforeCall(
-                        status, assignee, runId, sourceType, limit, offset, null);
+                        status, assignee, runId, sourceType, requestKey, limit, offset, null);
         Type localVarReturnType = new TypeToken<List<Task>>() {}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1159,6 +1168,7 @@ public class TasksApi {
             @jakarta.annotation.Nullable String assignee,
             @jakarta.annotation.Nullable String runId,
             @jakarta.annotation.Nullable String sourceType,
+            @jakarta.annotation.Nullable String requestKey,
             @jakarta.annotation.Nullable BigDecimal limit,
             @jakarta.annotation.Nullable BigDecimal offset,
             final ApiCallback<List<Task>> _callback)
@@ -1166,7 +1176,7 @@ public class TasksApi {
 
         okhttp3.Call localVarCall =
                 listTasksValidateBeforeCall(
-                        status, assignee, runId, sourceType, limit, offset, _callback);
+                        status, assignee, runId, sourceType, requestKey, limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<Task>>() {}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1177,6 +1187,7 @@ public class TasksApi {
         @jakarta.annotation.Nullable private String assignee;
         @jakarta.annotation.Nullable private String runId;
         @jakarta.annotation.Nullable private String sourceType;
+        @jakarta.annotation.Nullable private String requestKey;
         @jakarta.annotation.Nullable private BigDecimal limit;
         @jakarta.annotation.Nullable private BigDecimal offset;
 
@@ -1223,6 +1234,16 @@ public class TasksApi {
         }
 
         /**
+         * Set requestKey
+         * @param requestKey Only the task created for this &#x60;source.request_key&#x60;. A request key is unique in the project, so this finds at most one task, whatever closes meanwhile, without paging. (optional)
+         * @return APIlistTasksRequest
+         */
+        public APIlistTasksRequest requestKey(@jakarta.annotation.Nullable String requestKey) {
+            this.requestKey = requestKey;
+            return this;
+        }
+
+        /**
          * Set limit
          * @param limit  (optional)
          * @return APIlistTasksRequest
@@ -1257,7 +1278,8 @@ public class TasksApi {
          * </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return listTasksCall(status, assignee, runId, sourceType, limit, offset, _callback);
+            return listTasksCall(
+                    status, assignee, runId, sourceType, requestKey, limit, offset, _callback);
         }
 
         /**
@@ -1275,7 +1297,8 @@ public class TasksApi {
          */
         public List<Task> execute() throws ApiException {
             ApiResponse<List<Task>> localVarResp =
-                    listTasksWithHttpInfo(status, assignee, runId, sourceType, limit, offset);
+                    listTasksWithHttpInfo(
+                            status, assignee, runId, sourceType, requestKey, limit, offset);
             return localVarResp.getData();
         }
 
@@ -1293,7 +1316,8 @@ public class TasksApi {
          * </table>
          */
         public ApiResponse<List<Task>> executeWithHttpInfo() throws ApiException {
-            return listTasksWithHttpInfo(status, assignee, runId, sourceType, limit, offset);
+            return listTasksWithHttpInfo(
+                    status, assignee, runId, sourceType, requestKey, limit, offset);
         }
 
         /**
@@ -1312,13 +1336,14 @@ public class TasksApi {
          */
         public okhttp3.Call executeAsync(final ApiCallback<List<Task>> _callback)
                 throws ApiException {
-            return listTasksAsync(status, assignee, runId, sourceType, limit, offset, _callback);
+            return listTasksAsync(
+                    status, assignee, runId, sourceType, requestKey, limit, offset, _callback);
         }
     }
 
     /**
      * List tasks
-     * Lists durable tasks visible to the current principal, with optional filters for status, assignee, run id, and source type.
+     * Lists durable tasks visible to the current principal, with optional filters for status, assignee, run id, source type, and request key.
      * @return APIlistTasksRequest
      * @http.response.details
      * <table border="1">

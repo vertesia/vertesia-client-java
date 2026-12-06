@@ -49,6 +49,8 @@ public class ToolCollectionObject extends AbstractOpenApiSchema {
                     adapterVertesiaSDKToolCollectionObject =
                             gson.getDelegateAdapter(
                                     this, TypeToken.get(VertesiaSDKToolCollectionObject.class));
+            final TypeAdapter<A2AToolCollectionObject> adapterA2AToolCollectionObject =
+                    gson.getDelegateAdapter(this, TypeToken.get(A2AToolCollectionObject.class));
 
             return (TypeAdapter<T>)
                     new TypeAdapter<ToolCollectionObject>() {
@@ -82,13 +84,23 @@ public class ToolCollectionObject extends AbstractOpenApiSchema {
                                         out, elementAdapter, element, value.getActualInstance());
                                 return;
                             }
+                            // check if the actual instance is of the type `A2AToolCollectionObject`
+                            if (value.getActualInstance() instanceof A2AToolCollectionObject) {
+                                JsonElement element =
+                                        adapterA2AToolCollectionObject.toJsonTree(
+                                                (A2AToolCollectionObject)
+                                                        value.getActualInstance());
+                                JsonOutput.writeModel(
+                                        out, elementAdapter, element, value.getActualInstance());
+                                return;
+                            }
                             if (value.getActualInstance() instanceof JsonElement) {
                                 JsonElement raw = (JsonElement) value.getActualInstance();
                                 JsonOutput.writeKeepingNulls(out, elementAdapter, raw);
                                 return;
                             }
                             throw new IOException(
-                                    "Failed to serialize as the type doesn't match oneOf schemas: MCPToolCollectionObject, VertesiaSDKToolCollectionObject");
+                                    "Failed to serialize as the type doesn't match oneOf schemas: A2AToolCollectionObject, MCPToolCollectionObject, VertesiaSDKToolCollectionObject");
                         }
 
                         @Override
@@ -149,6 +161,28 @@ public class ToolCollectionObject extends AbstractOpenApiSchema {
                                         "Input data does not match schema 'VertesiaSDKToolCollectionObject'",
                                         e);
                             }
+                            // deserialize A2AToolCollectionObject
+                            try {
+                                // validate the JSON object to see if any exception is thrown
+                                checkDiscriminator(jsonElement, "a2a");
+                                A2AToolCollectionObject.validateJsonElement(jsonElement);
+                                actualAdapter = adapterA2AToolCollectionObject;
+                                match++;
+                                log.log(
+                                        Level.FINER,
+                                        "Input data matches schema 'A2AToolCollectionObject'");
+                            } catch (Exception e) {
+                                // deserialization failed, continue
+                                errorMessages.add(
+                                        String.format(
+                                                java.util.Locale.ROOT,
+                                                "Deserialization for A2AToolCollectionObject failed with `%s`.",
+                                                e.getMessage()));
+                                log.log(
+                                        Level.FINER,
+                                        "Input data does not match schema 'A2AToolCollectionObject'",
+                                        e);
+                            }
 
                             if (match == 1) {
                                 ToolCollectionObject ret = new ToolCollectionObject();
@@ -184,6 +218,7 @@ public class ToolCollectionObject extends AbstractOpenApiSchema {
     static {
         schemas.put("MCPToolCollectionObject", MCPToolCollectionObject.class);
         schemas.put("VertesiaSDKToolCollectionObject", VertesiaSDKToolCollectionObject.class);
+        schemas.put("A2AToolCollectionObject", A2AToolCollectionObject.class);
     }
 
     @Override
@@ -194,7 +229,7 @@ public class ToolCollectionObject extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * MCPToolCollectionObject, VertesiaSDKToolCollectionObject
+     * A2AToolCollectionObject, MCPToolCollectionObject, VertesiaSDKToolCollectionObject
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -215,15 +250,20 @@ public class ToolCollectionObject extends AbstractOpenApiSchema {
             return;
         }
 
+        if (instance instanceof A2AToolCollectionObject) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         throw new RuntimeException(
-                "Invalid instance type. Must be MCPToolCollectionObject, VertesiaSDKToolCollectionObject");
+                "Invalid instance type. Must be A2AToolCollectionObject, MCPToolCollectionObject, VertesiaSDKToolCollectionObject");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * MCPToolCollectionObject, VertesiaSDKToolCollectionObject
+     * A2AToolCollectionObject, MCPToolCollectionObject, VertesiaSDKToolCollectionObject
      *
-     * @return The actual instance (MCPToolCollectionObject, VertesiaSDKToolCollectionObject)
+     * @return The actual instance (A2AToolCollectionObject, MCPToolCollectionObject, VertesiaSDKToolCollectionObject)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -254,6 +294,18 @@ public class ToolCollectionObject extends AbstractOpenApiSchema {
     public VertesiaSDKToolCollectionObject getVertesiaSDKToolCollectionObject()
             throws ClassCastException {
         return (VertesiaSDKToolCollectionObject) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `A2AToolCollectionObject`. If the actual instance is not `A2AToolCollectionObject`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `A2AToolCollectionObject`
+     * @throws ClassCastException if the instance is not `A2AToolCollectionObject`
+     */
+    @SuppressWarnings("unchecked")
+    public A2AToolCollectionObject getA2AToolCollectionObject() throws ClassCastException {
+        return (A2AToolCollectionObject) super.getActualInstance();
     }
 
     /**
@@ -295,11 +347,24 @@ public class ToolCollectionObject extends AbstractOpenApiSchema {
                             e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with A2AToolCollectionObject
+        try {
+            checkDiscriminator(jsonElement, "a2a");
+            A2AToolCollectionObject.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Deserialization for A2AToolCollectionObject failed with `%s`.",
+                            e.getMessage()));
+            // continue to the next one
+        }
         if (validCount != 1) {
             throw new IOException(
                     String.format(
                             java.util.Locale.ROOT,
-                            "The JSON string is invalid for ToolCollectionObject with oneOf schemas: MCPToolCollectionObject, VertesiaSDKToolCollectionObject. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s",
+                            "The JSON string is invalid for ToolCollectionObject with oneOf schemas: A2AToolCollectionObject, MCPToolCollectionObject, VertesiaSDKToolCollectionObject. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s",
                             validCount,
                             errorMessages,
                             jsonElement.toString()));
@@ -326,6 +391,7 @@ public class ToolCollectionObject extends AbstractOpenApiSchema {
         }
         switch (tag.getAsString()) {
             case "":
+            case "a2a":
             case "mcp":
             case "vertesia_sdk":
                 return false;

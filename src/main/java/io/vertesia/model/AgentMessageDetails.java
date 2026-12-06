@@ -268,6 +268,11 @@ public class AgentMessageDetails {
     @SerializedName(SERIALIZED_NAME_WORKFLOW_RUN_ID)
     @jakarta.annotation.Nullable private String workflowRunId;
 
+    public static final String SERIALIZED_NAME_CITATIONS = "citations";
+
+    @SerializedName(SERIALIZED_NAME_CITATIONS)
+    @jakarta.annotation.Nullable private List<AnswerCitation> citations = new ArrayList<>();
+
     public static final String SERIALIZED_NAME_OUTPUT_FILES = "outputFiles";
 
     @SerializedName(SERIALIZED_NAME_OUTPUT_FILES)
@@ -809,6 +814,32 @@ public class AgentMessageDetails {
         this.workflowRunId = workflowRunId;
     }
 
+    public AgentMessageDetails citations(
+            @jakarta.annotation.Nullable List<AnswerCitation> citations) {
+        this.citations = citations;
+        return this;
+    }
+
+    public AgentMessageDetails addCitationsItem(AnswerCitation citationsItem) {
+        if (this.citations == null) {
+            this.citations = new ArrayList<>();
+        }
+        this.citations.add(citationsItem);
+        return this;
+    }
+
+    /**
+     * On an answer: its &#x60;[cite:…]&#x60; citations, located on their pages, in the order they appear.
+     * @return citations
+     */
+    @jakarta.annotation.Nullable public List<AnswerCitation> getCitations() {
+        return citations;
+    }
+
+    public void setCitations(@jakarta.annotation.Nullable List<AnswerCitation> citations) {
+        this.citations = citations;
+    }
+
     public AgentMessageDetails outputFiles(@jakarta.annotation.Nullable List<String> outputFiles) {
         this.outputFiles = outputFiles;
         return this;
@@ -1108,6 +1139,7 @@ public class AgentMessageDetails {
                 && Objects.equals(this.checkpointAt, agentMessageDetails.checkpointAt)
                 && Objects.equals(this.checkpointThreshold, agentMessageDetails.checkpointThreshold)
                 && Objects.equals(this.workflowRunId, agentMessageDetails.workflowRunId)
+                && Objects.equals(this.citations, agentMessageDetails.citations)
                 && Objects.equals(this.outputFiles, agentMessageDetails.outputFiles)
                 && Objects.equals(this.files, agentMessageDetails.files)
                 && Objects.equals(this.plan, agentMessageDetails.plan)
@@ -1156,6 +1188,7 @@ public class AgentMessageDetails {
                 checkpointAt,
                 checkpointThreshold,
                 workflowRunId,
+                citations,
                 outputFiles,
                 files,
                 plan,
@@ -1204,6 +1237,7 @@ public class AgentMessageDetails {
                 .append(toIndentedString(checkpointThreshold))
                 .append("\n");
         sb.append("    workflowRunId: ").append(toIndentedString(workflowRunId)).append("\n");
+        sb.append("    citations: ").append(toIndentedString(citations)).append("\n");
         sb.append("    outputFiles: ").append(toIndentedString(outputFiles)).append("\n");
         sb.append("    files: ").append(toIndentedString(files)).append("\n");
         sb.append("    plan: ").append(toIndentedString(plan)).append("\n");
@@ -1262,6 +1296,7 @@ public class AgentMessageDetails {
                                 "checkpoint_at",
                                 "checkpoint_threshold",
                                 "workflow_run_id",
+                                "citations",
                                 "outputFiles",
                                 "files",
                                 "plan",
@@ -1423,6 +1458,25 @@ public class AgentMessageDetails {
                             java.util.Locale.ROOT,
                             "Expected the field `workflow_run_id` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("workflow_run_id").toString()));
+        }
+        if (jsonObj.get("citations") != null && !jsonObj.get("citations").isJsonNull()) {
+            JsonArray jsonArraycitations = jsonObj.getAsJsonArray("citations");
+            if (jsonArraycitations != null) {
+                // ensure the json data is an array
+                if (!jsonObj.get("citations").isJsonArray()) {
+                    throw new IllegalArgumentException(
+                            String.format(
+                                    java.util.Locale.ROOT,
+                                    "Expected the field `citations` to be an array in the JSON string but got `%s`",
+                                    jsonObj.get("citations").toString()));
+                }
+
+                // validate the optional field `citations` (array)
+                for (int i = 0; i < jsonArraycitations.size(); i++) {
+                    AnswerCitation.validateJsonElement(jsonArraycitations.get(i));
+                }
+                ;
+            }
         }
         // ensure the optional json data is an array if present
         if (jsonObj.get("outputFiles") != null

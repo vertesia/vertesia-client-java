@@ -129,6 +129,11 @@ public class TaskSource {
     @SerializedName(SERIALIZED_NAME_APPROVAL_KEY)
     @jakarta.annotation.Nullable private String approvalKey;
 
+    public static final String SERIALIZED_NAME_A2A_AGENT = "a2a_agent";
+
+    @SerializedName(SERIALIZED_NAME_A2A_AGENT)
+    @jakarta.annotation.Nullable private String a2aAgent;
+
     public TaskSource() {}
 
     public TaskSource type(@jakarta.annotation.Nonnull TypeEnum type) {
@@ -252,6 +257,23 @@ public class TaskSource {
         this.approvalKey = approvalKey;
     }
 
+    public TaskSource a2aAgent(@jakarta.annotation.Nullable String a2aAgent) {
+        this.a2aAgent = a2aAgent;
+        return this;
+    }
+
+    /**
+     * For a task asking the person running a process to connect their account to a remote A2A agent: the namespace of that agent. Completing the task tells the process to try the agent again.
+     * @return a2aAgent
+     */
+    @jakarta.annotation.Nullable public String getA2aAgent() {
+        return a2aAgent;
+    }
+
+    public void setA2aAgent(@jakarta.annotation.Nullable String a2aAgent) {
+        this.a2aAgent = a2aAgent;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -267,12 +289,13 @@ public class TaskSource {
                 && Objects.equals(this.askId, taskSource.askId)
                 && Objects.equals(this.requestKey, taskSource.requestKey)
                 && Objects.equals(this.requestId, taskSource.requestId)
-                && Objects.equals(this.approvalKey, taskSource.approvalKey);
+                && Objects.equals(this.approvalKey, taskSource.approvalKey)
+                && Objects.equals(this.a2aAgent, taskSource.a2aAgent);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(type, runId, node, askId, requestKey, requestId, approvalKey);
+        return Objects.hash(type, runId, node, askId, requestKey, requestId, approvalKey, a2aAgent);
     }
 
     @Override
@@ -286,6 +309,7 @@ public class TaskSource {
         sb.append("    requestKey: ").append(toIndentedString(requestKey)).append("\n");
         sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
         sb.append("    approvalKey: ").append(toIndentedString(approvalKey)).append("\n");
+        sb.append("    a2aAgent: ").append(toIndentedString(a2aAgent)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -315,7 +339,8 @@ public class TaskSource {
                                 "ask_id",
                                 "request_key",
                                 "request_id",
-                                "approval_key"));
+                                "approval_key",
+                                "a2a_agent"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("type", "run_id"));
@@ -406,6 +431,14 @@ public class TaskSource {
                             java.util.Locale.ROOT,
                             "Expected the field `approval_key` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("approval_key").toString()));
+        }
+        if ((jsonObj.get("a2a_agent") != null && !jsonObj.get("a2a_agent").isJsonNull())
+                && !jsonObj.get("a2a_agent").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `a2a_agent` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("a2a_agent").toString()));
         }
     }
 
