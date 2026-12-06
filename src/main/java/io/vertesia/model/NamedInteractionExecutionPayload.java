@@ -79,6 +79,12 @@ public class NamedInteractionExecutionPayload {
     @SerializedName(SERIALIZED_NAME_TOOL_DEFINITIONS)
     @jakarta.annotation.Nullable private List<ToolDefinition> toolDefinitions = new ArrayList<>();
 
+    public static final String SERIALIZED_NAME_STANDBY_TOOL_DEFINITIONS =
+            "standby_tool_definitions";
+
+    @SerializedName(SERIALIZED_NAME_STANDBY_TOOL_DEFINITIONS)
+    @jakarta.annotation.Nullable private List<ToolDefinition> standbyToolDefinitions = new ArrayList<>();
+
     public static final String SERIALIZED_NAME_WORKFLOW = "workflow";
 
     @SerializedName(SERIALIZED_NAME_WORKFLOW)
@@ -262,6 +268,34 @@ public class NamedInteractionExecutionPayload {
         this.toolDefinitions = toolDefinitions;
     }
 
+    public NamedInteractionExecutionPayload standbyToolDefinitions(
+            @jakarta.annotation.Nullable List<ToolDefinition> standbyToolDefinitions) {
+        this.standbyToolDefinitions = standbyToolDefinitions;
+        return this;
+    }
+
+    public NamedInteractionExecutionPayload addStandbyToolDefinitionsItem(
+            ToolDefinition standbyToolDefinitionsItem) {
+        if (this.standbyToolDefinitions == null) {
+            this.standbyToolDefinitions = new ArrayList<>();
+        }
+        this.standbyToolDefinitions.add(standbyToolDefinitionsItem);
+        return this;
+    }
+
+    /**
+     * Tools that may be offered in a later turn of the conversation, for example the tools a skill unlocks. They cannot be called until a later request lists them in the tools. Declaring them in advance keeps the prompt cache of Claude on Amazon Bedrock, Vertex AI and Microsoft Foundry when one is offered; other models ignore them, and so does every request of a conversation after the one that first declares its tools.
+     * @return standbyToolDefinitions
+     */
+    @jakarta.annotation.Nullable public List<ToolDefinition> getStandbyToolDefinitions() {
+        return standbyToolDefinitions;
+    }
+
+    public void setStandbyToolDefinitions(
+            @jakarta.annotation.Nullable List<ToolDefinition> standbyToolDefinitions) {
+        this.standbyToolDefinitions = standbyToolDefinitions;
+    }
+
     public NamedInteractionExecutionPayload workflow(
             @jakarta.annotation.Nullable ExecutionRunWorkflow workflow) {
         this.workflow = workflow;
@@ -363,6 +397,9 @@ public class NamedInteractionExecutionPayload {
                 && Objects.equals(this.conversation, namedInteractionExecutionPayload.conversation)
                 && Objects.equals(
                         this.toolDefinitions, namedInteractionExecutionPayload.toolDefinitions)
+                && Objects.equals(
+                        this.standbyToolDefinitions,
+                        namedInteractionExecutionPayload.standbyToolDefinitions)
                 && Objects.equals(this.workflow, namedInteractionExecutionPayload.workflow)
                 && Objects.equals(this.prompts, namedInteractionExecutionPayload.prompts)
                 && Objects.equals(
@@ -390,6 +427,7 @@ public class NamedInteractionExecutionPayload {
                 tags,
                 conversation,
                 toolDefinitions,
+                standbyToolDefinitions,
                 workflow,
                 prompts,
                 asyncCompletion,
@@ -415,6 +453,9 @@ public class NamedInteractionExecutionPayload {
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("    conversation: ").append(toIndentedString(conversation)).append("\n");
         sb.append("    toolDefinitions: ").append(toIndentedString(toolDefinitions)).append("\n");
+        sb.append("    standbyToolDefinitions: ")
+                .append(toIndentedString(standbyToolDefinitions))
+                .append("\n");
         sb.append("    workflow: ").append(toIndentedString(workflow)).append("\n");
         sb.append("    prompts: ").append(toIndentedString(prompts)).append("\n");
         sb.append("    asyncCompletion: ").append(toIndentedString(asyncCompletion)).append("\n");
@@ -447,6 +488,7 @@ public class NamedInteractionExecutionPayload {
                                 "tags",
                                 "conversation",
                                 "tool_definitions",
+                                "standby_tool_definitions",
                                 "workflow",
                                 "prompts",
                                 "asyncCompletion",
@@ -521,6 +563,27 @@ public class NamedInteractionExecutionPayload {
                 // validate the optional field `tool_definitions` (array)
                 for (int i = 0; i < jsonArraytoolDefinitions.size(); i++) {
                     ToolDefinition.validateJsonElement(jsonArraytoolDefinitions.get(i));
+                }
+                ;
+            }
+        }
+        if (jsonObj.get("standby_tool_definitions") != null
+                && !jsonObj.get("standby_tool_definitions").isJsonNull()) {
+            JsonArray jsonArraystandbyToolDefinitions =
+                    jsonObj.getAsJsonArray("standby_tool_definitions");
+            if (jsonArraystandbyToolDefinitions != null) {
+                // ensure the json data is an array
+                if (!jsonObj.get("standby_tool_definitions").isJsonArray()) {
+                    throw new IllegalArgumentException(
+                            String.format(
+                                    java.util.Locale.ROOT,
+                                    "Expected the field `standby_tool_definitions` to be an array in the JSON string but got `%s`",
+                                    jsonObj.get("standby_tool_definitions").toString()));
+                }
+
+                // validate the optional field `standby_tool_definitions` (array)
+                for (int i = 0; i < jsonArraystandbyToolDefinitions.size(); i++) {
+                    ToolDefinition.validateJsonElement(jsonArraystandbyToolDefinitions.get(i));
                 }
                 ;
             }
