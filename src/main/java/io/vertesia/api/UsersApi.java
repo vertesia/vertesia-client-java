@@ -421,8 +421,9 @@ public class UsersApi {
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> An existing user with this address, now a member of the account. </td><td>  -  </td></tr>
          * <tr><td> 201 </td><td> The created user. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> Two federation identities name the same connection, or one is malformed or oversized. </td><td>  -  </td></tr>
          * <tr><td> 403 </td><td> The address is reserved, or belongs to a user another account provisioned. </td><td>  -  </td></tr>
-         * <tr><td> 404 </td><td> The federation connection was not found in the current account. </td><td>  -  </td></tr>
+         * <tr><td> 404 </td><td> A federation connection was not found in the current account. </td><td>  -  </td></tr>
          * <tr><td> 409 </td><td> Authorization attributes were given for a user who also belongs to another account, or the address matches more than one user, or the requested federation identity conflicts. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
@@ -442,8 +443,9 @@ public class UsersApi {
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> An existing user with this address, now a member of the account. </td><td>  -  </td></tr>
          * <tr><td> 201 </td><td> The created user. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> Two federation identities name the same connection, or one is malformed or oversized. </td><td>  -  </td></tr>
          * <tr><td> 403 </td><td> The address is reserved, or belongs to a user another account provisioned. </td><td>  -  </td></tr>
-         * <tr><td> 404 </td><td> The federation connection was not found in the current account. </td><td>  -  </td></tr>
+         * <tr><td> 404 </td><td> A federation connection was not found in the current account. </td><td>  -  </td></tr>
          * <tr><td> 409 </td><td> Authorization attributes were given for a user who also belongs to another account, or the address matches more than one user, or the requested federation identity conflicts. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
@@ -464,8 +466,9 @@ public class UsersApi {
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> An existing user with this address, now a member of the account. </td><td>  -  </td></tr>
          * <tr><td> 201 </td><td> The created user. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> Two federation identities name the same connection, or one is malformed or oversized. </td><td>  -  </td></tr>
          * <tr><td> 403 </td><td> The address is reserved, or belongs to a user another account provisioned. </td><td>  -  </td></tr>
-         * <tr><td> 404 </td><td> The federation connection was not found in the current account. </td><td>  -  </td></tr>
+         * <tr><td> 404 </td><td> A federation connection was not found in the current account. </td><td>  -  </td></tr>
          * <tr><td> 409 </td><td> Authorization attributes were given for a user who also belongs to another account, or the address matches more than one user, or the requested federation identity conflicts. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
@@ -486,8 +489,9 @@ public class UsersApi {
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> An existing user with this address, now a member of the account. </td><td>  -  </td></tr>
          * <tr><td> 201 </td><td> The created user. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> Two federation identities name the same connection, or one is malformed or oversized. </td><td>  -  </td></tr>
          * <tr><td> 403 </td><td> The address is reserved, or belongs to a user another account provisioned. </td><td>  -  </td></tr>
-         * <tr><td> 404 </td><td> The federation connection was not found in the current account. </td><td>  -  </td></tr>
+         * <tr><td> 404 </td><td> A federation connection was not found in the current account. </td><td>  -  </td></tr>
          * <tr><td> 409 </td><td> Authorization attributes were given for a user who also belongs to another account, or the address matches more than one user, or the requested federation identity conflicts. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
@@ -500,7 +504,7 @@ public class UsersApi {
 
     /**
      * Add a user to the current account
-     * Adds a user to the current account with the member role, without sending an invitation. First sign-in uses the Firebase tenant or configured customer SSO provider (saml.* or oidc.*) of the provisioning account, without requiring email_verified to be true. Shared providers such as microsoft.com require a verified email and account configuration. A tenant login must match the configured Firebase tenant; provider IDs apply only to default-scope logins. Google and deployment OIDC providers with email adoption enabled require a verified email. Accounts without a configured directory require Google for first sign-in. When a user exists, it is added to the account and its profile is left unchanged. Project roles are granted separately, through access control entries. Requires an account administrator, account provisioning token, or SCIM provisioning API key. An administrator session or account provisioning token may also set a federation identity when creating the user. To bind an existing IAM user, use BindIamUserFederationIdentity.  **Required permissions:** Any of &#x60;account:admin&#x60;, &#x60;account:user:manage&#x60;
+     * Adds a user to the current account with the member role, without sending an invitation. First sign-in uses the Firebase tenant or configured customer SSO provider (saml.* or oidc.*) of the provisioning account, without requiring email_verified to be true. Shared providers such as microsoft.com require a verified email and account configuration. A tenant login must match the configured Firebase tenant; provider IDs apply only to default-scope logins. Google and deployment OIDC providers with email adoption enabled require a verified email. Accounts without a configured directory require Google for first sign-in. When a user exists, it is added to the account and its profile is left unchanged. Project roles are granted separately, through access control entries. Requires an account administrator, account provisioning token, or SCIM provisioning API key. An administrator session or account provisioning token may also set federation identities, at most one per connection, when creating the user. To bind an existing IAM user, use BindIamUserFederationIdentity.  **Required permissions:** Any of &#x60;account:admin&#x60;, &#x60;account:user:manage&#x60;
      * @param createUserPayload  (required)
      * @return APIcreateUserRequest
      * @http.response.details
@@ -509,8 +513,9 @@ public class UsersApi {
      * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
      * <tr><td> 200 </td><td> An existing user with this address, now a member of the account. </td><td>  -  </td></tr>
      * <tr><td> 201 </td><td> The created user. </td><td>  -  </td></tr>
+     * <tr><td> 400 </td><td> Two federation identities name the same connection, or one is malformed or oversized. </td><td>  -  </td></tr>
      * <tr><td> 403 </td><td> The address is reserved, or belongs to a user another account provisioned. </td><td>  -  </td></tr>
-     * <tr><td> 404 </td><td> The federation connection was not found in the current account. </td><td>  -  </td></tr>
+     * <tr><td> 404 </td><td> A federation connection was not found in the current account. </td><td>  -  </td></tr>
      * <tr><td> 409 </td><td> Authorization attributes were given for a user who also belongs to another account, or the address matches more than one user, or the requested federation identity conflicts. </td><td>  -  </td></tr>
      * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>

@@ -13,6 +13,7 @@
 package io.vertesia.model;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
@@ -82,10 +83,10 @@ public class CreateUserPayload {
     @SerializedName(SERIALIZED_NAME_GROUPS)
     @jakarta.annotation.Nullable private List<String> groups = new ArrayList<>();
 
-    public static final String SERIALIZED_NAME_FEDERATION_IDENTITY = "federation_identity";
+    public static final String SERIALIZED_NAME_FEDERATION_IDENTITIES = "federation_identities";
 
-    @SerializedName(SERIALIZED_NAME_FEDERATION_IDENTITY)
-    @jakarta.annotation.Nullable private IamFederationIdentity federationIdentity;
+    @SerializedName(SERIALIZED_NAME_FEDERATION_IDENTITIES)
+    @jakarta.annotation.Nullable private List<IamFederationIdentity> federationIdentities = new ArrayList<>();
 
     public CreateUserPayload() {}
 
@@ -251,23 +252,32 @@ public class CreateUserPayload {
         this.groups = groups;
     }
 
-    public CreateUserPayload federationIdentity(
-            @jakarta.annotation.Nullable IamFederationIdentity federationIdentity) {
-        this.federationIdentity = federationIdentity;
+    public CreateUserPayload federationIdentities(
+            @jakarta.annotation.Nullable List<IamFederationIdentity> federationIdentities) {
+        this.federationIdentities = federationIdentities;
+        return this;
+    }
+
+    public CreateUserPayload addFederationIdentitiesItem(
+            IamFederationIdentity federationIdentitiesItem) {
+        if (this.federationIdentities == null) {
+            this.federationIdentities = new ArrayList<>();
+        }
+        this.federationIdentities.add(federationIdentitiesItem);
         return this;
     }
 
     /**
-     * Get federationIdentity
-     * @return federationIdentity
+     * Federation identities to bind when the user is created, at most one per connection. Repeating the request with identities already bound to the user returns the user.
+     * @return federationIdentities
      */
-    @jakarta.annotation.Nullable public IamFederationIdentity getFederationIdentity() {
-        return federationIdentity;
+    @jakarta.annotation.Nullable public List<IamFederationIdentity> getFederationIdentities() {
+        return federationIdentities;
     }
 
-    public void setFederationIdentity(
-            @jakarta.annotation.Nullable IamFederationIdentity federationIdentity) {
-        this.federationIdentity = federationIdentity;
+    public void setFederationIdentities(
+            @jakarta.annotation.Nullable List<IamFederationIdentity> federationIdentities) {
+        this.federationIdentities = federationIdentities;
     }
 
     /**
@@ -332,7 +342,7 @@ public class CreateUserPayload {
                 && Objects.equals(this.compartments, createUserPayload.compartments)
                 && Objects.equals(this.email, createUserPayload.email)
                 && Objects.equals(this.groups, createUserPayload.groups)
-                && Objects.equals(this.federationIdentity, createUserPayload.federationIdentity)
+                && Objects.equals(this.federationIdentities, createUserPayload.federationIdentities)
                 && Objects.equals(
                         this.additionalProperties, createUserPayload.additionalProperties);
     }
@@ -348,7 +358,7 @@ public class CreateUserPayload {
                 compartments,
                 email,
                 groups,
-                federationIdentity,
+                federationIdentities,
                 additionalProperties);
     }
 
@@ -364,8 +374,8 @@ public class CreateUserPayload {
         sb.append("    compartments: ").append(toIndentedString(compartments)).append("\n");
         sb.append("    email: ").append(toIndentedString(email)).append("\n");
         sb.append("    groups: ").append(toIndentedString(groups)).append("\n");
-        sb.append("    federationIdentity: ")
-                .append(toIndentedString(federationIdentity))
+        sb.append("    federationIdentities: ")
+                .append(toIndentedString(federationIdentities))
                 .append("\n");
         sb.append("    additionalProperties: ")
                 .append(toIndentedString(additionalProperties))
@@ -398,7 +408,7 @@ public class CreateUserPayload {
                                 "compartments",
                                 "email",
                                 "groups",
-                                "federation_identity"));
+                                "federation_identities"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("email"));
@@ -485,10 +495,26 @@ public class CreateUserPayload {
                             "Expected the field `groups` to be an array in the JSON string but got `%s`",
                             jsonObj.get("groups").toString()));
         }
-        // validate the optional field `federation_identity`
-        if (jsonObj.get("federation_identity") != null
-                && !jsonObj.get("federation_identity").isJsonNull()) {
-            IamFederationIdentity.validateJsonElement(jsonObj.get("federation_identity"));
+        if (jsonObj.get("federation_identities") != null
+                && !jsonObj.get("federation_identities").isJsonNull()) {
+            JsonArray jsonArrayfederationIdentities =
+                    jsonObj.getAsJsonArray("federation_identities");
+            if (jsonArrayfederationIdentities != null) {
+                // ensure the json data is an array
+                if (!jsonObj.get("federation_identities").isJsonArray()) {
+                    throw new IllegalArgumentException(
+                            String.format(
+                                    java.util.Locale.ROOT,
+                                    "Expected the field `federation_identities` to be an array in the JSON string but got `%s`",
+                                    jsonObj.get("federation_identities").toString()));
+                }
+
+                // validate the optional field `federation_identities` (array)
+                for (int i = 0; i < jsonArrayfederationIdentities.size(); i++) {
+                    IamFederationIdentity.validateJsonElement(jsonArrayfederationIdentities.get(i));
+                }
+                ;
+            }
         }
     }
 
