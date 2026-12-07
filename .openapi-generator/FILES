@@ -152,6 +152,7 @@ src/main/java/io/vertesia/model/AlterTableOperation.java
 src/main/java/io/vertesia/model/AlterTablePayload.java
 src/main/java/io/vertesia/model/AlterTableRenameColumnOperation.java
 src/main/java/io/vertesia/model/AnalyticsAxis.java
+src/main/java/io/vertesia/model/AnswerCitation.java
 src/main/java/io/vertesia/model/AnswerProcessTaskPayload.java
 src/main/java/io/vertesia/model/AnthropicClaudeOptions.java
 src/main/java/io/vertesia/model/ApiKey.java
@@ -338,6 +339,7 @@ src/main/java/io/vertesia/model/CatalogSearchInteractionRef.java
 src/main/java/io/vertesia/model/CatalogSearchResult.java
 src/main/java/io/vertesia/model/CatalogTagCount.java
 src/main/java/io/vertesia/model/ChildWorkflowTask.java
+src/main/java/io/vertesia/model/CitationRequest.java
 src/main/java/io/vertesia/model/Collection.java
 src/main/java/io/vertesia/model/CollectionChildrenUpdatePayload.java
 src/main/java/io/vertesia/model/CollectionChildrenUpdateResult.java
@@ -448,6 +450,7 @@ src/main/java/io/vertesia/model/ContentTypeIntakePolicyIdentification.java
 src/main/java/io/vertesia/model/ContentTypeIntakePolicyLocate.java
 src/main/java/io/vertesia/model/ContentTypeIntakePolicyTextConversion.java
 src/main/java/io/vertesia/model/ContentTypeIntakePolicyTextConversionCustom.java
+src/main/java/io/vertesia/model/ContentTypeIntakePolicyTextLayout.java
 src/main/java/io/vertesia/model/ConversationActivityState.java
 src/main/java/io/vertesia/model/ConversationFile.java
 src/main/java/io/vertesia/model/ConversationState.java
@@ -661,6 +664,11 @@ src/main/java/io/vertesia/model/EventSemanticCondition.java
 src/main/java/io/vertesia/model/EventSubscription.java
 src/main/java/io/vertesia/model/EventSubscriptionFilter.java
 src/main/java/io/vertesia/model/EventSubscriptionMutationResponse.java
+src/main/java/io/vertesia/model/EvidenceBlock.java
+src/main/java/io/vertesia/model/EvidencePassage.java
+src/main/java/io/vertesia/model/EvidencePrecision.java
+src/main/java/io/vertesia/model/EvidenceQuote.java
+src/main/java/io/vertesia/model/EvidenceUnavailableReason.java
 src/main/java/io/vertesia/model/ExaConfiguration.java
 src/main/java/io/vertesia/model/ExaConfigurationInput.java
 src/main/java/io/vertesia/model/ExchangeAppGithubAuthorizationRequest.java
@@ -1099,10 +1107,13 @@ src/main/java/io/vertesia/model/RenderingTemplateDefinition.java
 src/main/java/io/vertesia/model/RenderingTemplateDefinitionRef.java
 src/main/java/io/vertesia/model/ResendConfiguration.java
 src/main/java/io/vertesia/model/ResendConfigurationInput.java
+src/main/java/io/vertesia/model/ResolveCitationsPayload.java
+src/main/java/io/vertesia/model/ResolveCitationsResponse.java
 src/main/java/io/vertesia/model/ResolvePendingAskRequest.java
 src/main/java/io/vertesia/model/ResolvePendingAskResponse.java
 src/main/java/io/vertesia/model/ResolvedCatalogInteraction.java
 src/main/java/io/vertesia/model/ResolvedCatalogInteractionRuntime.java
+src/main/java/io/vertesia/model/ResolvedCitation.java
 src/main/java/io/vertesia/model/ResolvedEnvironmentInfo.java
 src/main/java/io/vertesia/model/ResolvedInteractionExecutionInfo.java
 src/main/java/io/vertesia/model/ResolvedRuntimeConfig.java
@@ -1134,6 +1145,9 @@ src/main/java/io/vertesia/model/S3MultipartUploadSession.java
 src/main/java/io/vertesia/model/SchemaRef.java
 src/main/java/io/vertesia/model/ScoreAggregationTypes.java
 src/main/java/io/vertesia/model/SearchAgentRunsResponse.java
+src/main/java/io/vertesia/model/SearchEvidencePayload.java
+src/main/java/io/vertesia/model/SearchEvidenceResponse.java
+src/main/java/io/vertesia/model/SearchEvidenceResponseUnavailableInner.java
 src/main/java/io/vertesia/model/SecretKind.java
 src/main/java/io/vertesia/model/SecretRecord.java
 src/main/java/io/vertesia/model/SemanticColumnType.java
