@@ -179,6 +179,7 @@ public class WorkflowDefinitionsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The created or updated workflow definition. </td><td>  -  </td></tr>
+         * <tr><td> 410 </td><td> Workflow definitions are deprecated and can no longer be created or changed. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -198,6 +199,7 @@ public class WorkflowDefinitionsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The created or updated workflow definition. </td><td>  -  </td></tr>
+         * <tr><td> 410 </td><td> Workflow definitions are deprecated and can no longer be created or changed. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -219,6 +221,7 @@ public class WorkflowDefinitionsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The created or updated workflow definition. </td><td>  -  </td></tr>
+         * <tr><td> 410 </td><td> Workflow definitions are deprecated and can no longer be created or changed. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -240,6 +243,7 @@ public class WorkflowDefinitionsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The created or updated workflow definition. </td><td>  -  </td></tr>
+         * <tr><td> 410 </td><td> Workflow definitions are deprecated and can no longer be created or changed. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -254,7 +258,7 @@ public class WorkflowDefinitionsApi {
 
     /**
      * Create a workflow definition
-     * Workflow definitions are deprecated. Creates a new DSL workflow definition or updates an existing one through the legacy upsert path.  **Required permissions:** &#x60;workflow:admin&#x60;
+     * Workflow definitions are deprecated and can no longer be created or changed: this operation always fails with 410 Gone.  **Required permissions:** &#x60;workflow:admin&#x60;
      * @param workflowDefinitionPayload  (required)
      * @return APIcreateWorkflowDefinitionRequest
      * @http.response.details
@@ -262,6 +266,7 @@ public class WorkflowDefinitionsApi {
      * <caption>Response Details</caption>
      * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
      * <tr><td> 200 </td><td> The created or updated workflow definition. </td><td>  -  </td></tr>
+     * <tr><td> 410 </td><td> Workflow definitions are deprecated and can no longer be created or changed. </td><td>  -  </td></tr>
      * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
      * </table>
@@ -1166,7 +1171,7 @@ public class WorkflowDefinitionsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The updated workflow definition. </td><td>  -  </td></tr>
-         * <tr><td> 409 </td><td> The workflow definition was changed after the caller read it. </td><td>  -  </td></tr>
+         * <tr><td> 410 </td><td> Workflow definitions are deprecated and can no longer be changed. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -1187,7 +1192,7 @@ public class WorkflowDefinitionsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The updated workflow definition. </td><td>  -  </td></tr>
-         * <tr><td> 409 </td><td> The workflow definition was changed after the caller read it. </td><td>  -  </td></tr>
+         * <tr><td> 410 </td><td> Workflow definitions are deprecated and can no longer be changed. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -1210,7 +1215,7 @@ public class WorkflowDefinitionsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The updated workflow definition. </td><td>  -  </td></tr>
-         * <tr><td> 409 </td><td> The workflow definition was changed after the caller read it. </td><td>  -  </td></tr>
+         * <tr><td> 410 </td><td> Workflow definitions are deprecated and can no longer be changed. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -1233,7 +1238,7 @@ public class WorkflowDefinitionsApi {
          * <caption>Response Details</caption>
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The updated workflow definition. </td><td>  -  </td></tr>
-         * <tr><td> 409 </td><td> The workflow definition was changed after the caller read it. </td><td>  -  </td></tr>
+         * <tr><td> 410 </td><td> Workflow definitions are deprecated and can no longer be changed. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -1249,7 +1254,7 @@ public class WorkflowDefinitionsApi {
 
     /**
      * Update a workflow definition
-     * Workflow definitions are deprecated. Updates an existing DSL workflow definition.  **Required permissions:** &#x60;workflow:admin&#x60;
+     * Workflow definitions are deprecated and can no longer be changed: this operation always fails with 410 Gone.  **Required permissions:** &#x60;workflow:admin&#x60;
      * @param workflowId  (required)
      * @param updateWorkflowDefinitionPayload  (required)
      * @return APIupdateWorkflowDefinitionRequest
@@ -1258,7 +1263,7 @@ public class WorkflowDefinitionsApi {
      * <caption>Response Details</caption>
      * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
      * <tr><td> 200 </td><td> The updated workflow definition. </td><td>  -  </td></tr>
-     * <tr><td> 409 </td><td> The workflow definition was changed after the caller read it. </td><td>  -  </td></tr>
+     * <tr><td> 410 </td><td> Workflow definitions are deprecated and can no longer be changed. </td><td>  -  </td></tr>
      * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
      * </table>
