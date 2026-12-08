@@ -25,6 +25,8 @@ import io.vertesia.model.DeleteByIdResult;
 import io.vertesia.model.EmbeddingsApiRequest;
 import io.vertesia.model.EmbeddingsResult;
 import io.vertesia.model.EnableEnvironmentModelPayload;
+import io.vertesia.model.EnvironmentSpendLimitPayload;
+import io.vertesia.model.EnvironmentSpendStatus;
 import io.vertesia.model.ExecutionEnvironment;
 import io.vertesia.model.ExecutionEnvironmentConfigUpdatePayload;
 import io.vertesia.model.ExecutionEnvironmentCreatePayload;
@@ -1499,6 +1501,196 @@ public class EnvironmentsApi {
         return new APIgetEnvironmentAnalyticsRequest(envId, runAnalyticsQuery);
     }
 
+    private okhttp3.Call getEnvironmentSpendCall(
+            @jakarta.annotation.Nonnull String envId, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/environments/{envId}/spend"
+                        .replace(
+                                "{" + "envId" + "}",
+                                localVarApiClient.escapeString(envId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getEnvironmentSpendValidateBeforeCall(
+            @jakarta.annotation.Nonnull String envId, final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'envId' is set
+        if (envId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'envId' when calling getEnvironmentSpend(Async)");
+        }
+
+        return getEnvironmentSpendCall(envId, _callback);
+    }
+
+    private ApiResponse<EnvironmentSpendStatus> getEnvironmentSpendWithHttpInfo(
+            @jakarta.annotation.Nonnull String envId) throws ApiException {
+        okhttp3.Call localVarCall = getEnvironmentSpendValidateBeforeCall(envId, null);
+        Type localVarReturnType = new TypeToken<EnvironmentSpendStatus>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getEnvironmentSpendAsync(
+            @jakarta.annotation.Nonnull String envId,
+            final ApiCallback<EnvironmentSpendStatus> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = getEnvironmentSpendValidateBeforeCall(envId, _callback);
+        Type localVarReturnType = new TypeToken<EnvironmentSpendStatus>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetEnvironmentSpendRequest {
+        @jakarta.annotation.Nonnull private final String envId;
+
+        private APIgetEnvironmentSpendRequest(@jakarta.annotation.Nonnull String envId) {
+            this.envId = envId;
+        }
+
+        /**
+         * Build call for getEnvironmentSpend
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Spend and limits. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getEnvironmentSpendCall(envId, _callback);
+        }
+
+        /**
+         * Execute getEnvironmentSpend request
+         * @return EnvironmentSpendStatus
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Spend and limits. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public EnvironmentSpendStatus execute() throws ApiException {
+            ApiResponse<EnvironmentSpendStatus> localVarResp =
+                    getEnvironmentSpendWithHttpInfo(envId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getEnvironmentSpend request with HTTP info returned
+         * @return ApiResponse&lt;EnvironmentSpendStatus&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Spend and limits. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<EnvironmentSpendStatus> executeWithHttpInfo() throws ApiException {
+            return getEnvironmentSpendWithHttpInfo(envId);
+        }
+
+        /**
+         * Execute getEnvironmentSpend request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Spend and limits. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<EnvironmentSpendStatus> _callback)
+                throws ApiException {
+            return getEnvironmentSpendAsync(envId, _callback);
+        }
+    }
+
+    /**
+     * Get an environment&#39;s spend and spend limits
+     * Spend this month, counted from the moment a limit first applied to the environment: each call&#39;s cost as the provider reported it, else its estimate at list price. Calls with neither are counted in &#x60;unpriced_calls&#x60;. Also returns the monthly limit set by the account and any limit Vertesia set on a managed environment. Inference is refused with HTTP 402 (&#x60;inference_spend_limit_reached&#x60;) once one is reached.  **Required permissions:** Any of &#x60;environment:admin&#x60;, &#x60;billing:read&#x60;, &#x60;account:billing&#x60;
+     * @param envId  (required)
+     * @return APIgetEnvironmentSpendRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Spend and limits. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIgetEnvironmentSpendRequest getEnvironmentSpend(
+            @jakarta.annotation.Nonnull String envId) {
+        return new APIgetEnvironmentSpendRequest(envId);
+    }
+
     private okhttp3.Call getRunBudgetCapabilityCall(
             @jakarta.annotation.Nonnull String envId,
             @jakarta.annotation.Nonnull String model,
@@ -2408,6 +2600,412 @@ public class EnvironmentsApi {
      */
     public APIlistEnvironmentsRequest listEnvironments() {
         return new APIlistEnvironmentsRequest();
+    }
+
+    private okhttp3.Call removeEnvironmentSpendLimitCall(
+            @jakarta.annotation.Nonnull String envId, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/environments/{envId}/spend-limit"
+                        .replace(
+                                "{" + "envId" + "}",
+                                localVarApiClient.escapeString(envId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "DELETE",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call removeEnvironmentSpendLimitValidateBeforeCall(
+            @jakarta.annotation.Nonnull String envId, final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'envId' is set
+        if (envId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'envId' when calling removeEnvironmentSpendLimit(Async)");
+        }
+
+        return removeEnvironmentSpendLimitCall(envId, _callback);
+    }
+
+    private ApiResponse<EnvironmentSpendStatus> removeEnvironmentSpendLimitWithHttpInfo(
+            @jakarta.annotation.Nonnull String envId) throws ApiException {
+        okhttp3.Call localVarCall = removeEnvironmentSpendLimitValidateBeforeCall(envId, null);
+        Type localVarReturnType = new TypeToken<EnvironmentSpendStatus>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call removeEnvironmentSpendLimitAsync(
+            @jakarta.annotation.Nonnull String envId,
+            final ApiCallback<EnvironmentSpendStatus> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = removeEnvironmentSpendLimitValidateBeforeCall(envId, _callback);
+        Type localVarReturnType = new TypeToken<EnvironmentSpendStatus>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIremoveEnvironmentSpendLimitRequest {
+        @jakarta.annotation.Nonnull private final String envId;
+
+        private APIremoveEnvironmentSpendLimitRequest(@jakarta.annotation.Nonnull String envId) {
+            this.envId = envId;
+        }
+
+        /**
+         * Build call for removeEnvironmentSpendLimit
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Spend and limits after the change. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return removeEnvironmentSpendLimitCall(envId, _callback);
+        }
+
+        /**
+         * Execute removeEnvironmentSpendLimit request
+         * @return EnvironmentSpendStatus
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Spend and limits after the change. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public EnvironmentSpendStatus execute() throws ApiException {
+            ApiResponse<EnvironmentSpendStatus> localVarResp =
+                    removeEnvironmentSpendLimitWithHttpInfo(envId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute removeEnvironmentSpendLimit request with HTTP info returned
+         * @return ApiResponse&lt;EnvironmentSpendStatus&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Spend and limits after the change. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<EnvironmentSpendStatus> executeWithHttpInfo() throws ApiException {
+            return removeEnvironmentSpendLimitWithHttpInfo(envId);
+        }
+
+        /**
+         * Execute removeEnvironmentSpendLimit request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Spend and limits after the change. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<EnvironmentSpendStatus> _callback)
+                throws ApiException {
+            return removeEnvironmentSpendLimitAsync(envId, _callback);
+        }
+    }
+
+    /**
+     * Remove an environment&#39;s monthly spend limit
+     * A limit Vertesia set on a managed environment stays.  **Required permissions:** &#x60;environment:admin&#x60;
+     * @param envId  (required)
+     * @return APIremoveEnvironmentSpendLimitRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Spend and limits after the change. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIremoveEnvironmentSpendLimitRequest removeEnvironmentSpendLimit(
+            @jakarta.annotation.Nonnull String envId) {
+        return new APIremoveEnvironmentSpendLimitRequest(envId);
+    }
+
+    private okhttp3.Call setEnvironmentSpendLimitCall(
+            @jakarta.annotation.Nonnull String envId,
+            @jakarta.annotation.Nonnull EnvironmentSpendLimitPayload environmentSpendLimitPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = environmentSpendLimitPayload;
+
+        // create path and map variables
+        String localVarPath =
+                "/environments/{envId}/spend-limit"
+                        .replace(
+                                "{" + "envId" + "}",
+                                localVarApiClient.escapeString(envId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "PUT",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setEnvironmentSpendLimitValidateBeforeCall(
+            @jakarta.annotation.Nonnull String envId,
+            @jakarta.annotation.Nonnull EnvironmentSpendLimitPayload environmentSpendLimitPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'envId' is set
+        if (envId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'envId' when calling setEnvironmentSpendLimit(Async)");
+        }
+
+        // verify the required parameter 'environmentSpendLimitPayload' is set
+        if (environmentSpendLimitPayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'environmentSpendLimitPayload' when calling setEnvironmentSpendLimit(Async)");
+        }
+
+        return setEnvironmentSpendLimitCall(envId, environmentSpendLimitPayload, _callback);
+    }
+
+    private ApiResponse<EnvironmentSpendStatus> setEnvironmentSpendLimitWithHttpInfo(
+            @jakarta.annotation.Nonnull String envId,
+            @jakarta.annotation.Nonnull EnvironmentSpendLimitPayload environmentSpendLimitPayload)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                setEnvironmentSpendLimitValidateBeforeCall(
+                        envId, environmentSpendLimitPayload, null);
+        Type localVarReturnType = new TypeToken<EnvironmentSpendStatus>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call setEnvironmentSpendLimitAsync(
+            @jakarta.annotation.Nonnull String envId,
+            @jakarta.annotation.Nonnull EnvironmentSpendLimitPayload environmentSpendLimitPayload,
+            final ApiCallback<EnvironmentSpendStatus> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                setEnvironmentSpendLimitValidateBeforeCall(
+                        envId, environmentSpendLimitPayload, _callback);
+        Type localVarReturnType = new TypeToken<EnvironmentSpendStatus>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIsetEnvironmentSpendLimitRequest {
+        @jakarta.annotation.Nonnull private final String envId;
+
+        @jakarta.annotation.Nonnull
+        private final EnvironmentSpendLimitPayload environmentSpendLimitPayload;
+
+        private APIsetEnvironmentSpendLimitRequest(
+                @jakarta.annotation.Nonnull String envId,
+                @jakarta.annotation.Nonnull
+                        EnvironmentSpendLimitPayload environmentSpendLimitPayload) {
+            this.envId = envId;
+            this.environmentSpendLimitPayload = environmentSpendLimitPayload;
+        }
+
+        /**
+         * Build call for setEnvironmentSpendLimit
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Spend and limits after the change. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return setEnvironmentSpendLimitCall(envId, environmentSpendLimitPayload, _callback);
+        }
+
+        /**
+         * Execute setEnvironmentSpendLimit request
+         * @return EnvironmentSpendStatus
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Spend and limits after the change. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public EnvironmentSpendStatus execute() throws ApiException {
+            ApiResponse<EnvironmentSpendStatus> localVarResp =
+                    setEnvironmentSpendLimitWithHttpInfo(envId, environmentSpendLimitPayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute setEnvironmentSpendLimit request with HTTP info returned
+         * @return ApiResponse&lt;EnvironmentSpendStatus&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Spend and limits after the change. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<EnvironmentSpendStatus> executeWithHttpInfo() throws ApiException {
+            return setEnvironmentSpendLimitWithHttpInfo(envId, environmentSpendLimitPayload);
+        }
+
+        /**
+         * Execute setEnvironmentSpendLimit request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Spend and limits after the change. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<EnvironmentSpendStatus> _callback)
+                throws ApiException {
+            return setEnvironmentSpendLimitAsync(envId, environmentSpendLimitPayload, _callback);
+        }
+    }
+
+    /**
+     * Set an environment&#39;s monthly spend limit
+     * Inference on the environment is refused with HTTP 402 (&#x60;inference_spend_limit_reached&#x60;) once its estimated spend in the calendar month (UTC) reaches the limit. Spend is counted from the moment a limit first applies. On a limited environment, models without a known price and batch embedding jobs are refused, since their cost could not be counted. Also allowed on a managed environment.  **Required permissions:** &#x60;environment:admin&#x60;
+     * @param envId  (required)
+     * @param environmentSpendLimitPayload  (required)
+     * @return APIsetEnvironmentSpendLimitRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Spend and limits after the change. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIsetEnvironmentSpendLimitRequest setEnvironmentSpendLimit(
+            @jakarta.annotation.Nonnull String envId,
+            @jakarta.annotation.Nonnull EnvironmentSpendLimitPayload environmentSpendLimitPayload) {
+        return new APIsetEnvironmentSpendLimitRequest(envId, environmentSpendLimitPayload);
     }
 
     private okhttp3.Call updateEnvironmentCall(

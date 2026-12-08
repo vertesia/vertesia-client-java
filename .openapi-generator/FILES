@@ -641,7 +641,11 @@ src/main/java/io/vertesia/model/EmbeddingsStatusResponse.java
 src/main/java/io/vertesia/model/EmbeddingsStatusResponseVectorIndex.java
 src/main/java/io/vertesia/model/EmbeddingsTokenUsage.java
 src/main/java/io/vertesia/model/EnableEnvironmentModelPayload.java
+src/main/java/io/vertesia/model/EnvironmentSpendLimitPayload.java
+src/main/java/io/vertesia/model/EnvironmentSpendLimitReason.java
+src/main/java/io/vertesia/model/EnvironmentSpendStatus.java
 src/main/java/io/vertesia/model/EnvironmentTokenRequest.java
+src/main/java/io/vertesia/model/EnvironmentVertesiaSpendLimit.java
 src/main/java/io/vertesia/model/ErrorResponse.java
 src/main/java/io/vertesia/model/EvaluationGateReason.java
 src/main/java/io/vertesia/model/EvaluationOutcome.java
