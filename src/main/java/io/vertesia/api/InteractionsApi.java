@@ -3590,7 +3590,7 @@ public class InteractionsApi {
 
     /**
      * List app catalog agents
-     * Searches the agents provided by an app, which is asked for its interactions. Agents are the interactions configured with &#x60;agent_runner_options.is_agent&#x60;. Returns the matching agents with their tag counts and total. &#x60;model&#x60; and &#x60;prompt&#x60; only match stored agents.  **Required permissions:** &#x60;interaction:read&#x60;
+     * Searches the agents provided by an app, which is asked for its interactions. Agents are the interactions configured with &#x60;agent_runner_options.is_agent&#x60;. Returns the matching agents with their tag counts and total. &#x60;model&#x60; and &#x60;prompt&#x60; only match stored agents. The &#x60;inference_profile&#x60;, &#x60;agent_runner_options.budget&#x60; and &#x60;agent_runner_options.a2a&#x60; of an interaction are the ones its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** &#x60;interaction:read&#x60;
      * @param appName  (required)
      * @return APIlistCatalogAppAgentsRequest
      * @http.response.details
@@ -3926,7 +3926,7 @@ public class InteractionsApi {
 
     /**
      * List app catalog calls
-     * Searches the calls provided by an app, which is asked for its interactions. Calls are the interactions that are not agents: basic, tool and skill calls. Returns the matching calls with their tag counts and total. &#x60;model&#x60; and &#x60;prompt&#x60; only match stored calls.  **Required permissions:** &#x60;interaction:read&#x60;
+     * Searches the calls provided by an app, which is asked for its interactions. Calls are the interactions that are not agents: basic, tool and skill calls. Returns the matching calls with their tag counts and total. &#x60;model&#x60; and &#x60;prompt&#x60; only match stored calls. The &#x60;inference_profile&#x60;, &#x60;agent_runner_options.budget&#x60; and &#x60;agent_runner_options.a2a&#x60; of an interaction are the ones its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** &#x60;interaction:read&#x60;
      * @param appName  (required)
      * @return APIlistCatalogAppCallsRequest
      * @http.response.details
@@ -4805,7 +4805,7 @@ public class InteractionsApi {
 
     /**
      * List system catalog agents
-     * Searches the system agents, which are defined in code by the platform. Agents are the interactions configured with &#x60;agent_runner_options.is_agent&#x60;. Returns the matching agents with their tag counts and total. &#x60;model&#x60; and &#x60;prompt&#x60; only match stored agents. The &#x60;a2a&#x60; option of an agent is the one its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** &#x60;interaction:read&#x60;
+     * Searches the system agents, which are defined in code by the platform. Agents are the interactions configured with &#x60;agent_runner_options.is_agent&#x60;. Returns the matching agents with their tag counts and total. &#x60;model&#x60; and &#x60;prompt&#x60; only match stored agents. The &#x60;inference_profile&#x60;, &#x60;agent_runner_options.budget&#x60; and &#x60;agent_runner_options.a2a&#x60; of an interaction are the ones its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** &#x60;interaction:read&#x60;
      * @return APIlistCatalogSystemAgentsRequest
      * @http.response.details
      * <table border="1">
@@ -5126,7 +5126,7 @@ public class InteractionsApi {
 
     /**
      * List system catalog calls
-     * Searches the system calls, which are defined in code by the platform. Calls are the interactions that are not agents: basic, tool and skill calls. Returns the matching calls with their tag counts and total. &#x60;model&#x60; and &#x60;prompt&#x60; only match stored calls.  **Required permissions:** &#x60;interaction:read&#x60;
+     * Searches the system calls, which are defined in code by the platform. Calls are the interactions that are not agents: basic, tool and skill calls. Returns the matching calls with their tag counts and total. &#x60;model&#x60; and &#x60;prompt&#x60; only match stored calls. The &#x60;inference_profile&#x60;, &#x60;agent_runner_options.budget&#x60; and &#x60;agent_runner_options.a2a&#x60; of an interaction are the ones its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** &#x60;interaction:read&#x60;
      * @return APIlistCatalogSystemCallsRequest
      * @http.response.details
      * <table border="1">
