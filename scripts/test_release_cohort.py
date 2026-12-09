@@ -120,6 +120,35 @@ class ReleaseCohortTest(unittest.TestCase):
             module.run("git", "tag", "v1.6.0")
             self.assertTrue(module.already_published("v1.6.0", "1.6.0", "python", self.source))
 
+    def test_registry_urls_check_the_requested_maven_repository(self):
+        prefix = "io/vertesia/vertesia-client/1.7.0/vertesia-client-1.7.0"
+        files = [".pom", ".pom.asc", ".jar.asc", "-sources.jar.asc", "-javadoc.jar.asc"]
+        self.assertEqual(module.registry_urls("1.7.0", "java"), [f"{module.MAVEN_CENTRAL}/{prefix}{f}" for f in files])
+        self.assertEqual(
+            module.registry_urls("1.7.0", "java", "https://example.test/maven-releases/"),
+            [f"https://example.test/maven-releases/{prefix}{f}" for f in files],
+        )
+        with self.assertRaises(ValueError):
+            module.registry_urls("1.7.0", "python", "https://example.test/maven-releases")
+
+    def test_partly_published_maven_version_fails_the_check(self):
+        def partial(url, **_kwargs):
+            if url.endswith("-javadoc.jar.asc"):
+                raise module.HTTPError(url, 404, "Not Found", {}, None)
+            return io.BytesIO(b"")
+
+        module.run("git", "tag", "v1.7.0")
+        with patch.object(module, "urlopen", side_effect=partial):
+            with self.assertRaisesRegex(ValueError, "only partly published"):
+                module.already_published("v1.7.0", "1.7.0", "java", self.source)
+
+    def test_unpublished_maven_version_is_not_claimed(self):
+        def missing(url, **_kwargs):
+            raise module.HTTPError(url, 404, "Not Found", {}, None)
+
+        with patch.object(module, "urlopen", side_effect=missing):
+            self.assertFalse(module.already_published("v1.7.0", "1.7.0", "java", self.source))
+
 
 if __name__ == "__main__":
     unittest.main()

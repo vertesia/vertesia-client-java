@@ -8,6 +8,31 @@ Requires Java 17 or newer.
 
 ## Installation
 
+The SDK is published to the Vertesia Maven repository, `https://maven.vertesia.io/releases`, which needs no
+account or credentials. Add it to your `pom.xml`:
+
+```xml
+<repositories>
+    <repository>
+        <id>vertesia</id>
+        <url>https://maven.vertesia.io/releases</url>
+    </repository>
+</repositories>
+```
+
+Or, with Gradle:
+
+```kotlin
+repositories {
+    mavenCentral()
+    maven("https://maven.vertesia.io/releases") {
+        content { includeGroup("io.vertesia") }
+    }
+}
+```
+
+Versions up to `1.7.0-alpha.20261120.100641Z` are also on Maven Central.
+
 The package coordinates are:
 
 ```xml
@@ -235,18 +260,26 @@ release. Dev GitHub releases are marked as prereleases.
 Retries accept an existing tag only at the same source commit. An already
 published Maven version is reused only when its matching source tag exists.
 
-The release workflow can upload release artifacts to Maven Central Portal. It requires these GitHub secrets:
+By default, the release workflow publishes signed artifacts to the Vertesia Maven repository
+(`publish_vertesia_maven=true`). It signs in with GitHub OIDC, so it needs no long-lived repository
+credential, and uses these secrets of the `release` environment. The last three are not credentials, but
+secrets keep them out of the public run logs:
 
 ```text
-MAVEN_CENTRAL_USERNAME
-MAVEN_CENTRAL_PASSWORD
 MAVEN_GPG_PRIVATE_KEY
 MAVEN_GPG_PASSPHRASE
+VERTESIA_MAVEN_UPLOAD_URL       the repository's upload endpoint
+VERTESIA_MAVEN_WIF_PROVIDER     the workload identity provider for GitHub Actions
+VERTESIA_MAVEN_SERVICE_ACCOUNT  the publisher identity it impersonates
 ```
 
-By default, the workflow publishes to Maven Central and waits for availability. Set
-`maven_central_auto_publish=false` to leave the validated deployment for manual
-publication in the Central Portal. Coordinated cohorts use automatic publication.
+Only jobs in the `release` environment can publish. A release version is never overwritten: if an upload is
+interrupted, the retry stops on the partly published version until a repository administrator deletes it.
+
+Publishing to Maven Central is off by default. Set `publish_maven_central=true` to upload to the
+Central Portal as well, with the `MAVEN_CENTRAL_USERNAME` and `MAVEN_CENTRAL_PASSWORD` secrets. Set
+`maven_central_auto_publish=false` to leave the validated deployment for manual publication in the
+Central Portal.
 
 ## OIDC federation for provisioned users
 
