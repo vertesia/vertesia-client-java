@@ -286,6 +286,18 @@ public class VertexAIGeminiOptions {
 
         _21_9("21:9"),
 
+        _1_4("1:4"),
+
+        _4_1("4:1"),
+
+        _4_5("4:5"),
+
+        _5_4("5:4"),
+
+        _1_8("1:8"),
+
+        _8_1("8:1"),
+
         UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
         private String value;
@@ -348,6 +360,8 @@ public class VertexAIGeminiOptions {
 
         _4_K("4K"),
 
+        _8_K("8K"),
+
         UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
         private String value;
@@ -398,6 +412,138 @@ public class VertexAIGeminiOptions {
 
     @SerializedName(SERIALIZED_NAME_IMAGE_SIZE)
     @jakarta.annotation.Nullable private ImageSizeEnum imageSize;
+
+    public static final String SERIALIZED_NAME_IMAGE_WIDTH = "image_width";
+
+    @SerializedName(SERIALIZED_NAME_IMAGE_WIDTH)
+    @jakarta.annotation.Nullable private Integer imageWidth;
+
+    public static final String SERIALIZED_NAME_IMAGE_HEIGHT = "image_height";
+
+    @SerializedName(SERIALIZED_NAME_IMAGE_HEIGHT)
+    @jakarta.annotation.Nullable private Integer imageHeight;
+
+    /**
+     * Gets or Sets imageBackground
+     */
+    @JsonAdapter(ImageBackgroundEnum.Adapter.class)
+    public enum ImageBackgroundEnum {
+        AUTO("AUTO"),
+
+        OPAQUE("OPAQUE"),
+
+        TRANSPARENT("TRANSPARENT"),
+
+        UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+        private String value;
+
+        ImageBackgroundEnum(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        public static ImageBackgroundEnum fromValue(String value) {
+            for (ImageBackgroundEnum b : ImageBackgroundEnum.values()) {
+                if (b.value.equals(value)) {
+                    return b;
+                }
+            }
+            return UNKNOWN_DEFAULT_OPEN_API;
+        }
+
+        public static class Adapter extends TypeAdapter<ImageBackgroundEnum> {
+            @Override
+            public void write(final JsonWriter jsonWriter, final ImageBackgroundEnum enumeration)
+                    throws IOException {
+                jsonWriter.value(enumeration.getValue());
+            }
+
+            @Override
+            public ImageBackgroundEnum read(final JsonReader jsonReader) throws IOException {
+                String value = jsonReader.nextString();
+                return ImageBackgroundEnum.fromValue(value);
+            }
+        }
+
+        public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+            String value = jsonElement.getAsString();
+            ImageBackgroundEnum.fromValue(value);
+        }
+    }
+
+    public static final String SERIALIZED_NAME_IMAGE_BACKGROUND = "image_background";
+
+    @SerializedName(SERIALIZED_NAME_IMAGE_BACKGROUND)
+    @jakarta.annotation.Nullable private ImageBackgroundEnum imageBackground;
+
+    /**
+     * Gets or Sets imageTask
+     */
+    @JsonAdapter(ImageTaskEnum.Adapter.class)
+    public enum ImageTaskEnum {
+        UPSCALE("UPSCALE"),
+
+        SVG_LAYERING("SVG_LAYERING"),
+
+        UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+        private String value;
+
+        ImageTaskEnum(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        public static ImageTaskEnum fromValue(String value) {
+            for (ImageTaskEnum b : ImageTaskEnum.values()) {
+                if (b.value.equals(value)) {
+                    return b;
+                }
+            }
+            return UNKNOWN_DEFAULT_OPEN_API;
+        }
+
+        public static class Adapter extends TypeAdapter<ImageTaskEnum> {
+            @Override
+            public void write(final JsonWriter jsonWriter, final ImageTaskEnum enumeration)
+                    throws IOException {
+                jsonWriter.value(enumeration.getValue());
+            }
+
+            @Override
+            public ImageTaskEnum read(final JsonReader jsonReader) throws IOException {
+                String value = jsonReader.nextString();
+                return ImageTaskEnum.fromValue(value);
+            }
+        }
+
+        public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+            String value = jsonElement.getAsString();
+            ImageTaskEnum.fromValue(value);
+        }
+    }
+
+    public static final String SERIALIZED_NAME_IMAGE_TASK = "image_task";
+
+    @SerializedName(SERIALIZED_NAME_IMAGE_TASK)
+    @jakarta.annotation.Nullable private ImageTaskEnum imageTask;
 
     /**
      * Gets or Sets personGeneration
@@ -1030,6 +1176,80 @@ public class VertexAIGeminiOptions {
         this.imageSize = imageSize;
     }
 
+    public VertexAIGeminiOptions imageWidth(@jakarta.annotation.Nullable Integer imageWidth) {
+        this.imageWidth = imageWidth;
+        return this;
+    }
+
+    /**
+     * Custom output width in pixels. Set together with image_height.
+     * minimum: 0
+     * maximum: 9007199254740991
+     * @return imageWidth
+     */
+    @jakarta.annotation.Nullable public Integer getImageWidth() {
+        return imageWidth;
+    }
+
+    public void setImageWidth(@jakarta.annotation.Nullable Integer imageWidth) {
+        this.imageWidth = imageWidth;
+    }
+
+    public VertexAIGeminiOptions imageHeight(@jakarta.annotation.Nullable Integer imageHeight) {
+        this.imageHeight = imageHeight;
+        return this;
+    }
+
+    /**
+     * Custom output height in pixels. Set together with image_width.
+     * minimum: 0
+     * maximum: 9007199254740991
+     * @return imageHeight
+     */
+    @jakarta.annotation.Nullable public Integer getImageHeight() {
+        return imageHeight;
+    }
+
+    public void setImageHeight(@jakarta.annotation.Nullable Integer imageHeight) {
+        this.imageHeight = imageHeight;
+    }
+
+    public VertexAIGeminiOptions imageBackground(
+            @jakarta.annotation.Nullable ImageBackgroundEnum imageBackground) {
+        this.imageBackground = imageBackground;
+        return this;
+    }
+
+    /**
+     * Get imageBackground
+     * @return imageBackground
+     */
+    @jakarta.annotation.Nullable public ImageBackgroundEnum getImageBackground() {
+        return imageBackground;
+    }
+
+    public void setImageBackground(
+            @jakarta.annotation.Nullable ImageBackgroundEnum imageBackground) {
+        this.imageBackground = imageBackground;
+    }
+
+    public VertexAIGeminiOptions imageTask(@jakarta.annotation.Nullable ImageTaskEnum imageTask) {
+        this.imageTask = imageTask;
+        return this;
+    }
+
+    /**
+     * Get imageTask
+     * @return imageTask
+     */
+    @jakarta.annotation.Nullable public ImageTaskEnum getImageTask() {
+        return imageTask;
+    }
+
+    public void setImageTask(@jakarta.annotation.Nullable ImageTaskEnum imageTask) {
+        this.imageTask = imageTask;
+    }
+
     public VertexAIGeminiOptions personGeneration(
             @jakarta.annotation.Nullable PersonGenerationEnum personGeneration) {
         this.personGeneration = personGeneration;
@@ -1145,6 +1365,10 @@ public class VertexAIGeminiOptions {
                         this.transcriptionVocabulary, vertexAIGeminiOptions.transcriptionVocabulary)
                 && Objects.equals(this.imageAspectRatio, vertexAIGeminiOptions.imageAspectRatio)
                 && Objects.equals(this.imageSize, vertexAIGeminiOptions.imageSize)
+                && Objects.equals(this.imageWidth, vertexAIGeminiOptions.imageWidth)
+                && Objects.equals(this.imageHeight, vertexAIGeminiOptions.imageHeight)
+                && Objects.equals(this.imageBackground, vertexAIGeminiOptions.imageBackground)
+                && Objects.equals(this.imageTask, vertexAIGeminiOptions.imageTask)
                 && Objects.equals(this.personGeneration, vertexAIGeminiOptions.personGeneration)
                 && Objects.equals(this.prominentPeople, vertexAIGeminiOptions.prominentPeople)
                 && Objects.equals(this.outputMimeType, vertexAIGeminiOptions.outputMimeType)
@@ -1179,6 +1403,10 @@ public class VertexAIGeminiOptions {
                 transcriptionVocabulary,
                 imageAspectRatio,
                 imageSize,
+                imageWidth,
+                imageHeight,
+                imageBackground,
+                imageTask,
                 personGeneration,
                 prominentPeople,
                 outputMimeType,
@@ -1222,6 +1450,10 @@ public class VertexAIGeminiOptions {
                 .append("\n");
         sb.append("    imageAspectRatio: ").append(toIndentedString(imageAspectRatio)).append("\n");
         sb.append("    imageSize: ").append(toIndentedString(imageSize)).append("\n");
+        sb.append("    imageWidth: ").append(toIndentedString(imageWidth)).append("\n");
+        sb.append("    imageHeight: ").append(toIndentedString(imageHeight)).append("\n");
+        sb.append("    imageBackground: ").append(toIndentedString(imageBackground)).append("\n");
+        sb.append("    imageTask: ").append(toIndentedString(imageTask)).append("\n");
         sb.append("    personGeneration: ").append(toIndentedString(personGeneration)).append("\n");
         sb.append("    prominentPeople: ").append(toIndentedString(prominentPeople)).append("\n");
         sb.append("    outputMimeType: ").append(toIndentedString(outputMimeType)).append("\n");
@@ -1274,6 +1506,10 @@ public class VertexAIGeminiOptions {
                                 "transcription_vocabulary",
                                 "image_aspect_ratio",
                                 "image_size",
+                                "image_width",
+                                "image_height",
+                                "image_background",
+                                "image_task",
                                 "person_generation",
                                 "prominent_people",
                                 "output_mime_type",
@@ -1408,6 +1644,32 @@ public class VertexAIGeminiOptions {
         // validate the optional field `image_size`
         if (jsonObj.get("image_size") != null && !jsonObj.get("image_size").isJsonNull()) {
             ImageSizeEnum.validateJsonElement(jsonObj.get("image_size"));
+        }
+        if ((jsonObj.get("image_background") != null
+                        && !jsonObj.get("image_background").isJsonNull())
+                && !jsonObj.get("image_background").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `image_background` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("image_background").toString()));
+        }
+        // validate the optional field `image_background`
+        if (jsonObj.get("image_background") != null
+                && !jsonObj.get("image_background").isJsonNull()) {
+            ImageBackgroundEnum.validateJsonElement(jsonObj.get("image_background"));
+        }
+        if ((jsonObj.get("image_task") != null && !jsonObj.get("image_task").isJsonNull())
+                && !jsonObj.get("image_task").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `image_task` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("image_task").toString()));
+        }
+        // validate the optional field `image_task`
+        if (jsonObj.get("image_task") != null && !jsonObj.get("image_task").isJsonNull()) {
+            ImageTaskEnum.validateJsonElement(jsonObj.get("image_task"));
         }
         if ((jsonObj.get("person_generation") != null
                         && !jsonObj.get("person_generation").isJsonNull())
