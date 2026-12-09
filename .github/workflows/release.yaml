@@ -65,29 +65,39 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Use the release script of this workflow's revision
+        # The source commit can be older than this workflow, or come from anyone who can dispatch it, so its own
+        # copy of the script must not decide whether and where it is released. The checkout holds every branch.
+        run: |
+          root="$RUNNER_TEMP/release-tools"
+          for file in scripts/release_cohort.py scripts/test_release_cohort.py .github/workflows/release.yaml; do
+            mkdir -p "$root/$(dirname "$file")"
+            git show "${GITHUB_SHA}:${file}" > "$root/$file"
+          done
+          echo "RELEASE_TOOLS=$root/scripts" >> "$GITHUB_ENV"
       - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:
           distribution: temurin
           java-version: "17"
           cache: maven
       - name: Test release contract
-        run: python3 -m unittest discover -s scripts -p test_release_cohort.py
+        run: python3 -m unittest discover -s "$RELEASE_TOOLS" -p test_release_cohort.py
       - name: Validate synchronized source
-        run: python3 scripts/release_cohort.py validate --lang java
+        run: python3 "$RELEASE_TOOLS/release_cohort.py" validate --lang java
       - name: Apply generation patches
         run: scripts/post_generate.sh
       - name: Stamp artifact version in the build workspace
-        run: python3 scripts/release_cohort.py stamp --lang java
+        run: python3 "$RELEASE_TOOLS/release_cohort.py" stamp --lang java
       - name: Test and package SDK
         run: mvn -B verify
       - name: Check prior publication
         id: registry
         if: inputs.dry_run == false && inputs.publish_maven_central
-        run: python3 scripts/release_cohort.py registry --lang java
+        run: python3 "$RELEASE_TOOLS/release_cohort.py" registry --lang java
       - name: Check prior publication to the Vertesia Maven repository
         id: vertesia_registry
         if: inputs.dry_run == false && inputs.publish_vertesia_maven
-        run: python3 scripts/release_cohort.py registry --lang java --maven-repository "$VERTESIA_MAVEN_URL"
+        run: python3 "$RELEASE_TOOLS/release_cohort.py" registry --lang java --maven-repository "$VERTESIA_MAVEN_URL"
       - name: Validate Vertesia Maven repository configuration
         if: inputs.dry_run == false && inputs.publish_vertesia_maven && steps.vertesia_registry.outputs.published != 'true'
         env:
@@ -128,7 +138,7 @@ jobs:
         if: inputs.dry_run == false
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/release_cohort.py tag --lang java
+        run: python3 "$RELEASE_TOOLS/release_cohort.py" tag --lang java
       - name: Publish Maven Central deployment
         if: inputs.dry_run == false && inputs.publish_maven_central && steps.registry.outputs.published != 'true'
         env:
