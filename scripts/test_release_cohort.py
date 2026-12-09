@@ -53,6 +53,18 @@ class ReleaseCohortTest(unittest.TestCase):
             "1.6.0-alpha.20261021.123456Z",
         )
 
+    def test_source_must_be_on_the_dispatched_branch(self):
+        module.run("git", "update-ref", "refs/remotes/origin/main", self.source)
+        module.check_on_branch(self.source, "main")
+        module.run("git", "checkout", "-qb", "unreviewed")
+        Path("source.txt").write_text("changed")
+        module.run("git", "commit", "-qam", "Unreviewed")
+        unreviewed = module.run("git", "rev-parse", "HEAD").stdout.strip()
+        with self.assertRaisesRegex(ValueError, "is not on main"):
+            module.check_on_branch(unreviewed, "main")
+        with self.assertRaisesRegex(ValueError, "is not on release/1.7"):
+            module.check_on_branch(self.source, "release/1.7")
+
     def test_existing_tag_can_be_resumed_but_never_repointed(self):
         self.assertFalse(module.check_tag("v1.6.0", self.source))
         module.run("git", "tag", "v1.6.0")
