@@ -39,7 +39,7 @@ The package coordinates are:
 <dependency>
     <groupId>io.vertesia</groupId>
     <artifactId>vertesia-client</artifactId>
-    <version>1.2.0</version>
+    <version>1.6.0</version>
 </dependency>
 ```
 
