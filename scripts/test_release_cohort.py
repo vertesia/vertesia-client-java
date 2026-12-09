@@ -53,6 +53,17 @@ class ReleaseCohortTest(unittest.TestCase):
             "1.6.0-alpha.20261021.123456Z",
         )
 
+    def test_release_workflow_runs_its_own_release_script(self):
+        # The source being released must not supply the script that decides whether and where it is released.
+        workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "release.yaml").read_text()
+        calls = [
+            line for line in workflow.splitlines()
+            if "run:" in line and "release_cohort.py" in line and "unittest" not in line
+        ]
+        self.assertTrue(calls)
+        for line in calls:
+            self.assertIn('"$RELEASE_TOOLS/release_cohort.py"', line)
+
     def test_source_must_be_on_the_dispatched_branch(self):
         module.run("git", "update-ref", "refs/remotes/origin/main", self.source)
         module.check_on_branch(self.source, "main")
