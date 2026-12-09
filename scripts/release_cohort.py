@@ -40,6 +40,7 @@ def validate(tag, lang, ref):
     expected = os.environ.get("SOURCE_SHA") or source
     if not re.fullmatch(r"[0-9a-f]{40}", expected) or source != expected:
         raise ValueError("Checkout does not match the immutable source commit")
+    check_on_branch(source, ref)
     spec_version = json.loads(Path("spec/vertesia-openapi.json").read_text())["info"]["version"]
     if spec_version != tag[1:]:
         raise ValueError("Release tag must match the exact synchronized OpenAPI version")
@@ -62,6 +63,14 @@ def validate(tag, lang, ref):
             raise ValueError("pom.xml has the wrong source version")
     check_tag(tag, source)
     return {"tag": tag, "package_version": version, "source_sha": source}
+
+
+def check_on_branch(source, ref):
+    # The release environment admits a job by the branch it was dispatched on, so the source it builds and publishes
+    # must already be on that branch: a commit from any other branch would publish unreviewed code.
+    branch = f"refs/remotes/origin/{ref}"
+    if run("git", "merge-base", "--is-ancestor", source, branch, check=False).returncode != 0:
+        raise ValueError(f"Source commit {source} is not on {ref}")
 
 
 def check_tag(tag, source):
@@ -88,24 +97,47 @@ def stamp(version, lang):
     path.write_text(text)
 
 
-def registry_url(version, lang):
+MAVEN_CENTRAL = "https://repo.maven.apache.org/maven2"
+
+
+# A deploy uploads the POM and the jars before their signatures, one file at a time, so the signatures being
+# there means the whole version is. They are small, unlike the jars.
+MAVEN_FILES = ("pom", "pom.asc", "jar.asc", "-sources.jar.asc", "-javadoc.jar.asc")
+
+
+def registry_urls(version, lang, maven_repository=None):
     if lang == "java":
-        return (
-            f"https://repo.maven.apache.org/maven2/io/vertesia/vertesia-client/{version}/vertesia-client-{version}.pom"
-        )
-    return f"https://pypi.org/pypi/vertesia-client/{version}/json"
+        base = (maven_repository or MAVEN_CENTRAL).rstrip("/")
+        prefix = f"{base}/io/vertesia/vertesia-client/{version}/vertesia-client-{version}"
+        return [prefix + (suffix if suffix.startswith("-") else "." + suffix) for suffix in MAVEN_FILES]
+    if maven_repository:
+        raise ValueError("--maven-repository applies to the Java SDK only")
+    return [f"https://pypi.org/pypi/vertesia-client/{version}/json"]
 
 
-def already_published(tag, version, lang, source):
+def exists(url):
     try:
-        with urlopen(registry_url(version, lang), timeout=30):
-            if not check_tag(tag, source):
-                raise ValueError("Registry version exists without a matching source tag; refusing to claim it")
+        with urlopen(url, timeout=30):
             return True
     except HTTPError as error:
         if error.code == 404:
             return False
         raise
+
+
+def already_published(tag, version, lang, source, maven_repository=None):
+    urls = registry_urls(version, lang, maven_repository)
+    found = [exists(url) for url in urls]
+    if not any(found):
+        return False
+    if not all(found):
+        # A release version can't be overwritten, so an interrupted upload needs a repository administrator to
+        # delete the partial version before the release is retried.
+        missing = ", ".join(url for url, present in zip(urls, found) if not present)
+        raise ValueError(f"Version {version} is only partly published; missing: {missing}")
+    if not check_tag(tag, source):
+        raise ValueError("Registry version exists without a matching source tag; refusing to claim it")
+    return True
 
 
 def tag_source(tag, source):
@@ -147,6 +179,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["validate", "stamp", "registry", "tag", "release"])
     parser.add_argument("--lang", choices=["go", "java", "python"], required=True)
+    parser.add_argument("--maven-repository", help="Maven repository URL for the registry check; Maven Central by default")
     args = parser.parse_args()
     tag = os.environ["RELEASE_VERSION"]
     ref = os.environ["GITHUB_REF_NAME"]
@@ -158,7 +191,8 @@ def main():
         stamp(version, args.lang)
         values = {}
     elif args.command == "registry":
-        values = {"published": str(already_published(tag, version, args.lang, source)).lower()}
+        published = already_published(tag, version, args.lang, source, args.maven_repository)
+        values = {"published": str(published).lower()}
     elif args.command == "tag":
         tag_source(tag, source)
         values = {}
