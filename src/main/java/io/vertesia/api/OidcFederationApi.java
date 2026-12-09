@@ -252,7 +252,7 @@ public class OidcFederationApi {
 
     /**
      * Create an OIDC federation connection
-     * Organization administrator sessions require &#x60;account:admin&#x60;. An account provisioning token can also create a connection in the account it was issued for. Repeating the same provisioning policy returns the original connection. GitHub Actions, GitLab.com and Google issuers require a recognized immutable signed tenant or application binding in required_claims, such as repository_id, namespace_id or azp.  **Required permissions:** &#x60;account:admin&#x60;
+     * Organization administrator sessions require &#x60;account:admin&#x60;. Repeating the same provisioning policy returns the original connection. GitHub Actions, GitLab.com and Google issuers require a recognized immutable signed tenant or application binding in required_claims, such as repository_id, namespace_id or azp.  **Required permissions:** &#x60;account:admin&#x60;
      * @param oidcFederationConnectionPayload  (required)
      * @return APIcreateOidcFederationConnectionRequest
      * @http.response.details
