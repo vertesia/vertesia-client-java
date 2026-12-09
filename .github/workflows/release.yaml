@@ -24,10 +24,14 @@ on:
         description: Mark the GitHub release as a prerelease; dev versions always are
         type: boolean
         default: false
+      publish_vertesia_maven:
+        description: Publish to the Vertesia Maven repository (https://maven.vertesia.io/releases)
+        type: boolean
+        default: true
       publish_maven_central:
         description: Publish to Maven Central
         type: boolean
-        default: true
+        default: false
       maven_central_auto_publish:
         description: Automatically publish the validated Maven Central deployment
         type: boolean
@@ -44,6 +48,7 @@ env:
   SOURCE_SHA: ${{ inputs.source_sha || github.sha }}
   MARK_PRERELEASE: ${{ inputs.prerelease }}
   VERTESIA_LIVE_TESTS: "0"
+  VERTESIA_MAVEN_URL: https://maven.vertesia.io/releases
 
 jobs:
   release:
@@ -53,6 +58,7 @@ jobs:
     environment: release
     permissions:
       contents: write # Create or verify the immutable source tag and GitHub release.
+      id-token: write # Exchange a GitHub OIDC token for the Vertesia Maven publisher identity.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -78,6 +84,23 @@ jobs:
         id: registry
         if: inputs.dry_run == false && inputs.publish_maven_central
         run: python3 scripts/release_cohort.py registry --lang java
+      - name: Check prior publication to the Vertesia Maven repository
+        id: vertesia_registry
+        if: inputs.dry_run == false && inputs.publish_vertesia_maven
+        run: python3 scripts/release_cohort.py registry --lang java --maven-repository "$VERTESIA_MAVEN_URL"
+      - name: Validate Vertesia Maven repository configuration
+        if: inputs.dry_run == false && inputs.publish_vertesia_maven && steps.vertesia_registry.outputs.published != 'true'
+        env:
+          VERTESIA_MAVEN_UPLOAD_URL: ${{ secrets.VERTESIA_MAVEN_UPLOAD_URL }}
+          VERTESIA_MAVEN_WIF_PROVIDER: ${{ secrets.VERTESIA_MAVEN_WIF_PROVIDER }}
+          VERTESIA_MAVEN_SERVICE_ACCOUNT: ${{ secrets.VERTESIA_MAVEN_SERVICE_ACCOUNT }}
+          MAVEN_GPG_PRIVATE_KEY: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+        run: |
+          for key in VERTESIA_MAVEN_UPLOAD_URL VERTESIA_MAVEN_WIF_PROVIDER VERTESIA_MAVEN_SERVICE_ACCOUNT \
+            MAVEN_GPG_PRIVATE_KEY MAVEN_GPG_PASSPHRASE; do
+            if [[ -z "${!key}" ]]; then echo "Missing $key" >&2; exit 1; fi
+          done
       - name: Validate Maven Central credentials
         if: inputs.dry_run == false && inputs.publish_maven_central && steps.registry.outputs.published != 'true'
         env:
@@ -127,6 +150,37 @@ jobs:
           mvn -B -Pcentral,signed deploy \
             -Dcentral-publishing-maven-plugin.version="$publisher_version" \
             -Dcentral.autoPublish="$AUTO_PUBLISH" -Dcentral.waitUntil="$wait_until"
+      - name: Authenticate to the Vertesia Maven repository
+        id: vertesia_maven_auth
+        if: inputs.dry_run == false && inputs.publish_vertesia_maven && steps.vertesia_registry.outputs.published != 'true'
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ secrets.VERTESIA_MAVEN_WIF_PROVIDER }}
+          service_account: ${{ secrets.VERTESIA_MAVEN_SERVICE_ACCOUNT }}
+          token_format: access_token
+          create_credentials_file: false
+      - name: Configure Vertesia Maven repository credentials
+        if: inputs.dry_run == false && inputs.publish_vertesia_maven && steps.vertesia_registry.outputs.published != 'true'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+          server-id: vertesia-maven
+          server-username: VERTESIA_MAVEN_USERNAME
+          server-password: VERTESIA_MAVEN_TOKEN
+          gpg-private-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
+          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+      - name: Publish to the Vertesia Maven repository
+        if: inputs.dry_run == false && inputs.publish_vertesia_maven && steps.vertesia_registry.outputs.published != 'true'
+        env:
+          # The repository accepts the short-lived OAuth access token as the password of this fixed user name.
+          VERTESIA_MAVEN_USERNAME: oauth2accesstoken
+          VERTESIA_MAVEN_TOKEN: ${{ steps.vertesia_maven_auth.outputs.access_token }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+          # The repository's upload endpoint; customers read the same files at VERTESIA_MAVEN_URL.
+          VERTESIA_MAVEN_UPLOAD_URL: ${{ secrets.VERTESIA_MAVEN_UPLOAD_URL }}
+        run: mvn -B -Psigned deploy -DaltDeploymentRepository="vertesia-maven::${VERTESIA_MAVEN_UPLOAD_URL}"
       - name: Create or resume GitHub release
         if: inputs.dry_run == false
         env:
