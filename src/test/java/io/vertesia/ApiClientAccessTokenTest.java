@@ -4,8 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 import com.sun.net.httpserver.HttpServer;
-import io.vertesia.api.AccountsApi;
 import io.vertesia.api.ProjectsApi;
+import io.vertesia.api.SharePointOnboardingApi;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
@@ -70,17 +70,17 @@ class ApiClientAccessTokenTest {
                         }));
     }
 
-    // getStripeBillingStatus declares only bearerAuth: the access token never applied to it.
+    // getSharePointOnboardingCapabilities declares only bearerAuth: the access token never applied to it.
     @Test
     void theAccessTokenIsNotSentToOperationsThatOnlyAcceptBearerAuth() throws Exception {
-        assertNull(billingAuthorizationSentWith(client -> client.setAccessToken("access-token")));
+        assertNull(bearerOnlyAuthorizationSentWith(client -> client.setAccessToken("access-token")));
     }
 
     @Test
     void theBearerTokenIsSentToOperationsThatOnlyAcceptBearerAuth() throws Exception {
         assertEquals(
                 "Bearer bearer-token",
-                billingAuthorizationSentWith(client -> client.setBearerToken("bearer-token")));
+                bearerOnlyAuthorizationSentWith(client -> client.setBearerToken("bearer-token")));
     }
 
     private static String projectsAuthorizationSentWith(Consumer<ApiClient> configure)
@@ -89,11 +89,14 @@ class ApiClientAccessTokenTest {
                 configure, client -> new ProjectsApi(client).listProjects().buildCall(null));
     }
 
-    private static String billingAuthorizationSentWith(Consumer<ApiClient> configure)
+    private static String bearerOnlyAuthorizationSentWith(Consumer<ApiClient> configure)
             throws Exception {
         return authorizationSentWith(
                 configure,
-                client -> new AccountsApi(client).getStripeBillingStatus().buildCall(null));
+                client ->
+                        new SharePointOnboardingApi(client)
+                                .getSharePointOnboardingCapabilities()
+                                .buildCall(null));
     }
 
     private interface CallFactory {

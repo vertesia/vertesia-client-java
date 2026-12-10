@@ -1205,7 +1205,6 @@ class GeneratedContractLiveTest {
         assertNotNull(
                 accountsApi.getAccountOnboardingProgress().execute(),
                 "getAccountOnboardingProgress returned null");
-        optionalApiCall(() -> accountsApi.getStripeBillingStatus().execute());
     }
 
     @Test
