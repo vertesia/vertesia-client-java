@@ -40,12 +40,12 @@ public class CostAnalyticsQuery {
     public static final String SERIALIZED_NAME_FROM = "from";
 
     @SerializedName(SERIALIZED_NAME_FROM)
-    @jakarta.annotation.Nullable private GetModelPricesFromParameter from;
+    @jakarta.annotation.Nullable private GetCostUsedPricingFromParameter from;
 
     public static final String SERIALIZED_NAME_TO = "to";
 
     @SerializedName(SERIALIZED_NAME_TO)
-    @jakarta.annotation.Nullable private GetModelPricesToParameter to;
+    @jakarta.annotation.Nullable private GetCostUsedPricingToParameter to;
 
     /**
      * Group results by this dimension. &#x60;agent_run&#x60; groups by root agent run, including the calls of its sub-agents; &#x60;workflow_run&#x60; groups by Temporal workflow run, which separates each sub-agent. &#x60;source&#x60; groups by what the calls were spent on: &#x60;agent&#x60;, &#x60;process&#x60; (with its agents), &#x60;intake&#x60;, &#x60;workflow&#x60; (any other workflow), &#x60;search&#x60; (query embeddings) or &#x60;interaction&#x60; (calls outside a workflow). Calls recorded before source tracking can also read &#x60;agent_or_process&#x60; or &#x60;embedding&#x60; (an embedding of unknown purpose).
@@ -383,7 +383,8 @@ public class CostAnalyticsQuery {
 
     public CostAnalyticsQuery() {}
 
-    public CostAnalyticsQuery from(@jakarta.annotation.Nullable GetModelPricesFromParameter from) {
+    public CostAnalyticsQuery from(
+            @jakarta.annotation.Nullable GetCostUsedPricingFromParameter from) {
         this.from = from;
         return this;
     }
@@ -392,15 +393,15 @@ public class CostAnalyticsQuery {
      * Get from
      * @return from
      */
-    @jakarta.annotation.Nullable public GetModelPricesFromParameter getFrom() {
+    @jakarta.annotation.Nullable public GetCostUsedPricingFromParameter getFrom() {
         return from;
     }
 
-    public void setFrom(@jakarta.annotation.Nullable GetModelPricesFromParameter from) {
+    public void setFrom(@jakarta.annotation.Nullable GetCostUsedPricingFromParameter from) {
         this.from = from;
     }
 
-    public CostAnalyticsQuery to(@jakarta.annotation.Nullable GetModelPricesToParameter to) {
+    public CostAnalyticsQuery to(@jakarta.annotation.Nullable GetCostUsedPricingToParameter to) {
         this.to = to;
         return this;
     }
@@ -409,11 +410,11 @@ public class CostAnalyticsQuery {
      * Get to
      * @return to
      */
-    @jakarta.annotation.Nullable public GetModelPricesToParameter getTo() {
+    @jakarta.annotation.Nullable public GetCostUsedPricingToParameter getTo() {
         return to;
     }
 
-    public void setTo(@jakarta.annotation.Nullable GetModelPricesToParameter to) {
+    public void setTo(@jakarta.annotation.Nullable GetCostUsedPricingToParameter to) {
         this.to = to;
     }
 
@@ -872,11 +873,11 @@ public class CostAnalyticsQuery {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
         // validate the optional field `from`
         if (jsonObj.get("from") != null && !jsonObj.get("from").isJsonNull()) {
-            GetModelPricesFromParameter.validateJsonElement(jsonObj.get("from"));
+            GetCostUsedPricingFromParameter.validateJsonElement(jsonObj.get("from"));
         }
         // validate the optional field `to`
         if (jsonObj.get("to") != null && !jsonObj.get("to").isJsonNull()) {
-            GetModelPricesToParameter.validateJsonElement(jsonObj.get("to"));
+            GetCostUsedPricingToParameter.validateJsonElement(jsonObj.get("to"));
         }
         if ((jsonObj.get("group_by") != null && !jsonObj.get("group_by").isJsonNull())
                 && !jsonObj.get("group_by").isJsonPrimitive()) {

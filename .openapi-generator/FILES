@@ -482,6 +482,7 @@ src/main/java/io/vertesia/model/CostRunPriceQueryTo.java
 src/main/java/io/vertesia/model/CostRunPriceResponse.java
 src/main/java/io/vertesia/model/CostSummary.java
 src/main/java/io/vertesia/model/CostTimeSeriesPoint.java
+src/main/java/io/vertesia/model/CostUsedPricingResponse.java
 src/main/java/io/vertesia/model/CountResult.java
 src/main/java/io/vertesia/model/CreateAccountApiKeyPayload.java
 src/main/java/io/vertesia/model/CreateAgentRunPayload.java
@@ -737,12 +738,12 @@ src/main/java/io/vertesia/model/GcsResumableUploadSession.java
 src/main/java/io/vertesia/model/GenerateTestDataPayload.java
 src/main/java/io/vertesia/model/GenerationRunMetadata.java
 src/main/java/io/vertesia/model/GenericCommandResponse.java
+src/main/java/io/vertesia/model/GetCostUsedPricingFromParameter.java
+src/main/java/io/vertesia/model/GetCostUsedPricingToParameter.java
 src/main/java/io/vertesia/model/GetFileUrlPayload.java
 src/main/java/io/vertesia/model/GetFileUrlResponse.java
 src/main/java/io/vertesia/model/GetIntakeCostSummaryFromParameter.java
 src/main/java/io/vertesia/model/GetIntakeCostSummaryToParameter.java
-src/main/java/io/vertesia/model/GetModelPricesFromParameter.java
-src/main/java/io/vertesia/model/GetModelPricesToParameter.java
 src/main/java/io/vertesia/model/GetRenditionResponse.java
 src/main/java/io/vertesia/model/GetUploadPartUrlsPayload.java
 src/main/java/io/vertesia/model/GetUploadUrlPayload.java

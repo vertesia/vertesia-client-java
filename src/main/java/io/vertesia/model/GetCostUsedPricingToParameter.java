@@ -34,15 +34,16 @@ import java.util.logging.Logger;
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
         comments = "Generator version: 7.28.0")
-public class GetModelPricesFromParameter extends AbstractOpenApiSchema {
-    private static final Logger log = Logger.getLogger(GetModelPricesFromParameter.class.getName());
+public class GetCostUsedPricingToParameter extends AbstractOpenApiSchema {
+    private static final Logger log =
+            Logger.getLogger(GetCostUsedPricingToParameter.class.getName());
 
     public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
         @SuppressWarnings("unchecked")
         @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-            if (!GetModelPricesFromParameter.class.isAssignableFrom(type.getRawType())) {
-                return null; // this class only serializes 'GetModelPricesFromParameter' and its
+            if (!GetCostUsedPricingToParameter.class.isAssignableFrom(type.getRawType())) {
+                return null; // this class only serializes 'GetCostUsedPricingToParameter' and its
                 // subtypes
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
@@ -52,9 +53,9 @@ public class GetModelPricesFromParameter extends AbstractOpenApiSchema {
                     gson.getDelegateAdapter(this, TypeToken.get(BigDecimal.class));
 
             return (TypeAdapter<T>)
-                    new TypeAdapter<GetModelPricesFromParameter>() {
+                    new TypeAdapter<GetCostUsedPricingToParameter>() {
                         @Override
-                        public void write(JsonWriter out, GetModelPricesFromParameter value)
+                        public void write(JsonWriter out, GetCostUsedPricingToParameter value)
                                 throws IOException {
                             if (value == null || value.getActualInstance() == null) {
                                 elementAdapter.write(out, null);
@@ -89,7 +90,8 @@ public class GetModelPricesFromParameter extends AbstractOpenApiSchema {
                         }
 
                         @Override
-                        public GetModelPricesFromParameter read(JsonReader in) throws IOException {
+                        public GetCostUsedPricingToParameter read(JsonReader in)
+                                throws IOException {
                             Object deserialized = null;
                             JsonElement jsonElement = elementAdapter.read(in);
 
@@ -107,7 +109,8 @@ public class GetModelPricesFromParameter extends AbstractOpenApiSchema {
                                                     jsonElement.toString()));
                                 }
                                 actualAdapter = adapterString;
-                                GetModelPricesFromParameter ret = new GetModelPricesFromParameter();
+                                GetCostUsedPricingToParameter ret =
+                                        new GetCostUsedPricingToParameter();
                                 ret.setActualInstance(actualAdapter.fromJsonTree(jsonElement));
                                 UnknownEnumValues.keep(jsonElement, ret.getActualInstance());
                                 return ret;
@@ -134,7 +137,8 @@ public class GetModelPricesFromParameter extends AbstractOpenApiSchema {
                                                     jsonElement.toString()));
                                 }
                                 actualAdapter = adapterBigDecimal;
-                                GetModelPricesFromParameter ret = new GetModelPricesFromParameter();
+                                GetCostUsedPricingToParameter ret =
+                                        new GetCostUsedPricingToParameter();
                                 ret.setActualInstance(actualAdapter.fromJsonTree(jsonElement));
                                 UnknownEnumValues.keep(jsonElement, ret.getActualInstance());
                                 return ret;
@@ -152,14 +156,15 @@ public class GetModelPricesFromParameter extends AbstractOpenApiSchema {
                             }
 
                             if (isUnknownVariant(jsonElement)) {
-                                GetModelPricesFromParameter ret = new GetModelPricesFromParameter();
+                                GetCostUsedPricingToParameter ret =
+                                        new GetCostUsedPricingToParameter();
                                 ret.setActualInstance(jsonElement);
                                 return ret;
                             }
                             throw new IOException(
                                     String.format(
                                             java.util.Locale.ROOT,
-                                            "Failed deserialization for GetModelPricesFromParameter: no class matches result, expected at least 1. Detailed failure message for anyOf schemas: %s. JSON: %s",
+                                            "Failed deserialization for GetCostUsedPricingToParameter: no class matches result, expected at least 1. Detailed failure message for anyOf schemas: %s. JSON: %s",
                                             errorMessages,
                                             jsonElement.toString()));
                         }
@@ -170,11 +175,11 @@ public class GetModelPricesFromParameter extends AbstractOpenApiSchema {
     // store a list of schema names defined in anyOf
     public static final Map<String, Class<?>> schemas = new HashMap<String, Class<?>>();
 
-    public GetModelPricesFromParameter() {
+    public GetCostUsedPricingToParameter() {
         super("anyOf", Boolean.FALSE);
     }
 
-    public GetModelPricesFromParameter(Object o) {
+    public GetCostUsedPricingToParameter(Object o) {
         super("anyOf", Boolean.FALSE);
         setActualInstance(o);
     }
@@ -186,7 +191,7 @@ public class GetModelPricesFromParameter extends AbstractOpenApiSchema {
 
     @Override
     public Map<String, Class<?>> getSchemas() {
-        return GetModelPricesFromParameter.schemas;
+        return GetCostUsedPricingToParameter.schemas;
     }
 
     /**
@@ -254,7 +259,7 @@ public class GetModelPricesFromParameter extends AbstractOpenApiSchema {
      * Validates the JSON Element and throws an exception if issues found
      *
      * @param jsonElement JSON Element
-     * @throws IOException if the JSON Element is invalid with respect to GetModelPricesFromParameter
+     * @throws IOException if the JSON Element is invalid with respect to GetCostUsedPricingToParameter
      */
     public static void validateJsonElement(JsonElement jsonElement) throws IOException {
         // validate anyOf schemas one by one
@@ -301,7 +306,7 @@ public class GetModelPricesFromParameter extends AbstractOpenApiSchema {
         throw new IOException(
                 String.format(
                         java.util.Locale.ROOT,
-                        "The JSON string is invalid for GetModelPricesFromParameter with anyOf schemas: BigDecimal, String. no class match the result, expected at least 1. Detailed failure message for anyOf schemas: %s. JSON: %s",
+                        "The JSON string is invalid for GetCostUsedPricingToParameter with anyOf schemas: BigDecimal, String. no class match the result, expected at least 1. Detailed failure message for anyOf schemas: %s. JSON: %s",
                         errorMessages,
                         jsonElement.toString()));
     }
@@ -321,18 +326,18 @@ public class GetModelPricesFromParameter extends AbstractOpenApiSchema {
     }
 
     /**
-     * Create an instance of GetModelPricesFromParameter given an JSON string
+     * Create an instance of GetCostUsedPricingToParameter given an JSON string
      *
      * @param jsonString JSON string
-     * @return An instance of GetModelPricesFromParameter
-     * @throws IOException if the JSON string is invalid with respect to GetModelPricesFromParameter
+     * @return An instance of GetCostUsedPricingToParameter
+     * @throws IOException if the JSON string is invalid with respect to GetCostUsedPricingToParameter
      */
-    public static GetModelPricesFromParameter fromJson(String jsonString) throws IOException {
-        return JSON.getGson().fromJson(jsonString, GetModelPricesFromParameter.class);
+    public static GetCostUsedPricingToParameter fromJson(String jsonString) throws IOException {
+        return JSON.getGson().fromJson(jsonString, GetCostUsedPricingToParameter.class);
     }
 
     /**
-     * Convert an instance of GetModelPricesFromParameter to an JSON string
+     * Convert an instance of GetCostUsedPricingToParameter to an JSON string
      *
      * @return JSON string
      */

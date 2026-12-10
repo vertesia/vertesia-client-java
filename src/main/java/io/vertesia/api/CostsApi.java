@@ -23,10 +23,11 @@ import io.vertesia.model.CostAnalyticsQuery;
 import io.vertesia.model.CostAnalyticsResponse;
 import io.vertesia.model.CostRunPriceQuery;
 import io.vertesia.model.CostRunPriceResponse;
+import io.vertesia.model.CostUsedPricingResponse;
+import io.vertesia.model.GetCostUsedPricingFromParameter;
+import io.vertesia.model.GetCostUsedPricingToParameter;
 import io.vertesia.model.GetIntakeCostSummaryFromParameter;
 import io.vertesia.model.GetIntakeCostSummaryToParameter;
-import io.vertesia.model.GetModelPricesFromParameter;
-import io.vertesia.model.GetModelPricesToParameter;
 import io.vertesia.model.InferenceBudgetSettings;
 import io.vertesia.model.IntakeCostSummaryResponse;
 import io.vertesia.model.ModelPriceComparisonResponse;
@@ -251,8 +252,8 @@ public class CostsApi {
     }
 
     private okhttp3.Call exportCostDataCall(
-            @jakarta.annotation.Nullable GetModelPricesFromParameter from,
-            @jakarta.annotation.Nullable GetModelPricesToParameter to,
+            @jakarta.annotation.Nullable GetCostUsedPricingFromParameter from,
+            @jakarta.annotation.Nullable GetCostUsedPricingToParameter to,
             @jakarta.annotation.Nullable String scope,
             @jakarta.annotation.Nullable String projectId,
             @jakarta.annotation.Nullable String workflowId,
@@ -333,8 +334,8 @@ public class CostsApi {
 
     @SuppressWarnings("rawtypes")
     private okhttp3.Call exportCostDataValidateBeforeCall(
-            @jakarta.annotation.Nullable GetModelPricesFromParameter from,
-            @jakarta.annotation.Nullable GetModelPricesToParameter to,
+            @jakarta.annotation.Nullable GetCostUsedPricingFromParameter from,
+            @jakarta.annotation.Nullable GetCostUsedPricingToParameter to,
             @jakarta.annotation.Nullable String scope,
             @jakarta.annotation.Nullable String projectId,
             @jakarta.annotation.Nullable String workflowId,
@@ -344,8 +345,8 @@ public class CostsApi {
     }
 
     private ApiResponse<String> exportCostDataWithHttpInfo(
-            @jakarta.annotation.Nullable GetModelPricesFromParameter from,
-            @jakarta.annotation.Nullable GetModelPricesToParameter to,
+            @jakarta.annotation.Nullable GetCostUsedPricingFromParameter from,
+            @jakarta.annotation.Nullable GetCostUsedPricingToParameter to,
             @jakarta.annotation.Nullable String scope,
             @jakarta.annotation.Nullable String projectId,
             @jakarta.annotation.Nullable String workflowId)
@@ -357,8 +358,8 @@ public class CostsApi {
     }
 
     private okhttp3.Call exportCostDataAsync(
-            @jakarta.annotation.Nullable GetModelPricesFromParameter from,
-            @jakarta.annotation.Nullable GetModelPricesToParameter to,
+            @jakarta.annotation.Nullable GetCostUsedPricingFromParameter from,
+            @jakarta.annotation.Nullable GetCostUsedPricingToParameter to,
             @jakarta.annotation.Nullable String scope,
             @jakarta.annotation.Nullable String projectId,
             @jakarta.annotation.Nullable String workflowId,
@@ -373,8 +374,8 @@ public class CostsApi {
     }
 
     public class APIexportCostDataRequest {
-        @jakarta.annotation.Nullable private GetModelPricesFromParameter from;
-        @jakarta.annotation.Nullable private GetModelPricesToParameter to;
+        @jakarta.annotation.Nullable private GetCostUsedPricingFromParameter from;
+        @jakarta.annotation.Nullable private GetCostUsedPricingToParameter to;
         @jakarta.annotation.Nullable private String scope;
         @jakarta.annotation.Nullable private String projectId;
         @jakarta.annotation.Nullable private String workflowId;
@@ -387,7 +388,7 @@ public class CostsApi {
          * @return APIexportCostDataRequest
          */
         public APIexportCostDataRequest from(
-                @jakarta.annotation.Nullable GetModelPricesFromParameter from) {
+                @jakarta.annotation.Nullable GetCostUsedPricingFromParameter from) {
             this.from = from;
             return this;
         }
@@ -398,7 +399,7 @@ public class CostsApi {
          * @return APIexportCostDataRequest
          */
         public APIexportCostDataRequest to(
-                @jakarta.annotation.Nullable GetModelPricesToParameter to) {
+                @jakarta.annotation.Nullable GetCostUsedPricingToParameter to) {
             this.to = to;
             return this;
         }
@@ -723,6 +724,230 @@ public class CostsApi {
         return new APIgetCostAnalyticsRequest(costAnalyticsQuery);
     }
 
+    private okhttp3.Call getCostUsedPricingCall(
+            @jakarta.annotation.Nullable GetCostUsedPricingFromParameter from,
+            @jakarta.annotation.Nullable GetCostUsedPricingToParameter to,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/cost/used-pricing";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (from != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("from", from));
+        }
+
+        if (to != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("to", to));
+        }
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getCostUsedPricingValidateBeforeCall(
+            @jakarta.annotation.Nullable GetCostUsedPricingFromParameter from,
+            @jakarta.annotation.Nullable GetCostUsedPricingToParameter to,
+            final ApiCallback _callback)
+            throws ApiException {
+        return getCostUsedPricingCall(from, to, _callback);
+    }
+
+    private ApiResponse<CostUsedPricingResponse> getCostUsedPricingWithHttpInfo(
+            @jakarta.annotation.Nullable GetCostUsedPricingFromParameter from,
+            @jakarta.annotation.Nullable GetCostUsedPricingToParameter to)
+            throws ApiException {
+        okhttp3.Call localVarCall = getCostUsedPricingValidateBeforeCall(from, to, null);
+        Type localVarReturnType = new TypeToken<CostUsedPricingResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getCostUsedPricingAsync(
+            @jakarta.annotation.Nullable GetCostUsedPricingFromParameter from,
+            @jakarta.annotation.Nullable GetCostUsedPricingToParameter to,
+            final ApiCallback<CostUsedPricingResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = getCostUsedPricingValidateBeforeCall(from, to, _callback);
+        Type localVarReturnType = new TypeToken<CostUsedPricingResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetCostUsedPricingRequest {
+        @jakarta.annotation.Nullable private GetCostUsedPricingFromParameter from;
+        @jakarta.annotation.Nullable private GetCostUsedPricingToParameter to;
+
+        private APIgetCostUsedPricingRequest() {}
+
+        /**
+         * Set from
+         * @param from Start time (ISO string or epoch ms) (optional)
+         * @return APIgetCostUsedPricingRequest
+         */
+        public APIgetCostUsedPricingRequest from(
+                @jakarta.annotation.Nullable GetCostUsedPricingFromParameter from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to End time (ISO string or epoch ms) (optional)
+         * @return APIgetCostUsedPricingRequest
+         */
+        public APIgetCostUsedPricingRequest to(
+                @jakarta.annotation.Nullable GetCostUsedPricingToParameter to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Build call for getCostUsedPricing
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The rates used to price the calls of the window. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> The time range cannot be read, or is longer than the maximum window. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> Cost analytics is not available on this deployment, or its model pricing is not synced yet. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCostUsedPricingCall(from, to, _callback);
+        }
+
+        /**
+         * Execute getCostUsedPricing request
+         * @return CostUsedPricingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The rates used to price the calls of the window. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> The time range cannot be read, or is longer than the maximum window. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> Cost analytics is not available on this deployment, or its model pricing is not synced yet. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public CostUsedPricingResponse execute() throws ApiException {
+            ApiResponse<CostUsedPricingResponse> localVarResp =
+                    getCostUsedPricingWithHttpInfo(from, to);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCostUsedPricing request with HTTP info returned
+         * @return ApiResponse&lt;CostUsedPricingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The rates used to price the calls of the window. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> The time range cannot be read, or is longer than the maximum window. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> Cost analytics is not available on this deployment, or its model pricing is not synced yet. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<CostUsedPricingResponse> executeWithHttpInfo() throws ApiException {
+            return getCostUsedPricingWithHttpInfo(from, to);
+        }
+
+        /**
+         * Execute getCostUsedPricing request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The rates used to price the calls of the window. </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> The time range cannot be read, or is longer than the maximum window. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> Cost analytics is not available on this deployment, or its model pricing is not synced yet. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CostUsedPricingResponse> _callback)
+                throws ApiException {
+            return getCostUsedPricingAsync(from, to, _callback);
+        }
+    }
+
+    /**
+     * List the rates used to price the project calls
+     * Lists the rates the current project&#39;s calls over the window were priced with: the rates recorded on the calls at run time, and the catalog rates of the models with calls that recorded none. The same list as &#x60;pricing&#x60; in the cost analytics response for the window, at a fraction of its cost.  **Required permissions:** &#x60;billing:read&#x60;
+     * @return APIgetCostUsedPricingRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> The rates used to price the calls of the window. </td><td>  -  </td></tr>
+     * <tr><td> 400 </td><td> The time range cannot be read, or is longer than the maximum window. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 503 </td><td> Cost analytics is not available on this deployment, or its model pricing is not synced yet. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIgetCostUsedPricingRequest getCostUsedPricing() {
+        return new APIgetCostUsedPricingRequest();
+    }
+
     private okhttp3.Call getIntakeCostSummaryCall(
             @jakarta.annotation.Nullable GetIntakeCostSummaryFromParameter from,
             @jakarta.annotation.Nullable GetIntakeCostSummaryToParameter to,
@@ -987,8 +1212,8 @@ public class CostsApi {
     }
 
     private okhttp3.Call getModelPricesCall(
-            @jakarta.annotation.Nullable GetModelPricesFromParameter from,
-            @jakarta.annotation.Nullable GetModelPricesToParameter to,
+            @jakarta.annotation.Nullable GetCostUsedPricingFromParameter from,
+            @jakarta.annotation.Nullable GetCostUsedPricingToParameter to,
             final ApiCallback _callback)
             throws ApiException {
         String basePath = null;
@@ -1053,16 +1278,16 @@ public class CostsApi {
 
     @SuppressWarnings("rawtypes")
     private okhttp3.Call getModelPricesValidateBeforeCall(
-            @jakarta.annotation.Nullable GetModelPricesFromParameter from,
-            @jakarta.annotation.Nullable GetModelPricesToParameter to,
+            @jakarta.annotation.Nullable GetCostUsedPricingFromParameter from,
+            @jakarta.annotation.Nullable GetCostUsedPricingToParameter to,
             final ApiCallback _callback)
             throws ApiException {
         return getModelPricesCall(from, to, _callback);
     }
 
     private ApiResponse<ModelPriceComparisonResponse> getModelPricesWithHttpInfo(
-            @jakarta.annotation.Nullable GetModelPricesFromParameter from,
-            @jakarta.annotation.Nullable GetModelPricesToParameter to)
+            @jakarta.annotation.Nullable GetCostUsedPricingFromParameter from,
+            @jakarta.annotation.Nullable GetCostUsedPricingToParameter to)
             throws ApiException {
         okhttp3.Call localVarCall = getModelPricesValidateBeforeCall(from, to, null);
         Type localVarReturnType = new TypeToken<ModelPriceComparisonResponse>() {}.getType();
@@ -1070,8 +1295,8 @@ public class CostsApi {
     }
 
     private okhttp3.Call getModelPricesAsync(
-            @jakarta.annotation.Nullable GetModelPricesFromParameter from,
-            @jakarta.annotation.Nullable GetModelPricesToParameter to,
+            @jakarta.annotation.Nullable GetCostUsedPricingFromParameter from,
+            @jakarta.annotation.Nullable GetCostUsedPricingToParameter to,
             final ApiCallback<ModelPriceComparisonResponse> _callback)
             throws ApiException {
 
@@ -1082,8 +1307,8 @@ public class CostsApi {
     }
 
     public class APIgetModelPricesRequest {
-        @jakarta.annotation.Nullable private GetModelPricesFromParameter from;
-        @jakarta.annotation.Nullable private GetModelPricesToParameter to;
+        @jakarta.annotation.Nullable private GetCostUsedPricingFromParameter from;
+        @jakarta.annotation.Nullable private GetCostUsedPricingToParameter to;
 
         private APIgetModelPricesRequest() {}
 
@@ -1093,7 +1318,7 @@ public class CostsApi {
          * @return APIgetModelPricesRequest
          */
         public APIgetModelPricesRequest from(
-                @jakarta.annotation.Nullable GetModelPricesFromParameter from) {
+                @jakarta.annotation.Nullable GetCostUsedPricingFromParameter from) {
             this.from = from;
             return this;
         }
@@ -1104,7 +1329,7 @@ public class CostsApi {
          * @return APIgetModelPricesRequest
          */
         public APIgetModelPricesRequest to(
-                @jakarta.annotation.Nullable GetModelPricesToParameter to) {
+                @jakarta.annotation.Nullable GetCostUsedPricingToParameter to) {
             this.to = to;
             return this;
         }
