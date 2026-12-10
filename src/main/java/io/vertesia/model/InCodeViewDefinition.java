@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * A View definition contributed by application code through the app package endpoint.
+ * A View defined in code: contributed by an app through its package endpoint, or built into the platform.
  */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
@@ -78,7 +78,7 @@ public class InCodeViewDefinition {
     }
 
     /**
-     * App-local id. The platform normalizes it to app:&lt;app-name&gt;:&lt;id&gt;.
+     * View id. An app sends its local id, which the platform normalizes to app:&lt;app-name&gt;:&lt;id&gt;; a built-in View has the id sys:&lt;name&gt;.
      * @return id
      */
     @jakarta.annotation.Nonnull
@@ -96,7 +96,7 @@ public class InCodeViewDefinition {
     }
 
     /**
-     * App-local name used for lookup and diagnostics.
+     * Local name used for lookup and diagnostics.
      * @return name
      */
     @jakarta.annotation.Nonnull

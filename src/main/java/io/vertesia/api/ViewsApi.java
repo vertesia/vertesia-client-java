@@ -22,6 +22,7 @@ import io.vertesia.Pair;
 import io.vertesia.model.CreateViewExperienceRequest;
 import io.vertesia.model.DeleteByIdResult;
 import io.vertesia.model.ExecuteViewRequest;
+import io.vertesia.model.InCodeViewDefinition;
 import io.vertesia.model.PreviewViewExperienceRequest;
 import io.vertesia.model.UpdateViewExperienceRequest;
 import io.vertesia.model.ViewExecutionResult;
@@ -848,6 +849,407 @@ public class ViewsApi {
         return new APIgetViewRequest(viewId);
     }
 
+    private okhttp3.Call listCatalogAppViewsCall(
+            @jakarta.annotation.Nonnull String appName,
+            @jakarta.annotation.Nullable String tag,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/views/catalog/apps/{appName}"
+                        .replace(
+                                "{" + "appName" + "}",
+                                localVarApiClient.escapeString(appName.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (tag != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("tag", tag));
+        }
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listCatalogAppViewsValidateBeforeCall(
+            @jakarta.annotation.Nonnull String appName,
+            @jakarta.annotation.Nullable String tag,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'appName' is set
+        if (appName == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'appName' when calling listCatalogAppViews(Async)");
+        }
+
+        return listCatalogAppViewsCall(appName, tag, _callback);
+    }
+
+    private ApiResponse<List<InCodeViewDefinition>> listCatalogAppViewsWithHttpInfo(
+            @jakarta.annotation.Nonnull String appName, @jakarta.annotation.Nullable String tag)
+            throws ApiException {
+        okhttp3.Call localVarCall = listCatalogAppViewsValidateBeforeCall(appName, tag, null);
+        Type localVarReturnType = new TypeToken<List<InCodeViewDefinition>>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listCatalogAppViewsAsync(
+            @jakarta.annotation.Nonnull String appName,
+            @jakarta.annotation.Nullable String tag,
+            final ApiCallback<List<InCodeViewDefinition>> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = listCatalogAppViewsValidateBeforeCall(appName, tag, _callback);
+        Type localVarReturnType = new TypeToken<List<InCodeViewDefinition>>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistCatalogAppViewsRequest {
+        @jakarta.annotation.Nonnull private final String appName;
+        @jakarta.annotation.Nullable private String tag;
+
+        private APIlistCatalogAppViewsRequest(@jakarta.annotation.Nonnull String appName) {
+            this.appName = appName;
+        }
+
+        /**
+         * Set tag
+         * @param tag Only the Views that carry this tag. (optional)
+         * @return APIlistCatalogAppViewsRequest
+         */
+        public APIlistCatalogAppViewsRequest tag(@jakarta.annotation.Nullable String tag) {
+            this.tag = tag;
+            return this;
+        }
+
+        /**
+         * Build call for listCatalogAppViews
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The Views of the app. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCatalogAppViewsCall(appName, tag, _callback);
+        }
+
+        /**
+         * Execute listCatalogAppViews request
+         * @return List&lt;InCodeViewDefinition&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The Views of the app. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public List<InCodeViewDefinition> execute() throws ApiException {
+            ApiResponse<List<InCodeViewDefinition>> localVarResp =
+                    listCatalogAppViewsWithHttpInfo(appName, tag);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCatalogAppViews request with HTTP info returned
+         * @return ApiResponse&lt;List&lt;InCodeViewDefinition&gt;&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The Views of the app. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<List<InCodeViewDefinition>> executeWithHttpInfo() throws ApiException {
+            return listCatalogAppViewsWithHttpInfo(appName, tag);
+        }
+
+        /**
+         * Execute listCatalogAppViews request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The Views of the app. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<List<InCodeViewDefinition>> _callback)
+                throws ApiException {
+            return listCatalogAppViewsAsync(appName, tag, _callback);
+        }
+    }
+
+    /**
+     * List the Views of an app
+     * Lists the Views an app defines in code, which the app is asked for. The app must be installed in the project, or belong to the account. Their ids have the form &#x60;app:&lt;app-name&gt;:&lt;id&gt;&#x60;, and they execute like stored Views.  **Required permissions:** &#x60;interaction:read&#x60;
+     * @param appName  (required)
+     * @return APIlistCatalogAppViewsRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> The Views of the app. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIlistCatalogAppViewsRequest listCatalogAppViews(
+            @jakarta.annotation.Nonnull String appName) {
+        return new APIlistCatalogAppViewsRequest(appName);
+    }
+
+    private okhttp3.Call listCatalogSystemViewsCall(
+            @jakarta.annotation.Nullable String tag, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/views/catalog/system";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (tag != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("tag", tag));
+        }
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listCatalogSystemViewsValidateBeforeCall(
+            @jakarta.annotation.Nullable String tag, final ApiCallback _callback)
+            throws ApiException {
+        return listCatalogSystemViewsCall(tag, _callback);
+    }
+
+    private ApiResponse<List<InCodeViewDefinition>> listCatalogSystemViewsWithHttpInfo(
+            @jakarta.annotation.Nullable String tag) throws ApiException {
+        okhttp3.Call localVarCall = listCatalogSystemViewsValidateBeforeCall(tag, null);
+        Type localVarReturnType = new TypeToken<List<InCodeViewDefinition>>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listCatalogSystemViewsAsync(
+            @jakarta.annotation.Nullable String tag,
+            final ApiCallback<List<InCodeViewDefinition>> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = listCatalogSystemViewsValidateBeforeCall(tag, _callback);
+        Type localVarReturnType = new TypeToken<List<InCodeViewDefinition>>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistCatalogSystemViewsRequest {
+        @jakarta.annotation.Nullable private String tag;
+
+        private APIlistCatalogSystemViewsRequest() {}
+
+        /**
+         * Set tag
+         * @param tag Only the Views that carry this tag. (optional)
+         * @return APIlistCatalogSystemViewsRequest
+         */
+        public APIlistCatalogSystemViewsRequest tag(@jakarta.annotation.Nullable String tag) {
+            this.tag = tag;
+            return this;
+        }
+
+        /**
+         * Build call for listCatalogSystemViews
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The built-in Views. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCatalogSystemViewsCall(tag, _callback);
+        }
+
+        /**
+         * Execute listCatalogSystemViews request
+         * @return List&lt;InCodeViewDefinition&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The built-in Views. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public List<InCodeViewDefinition> execute() throws ApiException {
+            ApiResponse<List<InCodeViewDefinition>> localVarResp =
+                    listCatalogSystemViewsWithHttpInfo(tag);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCatalogSystemViews request with HTTP info returned
+         * @return ApiResponse&lt;List&lt;InCodeViewDefinition&gt;&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The built-in Views. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<List<InCodeViewDefinition>> executeWithHttpInfo() throws ApiException {
+            return listCatalogSystemViewsWithHttpInfo(tag);
+        }
+
+        /**
+         * Execute listCatalogSystemViews request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The built-in Views. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<List<InCodeViewDefinition>> _callback)
+                throws ApiException {
+            return listCatalogSystemViewsAsync(tag, _callback);
+        }
+    }
+
+    /**
+     * List built-in Views
+     * Lists the built-in Views, which the platform defines in code. They are read-only, their ids start with &#x60;sys:&#x60;, and they execute like stored Views.  **Required permissions:** &#x60;interaction:read&#x60;
+     * @return APIlistCatalogSystemViewsRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> The built-in Views. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIlistCatalogSystemViewsRequest listCatalogSystemViews() {
+        return new APIlistCatalogSystemViewsRequest();
+    }
+
     private okhttp3.Call listViewsCall(
             @jakarta.annotation.Nullable BigDecimal limit,
             @jakarta.annotation.Nullable BigDecimal offset,
@@ -1251,6 +1653,195 @@ public class ViewsApi {
     public APIpreviewViewRequest previewView(
             @jakarta.annotation.Nonnull PreviewViewExperienceRequest previewViewExperienceRequest) {
         return new APIpreviewViewRequest(previewViewExperienceRequest);
+    }
+
+    private okhttp3.Call resolveCatalogViewCall(
+            @jakarta.annotation.Nonnull String viewId, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/views/catalog/resolve/{viewId}"
+                        .replace(
+                                "{" + "viewId" + "}",
+                                localVarApiClient.escapeString(viewId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call resolveCatalogViewValidateBeforeCall(
+            @jakarta.annotation.Nonnull String viewId, final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'viewId' is set
+        if (viewId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'viewId' when calling resolveCatalogView(Async)");
+        }
+
+        return resolveCatalogViewCall(viewId, _callback);
+    }
+
+    private ApiResponse<InCodeViewDefinition> resolveCatalogViewWithHttpInfo(
+            @jakarta.annotation.Nonnull String viewId) throws ApiException {
+        okhttp3.Call localVarCall = resolveCatalogViewValidateBeforeCall(viewId, null);
+        Type localVarReturnType = new TypeToken<InCodeViewDefinition>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call resolveCatalogViewAsync(
+            @jakarta.annotation.Nonnull String viewId,
+            final ApiCallback<InCodeViewDefinition> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = resolveCatalogViewValidateBeforeCall(viewId, _callback);
+        Type localVarReturnType = new TypeToken<InCodeViewDefinition>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIresolveCatalogViewRequest {
+        @jakarta.annotation.Nonnull private final String viewId;
+
+        private APIresolveCatalogViewRequest(@jakarta.annotation.Nonnull String viewId) {
+            this.viewId = viewId;
+        }
+
+        /**
+         * Build call for resolveCatalogView
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The requested View. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return resolveCatalogViewCall(viewId, _callback);
+        }
+
+        /**
+         * Execute resolveCatalogView request
+         * @return InCodeViewDefinition
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The requested View. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public InCodeViewDefinition execute() throws ApiException {
+            ApiResponse<InCodeViewDefinition> localVarResp = resolveCatalogViewWithHttpInfo(viewId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute resolveCatalogView request with HTTP info returned
+         * @return ApiResponse&lt;InCodeViewDefinition&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The requested View. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<InCodeViewDefinition> executeWithHttpInfo() throws ApiException {
+            return resolveCatalogViewWithHttpInfo(viewId);
+        }
+
+        /**
+         * Execute resolveCatalogView request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The requested View. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<InCodeViewDefinition> _callback)
+                throws ApiException {
+            return resolveCatalogViewAsync(viewId, _callback);
+        }
+    }
+
+    /**
+     * Retrieve a View defined in code
+     * Retrieves a View defined in code by its id: a built-in View (&#x60;sys:&lt;name&gt;&#x60;) or the View of an app (&#x60;app:&lt;app-name&gt;:&lt;id&gt;&#x60;), whose app must be installed in the project or belong to the account.  **Required permissions:** &#x60;interaction:read&#x60;
+     * @param viewId  (required)
+     * @return APIresolveCatalogViewRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> The requested View. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIresolveCatalogViewRequest resolveCatalogView(
+            @jakarta.annotation.Nonnull String viewId) {
+        return new APIresolveCatalogViewRequest(viewId);
     }
 
     private okhttp3.Call updateViewCall(
