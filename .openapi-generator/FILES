@@ -1164,6 +1164,7 @@ src/main/java/io/vertesia/model/S3MultipartUploadSession.java
 src/main/java/io/vertesia/model/SchemaRef.java
 src/main/java/io/vertesia/model/ScoreAggregationTypes.java
 src/main/java/io/vertesia/model/SearchAgentRunsResponse.java
+src/main/java/io/vertesia/model/SearchDiversity.java
 src/main/java/io/vertesia/model/SearchEvidencePayload.java
 src/main/java/io/vertesia/model/SearchEvidenceResponse.java
 src/main/java/io/vertesia/model/SearchEvidenceResponseUnavailableInner.java

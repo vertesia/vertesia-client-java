@@ -153,6 +153,11 @@ public class ComplexSearchQuery {
     @SerializedName(SERIALIZED_NAME_MATCH)
     @jakarta.annotation.Nullable private Map<String, Object> match;
 
+    public static final String SERIALIZED_NAME_DIVERSITY = "diversity";
+
+    @SerializedName(SERIALIZED_NAME_DIVERSITY)
+    @jakarta.annotation.Nullable private SearchDiversity diversity;
+
     public ComplexSearchQuery() {}
 
     public ComplexSearchQuery name(@jakarta.annotation.Nullable String name) {
@@ -573,6 +578,23 @@ public class ComplexSearchQuery {
         this.match = match;
     }
 
+    public ComplexSearchQuery diversity(@jakarta.annotation.Nullable SearchDiversity diversity) {
+        this.diversity = diversity;
+        return this;
+    }
+
+    /**
+     * Diversify the results. Applies only with &#x60;vector&#x60;; ignored otherwise.
+     * @return diversity
+     */
+    @jakarta.annotation.Nullable public SearchDiversity getDiversity() {
+        return diversity;
+    }
+
+    public void setDiversity(@jakarta.annotation.Nullable SearchDiversity diversity) {
+        this.diversity = diversity;
+    }
+
     /**
      * A container for additional, undeclared properties.
      * This is a holder for any undeclared properties as specified with
@@ -649,6 +671,7 @@ public class ComplexSearchQuery {
                 && Objects.equals(this.dynamicScaling, complexSearchQuery.dynamicScaling)
                 && Objects.equals(this.scoreAggregation, complexSearchQuery.scoreAggregation)
                 && Objects.equals(this.match, complexSearchQuery.match)
+                && Objects.equals(this.diversity, complexSearchQuery.diversity)
                 && Objects.equals(
                         this.additionalProperties, complexSearchQuery.additionalProperties);
     }
@@ -687,6 +710,7 @@ public class ComplexSearchQuery {
                 dynamicScaling,
                 scoreAggregation,
                 match,
+                diversity,
                 additionalProperties);
     }
 
@@ -723,6 +747,7 @@ public class ComplexSearchQuery {
         sb.append("    dynamicScaling: ").append(toIndentedString(dynamicScaling)).append("\n");
         sb.append("    scoreAggregation: ").append(toIndentedString(scoreAggregation)).append("\n");
         sb.append("    match: ").append(toIndentedString(match)).append("\n");
+        sb.append("    diversity: ").append(toIndentedString(diversity)).append("\n");
         sb.append("    additionalProperties: ")
                 .append(toIndentedString(additionalProperties))
                 .append("\n");
@@ -770,7 +795,8 @@ public class ComplexSearchQuery {
                                 "weights",
                                 "dynamic_scaling",
                                 "score_aggregation",
-                                "match"));
+                                "match",
+                                "diversity"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(0);
@@ -925,6 +951,10 @@ public class ComplexSearchQuery {
         if (jsonObj.get("score_aggregation") != null
                 && !jsonObj.get("score_aggregation").isJsonNull()) {
             ScoreAggregationTypes.validateJsonElement(jsonObj.get("score_aggregation"));
+        }
+        // validate the optional field `diversity`
+        if (jsonObj.get("diversity") != null && !jsonObj.get("diversity").isJsonNull()) {
+            SearchDiversity.validateJsonElement(jsonObj.get("diversity"));
         }
     }
 

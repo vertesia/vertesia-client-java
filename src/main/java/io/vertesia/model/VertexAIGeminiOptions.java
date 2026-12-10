@@ -266,6 +266,70 @@ public class VertexAIGeminiOptions {
     @jakarta.annotation.Nullable private List<String> transcriptionVocabulary = new ArrayList<>();
 
     /**
+     * Resolution at which input images, video frames and PDF pages are read. Higher levels use more input tokens. ultra_high applies to images; other media are read at high.
+     */
+    @JsonAdapter(MediaResolutionEnum.Adapter.class)
+    public enum MediaResolutionEnum {
+        LOW("low"),
+
+        MEDIUM("medium"),
+
+        HIGH("high"),
+
+        ULTRA_HIGH("ultra_high"),
+
+        UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+        private String value;
+
+        MediaResolutionEnum(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        public static MediaResolutionEnum fromValue(String value) {
+            for (MediaResolutionEnum b : MediaResolutionEnum.values()) {
+                if (b.value.equals(value)) {
+                    return b;
+                }
+            }
+            return UNKNOWN_DEFAULT_OPEN_API;
+        }
+
+        public static class Adapter extends TypeAdapter<MediaResolutionEnum> {
+            @Override
+            public void write(final JsonWriter jsonWriter, final MediaResolutionEnum enumeration)
+                    throws IOException {
+                jsonWriter.value(enumeration.getValue());
+            }
+
+            @Override
+            public MediaResolutionEnum read(final JsonReader jsonReader) throws IOException {
+                String value = jsonReader.nextString();
+                return MediaResolutionEnum.fromValue(value);
+            }
+        }
+
+        public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+            String value = jsonElement.getAsString();
+            MediaResolutionEnum.fromValue(value);
+        }
+    }
+
+    public static final String SERIALIZED_NAME_MEDIA_RESOLUTION = "media_resolution";
+
+    @SerializedName(SERIALIZED_NAME_MEDIA_RESOLUTION)
+    @jakarta.annotation.Nullable private MediaResolutionEnum mediaResolution;
+
+    /**
      * Gets or Sets imageAspectRatio
      */
     @JsonAdapter(ImageAspectRatioEnum.Adapter.class)
@@ -1140,6 +1204,25 @@ public class VertexAIGeminiOptions {
         this.transcriptionVocabulary = transcriptionVocabulary;
     }
 
+    public VertexAIGeminiOptions mediaResolution(
+            @jakarta.annotation.Nullable MediaResolutionEnum mediaResolution) {
+        this.mediaResolution = mediaResolution;
+        return this;
+    }
+
+    /**
+     * Resolution at which input images, video frames and PDF pages are read. Higher levels use more input tokens. ultra_high applies to images; other media are read at high.
+     * @return mediaResolution
+     */
+    @jakarta.annotation.Nullable public MediaResolutionEnum getMediaResolution() {
+        return mediaResolution;
+    }
+
+    public void setMediaResolution(
+            @jakarta.annotation.Nullable MediaResolutionEnum mediaResolution) {
+        this.mediaResolution = mediaResolution;
+    }
+
     public VertexAIGeminiOptions imageAspectRatio(
             @jakarta.annotation.Nullable ImageAspectRatioEnum imageAspectRatio) {
         this.imageAspectRatio = imageAspectRatio;
@@ -1363,6 +1446,7 @@ public class VertexAIGeminiOptions {
                         vertexAIGeminiOptions.transcriptionWordTimestamps)
                 && Objects.equals(
                         this.transcriptionVocabulary, vertexAIGeminiOptions.transcriptionVocabulary)
+                && Objects.equals(this.mediaResolution, vertexAIGeminiOptions.mediaResolution)
                 && Objects.equals(this.imageAspectRatio, vertexAIGeminiOptions.imageAspectRatio)
                 && Objects.equals(this.imageSize, vertexAIGeminiOptions.imageSize)
                 && Objects.equals(this.imageWidth, vertexAIGeminiOptions.imageWidth)
@@ -1401,6 +1485,7 @@ public class VertexAIGeminiOptions {
                 transcriptionDiarization,
                 transcriptionWordTimestamps,
                 transcriptionVocabulary,
+                mediaResolution,
                 imageAspectRatio,
                 imageSize,
                 imageWidth,
@@ -1448,6 +1533,7 @@ public class VertexAIGeminiOptions {
         sb.append("    transcriptionVocabulary: ")
                 .append(toIndentedString(transcriptionVocabulary))
                 .append("\n");
+        sb.append("    mediaResolution: ").append(toIndentedString(mediaResolution)).append("\n");
         sb.append("    imageAspectRatio: ").append(toIndentedString(imageAspectRatio)).append("\n");
         sb.append("    imageSize: ").append(toIndentedString(imageSize)).append("\n");
         sb.append("    imageWidth: ").append(toIndentedString(imageWidth)).append("\n");
@@ -1504,6 +1590,7 @@ public class VertexAIGeminiOptions {
                                 "transcription_diarization",
                                 "transcription_word_timestamps",
                                 "transcription_vocabulary",
+                                "media_resolution",
                                 "image_aspect_ratio",
                                 "image_size",
                                 "image_width",
@@ -1618,6 +1705,20 @@ public class VertexAIGeminiOptions {
                             java.util.Locale.ROOT,
                             "Expected the field `transcription_vocabulary` to be an array in the JSON string but got `%s`",
                             jsonObj.get("transcription_vocabulary").toString()));
+        }
+        if ((jsonObj.get("media_resolution") != null
+                        && !jsonObj.get("media_resolution").isJsonNull())
+                && !jsonObj.get("media_resolution").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `media_resolution` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("media_resolution").toString()));
+        }
+        // validate the optional field `media_resolution`
+        if (jsonObj.get("media_resolution") != null
+                && !jsonObj.get("media_resolution").isJsonNull()) {
+            MediaResolutionEnum.validateJsonElement(jsonObj.get("media_resolution"));
         }
         if ((jsonObj.get("image_aspect_ratio") != null
                         && !jsonObj.get("image_aspect_ratio").isJsonNull())
