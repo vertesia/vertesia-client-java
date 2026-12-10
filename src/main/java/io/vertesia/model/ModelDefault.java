@@ -29,7 +29,7 @@ import java.util.HashSet;
 import java.util.Objects;
 
 /**
- * Environment and model pair for a default configuration.
+ * Environment and model pair for a default configuration. A missing model means the environment&#39;s default model.
  */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
@@ -44,8 +44,7 @@ public class ModelDefault {
     public static final String SERIALIZED_NAME_MODEL = "model";
 
     @SerializedName(SERIALIZED_NAME_MODEL)
-    @jakarta.annotation.Nonnull
-    private String model;
+    @jakarta.annotation.Nullable private String model;
 
     public ModelDefault() {}
 
@@ -67,21 +66,20 @@ public class ModelDefault {
         this.environment = environment;
     }
 
-    public ModelDefault model(@jakarta.annotation.Nonnull String model) {
+    public ModelDefault model(@jakarta.annotation.Nullable String model) {
         this.model = model;
         return this;
     }
 
     /**
-     * Get model
+     * Model to use. When absent, runs use the environment&#39;s default model.
      * @return model
      */
-    @jakarta.annotation.Nonnull
-    public String getModel() {
+    @jakarta.annotation.Nullable public String getModel() {
         return model;
     }
 
-    public void setModel(@jakarta.annotation.Nonnull String model) {
+    public void setModel(@jakarta.annotation.Nullable String model) {
         this.model = model;
     }
 
@@ -129,7 +127,7 @@ public class ModelDefault {
         openapiFields = new HashSet<String>(Arrays.asList("environment", "model"));
 
         // a set of required properties/fields (JSON key names)
-        openapiRequiredFields = new HashSet<String>(Arrays.asList("environment", "model"));
+        openapiRequiredFields = new HashSet<String>(Arrays.asList("environment"));
     }
 
     /**
@@ -169,7 +167,8 @@ public class ModelDefault {
                             "Expected the field `environment` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("environment").toString()));
         }
-        if (!jsonObj.get("model").isJsonPrimitive()) {
+        if ((jsonObj.get("model") != null && !jsonObj.get("model").isJsonNull())
+                && !jsonObj.get("model").isJsonPrimitive()) {
             throw new IllegalArgumentException(
                     String.format(
                             java.util.Locale.ROOT,
