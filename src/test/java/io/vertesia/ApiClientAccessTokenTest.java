@@ -70,10 +70,12 @@ class ApiClientAccessTokenTest {
                         }));
     }
 
-    // getSharePointOnboardingCapabilities declares only bearerAuth: the access token never applied to it.
+    // getSharePointOnboardingCapabilities declares only bearerAuth: the access token never
+    // applied to it.
     @Test
     void theAccessTokenIsNotSentToOperationsThatOnlyAcceptBearerAuth() throws Exception {
-        assertNull(bearerOnlyAuthorizationSentWith(client -> client.setAccessToken("access-token")));
+        assertNull(
+                bearerOnlyAuthorizationSentWith(client -> client.setAccessToken("access-token")));
     }
 
     @Test

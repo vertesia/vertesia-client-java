@@ -71,21 +71,27 @@ class DiscriminatedUnionDeserializationTest {
      */
     @Test
     void rejectsAPayloadWhoseDiscriminatorContradictsItsBody() {
-        String notFoundWithEnsureUrl = "{\"error\":\"not_found\",\"ensure_user_url\":\"https://x\"}";
+        String notFoundWithEnsureUrl =
+                "{\"error\":\"not_found\",\"ensure_user_url\":\"https://x\"}";
         assertThrows(
                 Exception.class,
-                () -> JSON.getGson().fromJson(notFoundWithEnsureUrl, OAuthLoginNotFoundResponse.class));
+                () ->
+                        JSON.getGson()
+                                .fromJson(notFoundWithEnsureUrl, OAuthLoginNotFoundResponse.class));
 
         String userNotFoundWithMessage = "{\"error\":\"user_not_found\",\"message\":\"nope\"}";
         assertThrows(
                 Exception.class,
                 () ->
                         JSON.getGson()
-                                .fromJson(userNotFoundWithMessage, OAuthLoginNotFoundResponse.class));
+                                .fromJson(
+                                        userNotFoundWithMessage, OAuthLoginNotFoundResponse.class));
 
         String neitherBranchProperty = "{\"error\":\"user_not_found\"}";
         assertThrows(
                 Exception.class,
-                () -> JSON.getGson().fromJson(neitherBranchProperty, OAuthLoginNotFoundResponse.class));
+                () ->
+                        JSON.getGson()
+                                .fromJson(neitherBranchProperty, OAuthLoginNotFoundResponse.class));
     }
 }
