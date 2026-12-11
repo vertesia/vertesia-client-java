@@ -27,6 +27,7 @@ import io.vertesia.model.AppDevelopmentTaskList;
 import io.vertesia.model.AppGithubConfiguration;
 import io.vertesia.model.AppGithubRepositoryList;
 import io.vertesia.model.AppGithubRepositorySetup;
+import io.vertesia.model.AppGithubSourceToken;
 import io.vertesia.model.AppInspectionResult;
 import io.vertesia.model.AppInstallation;
 import io.vertesia.model.AppInstallationListEntry;
@@ -695,6 +696,219 @@ public class AppsApi {
     public APIcreateAppRequest createApp(
             @jakarta.annotation.Nonnull AppManifestData appManifestData) {
         return new APIcreateAppRequest(appManifestData);
+    }
+
+    private okhttp3.Call createAppGithubSourceTokenCall(
+            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/apps/{id}/source-token"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "POST",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createAppGithubSourceTokenValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling createAppGithubSourceToken(Async)");
+        }
+
+        return createAppGithubSourceTokenCall(id, _callback);
+    }
+
+    private ApiResponse<AppGithubSourceToken> createAppGithubSourceTokenWithHttpInfo(
+            @jakarta.annotation.Nonnull String id) throws ApiException {
+        okhttp3.Call localVarCall = createAppGithubSourceTokenValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<AppGithubSourceToken>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createAppGithubSourceTokenAsync(
+            @jakarta.annotation.Nonnull String id,
+            final ApiCallback<AppGithubSourceToken> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = createAppGithubSourceTokenValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<AppGithubSourceToken>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateAppGithubSourceTokenRequest {
+        @jakarta.annotation.Nonnull private final String id;
+
+        private APIcreateAppGithubSourceTokenRequest(@jakarta.annotation.Nonnull String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createAppGithubSourceToken
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Secret source credentials; never cache the response. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> The principal cannot manage source in this app development project or account. </td><td>  -  </td></tr>
+         * <tr><td> 404 </td><td> The app does not exist or has no GitHub source repository. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> The app is being deleted, its development project cannot be determined, its GitHub binding is invalid, or its source ownership changed during authorization. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 502 </td><td> GitHub refused the stored installation or returned invalid credentials. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> The GitHub App is not configured or GitHub is temporarily unavailable. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAppGithubSourceTokenCall(id, _callback);
+        }
+
+        /**
+         * Execute createAppGithubSourceToken request
+         * @return AppGithubSourceToken
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Secret source credentials; never cache the response. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> The principal cannot manage source in this app development project or account. </td><td>  -  </td></tr>
+         * <tr><td> 404 </td><td> The app does not exist or has no GitHub source repository. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> The app is being deleted, its development project cannot be determined, its GitHub binding is invalid, or its source ownership changed during authorization. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 502 </td><td> GitHub refused the stored installation or returned invalid credentials. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> The GitHub App is not configured or GitHub is temporarily unavailable. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public AppGithubSourceToken execute() throws ApiException {
+            ApiResponse<AppGithubSourceToken> localVarResp =
+                    createAppGithubSourceTokenWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAppGithubSourceToken request with HTTP info returned
+         * @return ApiResponse&lt;AppGithubSourceToken&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Secret source credentials; never cache the response. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> The principal cannot manage source in this app development project or account. </td><td>  -  </td></tr>
+         * <tr><td> 404 </td><td> The app does not exist or has no GitHub source repository. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> The app is being deleted, its development project cannot be determined, its GitHub binding is invalid, or its source ownership changed during authorization. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 502 </td><td> GitHub refused the stored installation or returned invalid credentials. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> The GitHub App is not configured or GitHub is temporarily unavailable. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<AppGithubSourceToken> executeWithHttpInfo() throws ApiException {
+            return createAppGithubSourceTokenWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createAppGithubSourceToken request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Secret source credentials; never cache the response. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> The principal cannot manage source in this app development project or account. </td><td>  -  </td></tr>
+         * <tr><td> 404 </td><td> The app does not exist or has no GitHub source repository. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> The app is being deleted, its development project cannot be determined, its GitHub binding is invalid, or its source ownership changed during authorization. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 502 </td><td> GitHub refused the stored installation or returned invalid credentials. </td><td>  -  </td></tr>
+         * <tr><td> 503 </td><td> The GitHub App is not configured or GitHub is temporarily unavailable. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AppGithubSourceToken> _callback)
+                throws ApiException {
+            return createAppGithubSourceTokenAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Issue temporary GitHub source credentials for an app
+     * Requires app:manage in the app development project. Interactive users and their agents are checked against live target-project grants, regardless of the selected project. Other credentials remain project-bound. Delegated OAuth clients cannot receive source credentials. Returns a repository-scoped GitHub installation token with contents:write and metadata:read. Tokens normally expire after one hour; call again to reauthorize and issue a new token. There is no refresh token. Keep the response out of logs and agent transcripts.
+     * @param id  (required)
+     * @return APIcreateAppGithubSourceTokenRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Secret source credentials; never cache the response. </td><td>  -  </td></tr>
+     * <tr><td> 403 </td><td> The principal cannot manage source in this app development project or account. </td><td>  -  </td></tr>
+     * <tr><td> 404 </td><td> The app does not exist or has no GitHub source repository. </td><td>  -  </td></tr>
+     * <tr><td> 409 </td><td> The app is being deleted, its development project cannot be determined, its GitHub binding is invalid, or its source ownership changed during authorization. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 502 </td><td> GitHub refused the stored installation or returned invalid credentials. </td><td>  -  </td></tr>
+     * <tr><td> 503 </td><td> The GitHub App is not configured or GitHub is temporarily unavailable. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIcreateAppGithubSourceTokenRequest createAppGithubSourceToken(
+            @jakarta.annotation.Nonnull String id) {
+        return new APIcreateAppGithubSourceTokenRequest(id);
     }
 
     private okhttp3.Call createAppRepoBranchCall(
