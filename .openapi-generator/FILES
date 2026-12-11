@@ -196,6 +196,7 @@ src/main/java/io/vertesia/model/AppGithubRepository.java
 src/main/java/io/vertesia/model/AppGithubRepositoryCreation.java
 src/main/java/io/vertesia/model/AppGithubRepositoryList.java
 src/main/java/io/vertesia/model/AppGithubRepositorySetup.java
+src/main/java/io/vertesia/model/AppGithubSourceToken.java
 src/main/java/io/vertesia/model/AppInspectionCapabilityReport.java
 src/main/java/io/vertesia/model/AppInspectionIssue.java
 src/main/java/io/vertesia/model/AppInspectionResult.java
