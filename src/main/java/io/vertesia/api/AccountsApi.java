@@ -1037,6 +1037,7 @@ public class AccountsApi {
                 _callback);
     }
 
+    @Deprecated
     @SuppressWarnings("rawtypes")
     private okhttp3.Call getStripeBillingStatusValidateBeforeCall(final ApiCallback _callback)
             throws ApiException {
@@ -1076,7 +1077,9 @@ public class AccountsApi {
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
+         * @deprecated
          */
+        @Deprecated
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
             return getStripeBillingStatusCall(_callback);
         }
@@ -1093,7 +1096,9 @@ public class AccountsApi {
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
+         * @deprecated
          */
+        @Deprecated
         public StripeBillingStatusResponse execute() throws ApiException {
             ApiResponse<StripeBillingStatusResponse> localVarResp =
                     getStripeBillingStatusWithHttpInfo();
@@ -1112,7 +1117,9 @@ public class AccountsApi {
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
+         * @deprecated
          */
+        @Deprecated
         public ApiResponse<StripeBillingStatusResponse> executeWithHttpInfo() throws ApiException {
             return getStripeBillingStatusWithHttpInfo();
         }
@@ -1130,7 +1137,9 @@ public class AccountsApi {
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
+         * @deprecated
          */
+        @Deprecated
         public okhttp3.Call executeAsync(final ApiCallback<StripeBillingStatusResponse> _callback)
                 throws ApiException {
             return getStripeBillingStatusAsync(_callback);
@@ -1139,7 +1148,7 @@ public class AccountsApi {
 
     /**
      * Get Stripe billing status
-     * Returns Stripe billing portal availability and status for the current account.  **Required permissions:** Any of &#x60;account:billing&#x60;, &#x60;account:billing:status_read&#x60;
+     * Deprecated: Stripe billing is no longer offered. Returns Stripe billing portal availability and status for the current account; kept for existing callers and may be removed in a future release.  **Required permissions:** Any of &#x60;account:billing&#x60;, &#x60;account:billing:status_read&#x60;
      * @return APIgetStripeBillingStatusRequest
      * @http.response.details
      * <table border="1">
@@ -1149,7 +1158,9 @@ public class AccountsApi {
      * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
      * </table>
+     * @deprecated
      */
+    @Deprecated
     public APIgetStripeBillingStatusRequest getStripeBillingStatus() {
         return new APIgetStripeBillingStatusRequest();
     }
