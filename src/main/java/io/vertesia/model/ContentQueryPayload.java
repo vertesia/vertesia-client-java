@@ -118,6 +118,11 @@ public class ContentQueryPayload {
     @SerializedName(SERIALIZED_NAME_FORMAT)
     @jakarta.annotation.Nullable private FormatEnum format;
 
+    public static final String SERIALIZED_NAME_COLLECTION_ID = "collection_id";
+
+    @SerializedName(SERIALIZED_NAME_COLLECTION_ID)
+    @jakarta.annotation.Nullable private String collectionId;
+
     public ContentQueryPayload() {}
 
     public ContentQueryPayload sql(@jakarta.annotation.Nullable String sql) {
@@ -188,6 +193,23 @@ public class ContentQueryPayload {
         this.format = format;
     }
 
+    public ContentQueryPayload collectionId(@jakarta.annotation.Nullable String collectionId) {
+        this.collectionId = collectionId;
+        return this;
+    }
+
+    /**
+     * Optional collection ID to restrict a DSL query to the collection members (static or dynamic).
+     * @return collectionId
+     */
+    @jakarta.annotation.Nullable public String getCollectionId() {
+        return collectionId;
+    }
+
+    public void setCollectionId(@jakarta.annotation.Nullable String collectionId) {
+        this.collectionId = collectionId;
+    }
+
     /**
      * A container for additional, undeclared properties.
      * This is a holder for any undeclared properties as specified with
@@ -246,13 +268,14 @@ public class ContentQueryPayload {
                 && Objects.equals(this.esql, contentQueryPayload.esql)
                 && Objects.equals(this.dsl, contentQueryPayload.dsl)
                 && Objects.equals(this.format, contentQueryPayload.format)
+                && Objects.equals(this.collectionId, contentQueryPayload.collectionId)
                 && Objects.equals(
                         this.additionalProperties, contentQueryPayload.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(sql, esql, dsl, format, additionalProperties);
+        return Objects.hash(sql, esql, dsl, format, collectionId, additionalProperties);
     }
 
     @Override
@@ -263,6 +286,7 @@ public class ContentQueryPayload {
         sb.append("    esql: ").append(toIndentedString(esql)).append("\n");
         sb.append("    dsl: ").append(toIndentedString(dsl)).append("\n");
         sb.append("    format: ").append(toIndentedString(format)).append("\n");
+        sb.append("    collectionId: ").append(toIndentedString(collectionId)).append("\n");
         sb.append("    additionalProperties: ")
                 .append(toIndentedString(additionalProperties))
                 .append("\n");
@@ -286,7 +310,8 @@ public class ContentQueryPayload {
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields = new HashSet<String>(Arrays.asList("sql", "esql", "dsl", "format"));
+        openapiFields =
+                new HashSet<String>(Arrays.asList("sql", "esql", "dsl", "format", "collection_id"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(0);
@@ -341,6 +366,14 @@ public class ContentQueryPayload {
         // validate the optional field `format`
         if (jsonObj.get("format") != null && !jsonObj.get("format").isJsonNull()) {
             FormatEnum.validateJsonElement(jsonObj.get("format"));
+        }
+        if ((jsonObj.get("collection_id") != null && !jsonObj.get("collection_id").isJsonNull())
+                && !jsonObj.get("collection_id").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `collection_id` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("collection_id").toString()));
         }
     }
 
