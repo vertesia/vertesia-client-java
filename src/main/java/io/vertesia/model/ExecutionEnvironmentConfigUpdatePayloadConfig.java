@@ -50,6 +50,8 @@ public class ExecutionEnvironmentConfigUpdatePayloadConfig extends AbstractOpenA
                     gson.getDelegateAdapter(this, TypeToken.get(MediatorEnvConfig.class));
             final TypeAdapter<LoadBalancingEnvConfig> adapterLoadBalancingEnvConfig =
                     gson.getDelegateAdapter(this, TypeToken.get(LoadBalancingEnvConfig.class));
+            final TypeAdapter<ModionEnvConfig> adapterModionEnvConfig =
+                    gson.getDelegateAdapter(this, TypeToken.get(ModionEnvConfig.class));
 
             return (TypeAdapter<T>)
                     new TypeAdapter<ExecutionEnvironmentConfigUpdatePayloadConfig>() {
@@ -80,13 +82,22 @@ public class ExecutionEnvironmentConfigUpdatePayloadConfig extends AbstractOpenA
                                         out, elementAdapter, element, value.getActualInstance());
                                 return;
                             }
+                            // check if the actual instance is of the type `ModionEnvConfig`
+                            if (value.getActualInstance() instanceof ModionEnvConfig) {
+                                JsonElement element =
+                                        adapterModionEnvConfig.toJsonTree(
+                                                (ModionEnvConfig) value.getActualInstance());
+                                JsonOutput.writeModel(
+                                        out, elementAdapter, element, value.getActualInstance());
+                                return;
+                            }
                             if (value.getActualInstance() instanceof JsonElement) {
                                 JsonElement raw = (JsonElement) value.getActualInstance();
                                 JsonOutput.writeKeepingNulls(out, elementAdapter, raw);
                                 return;
                             }
                             throw new IOException(
-                                    "Failed to serialize as the type doesn't match anyOf schemas: LoadBalancingEnvConfig, MediatorEnvConfig");
+                                    "Failed to serialize as the type doesn't match anyOf schemas: LoadBalancingEnvConfig, MediatorEnvConfig, ModionEnvConfig");
                         }
 
                         @Override
@@ -142,6 +153,28 @@ public class ExecutionEnvironmentConfigUpdatePayloadConfig extends AbstractOpenA
                                         "Input data does not match schema 'LoadBalancingEnvConfig'",
                                         e);
                             }
+                            // deserialize ModionEnvConfig
+                            try {
+                                // validate the JSON object to see if any exception is thrown
+                                ModionEnvConfig.validateJsonElement(jsonElement);
+                                actualAdapter = adapterModionEnvConfig;
+                                ExecutionEnvironmentConfigUpdatePayloadConfig ret =
+                                        new ExecutionEnvironmentConfigUpdatePayloadConfig();
+                                ret.setActualInstance(actualAdapter.fromJsonTree(jsonElement));
+                                UnknownEnumValues.keep(jsonElement, ret.getActualInstance());
+                                return ret;
+                            } catch (Exception e) {
+                                // deserialization failed, continue
+                                errorMessages.add(
+                                        String.format(
+                                                java.util.Locale.ROOT,
+                                                "Deserialization for ModionEnvConfig failed with `%s`.",
+                                                e.getMessage()));
+                                log.log(
+                                        Level.FINER,
+                                        "Input data does not match schema 'ModionEnvConfig'",
+                                        e);
+                            }
 
                             if (isUnknownVariant(jsonElement)) {
                                 ExecutionEnvironmentConfigUpdatePayloadConfig ret =
@@ -175,6 +208,7 @@ public class ExecutionEnvironmentConfigUpdatePayloadConfig extends AbstractOpenA
     static {
         schemas.put("MediatorEnvConfig", MediatorEnvConfig.class);
         schemas.put("LoadBalancingEnvConfig", LoadBalancingEnvConfig.class);
+        schemas.put("ModionEnvConfig", ModionEnvConfig.class);
     }
 
     @Override
@@ -185,7 +219,7 @@ public class ExecutionEnvironmentConfigUpdatePayloadConfig extends AbstractOpenA
     /**
      * Set the instance that matches the anyOf child schema, check
      * the instance parameter is valid against the anyOf child schemas:
-     * LoadBalancingEnvConfig, MediatorEnvConfig
+     * LoadBalancingEnvConfig, MediatorEnvConfig, ModionEnvConfig
      *
      * It could be an instance of the 'anyOf' schemas.
      */
@@ -206,15 +240,20 @@ public class ExecutionEnvironmentConfigUpdatePayloadConfig extends AbstractOpenA
             return;
         }
 
+        if (instance instanceof ModionEnvConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         throw new RuntimeException(
-                "Invalid instance type. Must be LoadBalancingEnvConfig, MediatorEnvConfig");
+                "Invalid instance type. Must be LoadBalancingEnvConfig, MediatorEnvConfig, ModionEnvConfig");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * LoadBalancingEnvConfig, MediatorEnvConfig
+     * LoadBalancingEnvConfig, MediatorEnvConfig, ModionEnvConfig
      *
-     * @return The actual instance (LoadBalancingEnvConfig, MediatorEnvConfig)
+     * @return The actual instance (LoadBalancingEnvConfig, MediatorEnvConfig, ModionEnvConfig)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -242,6 +281,17 @@ public class ExecutionEnvironmentConfigUpdatePayloadConfig extends AbstractOpenA
      */
     public LoadBalancingEnvConfig getLoadBalancingEnvConfig() throws ClassCastException {
         return (LoadBalancingEnvConfig) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ModionEnvConfig`. If the actual instance is not `ModionEnvConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ModionEnvConfig`
+     * @throws ClassCastException if the instance is not `ModionEnvConfig`
+     */
+    public ModionEnvConfig getModionEnvConfig() throws ClassCastException {
+        return (ModionEnvConfig) super.getActualInstance();
     }
 
     /**
@@ -277,13 +327,25 @@ public class ExecutionEnvironmentConfigUpdatePayloadConfig extends AbstractOpenA
                             e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with ModionEnvConfig
+        try {
+            ModionEnvConfig.validateJsonElement(jsonElement);
+            return;
+        } catch (Exception e) {
+            errorMessages.add(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Deserialization for ModionEnvConfig failed with `%s`.",
+                            e.getMessage()));
+            // continue to the next one
+        }
         if (isUnknownVariant(jsonElement)) {
             return;
         }
         throw new IOException(
                 String.format(
                         java.util.Locale.ROOT,
-                        "The JSON string is invalid for ExecutionEnvironmentConfigUpdatePayloadConfig with anyOf schemas: LoadBalancingEnvConfig, MediatorEnvConfig. no class match the result, expected at least 1. Detailed failure message for anyOf schemas: %s. JSON: %s",
+                        "The JSON string is invalid for ExecutionEnvironmentConfigUpdatePayloadConfig with anyOf schemas: LoadBalancingEnvConfig, MediatorEnvConfig, ModionEnvConfig. no class match the result, expected at least 1. Detailed failure message for anyOf schemas: %s. JSON: %s",
                         errorMessages,
                         jsonElement.toString()));
     }

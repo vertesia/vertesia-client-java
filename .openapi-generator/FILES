@@ -20,6 +20,7 @@ src/main/java/io/vertesia/api/AuditTrailApi.java
 src/main/java/io/vertesia/api/BulkOperationsApi.java
 src/main/java/io/vertesia/api/CollectionsApi.java
 src/main/java/io/vertesia/api/CommandsApi.java
+src/main/java/io/vertesia/api/ComparisonExperimentsApi.java
 src/main/java/io/vertesia/api/ContentObjectTypesApi.java
 src/main/java/io/vertesia/api/ContentQueryApi.java
 src/main/java/io/vertesia/api/ContentSourcesApi.java
@@ -361,6 +362,12 @@ src/main/java/io/vertesia/model/CollectionSecuritySettingsResponse.java
 src/main/java/io/vertesia/model/CollectionStatus.java
 src/main/java/io/vertesia/model/ColumnLayout.java
 src/main/java/io/vertesia/model/CompactMessage.java
+src/main/java/io/vertesia/model/ComparisonExperimentMode.java
+src/main/java/io/vertesia/model/ComparisonExperimentRecord.java
+src/main/java/io/vertesia/model/ComparisonExperimentScorecard.java
+src/main/java/io/vertesia/model/ComparisonRunMetrics.java
+src/main/java/io/vertesia/model/ComparisonVerdictOutcome.java
+src/main/java/io/vertesia/model/ComparisonVerdictRecord.java
 src/main/java/io/vertesia/model/CompleteInteractiveSharePointLinkPayload.java
 src/main/java/io/vertesia/model/CompleteSharePointOrganizationLinkPayload.java
 src/main/java/io/vertesia/model/CompleteTaskPayload.java
@@ -494,6 +501,7 @@ src/main/java/io/vertesia/model/CreateAppVersionLaunchRequest.java
 src/main/java/io/vertesia/model/CreateAppVersionLaunchResponse.java
 src/main/java/io/vertesia/model/CreateBoxContentSourcePayload.java
 src/main/java/io/vertesia/model/CreateCollectionPayload.java
+src/main/java/io/vertesia/model/CreateComparisonExperimentPayload.java
 src/main/java/io/vertesia/model/CreateContentObjectPayload.java
 src/main/java/io/vertesia/model/CreateContentObjectPayloadTokens.java
 src/main/java/io/vertesia/model/CreateContentObjectTypePayload.java
@@ -905,6 +913,13 @@ src/main/java/io/vertesia/model/ModelPriceComparisonResponse.java
 src/main/java/io/vertesia/model/ModelPricing.java
 src/main/java/io/vertesia/model/ModelSource.java
 src/main/java/io/vertesia/model/ModelType.java
+src/main/java/io/vertesia/model/ModionEnvConfig.java
+src/main/java/io/vertesia/model/ModionEnvEntryConfig.java
+src/main/java/io/vertesia/model/ModionOptimizationGoal.java
+src/main/java/io/vertesia/model/ModionRoutingMode.java
+src/main/java/io/vertesia/model/ModionRoutingTier.java
+src/main/java/io/vertesia/model/ModionScorer.java
+src/main/java/io/vertesia/model/ModionTaskDomain.java
 src/main/java/io/vertesia/model/NamedInteractionExecutionPayload.java
 src/main/java/io/vertesia/model/NodeDefinition.java
 src/main/java/io/vertesia/model/NodeDefinitionBranchesInner.java
@@ -1113,6 +1128,7 @@ src/main/java/io/vertesia/model/QuotaTierResponse.java
 src/main/java/io/vertesia/model/RateLimitRequestPayload.java
 src/main/java/io/vertesia/model/RateLimitRequestResponse.java
 src/main/java/io/vertesia/model/ReasoningEffort.java
+src/main/java/io/vertesia/model/RecordComparisonVerdictPayload.java
 src/main/java/io/vertesia/model/RegisterPendingAskRequest.java
 src/main/java/io/vertesia/model/RegisterPendingAskResponse.java
 src/main/java/io/vertesia/model/ReindexAgentRunsPayload.java
@@ -1311,6 +1327,8 @@ src/main/java/io/vertesia/model/TransientTokenType.java
 src/main/java/io/vertesia/model/TransientTokenUserInviteTokenData.java
 src/main/java/io/vertesia/model/TransitionDefinition.java
 src/main/java/io/vertesia/model/TransitionTrigger.java
+src/main/java/io/vertesia/model/TriggerComparisonRunPayload.java
+src/main/java/io/vertesia/model/TriggerComparisonRunResponse.java
 src/main/java/io/vertesia/model/TurnEvaluationFlag.java
 src/main/java/io/vertesia/model/TurnTerminalType.java
 src/main/java/io/vertesia/model/TwelvelabsPegasusOptions.java
@@ -1324,6 +1342,7 @@ src/main/java/io/vertesia/model/UpdateAppInstallationToolAllowlistPayload.java
 src/main/java/io/vertesia/model/UpdateAppInstallationToolPermissionsPayload.java
 src/main/java/io/vertesia/model/UpdateAppPayload.java
 src/main/java/io/vertesia/model/UpdateCollectionPayload.java
+src/main/java/io/vertesia/model/UpdateComparisonExperimentPayload.java
 src/main/java/io/vertesia/model/UpdateContentObjectPayload.java
 src/main/java/io/vertesia/model/UpdateContentObjectTypePayload.java
 src/main/java/io/vertesia/model/UpdateContentSourcePayload.java

@@ -60,6 +60,8 @@ public enum SupportedProviders {
 
     VIRTUAL_MEDIATOR("virtual_mediator"),
 
+    VIRTUAL_MODION("virtual_modion"),
+
     TEST("test"),
 
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
