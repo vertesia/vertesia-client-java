@@ -124,6 +124,21 @@ public class RecordComparisonVerdictPayload {
     @SerializedName(SERIALIZED_NAME_CACHE_HIT_RATE_DELTA)
     @jakarta.annotation.Nullable private BigDecimal cacheHitRateDelta;
 
+    public static final String SERIALIZED_NAME_ROUTING_DIFFICULTY = "routing_difficulty";
+
+    @SerializedName(SERIALIZED_NAME_ROUTING_DIFFICULTY)
+    @jakarta.annotation.Nullable private BigDecimal routingDifficulty;
+
+    public static final String SERIALIZED_NAME_ROUTING_DOMAIN = "routing_domain";
+
+    @SerializedName(SERIALIZED_NAME_ROUTING_DOMAIN)
+    @jakarta.annotation.Nullable private ModionTaskDomain routingDomain;
+
+    public static final String SERIALIZED_NAME_ROUTING_EFFORT = "routing_effort";
+
+    @SerializedName(SERIALIZED_NAME_ROUTING_EFFORT)
+    @jakarta.annotation.Nullable private ReasoningEffort routingEffort;
+
     public static final String SERIALIZED_NAME_ERROR_MESSAGE = "error_message";
 
     @SerializedName(SERIALIZED_NAME_ERROR_MESSAGE)
@@ -424,6 +439,62 @@ public class RecordComparisonVerdictPayload {
         this.cacheHitRateDelta = cacheHitRateDelta;
     }
 
+    public RecordComparisonVerdictPayload routingDifficulty(
+            @jakarta.annotation.Nullable BigDecimal routingDifficulty) {
+        this.routingDifficulty = routingDifficulty;
+        return this;
+    }
+
+    /**
+     * Get routingDifficulty
+     * minimum: 0
+     * maximum: 1
+     * @return routingDifficulty
+     */
+    @jakarta.annotation.Nullable public BigDecimal getRoutingDifficulty() {
+        return routingDifficulty;
+    }
+
+    public void setRoutingDifficulty(@jakarta.annotation.Nullable BigDecimal routingDifficulty) {
+        this.routingDifficulty = routingDifficulty;
+    }
+
+    public RecordComparisonVerdictPayload routingDomain(
+            @jakarta.annotation.Nullable ModionTaskDomain routingDomain) {
+        this.routingDomain = routingDomain;
+        return this;
+    }
+
+    /**
+     * Get routingDomain
+     * @return routingDomain
+     */
+    @jakarta.annotation.Nullable public ModionTaskDomain getRoutingDomain() {
+        return routingDomain;
+    }
+
+    public void setRoutingDomain(@jakarta.annotation.Nullable ModionTaskDomain routingDomain) {
+        this.routingDomain = routingDomain;
+    }
+
+    public RecordComparisonVerdictPayload routingEffort(
+            @jakarta.annotation.Nullable ReasoningEffort routingEffort) {
+        this.routingEffort = routingEffort;
+        return this;
+    }
+
+    /**
+     * Get routingEffort
+     * @return routingEffort
+     */
+    @jakarta.annotation.Nullable public ReasoningEffort getRoutingEffort() {
+        return routingEffort;
+    }
+
+    public void setRoutingEffort(@jakarta.annotation.Nullable ReasoningEffort routingEffort) {
+        this.routingEffort = routingEffort;
+    }
+
     public RecordComparisonVerdictPayload errorMessage(
             @jakarta.annotation.Nullable String errorMessage) {
         this.errorMessage = errorMessage;
@@ -526,6 +597,10 @@ public class RecordComparisonVerdictPayload {
                         this.latencyDeltaMs, recordComparisonVerdictPayload.latencyDeltaMs)
                 && Objects.equals(
                         this.cacheHitRateDelta, recordComparisonVerdictPayload.cacheHitRateDelta)
+                && Objects.equals(
+                        this.routingDifficulty, recordComparisonVerdictPayload.routingDifficulty)
+                && Objects.equals(this.routingDomain, recordComparisonVerdictPayload.routingDomain)
+                && Objects.equals(this.routingEffort, recordComparisonVerdictPayload.routingEffort)
                 && Objects.equals(this.errorMessage, recordComparisonVerdictPayload.errorMessage)
                 && Objects.equals(
                         this.additionalProperties,
@@ -551,6 +626,9 @@ public class RecordComparisonVerdictPayload {
                 costDeltaUsd,
                 latencyDeltaMs,
                 cacheHitRateDelta,
+                routingDifficulty,
+                routingDomain,
+                routingEffort,
                 errorMessage,
                 additionalProperties);
     }
@@ -585,6 +663,11 @@ public class RecordComparisonVerdictPayload {
         sb.append("    cacheHitRateDelta: ")
                 .append(toIndentedString(cacheHitRateDelta))
                 .append("\n");
+        sb.append("    routingDifficulty: ")
+                .append(toIndentedString(routingDifficulty))
+                .append("\n");
+        sb.append("    routingDomain: ").append(toIndentedString(routingDomain)).append("\n");
+        sb.append("    routingEffort: ").append(toIndentedString(routingEffort)).append("\n");
         sb.append("    errorMessage: ").append(toIndentedString(errorMessage)).append("\n");
         sb.append("    additionalProperties: ")
                 .append(toIndentedString(additionalProperties))
@@ -628,6 +711,9 @@ public class RecordComparisonVerdictPayload {
                                 "cost_delta_usd",
                                 "latency_delta_ms",
                                 "cache_hit_rate_delta",
+                                "routing_difficulty",
+                                "routing_domain",
+                                "routing_effort",
                                 "error_message"));
 
         // a set of required properties/fields (JSON key names)
@@ -750,6 +836,14 @@ public class RecordComparisonVerdictPayload {
         if (jsonObj.get("candidate_metrics") != null
                 && !jsonObj.get("candidate_metrics").isJsonNull()) {
             ComparisonRunMetrics.validateJsonElement(jsonObj.get("candidate_metrics"));
+        }
+        // validate the optional field `routing_domain`
+        if (jsonObj.get("routing_domain") != null && !jsonObj.get("routing_domain").isJsonNull()) {
+            ModionTaskDomain.validateJsonElement(jsonObj.get("routing_domain"));
+        }
+        // validate the optional field `routing_effort`
+        if (jsonObj.get("routing_effort") != null && !jsonObj.get("routing_effort").isJsonNull()) {
+            ReasoningEffort.validateJsonElement(jsonObj.get("routing_effort"));
         }
         if ((jsonObj.get("error_message") != null && !jsonObj.get("error_message").isJsonNull())
                 && !jsonObj.get("error_message").isJsonPrimitive()) {

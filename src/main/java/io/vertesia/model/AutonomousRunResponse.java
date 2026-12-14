@@ -426,6 +426,11 @@ public class AutonomousRunResponse {
     @SerializedName(SERIALIZED_NAME_EVALUATION)
     @jakarta.annotation.Nullable private AgentRunEvaluation evaluation;
 
+    public static final String SERIALIZED_NAME_MODULATION_AUDIT = "modulation_audit";
+
+    @SerializedName(SERIALIZED_NAME_MODULATION_AUDIT)
+    @jakarta.annotation.Nullable private AgentRunModulationAudit modulationAudit;
+
     public static final String SERIALIZED_NAME_FEEDBACK = "feedback";
 
     @SerializedName(SERIALIZED_NAME_FEEDBACK)
@@ -1458,6 +1463,25 @@ public class AutonomousRunResponse {
         this.evaluation = evaluation;
     }
 
+    public AutonomousRunResponse modulationAudit(
+            @jakarta.annotation.Nullable AgentRunModulationAudit modulationAudit) {
+        this.modulationAudit = modulationAudit;
+        return this;
+    }
+
+    /**
+     * Audit summary and event log of model and effort modulation during the run.
+     * @return modulationAudit
+     */
+    @jakarta.annotation.Nullable public AgentRunModulationAudit getModulationAudit() {
+        return modulationAudit;
+    }
+
+    public void setModulationAudit(
+            @jakarta.annotation.Nullable AgentRunModulationAudit modulationAudit) {
+        this.modulationAudit = modulationAudit;
+    }
+
     public AutonomousRunResponse feedback(
             @jakarta.annotation.Nullable List<AgentRunFeedbackEntry> feedback) {
         this.feedback = feedback;
@@ -1664,6 +1688,7 @@ public class AutonomousRunResponse {
                 && Objects.equals(this.lessonsLearned, autonomousRunResponse.lessonsLearned)
                 && Objects.equals(this.evaluate, autonomousRunResponse.evaluate)
                 && Objects.equals(this.evaluation, autonomousRunResponse.evaluation)
+                && Objects.equals(this.modulationAudit, autonomousRunResponse.modulationAudit)
                 && Objects.equals(this.feedback, autonomousRunResponse.feedback)
                 && Objects.equals(this.archivedAt, autonomousRunResponse.archivedAt)
                 && Objects.equals(this.archiveVersion, autonomousRunResponse.archiveVersion)
@@ -1728,6 +1753,7 @@ public class AutonomousRunResponse {
                 lessonsLearned,
                 evaluate,
                 evaluation,
+                modulationAudit,
                 feedback,
                 archivedAt,
                 archiveVersion,
@@ -1800,6 +1826,7 @@ public class AutonomousRunResponse {
         sb.append("    lessonsLearned: ").append(toIndentedString(lessonsLearned)).append("\n");
         sb.append("    evaluate: ").append(toIndentedString(evaluate)).append("\n");
         sb.append("    evaluation: ").append(toIndentedString(evaluation)).append("\n");
+        sb.append("    modulationAudit: ").append(toIndentedString(modulationAudit)).append("\n");
         sb.append("    feedback: ").append(toIndentedString(feedback)).append("\n");
         sb.append("    archivedAt: ").append(toIndentedString(archivedAt)).append("\n");
         sb.append("    archiveVersion: ").append(toIndentedString(archiveVersion)).append("\n");
@@ -1883,6 +1910,7 @@ public class AutonomousRunResponse {
                                 "lessons_learned",
                                 "evaluate",
                                 "evaluation",
+                                "modulation_audit",
                                 "feedback",
                                 "archived_at",
                                 "archive_version",
@@ -2240,6 +2268,11 @@ public class AutonomousRunResponse {
         // validate the optional field `evaluation`
         if (jsonObj.get("evaluation") != null && !jsonObj.get("evaluation").isJsonNull()) {
             AgentRunEvaluation.validateJsonElement(jsonObj.get("evaluation"));
+        }
+        // validate the optional field `modulation_audit`
+        if (jsonObj.get("modulation_audit") != null
+                && !jsonObj.get("modulation_audit").isJsonNull()) {
+            AgentRunModulationAudit.validateJsonElement(jsonObj.get("modulation_audit"));
         }
         if (jsonObj.get("feedback") != null && !jsonObj.get("feedback").isJsonNull()) {
             JsonArray jsonArrayfeedback = jsonObj.getAsJsonArray("feedback");

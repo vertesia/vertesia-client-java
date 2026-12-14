@@ -13,6 +13,7 @@
 package io.vertesia.model;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
@@ -37,7 +38,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Create a project-scoped shadow comparison experiment for evaluating a candidate profile or router.
+ * Create a project-scoped shadow comparison experiment targeting a candidate profile, a set of candidate profiles/models, or a virtual_modion pool for org-level calibration.
  */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
@@ -62,8 +63,23 @@ public class CreateComparisonExperimentPayload {
     public static final String SERIALIZED_NAME_CANDIDATE_PROFILE_ID = "candidate_profile_id";
 
     @SerializedName(SERIALIZED_NAME_CANDIDATE_PROFILE_ID)
-    @jakarta.annotation.Nonnull
-    private String candidateProfileId;
+    @jakarta.annotation.Nullable private String candidateProfileId;
+
+    public static final String SERIALIZED_NAME_CANDIDATE_PROFILE_IDS = "candidate_profile_ids";
+
+    @SerializedName(SERIALIZED_NAME_CANDIDATE_PROFILE_IDS)
+    @jakarta.annotation.Nullable private List<String> candidateProfileIds = new ArrayList<>();
+
+    public static final String SERIALIZED_NAME_CANDIDATE_MODELS = "candidate_models";
+
+    @SerializedName(SERIALIZED_NAME_CANDIDATE_MODELS)
+    @jakarta.annotation.Nullable private List<ComparisonCandidateModel> candidateModels = new ArrayList<>();
+
+    public static final String SERIALIZED_NAME_CALIBRATE_MODION_ENVIRONMENT_ID =
+            "calibrate_modion_environment_id";
+
+    @SerializedName(SERIALIZED_NAME_CALIBRATE_MODION_ENVIRONMENT_ID)
+    @jakarta.annotation.Nullable private String calibrateModionEnvironmentId;
 
     public static final String SERIALIZED_NAME_BASELINE_PROFILE_IDS = "baseline_profile_ids";
 
@@ -167,7 +183,7 @@ public class CreateComparisonExperimentPayload {
     }
 
     public CreateComparisonExperimentPayload candidateProfileId(
-            @jakarta.annotation.Nonnull String candidateProfileId) {
+            @jakarta.annotation.Nullable String candidateProfileId) {
         this.candidateProfileId = candidateProfileId;
         return this;
     }
@@ -176,13 +192,87 @@ public class CreateComparisonExperimentPayload {
      * MongoDB ObjectId of the inference profile.
      * @return candidateProfileId
      */
-    @jakarta.annotation.Nonnull
-    public String getCandidateProfileId() {
+    @jakarta.annotation.Nullable public String getCandidateProfileId() {
         return candidateProfileId;
     }
 
-    public void setCandidateProfileId(@jakarta.annotation.Nonnull String candidateProfileId) {
+    public void setCandidateProfileId(@jakarta.annotation.Nullable String candidateProfileId) {
         this.candidateProfileId = candidateProfileId;
+    }
+
+    public CreateComparisonExperimentPayload candidateProfileIds(
+            @jakarta.annotation.Nullable List<String> candidateProfileIds) {
+        this.candidateProfileIds = candidateProfileIds;
+        return this;
+    }
+
+    public CreateComparisonExperimentPayload addCandidateProfileIdsItem(
+            String candidateProfileIdsItem) {
+        if (this.candidateProfileIds == null) {
+            this.candidateProfileIds = new ArrayList<>();
+        }
+        this.candidateProfileIds.add(candidateProfileIdsItem);
+        return this;
+    }
+
+    /**
+     * Get candidateProfileIds
+     * @return candidateProfileIds
+     */
+    @jakarta.annotation.Nullable public List<String> getCandidateProfileIds() {
+        return candidateProfileIds;
+    }
+
+    public void setCandidateProfileIds(
+            @jakarta.annotation.Nullable List<String> candidateProfileIds) {
+        this.candidateProfileIds = candidateProfileIds;
+    }
+
+    public CreateComparisonExperimentPayload candidateModels(
+            @jakarta.annotation.Nullable List<ComparisonCandidateModel> candidateModels) {
+        this.candidateModels = candidateModels;
+        return this;
+    }
+
+    public CreateComparisonExperimentPayload addCandidateModelsItem(
+            ComparisonCandidateModel candidateModelsItem) {
+        if (this.candidateModels == null) {
+            this.candidateModels = new ArrayList<>();
+        }
+        this.candidateModels.add(candidateModelsItem);
+        return this;
+    }
+
+    /**
+     * Get candidateModels
+     * @return candidateModels
+     */
+    @jakarta.annotation.Nullable public List<ComparisonCandidateModel> getCandidateModels() {
+        return candidateModels;
+    }
+
+    public void setCandidateModels(
+            @jakarta.annotation.Nullable List<ComparisonCandidateModel> candidateModels) {
+        this.candidateModels = candidateModels;
+    }
+
+    public CreateComparisonExperimentPayload calibrateModionEnvironmentId(
+            @jakarta.annotation.Nullable String calibrateModionEnvironmentId) {
+        this.calibrateModionEnvironmentId = calibrateModionEnvironmentId;
+        return this;
+    }
+
+    /**
+     * Get calibrateModionEnvironmentId
+     * @return calibrateModionEnvironmentId
+     */
+    @jakarta.annotation.Nullable public String getCalibrateModionEnvironmentId() {
+        return calibrateModionEnvironmentId;
+    }
+
+    public void setCalibrateModionEnvironmentId(
+            @jakarta.annotation.Nullable String calibrateModionEnvironmentId) {
+        this.calibrateModionEnvironmentId = calibrateModionEnvironmentId;
     }
 
     public CreateComparisonExperimentPayload baselineProfileIds(
@@ -433,6 +523,14 @@ public class CreateComparisonExperimentPayload {
                         this.candidateProfileId,
                         createComparisonExperimentPayload.candidateProfileId)
                 && Objects.equals(
+                        this.candidateProfileIds,
+                        createComparisonExperimentPayload.candidateProfileIds)
+                && Objects.equals(
+                        this.candidateModels, createComparisonExperimentPayload.candidateModels)
+                && Objects.equals(
+                        this.calibrateModionEnvironmentId,
+                        createComparisonExperimentPayload.calibrateModionEnvironmentId)
+                && Objects.equals(
                         this.baselineProfileIds,
                         createComparisonExperimentPayload.baselineProfileIds)
                 && Objects.equals(this.interactions, createComparisonExperimentPayload.interactions)
@@ -459,6 +557,9 @@ public class CreateComparisonExperimentPayload {
                 description,
                 enabled,
                 candidateProfileId,
+                candidateProfileIds,
+                candidateModels,
+                calibrateModionEnvironmentId,
                 baselineProfileIds,
                 interactions,
                 mode,
@@ -480,6 +581,13 @@ public class CreateComparisonExperimentPayload {
         sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
         sb.append("    candidateProfileId: ")
                 .append(toIndentedString(candidateProfileId))
+                .append("\n");
+        sb.append("    candidateProfileIds: ")
+                .append(toIndentedString(candidateProfileIds))
+                .append("\n");
+        sb.append("    candidateModels: ").append(toIndentedString(candidateModels)).append("\n");
+        sb.append("    calibrateModionEnvironmentId: ")
+                .append(toIndentedString(calibrateModionEnvironmentId))
                 .append("\n");
         sb.append("    baselineProfileIds: ")
                 .append(toIndentedString(baselineProfileIds))
@@ -526,6 +634,9 @@ public class CreateComparisonExperimentPayload {
                                 "description",
                                 "enabled",
                                 "candidate_profile_id",
+                                "candidate_profile_ids",
+                                "candidate_models",
+                                "calibrate_modion_environment_id",
                                 "baseline_profile_ids",
                                 "interactions",
                                 "mode",
@@ -537,7 +648,7 @@ public class CreateComparisonExperimentPayload {
                                 "expires_at"));
 
         // a set of required properties/fields (JSON key names)
-        openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "candidate_profile_id"));
+        openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));
     }
 
     /**
@@ -586,12 +697,53 @@ public class CreateComparisonExperimentPayload {
                             "Expected the field `description` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("description").toString()));
         }
-        if (!jsonObj.get("candidate_profile_id").isJsonPrimitive()) {
+        if ((jsonObj.get("candidate_profile_id") != null
+                        && !jsonObj.get("candidate_profile_id").isJsonNull())
+                && !jsonObj.get("candidate_profile_id").isJsonPrimitive()) {
             throw new IllegalArgumentException(
                     String.format(
                             java.util.Locale.ROOT,
                             "Expected the field `candidate_profile_id` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("candidate_profile_id").toString()));
+        }
+        // ensure the optional json data is an array if present
+        if (jsonObj.get("candidate_profile_ids") != null
+                && !jsonObj.get("candidate_profile_ids").isJsonNull()
+                && !jsonObj.get("candidate_profile_ids").isJsonArray()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `candidate_profile_ids` to be an array in the JSON string but got `%s`",
+                            jsonObj.get("candidate_profile_ids").toString()));
+        }
+        if (jsonObj.get("candidate_models") != null
+                && !jsonObj.get("candidate_models").isJsonNull()) {
+            JsonArray jsonArraycandidateModels = jsonObj.getAsJsonArray("candidate_models");
+            if (jsonArraycandidateModels != null) {
+                // ensure the json data is an array
+                if (!jsonObj.get("candidate_models").isJsonArray()) {
+                    throw new IllegalArgumentException(
+                            String.format(
+                                    java.util.Locale.ROOT,
+                                    "Expected the field `candidate_models` to be an array in the JSON string but got `%s`",
+                                    jsonObj.get("candidate_models").toString()));
+                }
+
+                // validate the optional field `candidate_models` (array)
+                for (int i = 0; i < jsonArraycandidateModels.size(); i++) {
+                    ComparisonCandidateModel.validateJsonElement(jsonArraycandidateModels.get(i));
+                }
+                ;
+            }
+        }
+        if ((jsonObj.get("calibrate_modion_environment_id") != null
+                        && !jsonObj.get("calibrate_modion_environment_id").isJsonNull())
+                && !jsonObj.get("calibrate_modion_environment_id").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `calibrate_modion_environment_id` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("calibrate_modion_environment_id").toString()));
         }
         // ensure the optional json data is an array if present
         if (jsonObj.get("baseline_profile_ids") != null

@@ -80,6 +80,11 @@ public class ModionEnvEntryConfig {
     @SerializedName(SERIALIZED_NAME_STRENGTHS)
     @jakarta.annotation.Nullable private List<ModionTaskDomain> strengths = new ArrayList<>();
 
+    public static final String SERIALIZED_NAME_DIFFICULTY_CEILING = "difficulty_ceiling";
+
+    @SerializedName(SERIALIZED_NAME_DIFFICULTY_CEILING)
+    @jakarta.annotation.Nullable private BigDecimal difficultyCeiling;
+
     public ModionEnvEntryConfig() {}
 
     public ModionEnvEntryConfig model(@jakarta.annotation.Nonnull String model) {
@@ -218,7 +223,7 @@ public class ModionEnvEntryConfig {
     }
 
     /**
-     * Optional calibrated task-domain strengths for this candidate (e.g. &#x60;doc_research&#x60;, &#x60;coding&#x60;, &#x60;legal_security&#x60;), used by Modion external scoring to break within-tier ties without baking model names into the router.
+     * Optional calibrated task-domain strengths for this candidate (e.g. &#x60;doc_research&#x60;, &#x60;coding&#x60;, &#x60;legal_security&#x60;), overriding org/global domain priors.
      * @return strengths
      */
     @jakarta.annotation.Nullable public List<ModionTaskDomain> getStrengths() {
@@ -227,6 +232,26 @@ public class ModionEnvEntryConfig {
 
     public void setStrengths(@jakarta.annotation.Nullable List<ModionTaskDomain> strengths) {
         this.strengths = strengths;
+    }
+
+    public ModionEnvEntryConfig difficultyCeiling(
+            @jakarta.annotation.Nullable BigDecimal difficultyCeiling) {
+        this.difficultyCeiling = difficultyCeiling;
+        return this;
+    }
+
+    /**
+     * Optional explicit maximum task difficulty (0..1) this candidate handles at parity, overriding org-level Shadow Lab and global benchmark capability ceilings.
+     * minimum: 0
+     * maximum: 1
+     * @return difficultyCeiling
+     */
+    @jakarta.annotation.Nullable public BigDecimal getDifficultyCeiling() {
+        return difficultyCeiling;
+    }
+
+    public void setDifficultyCeiling(@jakarta.annotation.Nullable BigDecimal difficultyCeiling) {
+        this.difficultyCeiling = difficultyCeiling;
     }
 
     @Override
@@ -245,7 +270,8 @@ public class ModionEnvEntryConfig {
                 && Objects.equals(this.priority, modionEnvEntryConfig.priority)
                 && Objects.equals(this.costWeight, modionEnvEntryConfig.costWeight)
                 && Objects.equals(this.supportsMultimodal, modionEnvEntryConfig.supportsMultimodal)
-                && Objects.equals(this.strengths, modionEnvEntryConfig.strengths);
+                && Objects.equals(this.strengths, modionEnvEntryConfig.strengths)
+                && Objects.equals(this.difficultyCeiling, modionEnvEntryConfig.difficultyCeiling);
     }
 
     @Override
@@ -258,7 +284,8 @@ public class ModionEnvEntryConfig {
                 priority,
                 costWeight,
                 supportsMultimodal,
-                strengths);
+                strengths,
+                difficultyCeiling);
     }
 
     @Override
@@ -275,6 +302,9 @@ public class ModionEnvEntryConfig {
                 .append(toIndentedString(supportsMultimodal))
                 .append("\n");
         sb.append("    strengths: ").append(toIndentedString(strengths)).append("\n");
+        sb.append("    difficultyCeiling: ")
+                .append(toIndentedString(difficultyCeiling))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -305,7 +335,8 @@ public class ModionEnvEntryConfig {
                                 "priority",
                                 "cost_weight",
                                 "supports_multimodal",
-                                "strengths"));
+                                "strengths",
+                                "difficulty_ceiling"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("model"));

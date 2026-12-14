@@ -130,6 +130,7 @@ src/main/java/io/vertesia/model/AgentRunFeedbackReasonCode.java
 src/main/java/io/vertesia/model/AgentRunFeedbackResponse.java
 src/main/java/io/vertesia/model/AgentRunFeedbackStatus.java
 src/main/java/io/vertesia/model/AgentRunLlmEvaluationResult.java
+src/main/java/io/vertesia/model/AgentRunModulationAudit.java
 src/main/java/io/vertesia/model/AgentRunResponse.java
 src/main/java/io/vertesia/model/AgentRunSearchHit.java
 src/main/java/io/vertesia/model/AgentRunStatus.java
@@ -362,6 +363,7 @@ src/main/java/io/vertesia/model/CollectionSecuritySettingsResponse.java
 src/main/java/io/vertesia/model/CollectionStatus.java
 src/main/java/io/vertesia/model/ColumnLayout.java
 src/main/java/io/vertesia/model/CompactMessage.java
+src/main/java/io/vertesia/model/ComparisonCandidateModel.java
 src/main/java/io/vertesia/model/ComparisonExperimentMode.java
 src/main/java/io/vertesia/model/ComparisonExperimentRecord.java
 src/main/java/io/vertesia/model/ComparisonExperimentScorecard.java
@@ -907,6 +909,8 @@ src/main/java/io/vertesia/model/MistralTextOptions.java
 src/main/java/io/vertesia/model/Modalities.java
 src/main/java/io/vertesia/model/ModalityDefaults.java
 src/main/java/io/vertesia/model/ModelDefault.java
+src/main/java/io/vertesia/model/ModelModulationAuditEvent.java
+src/main/java/io/vertesia/model/ModelModulationKind.java
 src/main/java/io/vertesia/model/ModelOptions.java
 src/main/java/io/vertesia/model/ModelPriceComparison.java
 src/main/java/io/vertesia/model/ModelPriceComparisonResponse.java
@@ -987,6 +991,9 @@ src/main/java/io/vertesia/model/OpenAiTextOptions.java
 src/main/java/io/vertesia/model/OpenAiThinkingOptions.java
 src/main/java/io/vertesia/model/OpenAiTranscriptionOptions.java
 src/main/java/io/vertesia/model/OpenRouterTextOptions.java
+src/main/java/io/vertesia/model/OrgModelCalibrationRecord.java
+src/main/java/io/vertesia/model/OrgModelDifficultyBandStats.java
+src/main/java/io/vertesia/model/OrgModelDomainCalibration.java
 src/main/java/io/vertesia/model/ParallelCollectDefinition.java
 src/main/java/io/vertesia/model/ParallelCollectField.java
 src/main/java/io/vertesia/model/ParallelCollectMode.java

@@ -425,6 +425,11 @@ public class AgentRun {
     @SerializedName(SERIALIZED_NAME_EVALUATION)
     @jakarta.annotation.Nullable private AgentRunEvaluation evaluation;
 
+    public static final String SERIALIZED_NAME_MODULATION_AUDIT = "modulation_audit";
+
+    @SerializedName(SERIALIZED_NAME_MODULATION_AUDIT)
+    @jakarta.annotation.Nullable private AgentRunModulationAudit modulationAudit;
+
     public static final String SERIALIZED_NAME_FEEDBACK = "feedback";
 
     @SerializedName(SERIALIZED_NAME_FEEDBACK)
@@ -1440,6 +1445,25 @@ public class AgentRun {
         this.evaluation = evaluation;
     }
 
+    public AgentRun modulationAudit(
+            @jakarta.annotation.Nullable AgentRunModulationAudit modulationAudit) {
+        this.modulationAudit = modulationAudit;
+        return this;
+    }
+
+    /**
+     * Audit summary and event log of model and effort modulation during the run.
+     * @return modulationAudit
+     */
+    @jakarta.annotation.Nullable public AgentRunModulationAudit getModulationAudit() {
+        return modulationAudit;
+    }
+
+    public void setModulationAudit(
+            @jakarta.annotation.Nullable AgentRunModulationAudit modulationAudit) {
+        this.modulationAudit = modulationAudit;
+    }
+
     public AgentRun feedback(@jakarta.annotation.Nullable List<AgentRunFeedbackEntry> feedback) {
         this.feedback = feedback;
         return this;
@@ -1639,6 +1663,7 @@ public class AgentRun {
                 && Objects.equals(this.lessonsLearned, agentRun.lessonsLearned)
                 && Objects.equals(this.evaluate, agentRun.evaluate)
                 && Objects.equals(this.evaluation, agentRun.evaluation)
+                && Objects.equals(this.modulationAudit, agentRun.modulationAudit)
                 && Objects.equals(this.feedback, agentRun.feedback)
                 && Objects.equals(this.archivedAt, agentRun.archivedAt)
                 && Objects.equals(this.archiveVersion, agentRun.archiveVersion)
@@ -1702,6 +1727,7 @@ public class AgentRun {
                 lessonsLearned,
                 evaluate,
                 evaluation,
+                modulationAudit,
                 feedback,
                 archivedAt,
                 archiveVersion,
@@ -1774,6 +1800,7 @@ public class AgentRun {
         sb.append("    lessonsLearned: ").append(toIndentedString(lessonsLearned)).append("\n");
         sb.append("    evaluate: ").append(toIndentedString(evaluate)).append("\n");
         sb.append("    evaluation: ").append(toIndentedString(evaluation)).append("\n");
+        sb.append("    modulationAudit: ").append(toIndentedString(modulationAudit)).append("\n");
         sb.append("    feedback: ").append(toIndentedString(feedback)).append("\n");
         sb.append("    archivedAt: ").append(toIndentedString(archivedAt)).append("\n");
         sb.append("    archiveVersion: ").append(toIndentedString(archiveVersion)).append("\n");
@@ -1857,6 +1884,7 @@ public class AgentRun {
                                 "lessons_learned",
                                 "evaluate",
                                 "evaluation",
+                                "modulation_audit",
                                 "feedback",
                                 "archived_at",
                                 "archive_version",
@@ -2214,6 +2242,11 @@ public class AgentRun {
         // validate the optional field `evaluation`
         if (jsonObj.get("evaluation") != null && !jsonObj.get("evaluation").isJsonNull()) {
             AgentRunEvaluation.validateJsonElement(jsonObj.get("evaluation"));
+        }
+        // validate the optional field `modulation_audit`
+        if (jsonObj.get("modulation_audit") != null
+                && !jsonObj.get("modulation_audit").isJsonNull()) {
+            AgentRunModulationAudit.validateJsonElement(jsonObj.get("modulation_audit"));
         }
         if (jsonObj.get("feedback") != null && !jsonObj.get("feedback").isJsonNull()) {
             JsonArray jsonArrayfeedback = jsonObj.getAsJsonArray("feedback");

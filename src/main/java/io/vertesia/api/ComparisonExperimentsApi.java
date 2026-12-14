@@ -24,6 +24,7 @@ import io.vertesia.model.ComparisonExperimentScorecard;
 import io.vertesia.model.ComparisonVerdictRecord;
 import io.vertesia.model.CreateComparisonExperimentPayload;
 import io.vertesia.model.DeleteByIdResult;
+import io.vertesia.model.OrgModelCalibrationRecord;
 import io.vertesia.model.RecordComparisonVerdictPayload;
 import io.vertesia.model.TriggerComparisonRunPayload;
 import io.vertesia.model.TriggerComparisonRunResponse;
@@ -463,6 +464,197 @@ public class ComparisonExperimentsApi {
     public APIdeleteComparisonExperimentRequest deleteComparisonExperiment(
             @jakarta.annotation.Nonnull String experimentId) {
         return new APIdeleteComparisonExperimentRequest(experimentId);
+    }
+
+    private okhttp3.Call deleteOrgModelCalibrationCall(
+            @jakarta.annotation.Nonnull String modelKey, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/comparison-experiments/calibrations/{modelKey}"
+                        .replace(
+                                "{" + "modelKey" + "}",
+                                localVarApiClient.escapeString(modelKey.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "DELETE",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteOrgModelCalibrationValidateBeforeCall(
+            @jakarta.annotation.Nonnull String modelKey, final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'modelKey' is set
+        if (modelKey == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'modelKey' when calling deleteOrgModelCalibration(Async)");
+        }
+
+        return deleteOrgModelCalibrationCall(modelKey, _callback);
+    }
+
+    private ApiResponse<DeleteByIdResult> deleteOrgModelCalibrationWithHttpInfo(
+            @jakarta.annotation.Nonnull String modelKey) throws ApiException {
+        okhttp3.Call localVarCall = deleteOrgModelCalibrationValidateBeforeCall(modelKey, null);
+        Type localVarReturnType = new TypeToken<DeleteByIdResult>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteOrgModelCalibrationAsync(
+            @jakarta.annotation.Nonnull String modelKey,
+            final ApiCallback<DeleteByIdResult> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                deleteOrgModelCalibrationValidateBeforeCall(modelKey, _callback);
+        Type localVarReturnType = new TypeToken<DeleteByIdResult>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteOrgModelCalibrationRequest {
+        @jakarta.annotation.Nonnull private final String modelKey;
+
+        private APIdeleteOrgModelCalibrationRequest(@jakarta.annotation.Nonnull String modelKey) {
+            this.modelKey = modelKey;
+        }
+
+        /**
+         * Build call for deleteOrgModelCalibration
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Deletion result. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteOrgModelCalibrationCall(modelKey, _callback);
+        }
+
+        /**
+         * Execute deleteOrgModelCalibration request
+         * @return DeleteByIdResult
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Deletion result. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public DeleteByIdResult execute() throws ApiException {
+            ApiResponse<DeleteByIdResult> localVarResp =
+                    deleteOrgModelCalibrationWithHttpInfo(modelKey);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteOrgModelCalibration request with HTTP info returned
+         * @return ApiResponse&lt;DeleteByIdResult&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Deletion result. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<DeleteByIdResult> executeWithHttpInfo() throws ApiException {
+            return deleteOrgModelCalibrationWithHttpInfo(modelKey);
+        }
+
+        /**
+         * Execute deleteOrgModelCalibration request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Deletion result. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteByIdResult> _callback)
+                throws ApiException {
+            return deleteOrgModelCalibrationAsync(modelKey, _callback);
+        }
+    }
+
+    /**
+     * Reset an org-level Shadow Lab model calibration back to global benchmark priors
+     * **Required permissions:** &#x60;interaction:write&#x60;
+     * @param modelKey  (required)
+     * @return APIdeleteOrgModelCalibrationRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Deletion result. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIdeleteOrgModelCalibrationRequest deleteOrgModelCalibration(
+            @jakarta.annotation.Nonnull String modelKey) {
+        return new APIdeleteOrgModelCalibrationRequest(modelKey);
     }
 
     private okhttp3.Call getComparisonExperimentCall(
@@ -1297,6 +1489,178 @@ public class ComparisonExperimentsApi {
     public APIlistComparisonVerdictsRequest listComparisonVerdicts(
             @jakarta.annotation.Nonnull String experimentId) {
         return new APIlistComparisonVerdictsRequest(experimentId);
+    }
+
+    private okhttp3.Call listOrgModelCalibrationsCall(final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/comparison-experiments/calibrations";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listOrgModelCalibrationsValidateBeforeCall(final ApiCallback _callback)
+            throws ApiException {
+        return listOrgModelCalibrationsCall(_callback);
+    }
+
+    private ApiResponse<List<OrgModelCalibrationRecord>> listOrgModelCalibrationsWithHttpInfo()
+            throws ApiException {
+        okhttp3.Call localVarCall = listOrgModelCalibrationsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<List<OrgModelCalibrationRecord>>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listOrgModelCalibrationsAsync(
+            final ApiCallback<List<OrgModelCalibrationRecord>> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listOrgModelCalibrationsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<List<OrgModelCalibrationRecord>>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistOrgModelCalibrationsRequest {
+
+        private APIlistOrgModelCalibrationsRequest() {}
+
+        /**
+         * Build call for listOrgModelCalibrations
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Org-level calibrated model profiles. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listOrgModelCalibrationsCall(_callback);
+        }
+
+        /**
+         * Execute listOrgModelCalibrations request
+         * @return List&lt;OrgModelCalibrationRecord&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Org-level calibrated model profiles. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public List<OrgModelCalibrationRecord> execute() throws ApiException {
+            ApiResponse<List<OrgModelCalibrationRecord>> localVarResp =
+                    listOrgModelCalibrationsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listOrgModelCalibrations request with HTTP info returned
+         * @return ApiResponse&lt;List&lt;OrgModelCalibrationRecord&gt;&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Org-level calibrated model profiles. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<List<OrgModelCalibrationRecord>> executeWithHttpInfo()
+                throws ApiException {
+            return listOrgModelCalibrationsWithHttpInfo();
+        }
+
+        /**
+         * Execute listOrgModelCalibrations request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Org-level calibrated model profiles. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(
+                final ApiCallback<List<OrgModelCalibrationRecord>> _callback) throws ApiException {
+            return listOrgModelCalibrationsAsync(_callback);
+        }
+    }
+
+    /**
+     * List org-level Shadow Lab model capability calibrations used by Modion
+     * **Required permissions:** &#x60;interaction:read&#x60;
+     * @return APIlistOrgModelCalibrationsRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Org-level calibrated model profiles. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIlistOrgModelCalibrationsRequest listOrgModelCalibrations() {
+        return new APIlistOrgModelCalibrationsRequest();
     }
 
     private okhttp3.Call recordComparisonVerdictCall(

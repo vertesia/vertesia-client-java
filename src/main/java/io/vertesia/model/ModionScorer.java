@@ -20,7 +20,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 
 /**
- * Scoring algorithm used by a Modion router environment to rank candidates. &#x60;heuristic_v0&#x60; uses rule-based complexity features; &#x60;logistic_v0&#x60; uses a calibrated CPU linear scorer; &#x60;llm_v0&#x60; uses a fast LLM classifier to select both tier and reasoning effort (failing open to &#x60;heuristic_v0&#x60;).
+ * Scoring algorithm used by a Modion router environment to classify Turn-0 task difficulty, domain, and effort. &#x60;heuristic_v0&#x60; uses rule-based features; &#x60;logistic_v0&#x60; uses a calibrated CPU linear scorer; &#x60;llm_v0&#x60; uses a fast LLM router emitting &#x60;{ difficulty, domain, effort, confidence }&#x60; matched against org-level model calibration (failing open to &#x60;heuristic_v0&#x60;).
  */
 @JsonAdapter(ModionScorer.Adapter.class)
 public enum ModionScorer {
