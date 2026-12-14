@@ -43,7 +43,7 @@
         <gson-version>2.15.0</gson-version>
         <okhttp-version>5.5.1</okhttp-version>
         <commons-lang3-version>3.22.0</commons-lang3-version>
-        <kotlin-stdlib-version>2.4.21</kotlin-stdlib-version>
+        <kotlin-stdlib-version>2.5.0</kotlin-stdlib-version>
         <jackson-databind-nullable-version>0.2.13</jackson-databind-nullable-version>
         <jakarta-annotation-version>3.0.0</jakarta-annotation-version>
         <org-json-version>20260814</org-json-version>
