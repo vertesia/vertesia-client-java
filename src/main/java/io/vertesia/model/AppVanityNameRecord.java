@@ -53,6 +53,11 @@ public class AppVanityNameRecord {
     @SerializedName(SERIALIZED_NAME_DEPLOYMENT_ALIAS)
     @jakarta.annotation.Nullable private String deploymentAlias;
 
+    public static final String SERIALIZED_NAME_PINNED = "pinned";
+
+    @SerializedName(SERIALIZED_NAME_PINNED)
+    @jakarta.annotation.Nullable private Boolean pinned;
+
     public static final String SERIALIZED_NAME_URL = "url";
 
     @SerializedName(SERIALIZED_NAME_URL)
@@ -120,7 +125,7 @@ public class AppVanityNameRecord {
     }
 
     /**
-     * The deployment alias the name serves: the one the app&#39;s installation in this project follows, read when the name is resolved. Absent: the app&#39;s promoted version.
+     * The deployment alias the name serves: its own when &#x60;pinned&#x60;, otherwise the one the app&#39;s installation in this project follows, read when the name is resolved. Absent: the app&#39;s promoted version.
      * @return deploymentAlias
      */
     @jakarta.annotation.Nullable public String getDeploymentAlias() {
@@ -129,6 +134,23 @@ public class AppVanityNameRecord {
 
     public void setDeploymentAlias(@jakarta.annotation.Nullable String deploymentAlias) {
         this.deploymentAlias = deploymentAlias;
+    }
+
+    public AppVanityNameRecord pinned(@jakarta.annotation.Nullable Boolean pinned) {
+        this.pinned = pinned;
+        return this;
+    }
+
+    /**
+     * True when the name serves its own deployment alias, whatever the app&#39;s installation in this project follows. Absent from servers older than this field: the name follows the installation.
+     * @return pinned
+     */
+    @jakarta.annotation.Nullable public Boolean getPinned() {
+        return pinned;
+    }
+
+    public void setPinned(@jakarta.annotation.Nullable Boolean pinned) {
+        this.pinned = pinned;
     }
 
     public AppVanityNameRecord url(@jakarta.annotation.Nullable String url) {
@@ -213,6 +235,7 @@ public class AppVanityNameRecord {
         return Objects.equals(this.name, appVanityNameRecord.name)
                 && Objects.equals(this.appName, appVanityNameRecord.appName)
                 && Objects.equals(this.deploymentAlias, appVanityNameRecord.deploymentAlias)
+                && Objects.equals(this.pinned, appVanityNameRecord.pinned)
                 && Objects.equals(this.url, appVanityNameRecord.url)
                 && Objects.equals(this.createdBy, appVanityNameRecord.createdBy)
                 && Objects.equals(this.createdAt, appVanityNameRecord.createdAt)
@@ -221,7 +244,8 @@ public class AppVanityNameRecord {
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, appName, deploymentAlias, url, createdBy, createdAt, updatedAt);
+        return Objects.hash(
+                name, appName, deploymentAlias, pinned, url, createdBy, createdAt, updatedAt);
     }
 
     @Override
@@ -231,6 +255,7 @@ public class AppVanityNameRecord {
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
         sb.append("    appName: ").append(toIndentedString(appName)).append("\n");
         sb.append("    deploymentAlias: ").append(toIndentedString(deploymentAlias)).append("\n");
+        sb.append("    pinned: ").append(toIndentedString(pinned)).append("\n");
         sb.append("    url: ").append(toIndentedString(url)).append("\n");
         sb.append("    createdBy: ").append(toIndentedString(createdBy)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
@@ -258,6 +283,7 @@ public class AppVanityNameRecord {
                                 "name",
                                 "app_name",
                                 "deployment_alias",
+                                "pinned",
                                 "url",
                                 "created_by",
                                 "created_at",

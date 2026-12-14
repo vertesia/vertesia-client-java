@@ -1198,6 +1198,7 @@ src/main/java/io/vertesia/model/SendEmailResponse.java
 src/main/java/io/vertesia/model/SerperConfiguration.java
 src/main/java/io/vertesia/model/SerperConfigurationInput.java
 src/main/java/io/vertesia/model/ServiceAccountTokenRequest.java
+src/main/java/io/vertesia/model/SetAppVanityNamePayload.java
 src/main/java/io/vertesia/model/SetFileMetadataPayload.java
 src/main/java/io/vertesia/model/SetMcpApiKeyRequest.java
 src/main/java/io/vertesia/model/SetObjectEmbeddingsResponse.java

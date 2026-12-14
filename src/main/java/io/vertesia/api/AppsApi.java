@@ -59,6 +59,7 @@ import io.vertesia.model.McpApiKeyStatus;
 import io.vertesia.model.OAuthClient;
 import io.vertesia.model.ProjectRef;
 import io.vertesia.model.PromoteAppVersionResponse;
+import io.vertesia.model.SetAppVanityNamePayload;
 import io.vertesia.model.SetMcpApiKeyRequest;
 import io.vertesia.model.StartAppBuildRequest;
 import io.vertesia.model.StartAppBuildResponse;
@@ -9631,6 +9632,7 @@ public class AppsApi {
     private okhttp3.Call setAppVanityNameCall(
             @jakarta.annotation.Nonnull String id,
             @jakarta.annotation.Nonnull String name,
+            @jakarta.annotation.Nullable SetAppVanityNamePayload setAppVanityNamePayload,
             final ApiCallback _callback)
             throws ApiException {
         String basePath = null;
@@ -9646,7 +9648,7 @@ public class AppsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = setAppVanityNamePayload;
 
         // create path and map variables
         String localVarPath =
@@ -9668,7 +9670,7 @@ public class AppsApi {
             localVarHeaderParams.put("Accept", localVarAccept);
         }
 
-        final String[] localVarContentTypes = {};
+        final String[] localVarContentTypes = {"application/json"};
         final String localVarContentType =
                 localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -9694,6 +9696,7 @@ public class AppsApi {
     private okhttp3.Call setAppVanityNameValidateBeforeCall(
             @jakarta.annotation.Nonnull String id,
             @jakarta.annotation.Nonnull String name,
+            @jakarta.annotation.Nullable SetAppVanityNamePayload setAppVanityNamePayload,
             final ApiCallback _callback)
             throws ApiException {
         // verify the required parameter 'id' is set
@@ -9708,13 +9711,16 @@ public class AppsApi {
                     "Missing the required parameter 'name' when calling setAppVanityName(Async)");
         }
 
-        return setAppVanityNameCall(id, name, _callback);
+        return setAppVanityNameCall(id, name, setAppVanityNamePayload, _callback);
     }
 
     private ApiResponse<AppVanityNameRecord> setAppVanityNameWithHttpInfo(
-            @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull String name)
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String name,
+            @jakarta.annotation.Nullable SetAppVanityNamePayload setAppVanityNamePayload)
             throws ApiException {
-        okhttp3.Call localVarCall = setAppVanityNameValidateBeforeCall(id, name, null);
+        okhttp3.Call localVarCall =
+                setAppVanityNameValidateBeforeCall(id, name, setAppVanityNamePayload, null);
         Type localVarReturnType = new TypeToken<AppVanityNameRecord>() {}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -9722,10 +9728,12 @@ public class AppsApi {
     private okhttp3.Call setAppVanityNameAsync(
             @jakarta.annotation.Nonnull String id,
             @jakarta.annotation.Nonnull String name,
+            @jakarta.annotation.Nullable SetAppVanityNamePayload setAppVanityNamePayload,
             final ApiCallback<AppVanityNameRecord> _callback)
             throws ApiException {
 
-        okhttp3.Call localVarCall = setAppVanityNameValidateBeforeCall(id, name, _callback);
+        okhttp3.Call localVarCall =
+                setAppVanityNameValidateBeforeCall(id, name, setAppVanityNamePayload, _callback);
         Type localVarReturnType = new TypeToken<AppVanityNameRecord>() {}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -9734,11 +9742,23 @@ public class AppsApi {
     public class APIsetAppVanityNameRequest {
         @jakarta.annotation.Nonnull private final String id;
         @jakarta.annotation.Nonnull private final String name;
+        @jakarta.annotation.Nullable private SetAppVanityNamePayload setAppVanityNamePayload;
 
         private APIsetAppVanityNameRequest(
                 @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull String name) {
             this.id = id;
             this.name = name;
+        }
+
+        /**
+         * Set setAppVanityNamePayload
+         * @param setAppVanityNamePayload  (optional)
+         * @return APIsetAppVanityNameRequest
+         */
+        public APIsetAppVanityNameRequest setAppVanityNamePayload(
+                @jakarta.annotation.Nullable SetAppVanityNamePayload setAppVanityNamePayload) {
+            this.setAppVanityNamePayload = setAppVanityNamePayload;
+            return this;
         }
 
         /**
@@ -9752,14 +9772,14 @@ public class AppsApi {
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The vanity name. </td><td>  -  </td></tr>
          * <tr><td> 400 </td><td> The name is reserved or has the shape of a generated app host name. </td><td>  -  </td></tr>
-         * <tr><td> 409 </td><td> Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, or the project has no default installation of the app. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, the project has no default installation of the app, or the app has no such deployment alias. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 503 </td><td> Another request is claiming the same name; retry after the &#x60;Retry-After&#x60; delay. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return setAppVanityNameCall(id, name, _callback);
+            return setAppVanityNameCall(id, name, setAppVanityNamePayload, _callback);
         }
 
         /**
@@ -9772,14 +9792,15 @@ public class AppsApi {
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The vanity name. </td><td>  -  </td></tr>
          * <tr><td> 400 </td><td> The name is reserved or has the shape of a generated app host name. </td><td>  -  </td></tr>
-         * <tr><td> 409 </td><td> Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, or the project has no default installation of the app. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, the project has no default installation of the app, or the app has no such deployment alias. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 503 </td><td> Another request is claiming the same name; retry after the &#x60;Retry-After&#x60; delay. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
          */
         public AppVanityNameRecord execute() throws ApiException {
-            ApiResponse<AppVanityNameRecord> localVarResp = setAppVanityNameWithHttpInfo(id, name);
+            ApiResponse<AppVanityNameRecord> localVarResp =
+                    setAppVanityNameWithHttpInfo(id, name, setAppVanityNamePayload);
             return localVarResp.getData();
         }
 
@@ -9793,14 +9814,14 @@ public class AppsApi {
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The vanity name. </td><td>  -  </td></tr>
          * <tr><td> 400 </td><td> The name is reserved or has the shape of a generated app host name. </td><td>  -  </td></tr>
-         * <tr><td> 409 </td><td> Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, or the project has no default installation of the app. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, the project has no default installation of the app, or the app has no such deployment alias. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 503 </td><td> Another request is claiming the same name; retry after the &#x60;Retry-After&#x60; delay. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
          */
         public ApiResponse<AppVanityNameRecord> executeWithHttpInfo() throws ApiException {
-            return setAppVanityNameWithHttpInfo(id, name);
+            return setAppVanityNameWithHttpInfo(id, name, setAppVanityNamePayload);
         }
 
         /**
@@ -9814,7 +9835,7 @@ public class AppsApi {
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The vanity name. </td><td>  -  </td></tr>
          * <tr><td> 400 </td><td> The name is reserved or has the shape of a generated app host name. </td><td>  -  </td></tr>
-         * <tr><td> 409 </td><td> Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, or the project has no default installation of the app. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, the project has no default installation of the app, or the app has no such deployment alias. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 503 </td><td> Another request is claiming the same name; retry after the &#x60;Retry-After&#x60; delay. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
@@ -9822,13 +9843,13 @@ public class AppsApi {
          */
         public okhttp3.Call executeAsync(final ApiCallback<AppVanityNameRecord> _callback)
                 throws ApiException {
-            return setAppVanityNameAsync(id, name, _callback);
+            return setAppVanityNameAsync(id, name, setAppVanityNamePayload, _callback);
         }
     }
 
     /**
      * Give an app a vanity name
-     * Gives the app a short host name of its own in the current project, so it answers at &#x60;&lt;name&gt;.&lt;region&gt;.vertesia.app&#x60;. The name serves what the app&#39;s installation in the project follows. The project must have the default installation of the app. Repeating the request returns the same name. A name stays bound to its app and project: once removed, only the same app in the same project can take it again.  **Required permissions:** &#x60;app:manage&#x60;
+     * Gives the app a short host name of its own in the current project, so it answers at &#x60;&lt;name&gt;.&lt;region&gt;.vertesia.app&#x60;. Without a body, or without &#x60;deployment_alias&#x60;, the name serves what the app&#39;s installation in the project follows. With &#x60;deployment_alias&#x60; it is pinned to that alias of the app, such as &#x60;preview&#x60;, so one project can hold a name for its production version and another for a preview. The project must have the default installation of the app. Repeating the request returns the same name, set to serve what the request says. A name stays bound to its app and project: once removed, only the same app in the same project can take it again.  **Required permissions:** &#x60;app:manage&#x60;
      * @param id The app ID or name. (required)
      * @param name The vanity name: 3 to 40 lowercase letters, numbers, or inner hyphens. (required)
      * @return APIsetAppVanityNameRequest
@@ -9838,7 +9859,7 @@ public class AppsApi {
      * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
      * <tr><td> 200 </td><td> The vanity name. </td><td>  -  </td></tr>
      * <tr><td> 400 </td><td> The name is reserved or has the shape of a generated app host name. </td><td>  -  </td></tr>
-     * <tr><td> 409 </td><td> Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, or the project has no default installation of the app. </td><td>  -  </td></tr>
+     * <tr><td> 409 </td><td> Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, the project has no default installation of the app, or the app has no such deployment alias. </td><td>  -  </td></tr>
      * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      * <tr><td> 503 </td><td> Another request is claiming the same name; retry after the &#x60;Retry-After&#x60; delay. </td><td>  -  </td></tr>
      * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
