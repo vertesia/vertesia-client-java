@@ -79,6 +79,11 @@ public class CreateInferenceProfilePayload {
     @SerializedName(SERIALIZED_NAME_AUDIT_SAMPLE_RATE)
     @jakarta.annotation.Nullable private BigDecimal auditSampleRate;
 
+    public static final String SERIALIZED_NAME_ROUTING = "routing";
+
+    @SerializedName(SERIALIZED_NAME_ROUTING)
+    @jakarta.annotation.Nullable private ModionModelRoutingMetadata routing;
+
     public CreateInferenceProfilePayload() {}
 
     public CreateInferenceProfilePayload name(@jakarta.annotation.Nonnull String name) {
@@ -229,6 +234,24 @@ public class CreateInferenceProfilePayload {
         this.auditSampleRate = auditSampleRate;
     }
 
+    public CreateInferenceProfilePayload routing(
+            @jakarta.annotation.Nullable ModionModelRoutingMetadata routing) {
+        this.routing = routing;
+        return this;
+    }
+
+    /**
+     * Get routing
+     * @return routing
+     */
+    @jakarta.annotation.Nullable public ModionModelRoutingMetadata getRouting() {
+        return routing;
+    }
+
+    public void setRouting(@jakarta.annotation.Nullable ModionModelRoutingMetadata routing) {
+        this.routing = routing;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -248,7 +271,8 @@ public class CreateInferenceProfilePayload {
                 && Objects.equals(
                         this.decisionThreshold, createInferenceProfilePayload.decisionThreshold)
                 && Objects.equals(
-                        this.auditSampleRate, createInferenceProfilePayload.auditSampleRate);
+                        this.auditSampleRate, createInferenceProfilePayload.auditSampleRate)
+                && Objects.equals(this.routing, createInferenceProfilePayload.routing);
     }
 
     @Override
@@ -261,7 +285,8 @@ public class CreateInferenceProfilePayload {
                 modelOptions,
                 invocation,
                 decisionThreshold,
-                auditSampleRate);
+                auditSampleRate,
+                routing);
     }
 
     @Override
@@ -278,6 +303,7 @@ public class CreateInferenceProfilePayload {
                 .append(toIndentedString(decisionThreshold))
                 .append("\n");
         sb.append("    auditSampleRate: ").append(toIndentedString(auditSampleRate)).append("\n");
+        sb.append("    routing: ").append(toIndentedString(routing)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -308,7 +334,8 @@ public class CreateInferenceProfilePayload {
                                 "model_options",
                                 "invocation",
                                 "decision_threshold",
-                                "audit_sample_rate"));
+                                "audit_sample_rate",
+                                "routing"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "environment"));
@@ -381,6 +408,10 @@ public class CreateInferenceProfilePayload {
         // validate the optional field `invocation`
         if (jsonObj.get("invocation") != null && !jsonObj.get("invocation").isJsonNull()) {
             InferenceProfileInvocation.validateJsonElement(jsonObj.get("invocation"));
+        }
+        // validate the optional field `routing`
+        if (jsonObj.get("routing") != null && !jsonObj.get("routing").isJsonNull()) {
+            ModionModelRoutingMetadata.validateJsonElement(jsonObj.get("routing"));
         }
     }
 

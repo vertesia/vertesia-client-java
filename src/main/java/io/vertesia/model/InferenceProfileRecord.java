@@ -80,6 +80,11 @@ public class InferenceProfileRecord {
     @SerializedName(SERIALIZED_NAME_AUDIT_SAMPLE_RATE)
     @jakarta.annotation.Nullable private BigDecimal auditSampleRate;
 
+    public static final String SERIALIZED_NAME_ROUTING = "routing";
+
+    @SerializedName(SERIALIZED_NAME_ROUTING)
+    @jakarta.annotation.Nullable private ModionModelRoutingMetadata routing;
+
     public static final String SERIALIZED_NAME_ID = "id";
 
     @SerializedName(SERIALIZED_NAME_ID)
@@ -252,6 +257,24 @@ public class InferenceProfileRecord {
         this.auditSampleRate = auditSampleRate;
     }
 
+    public InferenceProfileRecord routing(
+            @jakarta.annotation.Nullable ModionModelRoutingMetadata routing) {
+        this.routing = routing;
+        return this;
+    }
+
+    /**
+     * Get routing
+     * @return routing
+     */
+    @jakarta.annotation.Nullable public ModionModelRoutingMetadata getRouting() {
+        return routing;
+    }
+
+    public void setRouting(@jakarta.annotation.Nullable ModionModelRoutingMetadata routing) {
+        this.routing = routing;
+    }
+
     public InferenceProfileRecord id(@jakarta.annotation.Nonnull String id) {
         this.id = id;
         return this;
@@ -341,6 +364,7 @@ public class InferenceProfileRecord {
                 && Objects.equals(this.invocation, inferenceProfileRecord.invocation)
                 && Objects.equals(this.decisionThreshold, inferenceProfileRecord.decisionThreshold)
                 && Objects.equals(this.auditSampleRate, inferenceProfileRecord.auditSampleRate)
+                && Objects.equals(this.routing, inferenceProfileRecord.routing)
                 && Objects.equals(this.id, inferenceProfileRecord.id)
                 && Objects.equals(this.project, inferenceProfileRecord.project)
                 && Objects.equals(this.createdAt, inferenceProfileRecord.createdAt)
@@ -358,6 +382,7 @@ public class InferenceProfileRecord {
                 invocation,
                 decisionThreshold,
                 auditSampleRate,
+                routing,
                 id,
                 project,
                 createdAt,
@@ -378,6 +403,7 @@ public class InferenceProfileRecord {
                 .append(toIndentedString(decisionThreshold))
                 .append("\n");
         sb.append("    auditSampleRate: ").append(toIndentedString(auditSampleRate)).append("\n");
+        sb.append("    routing: ").append(toIndentedString(routing)).append("\n");
         sb.append("    id: ").append(toIndentedString(id)).append("\n");
         sb.append("    project: ").append(toIndentedString(project)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
@@ -413,6 +439,7 @@ public class InferenceProfileRecord {
                                 "invocation",
                                 "decision_threshold",
                                 "audit_sample_rate",
+                                "routing",
                                 "id",
                                 "project",
                                 "created_at",
@@ -497,6 +524,10 @@ public class InferenceProfileRecord {
         // validate the optional field `invocation`
         if (jsonObj.get("invocation") != null && !jsonObj.get("invocation").isJsonNull()) {
             InferenceProfileInvocation.validateJsonElement(jsonObj.get("invocation"));
+        }
+        // validate the optional field `routing`
+        if (jsonObj.get("routing") != null && !jsonObj.get("routing").isJsonNull()) {
+            ModionModelRoutingMetadata.validateJsonElement(jsonObj.get("routing"));
         }
         if (!jsonObj.get("id").isJsonPrimitive()) {
             throw new IllegalArgumentException(

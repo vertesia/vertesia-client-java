@@ -85,6 +85,31 @@ public class ModionEnvEntryConfig {
     @SerializedName(SERIALIZED_NAME_DIFFICULTY_CEILING)
     @jakarta.annotation.Nullable private BigDecimal difficultyCeiling;
 
+    public static final String SERIALIZED_NAME_DOMAIN_CEILINGS = "domain_ceilings";
+
+    @SerializedName(SERIALIZED_NAME_DOMAIN_CEILINGS)
+    @jakarta.annotation.Nullable private ModionDomainCeilings domainCeilings;
+
+    public static final String SERIALIZED_NAME_FAMILY = "family";
+
+    @SerializedName(SERIALIZED_NAME_FAMILY)
+    @jakarta.annotation.Nullable private String family;
+
+    public static final String SERIALIZED_NAME_CACHE_REGIME = "cache_regime";
+
+    @SerializedName(SERIALIZED_NAME_CACHE_REGIME)
+    @jakarta.annotation.Nullable private ModionEffortCacheRegime cacheRegime;
+
+    public static final String SERIALIZED_NAME_PAID_CACHE_WRITE = "paid_cache_write";
+
+    @SerializedName(SERIALIZED_NAME_PAID_CACHE_WRITE)
+    @jakarta.annotation.Nullable private Boolean paidCacheWrite;
+
+    public static final String SERIALIZED_NAME_MAX_NORMAL_EFFORT = "max_normal_effort";
+
+    @SerializedName(SERIALIZED_NAME_MAX_NORMAL_EFFORT)
+    @jakarta.annotation.Nullable private ReasoningEffort maxNormalEffort;
+
     public ModionEnvEntryConfig() {}
 
     public ModionEnvEntryConfig model(@jakarta.annotation.Nonnull String model) {
@@ -111,7 +136,7 @@ public class ModionEnvEntryConfig {
     }
 
     /**
-     * Optional InferenceProfile ID in the executing project whose model options and effort defaults apply when this candidate is selected.
+     * Optional InferenceProfile ID in the executing project whose model options, effort defaults, and routing metadata apply when this candidate is selected.
      * @return profileId
      */
     @jakarta.annotation.Nullable public String getProfileId() {
@@ -254,6 +279,96 @@ public class ModionEnvEntryConfig {
         this.difficultyCeiling = difficultyCeiling;
     }
 
+    public ModionEnvEntryConfig domainCeilings(
+            @jakarta.annotation.Nullable ModionDomainCeilings domainCeilings) {
+        this.domainCeilings = domainCeilings;
+        return this;
+    }
+
+    /**
+     * Get domainCeilings
+     * @return domainCeilings
+     */
+    @jakarta.annotation.Nullable public ModionDomainCeilings getDomainCeilings() {
+        return domainCeilings;
+    }
+
+    public void setDomainCeilings(
+            @jakarta.annotation.Nullable ModionDomainCeilings domainCeilings) {
+        this.domainCeilings = domainCeilings;
+    }
+
+    public ModionEnvEntryConfig family(@jakarta.annotation.Nullable String family) {
+        this.family = family;
+        return this;
+    }
+
+    /**
+     * Optional explicit model family identifier used for cross-family verification, overriding built-in model-name heuristics.
+     * @return family
+     */
+    @jakarta.annotation.Nullable public String getFamily() {
+        return family;
+    }
+
+    public void setFamily(@jakarta.annotation.Nullable String family) {
+        this.family = family;
+    }
+
+    public ModionEnvEntryConfig cacheRegime(
+            @jakarta.annotation.Nullable ModionEffortCacheRegime cacheRegime) {
+        this.cacheRegime = cacheRegime;
+        return this;
+    }
+
+    /**
+     * Get cacheRegime
+     * @return cacheRegime
+     */
+    @jakarta.annotation.Nullable public ModionEffortCacheRegime getCacheRegime() {
+        return cacheRegime;
+    }
+
+    public void setCacheRegime(@jakarta.annotation.Nullable ModionEffortCacheRegime cacheRegime) {
+        this.cacheRegime = cacheRegime;
+    }
+
+    public ModionEnvEntryConfig paidCacheWrite(
+            @jakarta.annotation.Nullable Boolean paidCacheWrite) {
+        this.paidCacheWrite = paidCacheWrite;
+        return this;
+    }
+
+    /**
+     * Optional explicit override indicating whether switching into a cold effort cache bucket incurs a paid cache-write surcharge.
+     * @return paidCacheWrite
+     */
+    @jakarta.annotation.Nullable public Boolean getPaidCacheWrite() {
+        return paidCacheWrite;
+    }
+
+    public void setPaidCacheWrite(@jakarta.annotation.Nullable Boolean paidCacheWrite) {
+        this.paidCacheWrite = paidCacheWrite;
+    }
+
+    public ModionEnvEntryConfig maxNormalEffort(
+            @jakarta.annotation.Nullable ReasoningEffort maxNormalEffort) {
+        this.maxNormalEffort = maxNormalEffort;
+        return this;
+    }
+
+    /**
+     * Optional maximum reasoning effort allowed on normal turns before severe errors or stalls unlock higher effort.
+     * @return maxNormalEffort
+     */
+    @jakarta.annotation.Nullable public ReasoningEffort getMaxNormalEffort() {
+        return maxNormalEffort;
+    }
+
+    public void setMaxNormalEffort(@jakarta.annotation.Nullable ReasoningEffort maxNormalEffort) {
+        this.maxNormalEffort = maxNormalEffort;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -271,7 +386,12 @@ public class ModionEnvEntryConfig {
                 && Objects.equals(this.costWeight, modionEnvEntryConfig.costWeight)
                 && Objects.equals(this.supportsMultimodal, modionEnvEntryConfig.supportsMultimodal)
                 && Objects.equals(this.strengths, modionEnvEntryConfig.strengths)
-                && Objects.equals(this.difficultyCeiling, modionEnvEntryConfig.difficultyCeiling);
+                && Objects.equals(this.difficultyCeiling, modionEnvEntryConfig.difficultyCeiling)
+                && Objects.equals(this.domainCeilings, modionEnvEntryConfig.domainCeilings)
+                && Objects.equals(this.family, modionEnvEntryConfig.family)
+                && Objects.equals(this.cacheRegime, modionEnvEntryConfig.cacheRegime)
+                && Objects.equals(this.paidCacheWrite, modionEnvEntryConfig.paidCacheWrite)
+                && Objects.equals(this.maxNormalEffort, modionEnvEntryConfig.maxNormalEffort);
     }
 
     @Override
@@ -285,7 +405,12 @@ public class ModionEnvEntryConfig {
                 costWeight,
                 supportsMultimodal,
                 strengths,
-                difficultyCeiling);
+                difficultyCeiling,
+                domainCeilings,
+                family,
+                cacheRegime,
+                paidCacheWrite,
+                maxNormalEffort);
     }
 
     @Override
@@ -305,6 +430,11 @@ public class ModionEnvEntryConfig {
         sb.append("    difficultyCeiling: ")
                 .append(toIndentedString(difficultyCeiling))
                 .append("\n");
+        sb.append("    domainCeilings: ").append(toIndentedString(domainCeilings)).append("\n");
+        sb.append("    family: ").append(toIndentedString(family)).append("\n");
+        sb.append("    cacheRegime: ").append(toIndentedString(cacheRegime)).append("\n");
+        sb.append("    paidCacheWrite: ").append(toIndentedString(paidCacheWrite)).append("\n");
+        sb.append("    maxNormalEffort: ").append(toIndentedString(maxNormalEffort)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -336,7 +466,12 @@ public class ModionEnvEntryConfig {
                                 "cost_weight",
                                 "supports_multimodal",
                                 "strengths",
-                                "difficulty_ceiling"));
+                                "difficulty_ceiling",
+                                "domain_ceilings",
+                                "family",
+                                "cache_regime",
+                                "paid_cache_write",
+                                "max_normal_effort"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("model"));
@@ -404,6 +539,28 @@ public class ModionEnvEntryConfig {
                             java.util.Locale.ROOT,
                             "Expected the field `strengths` to be an array in the JSON string but got `%s`",
                             jsonObj.get("strengths").toString()));
+        }
+        // validate the optional field `domain_ceilings`
+        if (jsonObj.get("domain_ceilings") != null
+                && !jsonObj.get("domain_ceilings").isJsonNull()) {
+            ModionDomainCeilings.validateJsonElement(jsonObj.get("domain_ceilings"));
+        }
+        if ((jsonObj.get("family") != null && !jsonObj.get("family").isJsonNull())
+                && !jsonObj.get("family").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `family` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("family").toString()));
+        }
+        // validate the optional field `cache_regime`
+        if (jsonObj.get("cache_regime") != null && !jsonObj.get("cache_regime").isJsonNull()) {
+            ModionEffortCacheRegime.validateJsonElement(jsonObj.get("cache_regime"));
+        }
+        // validate the optional field `max_normal_effort`
+        if (jsonObj.get("max_normal_effort") != null
+                && !jsonObj.get("max_normal_effort").isJsonNull()) {
+            ReasoningEffort.validateJsonElement(jsonObj.get("max_normal_effort"));
         }
     }
 

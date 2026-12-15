@@ -917,11 +917,14 @@ src/main/java/io/vertesia/model/ModelPriceComparisonResponse.java
 src/main/java/io/vertesia/model/ModelPricing.java
 src/main/java/io/vertesia/model/ModelSource.java
 src/main/java/io/vertesia/model/ModelType.java
+src/main/java/io/vertesia/model/ModionDomainCeilings.java
+src/main/java/io/vertesia/model/ModionEffortCacheRegime.java
 src/main/java/io/vertesia/model/ModionEffortModulationConfig.java
 src/main/java/io/vertesia/model/ModionEffortStrategy.java
 src/main/java/io/vertesia/model/ModionEnvConfig.java
 src/main/java/io/vertesia/model/ModionEnvEntryConfig.java
 src/main/java/io/vertesia/model/ModionEscalationEnvConfig.java
+src/main/java/io/vertesia/model/ModionModelRoutingMetadata.java
 src/main/java/io/vertesia/model/ModionOptimizationGoal.java
 src/main/java/io/vertesia/model/ModionRoutingMode.java
 src/main/java/io/vertesia/model/ModionRoutingTier.java

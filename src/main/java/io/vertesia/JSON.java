@@ -2659,6 +2659,8 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ModelPricing.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.ModionDomainCeilings.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ModionEffortModulationConfig.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ModionEnvConfig.CustomTypeAdapterFactory());
@@ -2666,6 +2668,8 @@ public class JSON {
                 new io.vertesia.model.ModionEnvEntryConfig.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ModionEscalationEnvConfig.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.ModionModelRoutingMetadata.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ModionTurn0RoutingSummary.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(

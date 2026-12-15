@@ -56,6 +56,11 @@ public class ModionVerifyTargetConfig {
     @SerializedName(SERIALIZED_NAME_EFFORT)
     @jakarta.annotation.Nullable private ReasoningEffort effort;
 
+    public static final String SERIALIZED_NAME_FAMILY = "family";
+
+    @SerializedName(SERIALIZED_NAME_FAMILY)
+    @jakarta.annotation.Nullable private String family;
+
     public ModionVerifyTargetConfig() {}
 
     public ModionVerifyTargetConfig profileId(@jakarta.annotation.Nullable String profileId) {
@@ -126,6 +131,23 @@ public class ModionVerifyTargetConfig {
         this.effort = effort;
     }
 
+    public ModionVerifyTargetConfig family(@jakarta.annotation.Nullable String family) {
+        this.family = family;
+        return this;
+    }
+
+    /**
+     * Optional explicit model family identifier for this verifier, overriding built-in model-name heuristics.
+     * @return family
+     */
+    @jakarta.annotation.Nullable public String getFamily() {
+        return family;
+    }
+
+    public void setFamily(@jakarta.annotation.Nullable String family) {
+        this.family = family;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -138,12 +160,13 @@ public class ModionVerifyTargetConfig {
         return Objects.equals(this.profileId, modionVerifyTargetConfig.profileId)
                 && Objects.equals(this.environment, modionVerifyTargetConfig.environment)
                 && Objects.equals(this.model, modionVerifyTargetConfig.model)
-                && Objects.equals(this.effort, modionVerifyTargetConfig.effort);
+                && Objects.equals(this.effort, modionVerifyTargetConfig.effort)
+                && Objects.equals(this.family, modionVerifyTargetConfig.family);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(profileId, environment, model, effort);
+        return Objects.hash(profileId, environment, model, effort, family);
     }
 
     @Override
@@ -154,6 +177,7 @@ public class ModionVerifyTargetConfig {
         sb.append("    environment: ").append(toIndentedString(environment)).append("\n");
         sb.append("    model: ").append(toIndentedString(model)).append("\n");
         sb.append("    effort: ").append(toIndentedString(effort)).append("\n");
+        sb.append("    family: ").append(toIndentedString(family)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -175,7 +199,8 @@ public class ModionVerifyTargetConfig {
     static {
         // a set of all properties/fields (JSON key names)
         openapiFields =
-                new HashSet<String>(Arrays.asList("profile_id", "environment", "model", "effort"));
+                new HashSet<String>(
+                        Arrays.asList("profile_id", "environment", "model", "effort", "family"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(0);
@@ -226,6 +251,14 @@ public class ModionVerifyTargetConfig {
         // validate the optional field `effort`
         if (jsonObj.get("effort") != null && !jsonObj.get("effort").isJsonNull()) {
             ReasoningEffort.validateJsonElement(jsonObj.get("effort"));
+        }
+        if ((jsonObj.get("family") != null && !jsonObj.get("family").isJsonNull())
+                && !jsonObj.get("family").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `family` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("family").toString()));
         }
     }
 

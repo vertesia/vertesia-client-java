@@ -195,8 +195,8 @@ public class ModionEscalationEnvConfig {
     }
 
     /**
-     * Completed tool turns before escalating an active fast or balanced run (1–50).
-     * minimum: 1
+     * Completed tool turns before escalating an active fast or balanced run (0 disables turn-count escalation; 1–50 enables it).
+     * minimum: 0
      * maximum: 50
      * @return escalateAfterToolTurns
      */

@@ -79,6 +79,16 @@ public class ModionEnvConfig {
     @SerializedName(SERIALIZED_NAME_ROUTER_TIMEOUT_MS)
     @jakarta.annotation.Nullable private Integer routerTimeoutMs;
 
+    public static final String SERIALIZED_NAME_ROUTER_EFFORT = "router_effort";
+
+    @SerializedName(SERIALIZED_NAME_ROUTER_EFFORT)
+    @jakarta.annotation.Nullable private ReasoningEffort routerEffort;
+
+    public static final String SERIALIZED_NAME_ROUTER_MAX_TOKENS = "router_max_tokens";
+
+    @SerializedName(SERIALIZED_NAME_ROUTER_MAX_TOKENS)
+    @jakarta.annotation.Nullable private Integer routerMaxTokens;
+
     public static final String SERIALIZED_NAME_EFFORT_MODULATION = "effort_modulation";
 
     @SerializedName(SERIALIZED_NAME_EFFORT_MODULATION)
@@ -243,6 +253,42 @@ public class ModionEnvConfig {
         this.routerTimeoutMs = routerTimeoutMs;
     }
 
+    public ModionEnvConfig routerEffort(@jakarta.annotation.Nullable ReasoningEffort routerEffort) {
+        this.routerEffort = routerEffort;
+        return this;
+    }
+
+    /**
+     * Optional explicit reasoning effort sent to &#x60;router_model&#x60; during Turn-0 and Turn-N classification, overriding built-in model capability heuristics.
+     * @return routerEffort
+     */
+    @jakarta.annotation.Nullable public ReasoningEffort getRouterEffort() {
+        return routerEffort;
+    }
+
+    public void setRouterEffort(@jakarta.annotation.Nullable ReasoningEffort routerEffort) {
+        this.routerEffort = routerEffort;
+    }
+
+    public ModionEnvConfig routerMaxTokens(@jakarta.annotation.Nullable Integer routerMaxTokens) {
+        this.routerMaxTokens = routerMaxTokens;
+        return this;
+    }
+
+    /**
+     * Optional explicit max output tokens sent to &#x60;router_model&#x60; during Turn-0 and Turn-N classification (32–2048).
+     * minimum: 32
+     * maximum: 2048
+     * @return routerMaxTokens
+     */
+    @jakarta.annotation.Nullable public Integer getRouterMaxTokens() {
+        return routerMaxTokens;
+    }
+
+    public void setRouterMaxTokens(@jakarta.annotation.Nullable Integer routerMaxTokens) {
+        this.routerMaxTokens = routerMaxTokens;
+    }
+
     public ModionEnvConfig effortModulation(
             @jakarta.annotation.Nullable ModionEffortModulationConfig effortModulation) {
         this.effortModulation = effortModulation;
@@ -315,6 +361,8 @@ public class ModionEnvConfig {
                 && Objects.equals(this.scorer, modionEnvConfig.scorer)
                 && Objects.equals(this.routerModel, modionEnvConfig.routerModel)
                 && Objects.equals(this.routerTimeoutMs, modionEnvConfig.routerTimeoutMs)
+                && Objects.equals(this.routerEffort, modionEnvConfig.routerEffort)
+                && Objects.equals(this.routerMaxTokens, modionEnvConfig.routerMaxTokens)
                 && Objects.equals(this.effortModulation, modionEnvConfig.effortModulation)
                 && Objects.equals(this.escalation, modionEnvConfig.escalation)
                 && Objects.equals(this.verification, modionEnvConfig.verification);
@@ -331,6 +379,8 @@ public class ModionEnvConfig {
                 scorer,
                 routerModel,
                 routerTimeoutMs,
+                routerEffort,
+                routerMaxTokens,
                 effortModulation,
                 escalation,
                 verification);
@@ -348,6 +398,8 @@ public class ModionEnvConfig {
         sb.append("    scorer: ").append(toIndentedString(scorer)).append("\n");
         sb.append("    routerModel: ").append(toIndentedString(routerModel)).append("\n");
         sb.append("    routerTimeoutMs: ").append(toIndentedString(routerTimeoutMs)).append("\n");
+        sb.append("    routerEffort: ").append(toIndentedString(routerEffort)).append("\n");
+        sb.append("    routerMaxTokens: ").append(toIndentedString(routerMaxTokens)).append("\n");
         sb.append("    effortModulation: ").append(toIndentedString(effortModulation)).append("\n");
         sb.append("    escalation: ").append(toIndentedString(escalation)).append("\n");
         sb.append("    verification: ").append(toIndentedString(verification)).append("\n");
@@ -382,6 +434,8 @@ public class ModionEnvConfig {
                                 "scorer",
                                 "router_model",
                                 "router_timeout_ms",
+                                "router_effort",
+                                "router_max_tokens",
                                 "effort_modulation",
                                 "escalation",
                                 "verification"));
@@ -454,6 +508,10 @@ public class ModionEnvConfig {
                             java.util.Locale.ROOT,
                             "Expected the field `router_model` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("router_model").toString()));
+        }
+        // validate the optional field `router_effort`
+        if (jsonObj.get("router_effort") != null && !jsonObj.get("router_effort").isJsonNull()) {
+            ReasoningEffort.validateJsonElement(jsonObj.get("router_effort"));
         }
         // validate the optional field `effort_modulation`
         if (jsonObj.get("effort_modulation") != null
