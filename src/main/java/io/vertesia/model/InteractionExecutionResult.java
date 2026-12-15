@@ -226,6 +226,11 @@ public class InteractionExecutionResult {
     @SerializedName(SERIALIZED_NAME_OPTIONS)
     @jakarta.annotation.Nullable private StatelessExecutionOptions options;
 
+    public static final String SERIALIZED_NAME_MODION_ROUTING = "modion_routing";
+
+    @SerializedName(SERIALIZED_NAME_MODION_ROUTING)
+    @jakarta.annotation.Nullable private ModionTurn0RoutingSummary modionRouting;
+
     public InteractionExecutionResult() {}
 
     public InteractionExecutionResult id(@jakarta.annotation.Nonnull String id) {
@@ -870,6 +875,25 @@ public class InteractionExecutionResult {
         this.options = options;
     }
 
+    public InteractionExecutionResult modionRouting(
+            @jakarta.annotation.Nullable ModionTurn0RoutingSummary modionRouting) {
+        this.modionRouting = modionRouting;
+        return this;
+    }
+
+    /**
+     * Turn-0 routing summary emitted when executed through a &#x60;virtual_modion&#x60; environment.
+     * @return modionRouting
+     */
+    @jakarta.annotation.Nullable public ModionTurn0RoutingSummary getModionRouting() {
+        return modionRouting;
+    }
+
+    public void setModionRouting(
+            @jakarta.annotation.Nullable ModionTurn0RoutingSummary modionRouting) {
+        this.modionRouting = modionRouting;
+    }
+
     /**
      * A container for additional, undeclared properties.
      * This is a holder for any undeclared properties as specified with
@@ -960,6 +984,7 @@ public class InteractionExecutionResult {
                 && Objects.equals(this.toolUse, interactionExecutionResult.toolUse)
                 && Objects.equals(this.conversation, interactionExecutionResult.conversation)
                 && Objects.equals(this.options, interactionExecutionResult.options)
+                && Objects.equals(this.modionRouting, interactionExecutionResult.modionRouting)
                 && Objects.equals(
                         this.additionalProperties, interactionExecutionResult.additionalProperties);
     }
@@ -1009,6 +1034,7 @@ public class InteractionExecutionResult {
                 toolUse,
                 conversation,
                 options,
+                modionRouting,
                 additionalProperties);
     }
 
@@ -1058,6 +1084,7 @@ public class InteractionExecutionResult {
         sb.append("    toolUse: ").append(toIndentedString(toolUse)).append("\n");
         sb.append("    conversation: ").append(toIndentedString(conversation)).append("\n");
         sb.append("    options: ").append(toIndentedString(options)).append("\n");
+        sb.append("    modionRouting: ").append(toIndentedString(modionRouting)).append("\n");
         sb.append("    additionalProperties: ")
                 .append(toIndentedString(additionalProperties))
                 .append("\n");
@@ -1116,7 +1143,8 @@ public class InteractionExecutionResult {
                                 "interaction",
                                 "tool_use",
                                 "conversation",
-                                "options"));
+                                "options",
+                                "modion_routing"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields =
@@ -1333,6 +1361,10 @@ public class InteractionExecutionResult {
         // validate the optional field `options`
         if (jsonObj.get("options") != null && !jsonObj.get("options").isJsonNull()) {
             StatelessExecutionOptions.validateJsonElement(jsonObj.get("options"));
+        }
+        // validate the optional field `modion_routing`
+        if (jsonObj.get("modion_routing") != null && !jsonObj.get("modion_routing").isJsonNull()) {
+            ModionTurn0RoutingSummary.validateJsonElement(jsonObj.get("modion_routing"));
         }
     }
 

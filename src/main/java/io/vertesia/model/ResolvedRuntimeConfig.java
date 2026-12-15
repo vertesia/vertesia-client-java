@@ -63,6 +63,11 @@ public class ResolvedRuntimeConfig {
     @SerializedName(SERIALIZED_NAME_MODEL_OPTIONS)
     @jakarta.annotation.Nullable private ModelOptions modelOptions;
 
+    public static final String SERIALIZED_NAME_MODION_CONFIG = "modion_config";
+
+    @SerializedName(SERIALIZED_NAME_MODION_CONFIG)
+    @jakarta.annotation.Nullable private ModionEnvConfig modionConfig;
+
     public ResolvedRuntimeConfig() {}
 
     public ResolvedRuntimeConfig environment(
@@ -156,6 +161,24 @@ public class ResolvedRuntimeConfig {
         this.modelOptions = modelOptions;
     }
 
+    public ResolvedRuntimeConfig modionConfig(
+            @jakarta.annotation.Nullable ModionEnvConfig modionConfig) {
+        this.modionConfig = modionConfig;
+        return this;
+    }
+
+    /**
+     * Sanitized Modion environment configuration returned when the resolved environment uses the &#x60;virtual_modion&#x60; provider.
+     * @return modionConfig
+     */
+    @jakarta.annotation.Nullable public ModionEnvConfig getModionConfig() {
+        return modionConfig;
+    }
+
+    public void setModionConfig(@jakarta.annotation.Nullable ModionEnvConfig modionConfig) {
+        this.modionConfig = modionConfig;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -169,12 +192,14 @@ public class ResolvedRuntimeConfig {
                 && Objects.equals(this.model, resolvedRuntimeConfig.model)
                 && Objects.equals(this.modelSource, resolvedRuntimeConfig.modelSource)
                 && Objects.equals(this.inferenceProfile, resolvedRuntimeConfig.inferenceProfile)
-                && Objects.equals(this.modelOptions, resolvedRuntimeConfig.modelOptions);
+                && Objects.equals(this.modelOptions, resolvedRuntimeConfig.modelOptions)
+                && Objects.equals(this.modionConfig, resolvedRuntimeConfig.modionConfig);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(environment, model, modelSource, inferenceProfile, modelOptions);
+        return Objects.hash(
+                environment, model, modelSource, inferenceProfile, modelOptions, modionConfig);
     }
 
     @Override
@@ -186,6 +211,7 @@ public class ResolvedRuntimeConfig {
         sb.append("    modelSource: ").append(toIndentedString(modelSource)).append("\n");
         sb.append("    inferenceProfile: ").append(toIndentedString(inferenceProfile)).append("\n");
         sb.append("    modelOptions: ").append(toIndentedString(modelOptions)).append("\n");
+        sb.append("    modionConfig: ").append(toIndentedString(modionConfig)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -213,7 +239,8 @@ public class ResolvedRuntimeConfig {
                                 "model",
                                 "model_source",
                                 "inference_profile",
-                                "model_options"));
+                                "model_options",
+                                "modion_config"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("environment", "model_source"));
@@ -269,6 +296,10 @@ public class ResolvedRuntimeConfig {
         // validate the optional field `model_options`
         if (jsonObj.get("model_options") != null && !jsonObj.get("model_options").isJsonNull()) {
             ModelOptions.validateJsonElement(jsonObj.get("model_options"));
+        }
+        // validate the optional field `modion_config`
+        if (jsonObj.get("modion_config") != null && !jsonObj.get("modion_config").isJsonNull()) {
+            ModionEnvConfig.validateJsonElement(jsonObj.get("modion_config"));
         }
     }
 

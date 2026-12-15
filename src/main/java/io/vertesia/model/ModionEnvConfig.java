@@ -79,6 +79,21 @@ public class ModionEnvConfig {
     @SerializedName(SERIALIZED_NAME_ROUTER_TIMEOUT_MS)
     @jakarta.annotation.Nullable private Integer routerTimeoutMs;
 
+    public static final String SERIALIZED_NAME_EFFORT_MODULATION = "effort_modulation";
+
+    @SerializedName(SERIALIZED_NAME_EFFORT_MODULATION)
+    @jakarta.annotation.Nullable private ModionEffortModulationConfig effortModulation;
+
+    public static final String SERIALIZED_NAME_ESCALATION = "escalation";
+
+    @SerializedName(SERIALIZED_NAME_ESCALATION)
+    @jakarta.annotation.Nullable private ModionEscalationEnvConfig escalation;
+
+    public static final String SERIALIZED_NAME_VERIFICATION = "verification";
+
+    @SerializedName(SERIALIZED_NAME_VERIFICATION)
+    @jakarta.annotation.Nullable private ModionVerifyEnvConfig verification;
+
     public ModionEnvConfig() {}
 
     public ModionEnvConfig mode(@jakarta.annotation.Nullable ModionRoutingMode mode) {
@@ -228,6 +243,61 @@ public class ModionEnvConfig {
         this.routerTimeoutMs = routerTimeoutMs;
     }
 
+    public ModionEnvConfig effortModulation(
+            @jakarta.annotation.Nullable ModionEffortModulationConfig effortModulation) {
+        this.effortModulation = effortModulation;
+        return this;
+    }
+
+    /**
+     * Get effortModulation
+     * @return effortModulation
+     */
+    @jakarta.annotation.Nullable public ModionEffortModulationConfig getEffortModulation() {
+        return effortModulation;
+    }
+
+    public void setEffortModulation(
+            @jakarta.annotation.Nullable ModionEffortModulationConfig effortModulation) {
+        this.effortModulation = effortModulation;
+    }
+
+    public ModionEnvConfig escalation(
+            @jakarta.annotation.Nullable ModionEscalationEnvConfig escalation) {
+        this.escalation = escalation;
+        return this;
+    }
+
+    /**
+     * Get escalation
+     * @return escalation
+     */
+    @jakarta.annotation.Nullable public ModionEscalationEnvConfig getEscalation() {
+        return escalation;
+    }
+
+    public void setEscalation(@jakarta.annotation.Nullable ModionEscalationEnvConfig escalation) {
+        this.escalation = escalation;
+    }
+
+    public ModionEnvConfig verification(
+            @jakarta.annotation.Nullable ModionVerifyEnvConfig verification) {
+        this.verification = verification;
+        return this;
+    }
+
+    /**
+     * Get verification
+     * @return verification
+     */
+    @jakarta.annotation.Nullable public ModionVerifyEnvConfig getVerification() {
+        return verification;
+    }
+
+    public void setVerification(@jakarta.annotation.Nullable ModionVerifyEnvConfig verification) {
+        this.verification = verification;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -244,13 +314,26 @@ public class ModionEnvConfig {
                 && Objects.equals(this.failover, modionEnvConfig.failover)
                 && Objects.equals(this.scorer, modionEnvConfig.scorer)
                 && Objects.equals(this.routerModel, modionEnvConfig.routerModel)
-                && Objects.equals(this.routerTimeoutMs, modionEnvConfig.routerTimeoutMs);
+                && Objects.equals(this.routerTimeoutMs, modionEnvConfig.routerTimeoutMs)
+                && Objects.equals(this.effortModulation, modionEnvConfig.effortModulation)
+                && Objects.equals(this.escalation, modionEnvConfig.escalation)
+                && Objects.equals(this.verification, modionEnvConfig.verification);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                mode, entries, goal, defaultModel, failover, scorer, routerModel, routerTimeoutMs);
+                mode,
+                entries,
+                goal,
+                defaultModel,
+                failover,
+                scorer,
+                routerModel,
+                routerTimeoutMs,
+                effortModulation,
+                escalation,
+                verification);
     }
 
     @Override
@@ -265,6 +348,9 @@ public class ModionEnvConfig {
         sb.append("    scorer: ").append(toIndentedString(scorer)).append("\n");
         sb.append("    routerModel: ").append(toIndentedString(routerModel)).append("\n");
         sb.append("    routerTimeoutMs: ").append(toIndentedString(routerTimeoutMs)).append("\n");
+        sb.append("    effortModulation: ").append(toIndentedString(effortModulation)).append("\n");
+        sb.append("    escalation: ").append(toIndentedString(escalation)).append("\n");
+        sb.append("    verification: ").append(toIndentedString(verification)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -295,7 +381,10 @@ public class ModionEnvConfig {
                                 "failover",
                                 "scorer",
                                 "router_model",
-                                "router_timeout_ms"));
+                                "router_timeout_ms",
+                                "effort_modulation",
+                                "escalation",
+                                "verification"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(0);
@@ -365,6 +454,19 @@ public class ModionEnvConfig {
                             java.util.Locale.ROOT,
                             "Expected the field `router_model` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("router_model").toString()));
+        }
+        // validate the optional field `effort_modulation`
+        if (jsonObj.get("effort_modulation") != null
+                && !jsonObj.get("effort_modulation").isJsonNull()) {
+            ModionEffortModulationConfig.validateJsonElement(jsonObj.get("effort_modulation"));
+        }
+        // validate the optional field `escalation`
+        if (jsonObj.get("escalation") != null && !jsonObj.get("escalation").isJsonNull()) {
+            ModionEscalationEnvConfig.validateJsonElement(jsonObj.get("escalation"));
+        }
+        // validate the optional field `verification`
+        if (jsonObj.get("verification") != null && !jsonObj.get("verification").isJsonNull()) {
+            ModionVerifyEnvConfig.validateJsonElement(jsonObj.get("verification"));
         }
     }
 

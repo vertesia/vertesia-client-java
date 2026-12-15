@@ -273,6 +273,11 @@ public class ConversationState {
     @SerializedName(SERIALIZED_NAME_APP_VERSION)
     @jakarta.annotation.Nullable private String appVersion;
 
+    public static final String SERIALIZED_NAME_MODION_ROUTING = "modion_routing";
+
+    @SerializedName(SERIALIZED_NAME_MODION_ROUTING)
+    @jakarta.annotation.Nullable private ModionTurn0RoutingSummary modionRouting;
+
     public ConversationState() {}
 
     public ConversationState run(@jakarta.annotation.Nonnull ExecutionRunDocRef run) {
@@ -1198,6 +1203,25 @@ public class ConversationState {
         this.appVersion = appVersion;
     }
 
+    public ConversationState modionRouting(
+            @jakarta.annotation.Nullable ModionTurn0RoutingSummary modionRouting) {
+        this.modionRouting = modionRouting;
+        return this;
+    }
+
+    /**
+     * Turn-0 routing summary captured from a &#x60;virtual_modion&#x60; conversation start.
+     * @return modionRouting
+     */
+    @jakarta.annotation.Nullable public ModionTurn0RoutingSummary getModionRouting() {
+        return modionRouting;
+    }
+
+    public void setModionRouting(
+            @jakarta.annotation.Nullable ModionTurn0RoutingSummary modionRouting) {
+        this.modionRouting = modionRouting;
+    }
+
     /**
      * A container for additional, undeclared properties.
      * This is a holder for any undeclared properties as specified with
@@ -1306,6 +1330,7 @@ public class ConversationState {
                 && Objects.equals(this.agentRunId, conversationState.agentRunId)
                 && Objects.equals(this.launchId, conversationState.launchId)
                 && Objects.equals(this.appVersion, conversationState.appVersion)
+                && Objects.equals(this.modionRouting, conversationState.modionRouting)
                 && Objects.equals(
                         this.additionalProperties, conversationState.additionalProperties);
     }
@@ -1357,6 +1382,7 @@ public class ConversationState {
                 agentRunId,
                 launchId,
                 appVersion,
+                modionRouting,
                 additionalProperties);
     }
 
@@ -1436,6 +1462,7 @@ public class ConversationState {
         sb.append("    agentRunId: ").append(toIndentedString(agentRunId)).append("\n");
         sb.append("    launchId: ").append(toIndentedString(launchId)).append("\n");
         sb.append("    appVersion: ").append(toIndentedString(appVersion)).append("\n");
+        sb.append("    modionRouting: ").append(toIndentedString(modionRouting)).append("\n");
         sb.append("    additionalProperties: ")
                 .append(toIndentedString(additionalProperties))
                 .append("\n");
@@ -1505,7 +1532,8 @@ public class ConversationState {
                                 "llm_attempt",
                                 "agent_run_id",
                                 "launch_id",
-                                "app_version"));
+                                "app_version",
+                                "modion_routing"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields =
@@ -1879,6 +1907,10 @@ public class ConversationState {
                             java.util.Locale.ROOT,
                             "Expected the field `app_version` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("app_version").toString()));
+        }
+        // validate the optional field `modion_routing`
+        if (jsonObj.get("modion_routing") != null && !jsonObj.get("modion_routing").isJsonNull()) {
+            ModionTurn0RoutingSummary.validateJsonElement(jsonObj.get("modion_routing"));
         }
     }
 

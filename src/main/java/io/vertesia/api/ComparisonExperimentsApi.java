@@ -640,7 +640,7 @@ public class ComparisonExperimentsApi {
 
     /**
      * Reset an org-level Shadow Lab model calibration back to global benchmark priors
-     * **Required permissions:** &#x60;interaction:write&#x60;
+     * **Required permissions:** &#x60;environment:admin&#x60;
      * @param modelKey  (required)
      * @return APIdeleteOrgModelCalibrationRequest
      * @http.response.details
