@@ -519,7 +519,7 @@ public class OidcFederationConnection {
     }
 
     /**
-     * Optional restriction on delegable Vertesia permissions, excluding account:admin. Omit to use the user’s current permissions. An explicit list further restricts the grant.
+     * Optional restriction on delegable Vertesia permissions. Omit to use the user’s current permissions, without account:admin. An explicit list further restricts the grant, and is the only way to delegate account:admin.
      * @return allowedScopes
      */
     @jakarta.annotation.Nullable public List<String> getAllowedScopes() {
