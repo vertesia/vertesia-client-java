@@ -53,6 +53,11 @@ public class AppManifestData {
     @SerializedName(SERIALIZED_NAME_OAUTH_SCOPES)
     @jakarta.annotation.Nullable private List<String> oauthScopes = new ArrayList<>();
 
+    public static final String SERIALIZED_NAME_ACCESSIBLE_APPS = "accessible_apps";
+
+    @SerializedName(SERIALIZED_NAME_ACCESSIBLE_APPS)
+    @jakarta.annotation.Nullable private List<String> accessibleApps = new ArrayList<>();
+
     public static final String SERIALIZED_NAME_OAUTH_CLIENT = "oauth_client";
 
     @SerializedName(SERIALIZED_NAME_OAUTH_CLIENT)
@@ -341,6 +346,32 @@ public class AppManifestData {
 
     public void setOauthScopes(@jakarta.annotation.Nullable List<String> oauthScopes) {
         this.oauthScopes = oauthScopes;
+    }
+
+    public AppManifestData accessibleApps(
+            @jakarta.annotation.Nullable List<String> accessibleApps) {
+        this.accessibleApps = accessibleApps;
+        return this;
+    }
+
+    public AppManifestData addAccessibleAppsItem(String accessibleAppsItem) {
+        if (this.accessibleApps == null) {
+            this.accessibleApps = new ArrayList<>();
+        }
+        this.accessibleApps.add(accessibleAppsItem);
+        return this;
+    }
+
+    /**
+     * Other app names this app may access in the session project. The app itself is always included. Tokens retain only names the user can already access. Applies to default installations only; does not grant permissions or membership.
+     * @return accessibleApps
+     */
+    @jakarta.annotation.Nullable public List<String> getAccessibleApps() {
+        return accessibleApps;
+    }
+
+    public void setAccessibleApps(@jakarta.annotation.Nullable List<String> accessibleApps) {
+        this.accessibleApps = accessibleApps;
     }
 
     public AppManifestData oauthClient(
@@ -851,6 +882,7 @@ public class AppManifestData {
         AppManifestData appManifestData = (AppManifestData) o;
         return Objects.equals(this.parameters, appManifestData.parameters)
                 && Objects.equals(this.oauthScopes, appManifestData.oauthScopes)
+                && Objects.equals(this.accessibleApps, appManifestData.accessibleApps)
                 && Objects.equals(this.oauthClient, appManifestData.oauthClient)
                 && Objects.equals(this.name, appManifestData.name)
                 && Objects.equals(this.visibility, appManifestData.visibility)
@@ -882,6 +914,7 @@ public class AppManifestData {
         return Objects.hash(
                 parameters,
                 oauthScopes,
+                accessibleApps,
                 oauthClient,
                 name,
                 visibility,
@@ -914,6 +947,7 @@ public class AppManifestData {
         sb.append("class AppManifestData {\n");
         sb.append("    parameters: ").append(toIndentedString(parameters)).append("\n");
         sb.append("    oauthScopes: ").append(toIndentedString(oauthScopes)).append("\n");
+        sb.append("    accessibleApps: ").append(toIndentedString(accessibleApps)).append("\n");
         sb.append("    oauthClient: ").append(toIndentedString(oauthClient)).append("\n");
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
         sb.append("    visibility: ").append(toIndentedString(visibility)).append("\n");
@@ -969,6 +1003,7 @@ public class AppManifestData {
                         Arrays.asList(
                                 "parameters",
                                 "oauth_scopes",
+                                "accessible_apps",
                                 "oauth_client",
                                 "name",
                                 "visibility",
@@ -1044,6 +1079,16 @@ public class AppManifestData {
                             java.util.Locale.ROOT,
                             "Expected the field `oauth_scopes` to be an array in the JSON string but got `%s`",
                             jsonObj.get("oauth_scopes").toString()));
+        }
+        // ensure the optional json data is an array if present
+        if (jsonObj.get("accessible_apps") != null
+                && !jsonObj.get("accessible_apps").isJsonNull()
+                && !jsonObj.get("accessible_apps").isJsonArray()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `accessible_apps` to be an array in the JSON string but got `%s`",
+                            jsonObj.get("accessible_apps").toString()));
         }
         // validate the optional field `oauth_client`
         if (jsonObj.get("oauth_client") != null && !jsonObj.get("oauth_client").isJsonNull()) {
