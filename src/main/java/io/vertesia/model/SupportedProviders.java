@@ -62,6 +62,8 @@ public enum SupportedProviders {
 
     VIRTUAL_MODION("virtual_modion"),
 
+    VERTESIA("vertesia"),
+
     TEST("test"),
 
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
