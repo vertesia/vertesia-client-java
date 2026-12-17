@@ -21,6 +21,7 @@ import io.vertesia.Configuration;
 import io.vertesia.Pair;
 import io.vertesia.model.McpOAuthConnectResponse;
 import io.vertesia.model.McpOAuthDisconnectResponse;
+import io.vertesia.model.McpOAuthExchangePayload;
 import io.vertesia.model.McpOAuthTokenRequest;
 import io.vertesia.model.McpOAuthTokenResponse;
 import io.vertesia.model.OAuthAuthStatus;
@@ -75,6 +76,7 @@ public class RemoteMcpConnectionsApi {
             @jakarta.annotation.Nullable String requiredScope,
             @jakarta.annotation.Nullable String refusedTool,
             @jakarta.annotation.Nullable String scopeMode,
+            @jakarta.annotation.Nullable String paramCallback,
             final ApiCallback _callback)
             throws ApiException {
         String basePath = null;
@@ -122,6 +124,11 @@ public class RemoteMcpConnectionsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("scope_mode", scopeMode));
         }
 
+        if (paramCallback != null) {
+            localVarQueryParams.addAll(
+                    localVarApiClient.parameterToPair("callback", paramCallback));
+        }
+
         final String[] localVarAccepts = {"application/json"};
         final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
         if (localVarAccept != null) {
@@ -157,6 +164,7 @@ public class RemoteMcpConnectionsApi {
             @jakarta.annotation.Nullable String requiredScope,
             @jakarta.annotation.Nullable String refusedTool,
             @jakarta.annotation.Nullable String scopeMode,
+            @jakarta.annotation.Nullable String paramCallback,
             final ApiCallback _callback)
             throws ApiException {
         // verify the required parameter 'appInstallId' is set
@@ -172,7 +180,13 @@ public class RemoteMcpConnectionsApi {
         }
 
         return authorizeRemoteMcpConnectionCall(
-                appInstallId, collectionId, requiredScope, refusedTool, scopeMode, _callback);
+                appInstallId,
+                collectionId,
+                requiredScope,
+                refusedTool,
+                scopeMode,
+                paramCallback,
+                _callback);
     }
 
     private ApiResponse<OAuthAuthorizeResponse> authorizeRemoteMcpConnectionWithHttpInfo(
@@ -180,11 +194,18 @@ public class RemoteMcpConnectionsApi {
             @jakarta.annotation.Nonnull String collectionId,
             @jakarta.annotation.Nullable String requiredScope,
             @jakarta.annotation.Nullable String refusedTool,
-            @jakarta.annotation.Nullable String scopeMode)
+            @jakarta.annotation.Nullable String scopeMode,
+            @jakarta.annotation.Nullable String paramCallback)
             throws ApiException {
         okhttp3.Call localVarCall =
                 authorizeRemoteMcpConnectionValidateBeforeCall(
-                        appInstallId, collectionId, requiredScope, refusedTool, scopeMode, null);
+                        appInstallId,
+                        collectionId,
+                        requiredScope,
+                        refusedTool,
+                        scopeMode,
+                        paramCallback,
+                        null);
         Type localVarReturnType = new TypeToken<OAuthAuthorizeResponse>() {}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -195,6 +216,7 @@ public class RemoteMcpConnectionsApi {
             @jakarta.annotation.Nullable String requiredScope,
             @jakarta.annotation.Nullable String refusedTool,
             @jakarta.annotation.Nullable String scopeMode,
+            @jakarta.annotation.Nullable String paramCallback,
             final ApiCallback<OAuthAuthorizeResponse> _callback)
             throws ApiException {
 
@@ -205,6 +227,7 @@ public class RemoteMcpConnectionsApi {
                         requiredScope,
                         refusedTool,
                         scopeMode,
+                        paramCallback,
                         _callback);
         Type localVarReturnType = new TypeToken<OAuthAuthorizeResponse>() {}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
@@ -217,6 +240,7 @@ public class RemoteMcpConnectionsApi {
         @jakarta.annotation.Nullable private String requiredScope;
         @jakarta.annotation.Nullable private String refusedTool;
         @jakarta.annotation.Nullable private String scopeMode;
+        @jakarta.annotation.Nullable private String paramCallback;
 
         private APIauthorizeRemoteMcpConnectionRequest(
                 @jakarta.annotation.Nonnull String appInstallId,
@@ -259,6 +283,17 @@ public class RemoteMcpConnectionsApi {
         }
 
         /**
+         * Set paramCallback
+         * @param paramCallback Use the secondary callback URL configured by the deployment operator. (optional)
+         * @return APIauthorizeRemoteMcpConnectionRequest
+         */
+        public APIauthorizeRemoteMcpConnectionRequest paramCallback(
+                @jakarta.annotation.Nullable String paramCallback) {
+            this.paramCallback = paramCallback;
+            return this;
+        }
+
+        /**
          * Build call for authorizeRemoteMcpConnection
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -274,7 +309,13 @@ public class RemoteMcpConnectionsApi {
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
             return authorizeRemoteMcpConnectionCall(
-                    appInstallId, collectionId, requiredScope, refusedTool, scopeMode, _callback);
+                    appInstallId,
+                    collectionId,
+                    requiredScope,
+                    refusedTool,
+                    scopeMode,
+                    paramCallback,
+                    _callback);
         }
 
         /**
@@ -293,7 +334,12 @@ public class RemoteMcpConnectionsApi {
         public OAuthAuthorizeResponse execute() throws ApiException {
             ApiResponse<OAuthAuthorizeResponse> localVarResp =
                     authorizeRemoteMcpConnectionWithHttpInfo(
-                            appInstallId, collectionId, requiredScope, refusedTool, scopeMode);
+                            appInstallId,
+                            collectionId,
+                            requiredScope,
+                            refusedTool,
+                            scopeMode,
+                            paramCallback);
             return localVarResp.getData();
         }
 
@@ -312,7 +358,12 @@ public class RemoteMcpConnectionsApi {
          */
         public ApiResponse<OAuthAuthorizeResponse> executeWithHttpInfo() throws ApiException {
             return authorizeRemoteMcpConnectionWithHttpInfo(
-                    appInstallId, collectionId, requiredScope, refusedTool, scopeMode);
+                    appInstallId,
+                    collectionId,
+                    requiredScope,
+                    refusedTool,
+                    scopeMode,
+                    paramCallback);
         }
 
         /**
@@ -332,13 +383,19 @@ public class RemoteMcpConnectionsApi {
         public okhttp3.Call executeAsync(final ApiCallback<OAuthAuthorizeResponse> _callback)
                 throws ApiException {
             return authorizeRemoteMcpConnectionAsync(
-                    appInstallId, collectionId, requiredScope, refusedTool, scopeMode, _callback);
+                    appInstallId,
+                    collectionId,
+                    requiredScope,
+                    refusedTool,
+                    scopeMode,
+                    paramCallback,
+                    _callback);
         }
     }
 
     /**
      * Authorize a remote MCP connection
-     * Starts the OAuth flow for an OAuth-enabled MCP collection and returns the authorization URL or immediate connected status. After the MCP server refused a tool call with &#x60;insufficient_scope&#x60;, &#x60;required_scope&#x60; asks for that scope too, together with the scope already granted and the server&#39;s advertised scopes.
+     * Starts the OAuth flow for an OAuth-enabled MCP collection and returns the authorization URL or immediate connected status. After the MCP server refused a tool call with &#x60;insufficient_scope&#x60;, &#x60;required_scope&#x60; asks for that scope too, together with the scope already granted and the server&#39;s advertised scopes. Set callback&#x3D;external to use the secondary URL configured on this deployment.
      * @param appInstallId  (required)
      * @param collectionId  (required)
      * @return APIauthorizeRemoteMcpConnectionRequest
@@ -784,6 +841,199 @@ public class RemoteMcpConnectionsApi {
             @jakarta.annotation.Nonnull String appInstallId,
             @jakarta.annotation.Nonnull String collectionId) {
         return new APIdisconnectRemoteMcpConnectionRequest(appInstallId, collectionId);
+    }
+
+    private okhttp3.Call exchangeRemoteMcpConnectionCodeCall(
+            @jakarta.annotation.Nonnull McpOAuthExchangePayload mcpOAuthExchangePayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = mcpOAuthExchangePayload;
+
+        // create path and map variables
+        String localVarPath = "/remote-mcp-connections/exchange";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "POST",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call exchangeRemoteMcpConnectionCodeValidateBeforeCall(
+            @jakarta.annotation.Nonnull McpOAuthExchangePayload mcpOAuthExchangePayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'mcpOAuthExchangePayload' is set
+        if (mcpOAuthExchangePayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'mcpOAuthExchangePayload' when calling exchangeRemoteMcpConnectionCode(Async)");
+        }
+
+        return exchangeRemoteMcpConnectionCodeCall(mcpOAuthExchangePayload, _callback);
+    }
+
+    private ApiResponse<McpOAuthConnectResponse> exchangeRemoteMcpConnectionCodeWithHttpInfo(
+            @jakarta.annotation.Nonnull McpOAuthExchangePayload mcpOAuthExchangePayload)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                exchangeRemoteMcpConnectionCodeValidateBeforeCall(mcpOAuthExchangePayload, null);
+        Type localVarReturnType = new TypeToken<McpOAuthConnectResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call exchangeRemoteMcpConnectionCodeAsync(
+            @jakarta.annotation.Nonnull McpOAuthExchangePayload mcpOAuthExchangePayload,
+            final ApiCallback<McpOAuthConnectResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                exchangeRemoteMcpConnectionCodeValidateBeforeCall(
+                        mcpOAuthExchangePayload, _callback);
+        Type localVarReturnType = new TypeToken<McpOAuthConnectResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIexchangeRemoteMcpConnectionCodeRequest {
+        @jakarta.annotation.Nonnull private final McpOAuthExchangePayload mcpOAuthExchangePayload;
+
+        private APIexchangeRemoteMcpConnectionCodeRequest(
+                @jakarta.annotation.Nonnull McpOAuthExchangePayload mcpOAuthExchangePayload) {
+            this.mcpOAuthExchangePayload = mcpOAuthExchangePayload;
+        }
+
+        /**
+         * Build call for exchangeRemoteMcpConnectionCode
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> OAuth authorization code exchange result. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return exchangeRemoteMcpConnectionCodeCall(mcpOAuthExchangePayload, _callback);
+        }
+
+        /**
+         * Execute exchangeRemoteMcpConnectionCode request
+         * @return McpOAuthConnectResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> OAuth authorization code exchange result. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public McpOAuthConnectResponse execute() throws ApiException {
+            ApiResponse<McpOAuthConnectResponse> localVarResp =
+                    exchangeRemoteMcpConnectionCodeWithHttpInfo(mcpOAuthExchangePayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute exchangeRemoteMcpConnectionCode request with HTTP info returned
+         * @return ApiResponse&lt;McpOAuthConnectResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> OAuth authorization code exchange result. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<McpOAuthConnectResponse> executeWithHttpInfo() throws ApiException {
+            return exchangeRemoteMcpConnectionCodeWithHttpInfo(mcpOAuthExchangePayload);
+        }
+
+        /**
+         * Execute exchangeRemoteMcpConnectionCode request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> OAuth authorization code exchange result. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<McpOAuthConnectResponse> _callback)
+                throws ApiException {
+            return exchangeRemoteMcpConnectionCodeAsync(mcpOAuthExchangePayload, _callback);
+        }
+    }
+
+    /**
+     * Exchange a remote MCP authorization code
+     * Exchanges an OAuth authorization code and state for a remote MCP connection. Provider tokens stay server-side.
+     * @param mcpOAuthExchangePayload  (required)
+     * @return APIexchangeRemoteMcpConnectionCodeRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> OAuth authorization code exchange result. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIexchangeRemoteMcpConnectionCodeRequest exchangeRemoteMcpConnectionCode(
+            @jakarta.annotation.Nonnull McpOAuthExchangePayload mcpOAuthExchangePayload) {
+        return new APIexchangeRemoteMcpConnectionCodeRequest(mcpOAuthExchangePayload);
     }
 
     private okhttp3.Call getRemoteMcpConnectionMetadataCall(
