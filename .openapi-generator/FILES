@@ -230,6 +230,9 @@ src/main/java/io/vertesia/model/AppRepoRef.java
 src/main/java/io/vertesia/model/AppRepoRefs.java
 src/main/java/io/vertesia/model/AppRepoTree.java
 src/main/java/io/vertesia/model/AppRepoTreeEntry.java
+src/main/java/io/vertesia/model/AppRuntimeSettings.java
+src/main/java/io/vertesia/model/AppRuntimeSettingsResponse.java
+src/main/java/io/vertesia/model/AppRuntimeSettingsResponseBundleLimits.java
 src/main/java/io/vertesia/model/AppScaffoldDevelopmentTask.java
 src/main/java/io/vertesia/model/AppScaffoldDevelopmentTaskRequest.java
 src/main/java/io/vertesia/model/AppScaffoldModule.java
@@ -1361,6 +1364,7 @@ src/main/java/io/vertesia/model/UpdateAppInstallationOAuthApprovalPayload.java
 src/main/java/io/vertesia/model/UpdateAppInstallationToolAllowlistPayload.java
 src/main/java/io/vertesia/model/UpdateAppInstallationToolPermissionsPayload.java
 src/main/java/io/vertesia/model/UpdateAppPayload.java
+src/main/java/io/vertesia/model/UpdateAppRuntimeSettingsPayload.java
 src/main/java/io/vertesia/model/UpdateCollectionPayload.java
 src/main/java/io/vertesia/model/UpdateComparisonExperimentPayload.java
 src/main/java/io/vertesia/model/UpdateContentObjectPayload.java

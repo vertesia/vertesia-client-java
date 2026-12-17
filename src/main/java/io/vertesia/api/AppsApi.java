@@ -42,6 +42,7 @@ import io.vertesia.model.AppRepoCommits;
 import io.vertesia.model.AppRepoDocumentCommit;
 import io.vertesia.model.AppRepoRefs;
 import io.vertesia.model.AppRepoTree;
+import io.vertesia.model.AppRuntimeSettingsResponse;
 import io.vertesia.model.AppScaffoldProgress;
 import io.vertesia.model.AppToolCollection;
 import io.vertesia.model.AppVanityNameRecord;
@@ -71,6 +72,7 @@ import io.vertesia.model.UpdateAppInstallationOAuthApprovalPayload;
 import io.vertesia.model.UpdateAppInstallationToolAllowlistPayload;
 import io.vertesia.model.UpdateAppInstallationToolPermissionsPayload;
 import io.vertesia.model.UpdateAppPayload;
+import io.vertesia.model.UpdateAppRuntimeSettingsPayload;
 import io.vertesia.model.UpsertAppVersionRequest;
 import io.vertesia.model.ValidateUrlRequest;
 import io.vertesia.model.ValidateUrlResponse;
@@ -5547,6 +5549,194 @@ public class AppsApi {
      */
     public APIgetAppRepoTreeRequest getAppRepoTree(@jakarta.annotation.Nonnull String id) {
         return new APIgetAppRepoTreeRequest(id);
+    }
+
+    private okhttp3.Call getAppRuntimeSettingsCall(
+            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/apps/{id}/runtime-settings"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAppRuntimeSettingsValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling getAppRuntimeSettings(Async)");
+        }
+
+        return getAppRuntimeSettingsCall(id, _callback);
+    }
+
+    private ApiResponse<AppRuntimeSettingsResponse> getAppRuntimeSettingsWithHttpInfo(
+            @jakarta.annotation.Nonnull String id) throws ApiException {
+        okhttp3.Call localVarCall = getAppRuntimeSettingsValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<AppRuntimeSettingsResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAppRuntimeSettingsAsync(
+            @jakarta.annotation.Nonnull String id,
+            final ApiCallback<AppRuntimeSettingsResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = getAppRuntimeSettingsValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<AppRuntimeSettingsResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAppRuntimeSettingsRequest {
+        @jakarta.annotation.Nonnull private final String id;
+
+        private APIgetAppRuntimeSettingsRequest(@jakarta.annotation.Nonnull String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getAppRuntimeSettings
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Stored overrides and effective deployment limits. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAppRuntimeSettingsCall(id, _callback);
+        }
+
+        /**
+         * Execute getAppRuntimeSettings request
+         * @return AppRuntimeSettingsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Stored overrides and effective deployment limits. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public AppRuntimeSettingsResponse execute() throws ApiException {
+            ApiResponse<AppRuntimeSettingsResponse> localVarResp =
+                    getAppRuntimeSettingsWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAppRuntimeSettings request with HTTP info returned
+         * @return ApiResponse&lt;AppRuntimeSettingsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Stored overrides and effective deployment limits. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<AppRuntimeSettingsResponse> executeWithHttpInfo() throws ApiException {
+            return getAppRuntimeSettingsWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getAppRuntimeSettings request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Stored overrides and effective deployment limits. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AppRuntimeSettingsResponse> _callback)
+                throws ApiException {
+            return getAppRuntimeSettingsAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Read managed app runtime settings and deployment bundle limits
+     * Requires app:manage in the app development project. Settings are separate from the manifest.
+     * @param id  (required)
+     * @return APIgetAppRuntimeSettingsRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Stored overrides and effective deployment limits. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIgetAppRuntimeSettingsRequest getAppRuntimeSettings(
+            @jakarta.annotation.Nonnull String id) {
+        return new APIgetAppRuntimeSettingsRequest(id);
     }
 
     private okhttp3.Call getAppScaffoldProgressCall(
@@ -12492,6 +12682,225 @@ public class AppsApi {
                             updateAppInstallationToolPermissionsPayload) {
         return new APIupdateAppInstallationToolPermissionsRequest(
                 installId, updateAppInstallationToolPermissionsPayload);
+    }
+
+    private okhttp3.Call updateAppRuntimeSettingsCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull
+                    UpdateAppRuntimeSettingsPayload updateAppRuntimeSettingsPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateAppRuntimeSettingsPayload;
+
+        // create path and map variables
+        String localVarPath =
+                "/apps/{id}/runtime-settings"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "PUT",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateAppRuntimeSettingsValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull
+                    UpdateAppRuntimeSettingsPayload updateAppRuntimeSettingsPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling updateAppRuntimeSettings(Async)");
+        }
+
+        // verify the required parameter 'updateAppRuntimeSettingsPayload' is set
+        if (updateAppRuntimeSettingsPayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'updateAppRuntimeSettingsPayload' when calling updateAppRuntimeSettings(Async)");
+        }
+
+        return updateAppRuntimeSettingsCall(id, updateAppRuntimeSettingsPayload, _callback);
+    }
+
+    private ApiResponse<AppRuntimeSettingsResponse> updateAppRuntimeSettingsWithHttpInfo(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull
+                    UpdateAppRuntimeSettingsPayload updateAppRuntimeSettingsPayload)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                updateAppRuntimeSettingsValidateBeforeCall(
+                        id, updateAppRuntimeSettingsPayload, null);
+        Type localVarReturnType = new TypeToken<AppRuntimeSettingsResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateAppRuntimeSettingsAsync(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull
+                    UpdateAppRuntimeSettingsPayload updateAppRuntimeSettingsPayload,
+            final ApiCallback<AppRuntimeSettingsResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                updateAppRuntimeSettingsValidateBeforeCall(
+                        id, updateAppRuntimeSettingsPayload, _callback);
+        Type localVarReturnType = new TypeToken<AppRuntimeSettingsResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateAppRuntimeSettingsRequest {
+        @jakarta.annotation.Nonnull private final String id;
+
+        @jakarta.annotation.Nonnull
+        private final UpdateAppRuntimeSettingsPayload updateAppRuntimeSettingsPayload;
+
+        private APIupdateAppRuntimeSettingsRequest(
+                @jakarta.annotation.Nonnull String id,
+                @jakarta.annotation.Nonnull
+                        UpdateAppRuntimeSettingsPayload updateAppRuntimeSettingsPayload) {
+            this.id = id;
+            this.updateAppRuntimeSettingsPayload = updateAppRuntimeSettingsPayload;
+        }
+
+        /**
+         * Build call for updateAppRuntimeSettings
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Stored overrides and effective deployment limits. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateAppRuntimeSettingsCall(id, updateAppRuntimeSettingsPayload, _callback);
+        }
+
+        /**
+         * Execute updateAppRuntimeSettings request
+         * @return AppRuntimeSettingsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Stored overrides and effective deployment limits. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public AppRuntimeSettingsResponse execute() throws ApiException {
+            ApiResponse<AppRuntimeSettingsResponse> localVarResp =
+                    updateAppRuntimeSettingsWithHttpInfo(id, updateAppRuntimeSettingsPayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateAppRuntimeSettings request with HTTP info returned
+         * @return ApiResponse&lt;AppRuntimeSettingsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Stored overrides and effective deployment limits. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<AppRuntimeSettingsResponse> executeWithHttpInfo() throws ApiException {
+            return updateAppRuntimeSettingsWithHttpInfo(id, updateAppRuntimeSettingsPayload);
+        }
+
+        /**
+         * Execute updateAppRuntimeSettings request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Stored overrides and effective deployment limits. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AppRuntimeSettingsResponse> _callback)
+                throws ApiException {
+            return updateAppRuntimeSettingsAsync(id, updateAppRuntimeSettingsPayload, _callback);
+        }
+    }
+
+    /**
+     * Update managed app runtime settings
+     * Requires app:manage in the app development project. Null resets the override; omission preserves it. Deployment limits always apply.
+     * @param id  (required)
+     * @param updateAppRuntimeSettingsPayload  (required)
+     * @return APIupdateAppRuntimeSettingsRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Stored overrides and effective deployment limits. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIupdateAppRuntimeSettingsRequest updateAppRuntimeSettings(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull
+                    UpdateAppRuntimeSettingsPayload updateAppRuntimeSettingsPayload) {
+        return new APIupdateAppRuntimeSettingsRequest(id, updateAppRuntimeSettingsPayload);
     }
 
     private okhttp3.Call upsertAppVersionCall(
