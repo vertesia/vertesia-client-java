@@ -899,6 +899,7 @@ src/main/java/io/vertesia/model/McpApiKeyStatus.java
 src/main/java/io/vertesia/model/McpConnectionParameter.java
 src/main/java/io/vertesia/model/McpOAuthConnectResponse.java
 src/main/java/io/vertesia/model/McpOAuthDisconnectResponse.java
+src/main/java/io/vertesia/model/McpOAuthExchangePayload.java
 src/main/java/io/vertesia/model/McpOAuthTokenRequest.java
 src/main/java/io/vertesia/model/McpOAuthTokenResponse.java
 src/main/java/io/vertesia/model/McpPublicParameter.java

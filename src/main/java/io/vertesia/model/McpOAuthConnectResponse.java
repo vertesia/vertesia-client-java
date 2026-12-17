@@ -41,6 +41,16 @@ public class McpOAuthConnectResponse {
     @jakarta.annotation.Nonnull
     private Boolean success;
 
+    public static final String SERIALIZED_NAME_APP_INSTALL_ID = "app_install_id";
+
+    @SerializedName(SERIALIZED_NAME_APP_INSTALL_ID)
+    @jakarta.annotation.Nullable private String appInstallId;
+
+    public static final String SERIALIZED_NAME_COLLECTION_ID = "collection_id";
+
+    @SerializedName(SERIALIZED_NAME_COLLECTION_ID)
+    @jakarta.annotation.Nullable private String collectionId;
+
     public static final String SERIALIZED_NAME_MISSING_SCOPE = "missing_scope";
 
     @SerializedName(SERIALIZED_NAME_MISSING_SCOPE)
@@ -64,6 +74,40 @@ public class McpOAuthConnectResponse {
 
     public void setSuccess(@jakarta.annotation.Nonnull Boolean success) {
         this.success = success;
+    }
+
+    public McpOAuthConnectResponse appInstallId(@jakarta.annotation.Nullable String appInstallId) {
+        this.appInstallId = appInstallId;
+        return this;
+    }
+
+    /**
+     * The app installation the authorization connected, so a caller that kept only the state can tell which connection completed. Absent for an OAuth provider&#39;s own authorization flow.
+     * @return appInstallId
+     */
+    @jakarta.annotation.Nullable public String getAppInstallId() {
+        return appInstallId;
+    }
+
+    public void setAppInstallId(@jakarta.annotation.Nullable String appInstallId) {
+        this.appInstallId = appInstallId;
+    }
+
+    public McpOAuthConnectResponse collectionId(@jakarta.annotation.Nullable String collectionId) {
+        this.collectionId = collectionId;
+        return this;
+    }
+
+    /**
+     * The MCP collection of that installation the authorization connected. Absent when &#x60;app_install_id&#x60; is.
+     * @return collectionId
+     */
+    @jakarta.annotation.Nullable public String getCollectionId() {
+        return collectionId;
+    }
+
+    public void setCollectionId(@jakarta.annotation.Nullable String collectionId) {
+        this.collectionId = collectionId;
     }
 
     public McpOAuthConnectResponse missingScope(@jakarta.annotation.Nullable String missingScope) {
@@ -93,12 +137,14 @@ public class McpOAuthConnectResponse {
         }
         McpOAuthConnectResponse mcpOAuthConnectResponse = (McpOAuthConnectResponse) o;
         return Objects.equals(this.success, mcpOAuthConnectResponse.success)
+                && Objects.equals(this.appInstallId, mcpOAuthConnectResponse.appInstallId)
+                && Objects.equals(this.collectionId, mcpOAuthConnectResponse.collectionId)
                 && Objects.equals(this.missingScope, mcpOAuthConnectResponse.missingScope);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(success, missingScope);
+        return Objects.hash(success, appInstallId, collectionId, missingScope);
     }
 
     @Override
@@ -106,6 +152,8 @@ public class McpOAuthConnectResponse {
         StringBuilder sb = new StringBuilder();
         sb.append("class McpOAuthConnectResponse {\n");
         sb.append("    success: ").append(toIndentedString(success)).append("\n");
+        sb.append("    appInstallId: ").append(toIndentedString(appInstallId)).append("\n");
+        sb.append("    collectionId: ").append(toIndentedString(collectionId)).append("\n");
         sb.append("    missingScope: ").append(toIndentedString(missingScope)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -124,7 +172,10 @@ public class McpOAuthConnectResponse {
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields = new HashSet<String>(Arrays.asList("success", "missing_scope"));
+        openapiFields =
+                new HashSet<String>(
+                        Arrays.asList(
+                                "success", "app_install_id", "collection_id", "missing_scope"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("success"));
@@ -160,6 +211,22 @@ public class McpOAuthConnectResponse {
             }
         }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+        if ((jsonObj.get("app_install_id") != null && !jsonObj.get("app_install_id").isJsonNull())
+                && !jsonObj.get("app_install_id").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `app_install_id` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("app_install_id").toString()));
+        }
+        if ((jsonObj.get("collection_id") != null && !jsonObj.get("collection_id").isJsonNull())
+                && !jsonObj.get("collection_id").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `collection_id` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("collection_id").toString()));
+        }
         if ((jsonObj.get("missing_scope") != null && !jsonObj.get("missing_scope").isJsonNull())
                 && !jsonObj.get("missing_scope").isJsonPrimitive()) {
             throw new IllegalArgumentException(
