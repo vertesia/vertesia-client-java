@@ -305,6 +305,7 @@ src/main/java/io/vertesia/model/AutonomousRunResponse.java
 src/main/java/io/vertesia/model/AvailableAIModel.java
 src/main/java/io/vertesia/model/AwsConfiguration.java
 src/main/java/io/vertesia/model/AzureBlockBlobUploadSession.java
+src/main/java/io/vertesia/model/AzureConfiguration.java
 src/main/java/io/vertesia/model/AzureFoundryChatOptions.java
 src/main/java/io/vertesia/model/BatchQueryPayload.java
 src/main/java/io/vertesia/model/BatchQueryPayloadQueriesInner.java
@@ -1289,6 +1290,7 @@ src/main/java/io/vertesia/model/SupportedEmbeddingTypes.java
 src/main/java/io/vertesia/model/SupportedIntegrations.java
 src/main/java/io/vertesia/model/SupportedIntegrationsAskUserWebhook.java
 src/main/java/io/vertesia/model/SupportedIntegrationsAws.java
+src/main/java/io/vertesia/model/SupportedIntegrationsAzure.java
 src/main/java/io/vertesia/model/SupportedIntegrationsExa.java
 src/main/java/io/vertesia/model/SupportedIntegrationsGithub.java
 src/main/java/io/vertesia/model/SupportedIntegrationsGladia.java

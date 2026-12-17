@@ -685,6 +685,9 @@ public class JSON {
                                         classByDiscriminatorValue.put(
                                                 "aws", io.vertesia.model.AwsConfiguration.class);
                                         classByDiscriminatorValue.put(
+                                                "azure",
+                                                io.vertesia.model.AzureConfiguration.class);
+                                        classByDiscriminatorValue.put(
                                                 "exa",
                                                 io.vertesia.model.ExaConfigurationInput.class);
                                         classByDiscriminatorValue.put(
@@ -732,6 +735,9 @@ public class JSON {
                                                         .class);
                                         classByDiscriminatorValue.put(
                                                 "aws", io.vertesia.model.AwsConfiguration.class);
+                                        classByDiscriminatorValue.put(
+                                                "azure",
+                                                io.vertesia.model.AzureConfiguration.class);
                                         classByDiscriminatorValue.put(
                                                 "exa", io.vertesia.model.ExaConfiguration.class);
                                         classByDiscriminatorValue.put(
@@ -1522,6 +1528,8 @@ public class JSON {
                 new io.vertesia.model.AwsConfiguration.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.AzureBlockBlobUploadSession.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.AzureConfiguration.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.AzureFoundryChatOptions.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(

@@ -51,6 +51,8 @@ public class ProjectIntegrationConfigRequest extends AbstractOpenApiSchema {
                     gson.getDelegateAdapter(this, TypeToken.get(GithubConfigurationInput.class));
             final TypeAdapter<AwsConfiguration> adapterAwsConfiguration =
                     gson.getDelegateAdapter(this, TypeToken.get(AwsConfiguration.class));
+            final TypeAdapter<AzureConfiguration> adapterAzureConfiguration =
+                    gson.getDelegateAdapter(this, TypeToken.get(AzureConfiguration.class));
             final TypeAdapter<MagicPdfConfiguration> adapterMagicPdfConfiguration =
                     gson.getDelegateAdapter(this, TypeToken.get(MagicPdfConfiguration.class));
             final TypeAdapter<SerperConfigurationInput> adapterSerperConfigurationInput =
@@ -103,6 +105,15 @@ public class ProjectIntegrationConfigRequest extends AbstractOpenApiSchema {
                                 JsonElement element =
                                         adapterAwsConfiguration.toJsonTree(
                                                 (AwsConfiguration) value.getActualInstance());
+                                JsonOutput.writeModel(
+                                        out, elementAdapter, element, value.getActualInstance());
+                                return;
+                            }
+                            // check if the actual instance is of the type `AzureConfiguration`
+                            if (value.getActualInstance() instanceof AzureConfiguration) {
+                                JsonElement element =
+                                        adapterAzureConfiguration.toJsonTree(
+                                                (AzureConfiguration) value.getActualInstance());
                                 JsonOutput.writeModel(
                                         out, elementAdapter, element, value.getActualInstance());
                                 return;
@@ -176,7 +187,7 @@ public class ProjectIntegrationConfigRequest extends AbstractOpenApiSchema {
                                 return;
                             }
                             throw new IOException(
-                                    "Failed to serialize as the type doesn't match oneOf schemas: AskUserWebhookConfigurationInput, AwsConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput");
+                                    "Failed to serialize as the type doesn't match oneOf schemas: AskUserWebhookConfigurationInput, AwsConfiguration, AzureConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput");
                         }
 
                         @Override
@@ -259,6 +270,28 @@ public class ProjectIntegrationConfigRequest extends AbstractOpenApiSchema {
                                 log.log(
                                         Level.FINER,
                                         "Input data does not match schema 'AwsConfiguration'",
+                                        e);
+                            }
+                            // deserialize AzureConfiguration
+                            try {
+                                // validate the JSON object to see if any exception is thrown
+                                checkDiscriminator(jsonElement, "azure");
+                                AzureConfiguration.validateJsonElement(jsonElement);
+                                actualAdapter = adapterAzureConfiguration;
+                                match++;
+                                log.log(
+                                        Level.FINER,
+                                        "Input data matches schema 'AzureConfiguration'");
+                            } catch (Exception e) {
+                                // deserialization failed, continue
+                                errorMessages.add(
+                                        String.format(
+                                                java.util.Locale.ROOT,
+                                                "Deserialization for AzureConfiguration failed with `%s`.",
+                                                e.getMessage()));
+                                log.log(
+                                        Level.FINER,
+                                        "Input data does not match schema 'AzureConfiguration'",
                                         e);
                             }
                             // deserialize MagicPdfConfiguration
@@ -430,6 +463,7 @@ public class ProjectIntegrationConfigRequest extends AbstractOpenApiSchema {
         schemas.put("GladiaConfigurationInput", GladiaConfigurationInput.class);
         schemas.put("GithubConfigurationInput", GithubConfigurationInput.class);
         schemas.put("AwsConfiguration", AwsConfiguration.class);
+        schemas.put("AzureConfiguration", AzureConfiguration.class);
         schemas.put("MagicPdfConfiguration", MagicPdfConfiguration.class);
         schemas.put("SerperConfigurationInput", SerperConfigurationInput.class);
         schemas.put("ExaConfigurationInput", ExaConfigurationInput.class);
@@ -446,7 +480,7 @@ public class ProjectIntegrationConfigRequest extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * AskUserWebhookConfigurationInput, AwsConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput
+     * AskUserWebhookConfigurationInput, AwsConfiguration, AzureConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -468,6 +502,11 @@ public class ProjectIntegrationConfigRequest extends AbstractOpenApiSchema {
         }
 
         if (instance instanceof AwsConfiguration) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AzureConfiguration) {
             super.setActualInstance(instance);
             return;
         }
@@ -503,14 +542,14 @@ public class ProjectIntegrationConfigRequest extends AbstractOpenApiSchema {
         }
 
         throw new RuntimeException(
-                "Invalid instance type. Must be AskUserWebhookConfigurationInput, AwsConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput");
+                "Invalid instance type. Must be AskUserWebhookConfigurationInput, AwsConfiguration, AzureConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * AskUserWebhookConfigurationInput, AwsConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput
+     * AskUserWebhookConfigurationInput, AwsConfiguration, AzureConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput
      *
-     * @return The actual instance (AskUserWebhookConfigurationInput, AwsConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput)
+     * @return The actual instance (AskUserWebhookConfigurationInput, AwsConfiguration, AzureConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -552,6 +591,18 @@ public class ProjectIntegrationConfigRequest extends AbstractOpenApiSchema {
     @SuppressWarnings("unchecked")
     public AwsConfiguration getAwsConfiguration() throws ClassCastException {
         return (AwsConfiguration) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AzureConfiguration`. If the actual instance is not `AzureConfiguration`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AzureConfiguration`
+     * @throws ClassCastException if the instance is not `AzureConfiguration`
+     */
+    @SuppressWarnings("unchecked")
+    public AzureConfiguration getAzureConfiguration() throws ClassCastException {
+        return (AzureConfiguration) super.getActualInstance();
     }
 
     /**
@@ -679,6 +730,19 @@ public class ProjectIntegrationConfigRequest extends AbstractOpenApiSchema {
                             e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with AzureConfiguration
+        try {
+            checkDiscriminator(jsonElement, "azure");
+            AzureConfiguration.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Deserialization for AzureConfiguration failed with `%s`.",
+                            e.getMessage()));
+            // continue to the next one
+        }
         // validate the json string with MagicPdfConfiguration
         try {
             checkDiscriminator(jsonElement, "magic_pdf");
@@ -761,7 +825,7 @@ public class ProjectIntegrationConfigRequest extends AbstractOpenApiSchema {
             throw new IOException(
                     String.format(
                             java.util.Locale.ROOT,
-                            "The JSON string is invalid for ProjectIntegrationConfigRequest with oneOf schemas: AskUserWebhookConfigurationInput, AwsConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s",
+                            "The JSON string is invalid for ProjectIntegrationConfigRequest with oneOf schemas: AskUserWebhookConfigurationInput, AwsConfiguration, AzureConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s",
                             validCount,
                             errorMessages,
                             jsonElement.toString()));
@@ -790,6 +854,7 @@ public class ProjectIntegrationConfigRequest extends AbstractOpenApiSchema {
             case "":
             case "ask_user_webhook":
             case "aws":
+            case "azure":
             case "exa":
             case "github":
             case "gladia":

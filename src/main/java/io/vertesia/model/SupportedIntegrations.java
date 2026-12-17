@@ -30,6 +30,8 @@ public enum SupportedIntegrations {
 
     AWS("aws"),
 
+    AZURE("azure"),
+
     MAGIC_PDF("magic_pdf"),
 
     SERPER("serper"),
