@@ -104,6 +104,11 @@ public class ModionEnvConfig {
     @SerializedName(SERIALIZED_NAME_VERIFICATION)
     @jakarta.annotation.Nullable private ModionVerifyEnvConfig verification;
 
+    public static final String SERIALIZED_NAME_ROUTE_SUBAGENTS_TURN0 = "route_subagents_turn0";
+
+    @SerializedName(SERIALIZED_NAME_ROUTE_SUBAGENTS_TURN0)
+    @jakarta.annotation.Nullable private Boolean routeSubagentsTurn0;
+
     public ModionEnvConfig() {}
 
     public ModionEnvConfig mode(@jakarta.annotation.Nullable ModionRoutingMode mode) {
@@ -344,6 +349,24 @@ public class ModionEnvConfig {
         this.verification = verification;
     }
 
+    public ModionEnvConfig routeSubagentsTurn0(
+            @jakarta.annotation.Nullable Boolean routeSubagentsTurn0) {
+        this.routeSubagentsTurn0 = routeSubagentsTurn0;
+        return this;
+    }
+
+    /**
+     * When true, spawned sub-agent workstreams route independently via Turn-0 Modion instead of inheriting the parent concrete model.
+     * @return routeSubagentsTurn0
+     */
+    @jakarta.annotation.Nullable public Boolean getRouteSubagentsTurn0() {
+        return routeSubagentsTurn0;
+    }
+
+    public void setRouteSubagentsTurn0(@jakarta.annotation.Nullable Boolean routeSubagentsTurn0) {
+        this.routeSubagentsTurn0 = routeSubagentsTurn0;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -365,7 +388,8 @@ public class ModionEnvConfig {
                 && Objects.equals(this.routerMaxTokens, modionEnvConfig.routerMaxTokens)
                 && Objects.equals(this.effortModulation, modionEnvConfig.effortModulation)
                 && Objects.equals(this.escalation, modionEnvConfig.escalation)
-                && Objects.equals(this.verification, modionEnvConfig.verification);
+                && Objects.equals(this.verification, modionEnvConfig.verification)
+                && Objects.equals(this.routeSubagentsTurn0, modionEnvConfig.routeSubagentsTurn0);
     }
 
     @Override
@@ -383,7 +407,8 @@ public class ModionEnvConfig {
                 routerMaxTokens,
                 effortModulation,
                 escalation,
-                verification);
+                verification,
+                routeSubagentsTurn0);
     }
 
     @Override
@@ -403,6 +428,9 @@ public class ModionEnvConfig {
         sb.append("    effortModulation: ").append(toIndentedString(effortModulation)).append("\n");
         sb.append("    escalation: ").append(toIndentedString(escalation)).append("\n");
         sb.append("    verification: ").append(toIndentedString(verification)).append("\n");
+        sb.append("    routeSubagentsTurn0: ")
+                .append(toIndentedString(routeSubagentsTurn0))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -438,7 +466,8 @@ public class ModionEnvConfig {
                                 "router_max_tokens",
                                 "effort_modulation",
                                 "escalation",
-                                "verification"));
+                                "verification",
+                                "route_subagents_turn0"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(0);
