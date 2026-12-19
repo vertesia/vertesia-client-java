@@ -77,6 +77,16 @@ public class CostTimeSeriesPoint {
     @jakarta.annotation.Nonnull
     private BigDecimal calls;
 
+    public static final String SERIALIZED_NAME_PAGES = "pages";
+
+    @SerializedName(SERIALIZED_NAME_PAGES)
+    @jakarta.annotation.Nullable private BigDecimal pages;
+
+    public static final String SERIALIZED_NAME_RUNS = "runs";
+
+    @SerializedName(SERIALIZED_NAME_RUNS)
+    @jakarta.annotation.Nullable private BigDecimal runs;
+
     public CostTimeSeriesPoint() {}
 
     public CostTimeSeriesPoint timestamp(@jakarta.annotation.Nonnull String timestamp) {
@@ -206,6 +216,40 @@ public class CostTimeSeriesPoint {
         this.calls = calls;
     }
 
+    public CostTimeSeriesPoint pages(@jakarta.annotation.Nullable BigDecimal pages) {
+        this.pages = pages;
+        return this;
+    }
+
+    /**
+     * Per-page inference units (&#x60;inference/pages&#x60;) in this period
+     * @return pages
+     */
+    @jakarta.annotation.Nullable public BigDecimal getPages() {
+        return pages;
+    }
+
+    public void setPages(@jakarta.annotation.Nullable BigDecimal pages) {
+        this.pages = pages;
+    }
+
+    public CostTimeSeriesPoint runs(@jakarta.annotation.Nullable BigDecimal runs) {
+        this.runs = runs;
+        return this;
+    }
+
+    /**
+     * Per-run inference units (&#x60;inference/runs&#x60;) in this period
+     * @return runs
+     */
+    @jakarta.annotation.Nullable public BigDecimal getRuns() {
+        return runs;
+    }
+
+    public void setRuns(@jakarta.annotation.Nullable BigDecimal runs) {
+        this.runs = runs;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -222,7 +266,9 @@ public class CostTimeSeriesPoint {
                 && Objects.equals(
                         this.cacheWriteInputTokens, costTimeSeriesPoint.cacheWriteInputTokens)
                 && Objects.equals(this.outputTokens, costTimeSeriesPoint.outputTokens)
-                && Objects.equals(this.calls, costTimeSeriesPoint.calls);
+                && Objects.equals(this.calls, costTimeSeriesPoint.calls)
+                && Objects.equals(this.pages, costTimeSeriesPoint.pages)
+                && Objects.equals(this.runs, costTimeSeriesPoint.runs);
     }
 
     @Override
@@ -234,7 +280,9 @@ public class CostTimeSeriesPoint {
                 cachedInputTokens,
                 cacheWriteInputTokens,
                 outputTokens,
-                calls);
+                calls,
+                pages,
+                runs);
     }
 
     @Override
@@ -252,6 +300,8 @@ public class CostTimeSeriesPoint {
                 .append("\n");
         sb.append("    outputTokens: ").append(toIndentedString(outputTokens)).append("\n");
         sb.append("    calls: ").append(toIndentedString(calls)).append("\n");
+        sb.append("    pages: ").append(toIndentedString(pages)).append("\n");
+        sb.append("    runs: ").append(toIndentedString(runs)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -278,7 +328,9 @@ public class CostTimeSeriesPoint {
                                 "cached_input_tokens",
                                 "cache_write_input_tokens",
                                 "output_tokens",
-                                "calls"));
+                                "calls",
+                                "pages",
+                                "runs"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields =

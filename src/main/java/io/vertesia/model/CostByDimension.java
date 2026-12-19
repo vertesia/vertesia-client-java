@@ -95,6 +95,16 @@ public class CostByDimension {
     @jakarta.annotation.Nonnull
     private BigDecimal calls;
 
+    public static final String SERIALIZED_NAME_PAGES = "pages";
+
+    @SerializedName(SERIALIZED_NAME_PAGES)
+    @jakarta.annotation.Nullable private BigDecimal pages;
+
+    public static final String SERIALIZED_NAME_RUNS = "runs";
+
+    @SerializedName(SERIALIZED_NAME_RUNS)
+    @jakarta.annotation.Nullable private BigDecimal runs;
+
     public static final String SERIALIZED_NAME_PERIODS = "periods";
 
     @SerializedName(SERIALIZED_NAME_PERIODS)
@@ -280,6 +290,40 @@ public class CostByDimension {
         this.calls = calls;
     }
 
+    public CostByDimension pages(@jakarta.annotation.Nullable BigDecimal pages) {
+        this.pages = pages;
+        return this;
+    }
+
+    /**
+     * Per-page inference units (&#x60;inference/pages&#x60;)
+     * @return pages
+     */
+    @jakarta.annotation.Nullable public BigDecimal getPages() {
+        return pages;
+    }
+
+    public void setPages(@jakarta.annotation.Nullable BigDecimal pages) {
+        this.pages = pages;
+    }
+
+    public CostByDimension runs(@jakarta.annotation.Nullable BigDecimal runs) {
+        this.runs = runs;
+        return this;
+    }
+
+    /**
+     * Per-run inference units (&#x60;inference/runs&#x60;)
+     * @return runs
+     */
+    @jakarta.annotation.Nullable public BigDecimal getRuns() {
+        return runs;
+    }
+
+    public void setRuns(@jakarta.annotation.Nullable BigDecimal runs) {
+        this.runs = runs;
+    }
+
     public CostByDimension periods(@jakarta.annotation.Nullable List<CostTimeSeriesPoint> periods) {
         this.periods = periods;
         return this;
@@ -324,6 +368,8 @@ public class CostByDimension {
                 && Objects.equals(this.cacheWriteInputTokens, costByDimension.cacheWriteInputTokens)
                 && Objects.equals(this.outputTokens, costByDimension.outputTokens)
                 && Objects.equals(this.calls, costByDimension.calls)
+                && Objects.equals(this.pages, costByDimension.pages)
+                && Objects.equals(this.runs, costByDimension.runs)
                 && Objects.equals(this.periods, costByDimension.periods);
     }
 
@@ -340,6 +386,8 @@ public class CostByDimension {
                 cacheWriteInputTokens,
                 outputTokens,
                 calls,
+                pages,
+                runs,
                 periods);
     }
 
@@ -361,6 +409,8 @@ public class CostByDimension {
                 .append("\n");
         sb.append("    outputTokens: ").append(toIndentedString(outputTokens)).append("\n");
         sb.append("    calls: ").append(toIndentedString(calls)).append("\n");
+        sb.append("    pages: ").append(toIndentedString(pages)).append("\n");
+        sb.append("    runs: ").append(toIndentedString(runs)).append("\n");
         sb.append("    periods: ").append(toIndentedString(periods)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -392,6 +442,8 @@ public class CostByDimension {
                                 "cache_write_input_tokens",
                                 "output_tokens",
                                 "calls",
+                                "pages",
+                                "runs",
                                 "periods"));
 
         // a set of required properties/fields (JSON key names)

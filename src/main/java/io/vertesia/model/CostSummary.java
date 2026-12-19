@@ -78,6 +78,16 @@ public class CostSummary {
     @jakarta.annotation.Nonnull
     private BigDecimal totalDurationMs;
 
+    public static final String SERIALIZED_NAME_TOTAL_PAGES = "total_pages";
+
+    @SerializedName(SERIALIZED_NAME_TOTAL_PAGES)
+    @jakarta.annotation.Nullable private BigDecimal totalPages;
+
+    public static final String SERIALIZED_NAME_TOTAL_RUNS = "total_runs";
+
+    @SerializedName(SERIALIZED_NAME_TOTAL_RUNS)
+    @jakarta.annotation.Nullable private BigDecimal totalRuns;
+
     public CostSummary() {}
 
     public CostSummary totalCost(@jakarta.annotation.Nonnull BigDecimal totalCost) {
@@ -208,6 +218,40 @@ public class CostSummary {
         this.totalDurationMs = totalDurationMs;
     }
 
+    public CostSummary totalPages(@jakarta.annotation.Nullable BigDecimal totalPages) {
+        this.totalPages = totalPages;
+        return this;
+    }
+
+    /**
+     * Total per-page inference units (&#x60;inference/pages&#x60;)
+     * @return totalPages
+     */
+    @jakarta.annotation.Nullable public BigDecimal getTotalPages() {
+        return totalPages;
+    }
+
+    public void setTotalPages(@jakarta.annotation.Nullable BigDecimal totalPages) {
+        this.totalPages = totalPages;
+    }
+
+    public CostSummary totalRuns(@jakarta.annotation.Nullable BigDecimal totalRuns) {
+        this.totalRuns = totalRuns;
+        return this;
+    }
+
+    /**
+     * Total per-run inference units (&#x60;inference/runs&#x60;)
+     * @return totalRuns
+     */
+    @jakarta.annotation.Nullable public BigDecimal getTotalRuns() {
+        return totalRuns;
+    }
+
+    public void setTotalRuns(@jakarta.annotation.Nullable BigDecimal totalRuns) {
+        this.totalRuns = totalRuns;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -224,7 +268,9 @@ public class CostSummary {
                         this.totalCacheWriteInputTokens, costSummary.totalCacheWriteInputTokens)
                 && Objects.equals(this.totalOutputTokens, costSummary.totalOutputTokens)
                 && Objects.equals(this.totalCalls, costSummary.totalCalls)
-                && Objects.equals(this.totalDurationMs, costSummary.totalDurationMs);
+                && Objects.equals(this.totalDurationMs, costSummary.totalDurationMs)
+                && Objects.equals(this.totalPages, costSummary.totalPages)
+                && Objects.equals(this.totalRuns, costSummary.totalRuns);
     }
 
     @Override
@@ -236,7 +282,9 @@ public class CostSummary {
                 totalCacheWriteInputTokens,
                 totalOutputTokens,
                 totalCalls,
-                totalDurationMs);
+                totalDurationMs,
+                totalPages,
+                totalRuns);
     }
 
     @Override
@@ -256,6 +304,8 @@ public class CostSummary {
                 .append("\n");
         sb.append("    totalCalls: ").append(toIndentedString(totalCalls)).append("\n");
         sb.append("    totalDurationMs: ").append(toIndentedString(totalDurationMs)).append("\n");
+        sb.append("    totalPages: ").append(toIndentedString(totalPages)).append("\n");
+        sb.append("    totalRuns: ").append(toIndentedString(totalRuns)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -282,7 +332,9 @@ public class CostSummary {
                                 "total_cache_write_input_tokens",
                                 "total_output_tokens",
                                 "total_calls",
-                                "total_duration_ms"));
+                                "total_duration_ms",
+                                "total_pages",
+                                "total_runs"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields =
