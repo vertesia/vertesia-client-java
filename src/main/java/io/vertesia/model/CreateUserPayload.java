@@ -88,6 +88,11 @@ public class CreateUserPayload {
     @SerializedName(SERIALIZED_NAME_FEDERATION_IDENTITIES)
     @jakarta.annotation.Nullable private List<IamFederationIdentity> federationIdentities = new ArrayList<>();
 
+    public static final String SERIALIZED_NAME_PROJECT_ROLE = "project_role";
+
+    @SerializedName(SERIALIZED_NAME_PROJECT_ROLE)
+    @jakarta.annotation.Nullable private String projectRole;
+
     public CreateUserPayload() {}
 
     public CreateUserPayload name(@jakarta.annotation.Nullable String name) {
@@ -280,6 +285,23 @@ public class CreateUserPayload {
         this.federationIdentities = federationIdentities;
     }
 
+    public CreateUserPayload projectRole(@jakarta.annotation.Nullable String projectRole) {
+        this.projectRole = projectRole;
+        return this;
+    }
+
+    /**
+     * Role to give the user on the token&#39;s project, a built-in role or a custom role (&#x60;c:&lt;name&gt;&#x60;), in the same request. Available only in regions that enable it. Needs &#x60;project:admin&#x60; on that project, and the role cannot hold a permission the caller lacks. &#x60;groups&#x60; and authorization attributes are then refused, an existing user must already be a permanent member of the account, and a different role the user already has on the project is not replaced.
+     * @return projectRole
+     */
+    @jakarta.annotation.Nullable public String getProjectRole() {
+        return projectRole;
+    }
+
+    public void setProjectRole(@jakarta.annotation.Nullable String projectRole) {
+        this.projectRole = projectRole;
+    }
+
     /**
      * A container for additional, undeclared properties.
      * This is a holder for any undeclared properties as specified with
@@ -343,6 +365,7 @@ public class CreateUserPayload {
                 && Objects.equals(this.email, createUserPayload.email)
                 && Objects.equals(this.groups, createUserPayload.groups)
                 && Objects.equals(this.federationIdentities, createUserPayload.federationIdentities)
+                && Objects.equals(this.projectRole, createUserPayload.projectRole)
                 && Objects.equals(
                         this.additionalProperties, createUserPayload.additionalProperties);
     }
@@ -359,6 +382,7 @@ public class CreateUserPayload {
                 email,
                 groups,
                 federationIdentities,
+                projectRole,
                 additionalProperties);
     }
 
@@ -377,6 +401,7 @@ public class CreateUserPayload {
         sb.append("    federationIdentities: ")
                 .append(toIndentedString(federationIdentities))
                 .append("\n");
+        sb.append("    projectRole: ").append(toIndentedString(projectRole)).append("\n");
         sb.append("    additionalProperties: ")
                 .append(toIndentedString(additionalProperties))
                 .append("\n");
@@ -408,7 +433,8 @@ public class CreateUserPayload {
                                 "compartments",
                                 "email",
                                 "groups",
-                                "federation_identities"));
+                                "federation_identities",
+                                "project_role"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("email"));
@@ -515,6 +541,14 @@ public class CreateUserPayload {
                 }
                 ;
             }
+        }
+        if ((jsonObj.get("project_role") != null && !jsonObj.get("project_role").isJsonNull())
+                && !jsonObj.get("project_role").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `project_role` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("project_role").toString()));
         }
     }
 
