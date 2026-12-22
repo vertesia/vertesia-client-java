@@ -6199,6 +6199,8 @@ public class AgentRunsApi {
             @jakarta.annotation.Nullable BigDecimal since,
             @jakarta.annotation.Nullable Boolean skipHistory,
             @jakarta.annotation.Nullable Integer sinceSeq,
+            @jakarta.annotation.Nullable BigDecimal endAfter,
+            @jakarta.annotation.Nullable Integer endAfterSeq,
             final ApiCallback _callback)
             throws ApiException {
         String basePath = null;
@@ -6242,6 +6244,15 @@ public class AgentRunsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("since_seq", sinceSeq));
         }
 
+        if (endAfter != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("end_after", endAfter));
+        }
+
+        if (endAfterSeq != null) {
+            localVarQueryParams.addAll(
+                    localVarApiClient.parameterToPair("end_after_seq", endAfterSeq));
+        }
+
         final String[] localVarAccepts = {"text/event-stream", "application/json"};
         final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
         if (localVarAccept != null) {
@@ -6276,6 +6287,8 @@ public class AgentRunsApi {
             @jakarta.annotation.Nullable BigDecimal since,
             @jakarta.annotation.Nullable Boolean skipHistory,
             @jakarta.annotation.Nullable Integer sinceSeq,
+            @jakarta.annotation.Nullable BigDecimal endAfter,
+            @jakarta.annotation.Nullable Integer endAfterSeq,
             final ApiCallback _callback)
             throws ApiException {
         // verify the required parameter 'agentRunId' is set
@@ -6284,17 +6297,21 @@ public class AgentRunsApi {
                     "Missing the required parameter 'agentRunId' when calling streamAgentRun(Async)");
         }
 
-        return streamAgentRunCall(agentRunId, since, skipHistory, sinceSeq, _callback);
+        return streamAgentRunCall(
+                agentRunId, since, skipHistory, sinceSeq, endAfter, endAfterSeq, _callback);
     }
 
     private ApiResponse<String> streamAgentRunWithHttpInfo(
             @jakarta.annotation.Nonnull String agentRunId,
             @jakarta.annotation.Nullable BigDecimal since,
             @jakarta.annotation.Nullable Boolean skipHistory,
-            @jakarta.annotation.Nullable Integer sinceSeq)
+            @jakarta.annotation.Nullable Integer sinceSeq,
+            @jakarta.annotation.Nullable BigDecimal endAfter,
+            @jakarta.annotation.Nullable Integer endAfterSeq)
             throws ApiException {
         okhttp3.Call localVarCall =
-                streamAgentRunValidateBeforeCall(agentRunId, since, skipHistory, sinceSeq, null);
+                streamAgentRunValidateBeforeCall(
+                        agentRunId, since, skipHistory, sinceSeq, endAfter, endAfterSeq, null);
         Type localVarReturnType = new TypeToken<String>() {}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -6304,12 +6321,14 @@ public class AgentRunsApi {
             @jakarta.annotation.Nullable BigDecimal since,
             @jakarta.annotation.Nullable Boolean skipHistory,
             @jakarta.annotation.Nullable Integer sinceSeq,
+            @jakarta.annotation.Nullable BigDecimal endAfter,
+            @jakarta.annotation.Nullable Integer endAfterSeq,
             final ApiCallback<String> _callback)
             throws ApiException {
 
         okhttp3.Call localVarCall =
                 streamAgentRunValidateBeforeCall(
-                        agentRunId, since, skipHistory, sinceSeq, _callback);
+                        agentRunId, since, skipHistory, sinceSeq, endAfter, endAfterSeq, _callback);
         Type localVarReturnType = new TypeToken<String>() {}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -6320,6 +6339,8 @@ public class AgentRunsApi {
         @jakarta.annotation.Nullable private BigDecimal since;
         @jakarta.annotation.Nullable private Boolean skipHistory;
         @jakarta.annotation.Nullable private Integer sinceSeq;
+        @jakarta.annotation.Nullable private BigDecimal endAfter;
+        @jakarta.annotation.Nullable private Integer endAfterSeq;
 
         private APIstreamAgentRunRequest(@jakarta.annotation.Nonnull String agentRunId) {
             this.agentRunId = agentRunId;
@@ -6357,6 +6378,27 @@ public class AgentRunsApi {
         }
 
         /**
+         * Set endAfter
+         * @param endAfter The newest message timestamp the client already delivered, when it resumes with an overlap (&#x60;since&#x60; before it). A COMPLETE or TERMINATED message at or before it is still streamed, but does not end the stream: it belongs to what the client had already read, such as the previous attempt of a restarted run. Within that millisecond, &#x60;end_after_seq&#x60; tells a message stored after it. (optional)
+         * @return APIstreamAgentRunRequest
+         */
+        public APIstreamAgentRunRequest endAfter(@jakarta.annotation.Nullable BigDecimal endAfter) {
+            this.endAfter = endAfter;
+            return this;
+        }
+
+        /**
+         * Set endAfterSeq
+         * @param endAfterSeq The highest &#x60;seq&#x60; the client delivered in the &#x60;end_after&#x60; millisecond. A terminal message of that millisecond with a higher &#x60;seq&#x60; was stored after what the client read, and ends the stream. Without it, no terminal message of that millisecond ends the stream. (optional)
+         * @return APIstreamAgentRunRequest
+         */
+        public APIstreamAgentRunRequest endAfterSeq(
+                @jakarta.annotation.Nullable Integer endAfterSeq) {
+            this.endAfterSeq = endAfterSeq;
+            return this;
+        }
+
+        /**
          * Build call for streamAgentRun
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -6371,7 +6413,8 @@ public class AgentRunsApi {
          * </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return streamAgentRunCall(agentRunId, since, skipHistory, sinceSeq, _callback);
+            return streamAgentRunCall(
+                    agentRunId, since, skipHistory, sinceSeq, endAfter, endAfterSeq, _callback);
         }
 
         /**
@@ -6389,7 +6432,8 @@ public class AgentRunsApi {
          */
         public String execute() throws ApiException {
             ApiResponse<String> localVarResp =
-                    streamAgentRunWithHttpInfo(agentRunId, since, skipHistory, sinceSeq);
+                    streamAgentRunWithHttpInfo(
+                            agentRunId, since, skipHistory, sinceSeq, endAfter, endAfterSeq);
             return localVarResp.getData();
         }
 
@@ -6407,7 +6451,8 @@ public class AgentRunsApi {
          * </table>
          */
         public ApiResponse<String> executeWithHttpInfo() throws ApiException {
-            return streamAgentRunWithHttpInfo(agentRunId, since, skipHistory, sinceSeq);
+            return streamAgentRunWithHttpInfo(
+                    agentRunId, since, skipHistory, sinceSeq, endAfter, endAfterSeq);
         }
 
         /**
@@ -6425,7 +6470,8 @@ public class AgentRunsApi {
          * </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<String> _callback) throws ApiException {
-            return streamAgentRunAsync(agentRunId, since, skipHistory, sinceSeq, _callback);
+            return streamAgentRunAsync(
+                    agentRunId, since, skipHistory, sinceSeq, endAfter, endAfterSeq, _callback);
         }
     }
 
