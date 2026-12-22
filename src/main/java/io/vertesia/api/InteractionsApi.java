@@ -8567,7 +8567,7 @@ public class InteractionsApi {
 
     /**
      * Resolve an interaction
-     * Resolves an interaction by ID or endpoint name, including optional &#x60;@version&#x60; or &#x60;@tag&#x60; suffixes, and returns the environment and model that execution would use.  **Required permissions:** &#x60;interaction:read&#x60;
+     * Resolves an interaction by ID or endpoint name, including optional &#x60;@version&#x60; or &#x60;@tag&#x60; suffixes, and returns the environment and model that execution would use.  **Required permissions:** Any of &#x60;interaction:read&#x60;, &#x60;interaction:execute&#x60;
      * @param nameOrId  (required)
      * @return APIresolveInteractionRequest
      * @http.response.details
