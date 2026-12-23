@@ -43,6 +43,11 @@ public class UpdateContentSourcePayload {
     @SerializedName(SERIALIZED_NAME_SELECTION)
     @jakarta.annotation.Nullable private GoogleDriveSelection selection;
 
+    public static final String SERIALIZED_NAME_CREDENTIALS = "credentials";
+
+    @SerializedName(SERIALIZED_NAME_CREDENTIALS)
+    @jakarta.annotation.Nullable private ContentSourceCredentials credentials;
+
     public static final String SERIALIZED_NAME_NAME = "name";
 
     @SerializedName(SERIALIZED_NAME_NAME)
@@ -106,6 +111,24 @@ public class UpdateContentSourcePayload {
 
     public void setSelection(@jakarta.annotation.Nullable GoogleDriveSelection selection) {
         this.selection = selection;
+    }
+
+    public UpdateContentSourcePayload credentials(
+            @jakarta.annotation.Nullable ContentSourceCredentials credentials) {
+        this.credentials = credentials;
+        return this;
+    }
+
+    /**
+     * Get credentials
+     * @return credentials
+     */
+    @jakarta.annotation.Nullable public ContentSourceCredentials getCredentials() {
+        return credentials;
+    }
+
+    public void setCredentials(@jakarta.annotation.Nullable ContentSourceCredentials credentials) {
+        this.credentials = credentials;
     }
 
     public UpdateContentSourcePayload name(@jakarta.annotation.Nullable String name) {
@@ -286,6 +309,7 @@ public class UpdateContentSourcePayload {
         }
         UpdateContentSourcePayload updateContentSourcePayload = (UpdateContentSourcePayload) o;
         return Objects.equals(this.selection, updateContentSourcePayload.selection)
+                && Objects.equals(this.credentials, updateContentSourcePayload.credentials)
                 && Objects.equals(this.name, updateContentSourcePayload.name)
                 && Objects.equals(this.description, updateContentSourcePayload.description)
                 && Objects.equals(this.sync, updateContentSourcePayload.sync)
@@ -310,6 +334,7 @@ public class UpdateContentSourcePayload {
     public int hashCode() {
         return Objects.hash(
                 selection,
+                credentials,
                 name,
                 description,
                 sync,
@@ -333,6 +358,7 @@ public class UpdateContentSourcePayload {
         StringBuilder sb = new StringBuilder();
         sb.append("class UpdateContentSourcePayload {\n");
         sb.append("    selection: ").append(toIndentedString(selection)).append("\n");
+        sb.append("    credentials: ").append(toIndentedString(credentials)).append("\n");
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
         sb.append("    sync: ").append(toIndentedString(sync)).append("\n");
@@ -363,6 +389,7 @@ public class UpdateContentSourcePayload {
                 new HashSet<String>(
                         Arrays.asList(
                                 "selection",
+                                "credentials",
                                 "name",
                                 "description",
                                 "sync",
@@ -398,6 +425,10 @@ public class UpdateContentSourcePayload {
         // validate the optional field `selection`
         if (jsonObj.get("selection") != null && !jsonObj.get("selection").isJsonNull()) {
             GoogleDriveSelection.validateJsonElement(jsonObj.get("selection"));
+        }
+        // validate the optional field `credentials`
+        if (jsonObj.get("credentials") != null && !jsonObj.get("credentials").isJsonNull()) {
+            ContentSourceCredentials.validateJsonElement(jsonObj.get("credentials"));
         }
         if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull())
                 && !jsonObj.get("name").isJsonPrimitive()) {

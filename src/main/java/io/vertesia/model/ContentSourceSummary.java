@@ -66,6 +66,12 @@ public class ContentSourceSummary {
 
         GOOGLE_DRIVE("google-drive"),
 
+        S3("s3"),
+
+        GCS("gcs"),
+
+        AZURE_BLOB("azure-blob"),
+
         UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
         private String value;
@@ -357,7 +363,7 @@ public class ContentSourceSummary {
     }
 
     /**
-     * The folder synced: relative to the library root for SharePoint (empty for the whole library), the folder path below All Files for Box.
+     * The folder synced: relative to the library root for SharePoint (empty for the whole library), the folder path below All Files for Box, the key prefix for a bucket (empty for the whole bucket).
      * @return folderPath
      */
     @jakarta.annotation.Nonnull

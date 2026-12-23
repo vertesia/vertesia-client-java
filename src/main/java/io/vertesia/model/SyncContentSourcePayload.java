@@ -24,8 +24,10 @@ import com.google.gson.stream.JsonWriter;
 import io.vertesia.JSON;
 import io.vertesia.JsonOutput;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -40,6 +42,11 @@ public class SyncContentSourcePayload {
     @SerializedName(SERIALIZED_NAME_FULL)
     @jakarta.annotation.Nullable private Boolean full;
 
+    public static final String SERIALIZED_NAME_PATHS = "paths";
+
+    @SerializedName(SERIALIZED_NAME_PATHS)
+    @jakarta.annotation.Nullable private List<String> paths = new ArrayList<>();
+
     public SyncContentSourcePayload() {}
 
     public SyncContentSourcePayload full(@jakarta.annotation.Nullable Boolean full) {
@@ -48,7 +55,7 @@ public class SyncContentSourcePayload {
     }
 
     /**
-     * List the whole folder again and delete the documents of files that no longer exist, instead of reading only the changes.
+     * List the whole folder again and delete the documents of files that no longer exist, instead of reading only the changes. Bucket sources list everything on every round, so it changes nothing for them.
      * @return full
      */
     @jakarta.annotation.Nullable public Boolean getFull() {
@@ -57,6 +64,31 @@ public class SyncContentSourcePayload {
 
     public void setFull(@jakarta.annotation.Nullable Boolean full) {
         this.full = full;
+    }
+
+    public SyncContentSourcePayload paths(@jakarta.annotation.Nullable List<String> paths) {
+        this.paths = paths;
+        return this;
+    }
+
+    public SyncContentSourcePayload addPathsItem(String pathsItem) {
+        if (this.paths == null) {
+            this.paths = new ArrayList<>();
+        }
+        this.paths.add(pathsItem);
+        return this;
+    }
+
+    /**
+     * Bucket sources only: import only these keys and folders, relative to the source prefix. A path that ends with &#x60;/&#x60; is a folder and everything under it; any other path is one file. Only the documents of files under these paths are deleted when their file is gone. Answers 400 for other sources.
+     * @return paths
+     */
+    @jakarta.annotation.Nullable public List<String> getPaths() {
+        return paths;
+    }
+
+    public void setPaths(@jakarta.annotation.Nullable List<String> paths) {
+        this.paths = paths;
     }
 
     @Override
@@ -68,12 +100,13 @@ public class SyncContentSourcePayload {
             return false;
         }
         SyncContentSourcePayload syncContentSourcePayload = (SyncContentSourcePayload) o;
-        return Objects.equals(this.full, syncContentSourcePayload.full);
+        return Objects.equals(this.full, syncContentSourcePayload.full)
+                && Objects.equals(this.paths, syncContentSourcePayload.paths);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(full);
+        return Objects.hash(full, paths);
     }
 
     @Override
@@ -81,6 +114,7 @@ public class SyncContentSourcePayload {
         StringBuilder sb = new StringBuilder();
         sb.append("class SyncContentSourcePayload {\n");
         sb.append("    full: ").append(toIndentedString(full)).append("\n");
+        sb.append("    paths: ").append(toIndentedString(paths)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -98,7 +132,7 @@ public class SyncContentSourcePayload {
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields = new HashSet<String>(Arrays.asList("full"));
+        openapiFields = new HashSet<String>(Arrays.asList("full", "paths"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(0);
@@ -122,6 +156,16 @@ public class SyncContentSourcePayload {
             }
         }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+        // ensure the optional json data is an array if present
+        if (jsonObj.get("paths") != null
+                && !jsonObj.get("paths").isJsonNull()
+                && !jsonObj.get("paths").isJsonArray()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `paths` to be an array in the JSON string but got `%s`",
+                            jsonObj.get("paths").toString()));
+        }
     }
 
     public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

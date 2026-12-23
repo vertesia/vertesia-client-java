@@ -19,6 +19,7 @@ import io.vertesia.ApiException;
 import io.vertesia.ApiResponse;
 import io.vertesia.Configuration;
 import io.vertesia.Pair;
+import io.vertesia.model.ContentSourceFederation;
 import io.vertesia.model.ContentSourceFileDownload;
 import io.vertesia.model.ContentSourceFoldersDiscovery;
 import io.vertesia.model.ContentSourceReport;
@@ -30,6 +31,7 @@ import io.vertesia.model.ContentSourceStatus;
 import io.vertesia.model.ContentSourceSummary;
 import io.vertesia.model.CreateContentSourcePayload;
 import io.vertesia.model.DeleteCountResult;
+import io.vertesia.model.DiscoverBucketFoldersPayload;
 import io.vertesia.model.DiscoverContentSourceFilePayload;
 import io.vertesia.model.DiscoverContentSourceFoldersPayload;
 import io.vertesia.model.DiscoverContentSourceSamplePayload;
@@ -456,7 +458,7 @@ public class ContentSourcesApi {
 
     /**
      * Register a content source
-     * Checks the folder with its system (SharePoint or Box) through the OAuth provider, registers the source with its schedule on hold. Nothing is imported until a sync is asked for (&#x60;POST .../sync&#x60;): the first one imports the whole folder, and the schedule runs from then on. Answers 400 when the system refuses the configuration, 409 when the name is taken, and 503 with &#x60;Retry-After&#x60; when the system is throttling or unavailable.  **Required permissions:** Any of &#x60;content_source:manage&#x60;, &#x60;project:settings_write&#x60;
+     * Checks the folder with its system (SharePoint or Box) through the OAuth provider, or lists one key of a bucket source’s prefix with its federated identity, then registers the source with its schedule on hold. Nothing is imported until a sync is asked for (&#x60;POST .../sync&#x60;): the first one imports the whole folder, and the schedule runs from then on (a bucket source has one only while scheduled sync is on; otherwise it imports on request only). Answers 400 when the system refuses the configuration, 409 when the name is taken, and 503 with &#x60;Retry-After&#x60; when the system is throttling or unavailable.  **Required permissions:** Any of &#x60;content_source:manage&#x60;, &#x60;project:settings_write&#x60;
      * @param createContentSourcePayload  (required)
      * @return APIcreateContentSourceRequest
      * @http.response.details
@@ -846,6 +848,205 @@ public class ContentSourcesApi {
     public APIdisconnectGoogleDriveReaderRequest disconnectGoogleDriveReader(
             @jakarta.annotation.Nonnull String id) {
         return new APIdisconnectGoogleDriveReaderRequest(id);
+    }
+
+    private okhttp3.Call discoverContentSourceBucketFoldersCall(
+            @jakarta.annotation.Nonnull DiscoverBucketFoldersPayload discoverBucketFoldersPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = discoverBucketFoldersPayload;
+
+        // create path and map variables
+        String localVarPath = "/content-sources/discover/bucket-folders";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "POST",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call discoverContentSourceBucketFoldersValidateBeforeCall(
+            @jakarta.annotation.Nonnull DiscoverBucketFoldersPayload discoverBucketFoldersPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'discoverBucketFoldersPayload' is set
+        if (discoverBucketFoldersPayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'discoverBucketFoldersPayload' when calling discoverContentSourceBucketFolders(Async)");
+        }
+
+        return discoverContentSourceBucketFoldersCall(discoverBucketFoldersPayload, _callback);
+    }
+
+    private ApiResponse<ContentSourceFoldersDiscovery>
+            discoverContentSourceBucketFoldersWithHttpInfo(
+                    @jakarta.annotation.Nonnull
+                            DiscoverBucketFoldersPayload discoverBucketFoldersPayload)
+                    throws ApiException {
+        okhttp3.Call localVarCall =
+                discoverContentSourceBucketFoldersValidateBeforeCall(
+                        discoverBucketFoldersPayload, null);
+        Type localVarReturnType = new TypeToken<ContentSourceFoldersDiscovery>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call discoverContentSourceBucketFoldersAsync(
+            @jakarta.annotation.Nonnull DiscoverBucketFoldersPayload discoverBucketFoldersPayload,
+            final ApiCallback<ContentSourceFoldersDiscovery> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                discoverContentSourceBucketFoldersValidateBeforeCall(
+                        discoverBucketFoldersPayload, _callback);
+        Type localVarReturnType = new TypeToken<ContentSourceFoldersDiscovery>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdiscoverContentSourceBucketFoldersRequest {
+        @jakarta.annotation.Nonnull
+        private final DiscoverBucketFoldersPayload discoverBucketFoldersPayload;
+
+        private APIdiscoverContentSourceBucketFoldersRequest(
+                @jakarta.annotation.Nonnull
+                        DiscoverBucketFoldersPayload discoverBucketFoldersPayload) {
+            this.discoverBucketFoldersPayload = discoverBucketFoldersPayload;
+        }
+
+        /**
+         * Build call for discoverContentSourceBucketFolders
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The folders under the prefix. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return discoverContentSourceBucketFoldersCall(discoverBucketFoldersPayload, _callback);
+        }
+
+        /**
+         * Execute discoverContentSourceBucketFolders request
+         * @return ContentSourceFoldersDiscovery
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The folders under the prefix. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ContentSourceFoldersDiscovery execute() throws ApiException {
+            ApiResponse<ContentSourceFoldersDiscovery> localVarResp =
+                    discoverContentSourceBucketFoldersWithHttpInfo(discoverBucketFoldersPayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute discoverContentSourceBucketFolders request with HTTP info returned
+         * @return ApiResponse&lt;ContentSourceFoldersDiscovery&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The folders under the prefix. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<ContentSourceFoldersDiscovery> executeWithHttpInfo()
+                throws ApiException {
+            return discoverContentSourceBucketFoldersWithHttpInfo(discoverBucketFoldersPayload);
+        }
+
+        /**
+         * Execute discoverContentSourceBucketFolders request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The folders under the prefix. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ContentSourceFoldersDiscovery> _callback)
+                throws ApiException {
+            return discoverContentSourceBucketFoldersAsync(discoverBucketFoldersPayload, _callback);
+        }
+    }
+
+    /**
+     * List the folders under a prefix of a bucket
+     * **Required permissions:** Any of &#x60;content_source:manage&#x60;, &#x60;project:settings_write&#x60;
+     * @param discoverBucketFoldersPayload  (required)
+     * @return APIdiscoverContentSourceBucketFoldersRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> The folders under the prefix. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIdiscoverContentSourceBucketFoldersRequest discoverContentSourceBucketFolders(
+            @jakarta.annotation.Nonnull DiscoverBucketFoldersPayload discoverBucketFoldersPayload) {
+        return new APIdiscoverContentSourceBucketFoldersRequest(discoverBucketFoldersPayload);
     }
 
     private okhttp3.Call discoverContentSourceFileCall(
@@ -2041,6 +2242,196 @@ public class ContentSourcesApi {
     public APIgetContentSourceRequest getContentSource(
             @jakarta.annotation.Nonnull String sourceId) {
         return new APIgetContentSourceRequest(sourceId);
+    }
+
+    private okhttp3.Call getContentSourceFederationCall(
+            @jakarta.annotation.Nonnull String type, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/content-sources/federation";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (type != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("type", type));
+        }
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getContentSourceFederationValidateBeforeCall(
+            @jakarta.annotation.Nonnull String type, final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'type' is set
+        if (type == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'type' when calling getContentSourceFederation(Async)");
+        }
+
+        return getContentSourceFederationCall(type, _callback);
+    }
+
+    private ApiResponse<ContentSourceFederation> getContentSourceFederationWithHttpInfo(
+            @jakarta.annotation.Nonnull String type) throws ApiException {
+        okhttp3.Call localVarCall = getContentSourceFederationValidateBeforeCall(type, null);
+        Type localVarReturnType = new TypeToken<ContentSourceFederation>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getContentSourceFederationAsync(
+            @jakarta.annotation.Nonnull String type,
+            final ApiCallback<ContentSourceFederation> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = getContentSourceFederationValidateBeforeCall(type, _callback);
+        Type localVarReturnType = new TypeToken<ContentSourceFederation>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetContentSourceFederationRequest {
+        @jakarta.annotation.Nonnull private final String type;
+
+        private APIgetContentSourceFederationRequest(@jakarta.annotation.Nonnull String type) {
+            this.type = type;
+        }
+
+        /**
+         * Build call for getContentSourceFederation
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The federation to set up. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getContentSourceFederationCall(type, _callback);
+        }
+
+        /**
+         * Execute getContentSourceFederation request
+         * @return ContentSourceFederation
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The federation to set up. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ContentSourceFederation execute() throws ApiException {
+            ApiResponse<ContentSourceFederation> localVarResp =
+                    getContentSourceFederationWithHttpInfo(type);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getContentSourceFederation request with HTTP info returned
+         * @return ApiResponse&lt;ContentSourceFederation&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The federation to set up. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<ContentSourceFederation> executeWithHttpInfo() throws ApiException {
+            return getContentSourceFederationWithHttpInfo(type);
+        }
+
+        /**
+         * Execute getContentSourceFederation request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> The federation to set up. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ContentSourceFederation> _callback)
+                throws ApiException {
+            return getContentSourceFederationAsync(type, _callback);
+        }
+    }
+
+    /**
+     * Read what a bucket must trust
+     * Returns the issuer, subject and, where Vertesia fixes it, the audience of the tokens this project’s bucket sources of a type are read with. The customer’s AWS role, Google workload identity provider or Microsoft Entra federated credential trusts them; no secret is exchanged.  **Required permissions:** Any of &#x60;content_source:manage&#x60;, &#x60;project:settings_write&#x60;
+     * @param type The bucket provider to set up. (required)
+     * @return APIgetContentSourceFederationRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> The federation to set up. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIgetContentSourceFederationRequest getContentSourceFederation(
+            @jakarta.annotation.Nonnull String type) {
+        return new APIgetContentSourceFederationRequest(type);
     }
 
     private okhttp3.Call getContentSourceRoundReportCall(
@@ -4521,7 +4912,7 @@ public class ContentSourcesApi {
 
     /**
      * Sync a content source now
-     * Starts a sync round without waiting for the schedule: an update round that reads the changes, or, with &#x60;full&#x60;, an import that lists the whole folder and deletes the documents of files that no longer exist. A source that never synced imports its whole folder, and its schedule runs from then on. Also hands the sync your credentials, which restarts a sync stopped because its credentials were refused.  **Required permissions:** Any of &#x60;content_source:manage&#x60;, &#x60;project:settings_write&#x60;
+     * Starts a sync round without waiting for the schedule: an update round that reads the changes, or, with &#x60;full&#x60;, an import that lists the whole folder and deletes the documents of files that no longer exist. A source that never synced imports its whole folder, and its schedule runs from then on. A bucket source may name &#x60;paths&#x60; (keys, and folders ending with &#x60;/&#x60;, relative to its prefix) for an import of those only; every request to a bucket source is an import, &#x60;full&#x60; or not. Also hands the sync your credentials, which restarts a sync stopped because its credentials were refused.  **Required permissions:** Any of &#x60;content_source:manage&#x60;, &#x60;project:settings_write&#x60;
      * @param sourceId  (required)
      * @return APIsyncContentSourceRequest
      * @http.response.details
@@ -4733,7 +5124,7 @@ public class ContentSourcesApi {
 
     /**
      * Update a content source
-     * Changes the name, description, sync settings or sample, and, before the first sync, the library and folder to sync (409 afterwards). Saving sync settings also hands the sync your credentials, which restarts a sync stopped because its previous credentials were refused. Changing &#x60;sample_percent&#x60; or &#x60;sample_item_ids&#x60; makes the next sync an import; giving both in one request answers 400.  **Required permissions:** Any of &#x60;content_source:manage&#x60;, &#x60;project:settings_write&#x60;
+     * Changes the name, description, sync settings or sample, and, before the first sync, the library and folder to sync (409 afterwards). Saving sync settings also hands the sync your credentials, which restarts a sync stopped because its previous credentials were refused. Changing &#x60;sample_percent&#x60; or &#x60;sample_item_ids&#x60; makes the next sync an import; giving both in one request answers 400. The bucket and prefix of a bucket source never change: create another source.  **Required permissions:** Any of &#x60;content_source:manage&#x60;, &#x60;project:settings_write&#x60;
      * @param sourceId  (required)
      * @param updateContentSourcePayload  (required)
      * @return APIupdateContentSourceRequest

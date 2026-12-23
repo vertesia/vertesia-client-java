@@ -57,6 +57,16 @@ public class CreateContentSourcePayload extends AbstractOpenApiSchema {
                             gson.getDelegateAdapter(
                                     this,
                                     TypeToken.get(CreateGoogleDriveContentSourcePayload.class));
+            final TypeAdapter<CreateS3ContentSourcePayload> adapterCreateS3ContentSourcePayload =
+                    gson.getDelegateAdapter(
+                            this, TypeToken.get(CreateS3ContentSourcePayload.class));
+            final TypeAdapter<CreateGcsContentSourcePayload> adapterCreateGcsContentSourcePayload =
+                    gson.getDelegateAdapter(
+                            this, TypeToken.get(CreateGcsContentSourcePayload.class));
+            final TypeAdapter<CreateAzureBlobContentSourcePayload>
+                    adapterCreateAzureBlobContentSourcePayload =
+                            gson.getDelegateAdapter(
+                                    this, TypeToken.get(CreateAzureBlobContentSourcePayload.class));
 
             return (TypeAdapter<T>)
                     new TypeAdapter<CreateContentSourcePayload>() {
@@ -104,13 +114,48 @@ public class CreateContentSourcePayload extends AbstractOpenApiSchema {
                                         out, elementAdapter, element, value.getActualInstance());
                                 return;
                             }
+                            // check if the actual instance is of the type
+                            // `CreateS3ContentSourcePayload`
+                            if (value.getActualInstance() instanceof CreateS3ContentSourcePayload) {
+                                JsonElement element =
+                                        adapterCreateS3ContentSourcePayload.toJsonTree(
+                                                (CreateS3ContentSourcePayload)
+                                                        value.getActualInstance());
+                                JsonOutput.writeModel(
+                                        out, elementAdapter, element, value.getActualInstance());
+                                return;
+                            }
+                            // check if the actual instance is of the type
+                            // `CreateGcsContentSourcePayload`
+                            if (value.getActualInstance()
+                                    instanceof CreateGcsContentSourcePayload) {
+                                JsonElement element =
+                                        adapterCreateGcsContentSourcePayload.toJsonTree(
+                                                (CreateGcsContentSourcePayload)
+                                                        value.getActualInstance());
+                                JsonOutput.writeModel(
+                                        out, elementAdapter, element, value.getActualInstance());
+                                return;
+                            }
+                            // check if the actual instance is of the type
+                            // `CreateAzureBlobContentSourcePayload`
+                            if (value.getActualInstance()
+                                    instanceof CreateAzureBlobContentSourcePayload) {
+                                JsonElement element =
+                                        adapterCreateAzureBlobContentSourcePayload.toJsonTree(
+                                                (CreateAzureBlobContentSourcePayload)
+                                                        value.getActualInstance());
+                                JsonOutput.writeModel(
+                                        out, elementAdapter, element, value.getActualInstance());
+                                return;
+                            }
                             if (value.getActualInstance() instanceof JsonElement) {
                                 JsonElement raw = (JsonElement) value.getActualInstance();
                                 JsonOutput.writeKeepingNulls(out, elementAdapter, raw);
                                 return;
                             }
                             throw new IOException(
-                                    "Failed to serialize as the type doesn't match oneOf schemas: CreateBoxContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateSharePointContentSourcePayload");
+                                    "Failed to serialize as the type doesn't match oneOf schemas: CreateAzureBlobContentSourcePayload, CreateBoxContentSourcePayload, CreateGcsContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateS3ContentSourcePayload, CreateSharePointContentSourcePayload");
                         }
 
                         @Override
@@ -195,6 +240,73 @@ public class CreateContentSourcePayload extends AbstractOpenApiSchema {
                                         "Input data does not match schema 'CreateGoogleDriveContentSourcePayload'",
                                         e);
                             }
+                            // deserialize CreateS3ContentSourcePayload
+                            try {
+                                // validate the JSON object to see if any exception is thrown
+                                checkDiscriminator(jsonElement, "s3");
+                                CreateS3ContentSourcePayload.validateJsonElement(jsonElement);
+                                actualAdapter = adapterCreateS3ContentSourcePayload;
+                                match++;
+                                log.log(
+                                        Level.FINER,
+                                        "Input data matches schema 'CreateS3ContentSourcePayload'");
+                            } catch (Exception e) {
+                                // deserialization failed, continue
+                                errorMessages.add(
+                                        String.format(
+                                                java.util.Locale.ROOT,
+                                                "Deserialization for CreateS3ContentSourcePayload failed with `%s`.",
+                                                e.getMessage()));
+                                log.log(
+                                        Level.FINER,
+                                        "Input data does not match schema 'CreateS3ContentSourcePayload'",
+                                        e);
+                            }
+                            // deserialize CreateGcsContentSourcePayload
+                            try {
+                                // validate the JSON object to see if any exception is thrown
+                                checkDiscriminator(jsonElement, "gcs");
+                                CreateGcsContentSourcePayload.validateJsonElement(jsonElement);
+                                actualAdapter = adapterCreateGcsContentSourcePayload;
+                                match++;
+                                log.log(
+                                        Level.FINER,
+                                        "Input data matches schema 'CreateGcsContentSourcePayload'");
+                            } catch (Exception e) {
+                                // deserialization failed, continue
+                                errorMessages.add(
+                                        String.format(
+                                                java.util.Locale.ROOT,
+                                                "Deserialization for CreateGcsContentSourcePayload failed with `%s`.",
+                                                e.getMessage()));
+                                log.log(
+                                        Level.FINER,
+                                        "Input data does not match schema 'CreateGcsContentSourcePayload'",
+                                        e);
+                            }
+                            // deserialize CreateAzureBlobContentSourcePayload
+                            try {
+                                // validate the JSON object to see if any exception is thrown
+                                checkDiscriminator(jsonElement, "azure-blob");
+                                CreateAzureBlobContentSourcePayload.validateJsonElement(
+                                        jsonElement);
+                                actualAdapter = adapterCreateAzureBlobContentSourcePayload;
+                                match++;
+                                log.log(
+                                        Level.FINER,
+                                        "Input data matches schema 'CreateAzureBlobContentSourcePayload'");
+                            } catch (Exception e) {
+                                // deserialization failed, continue
+                                errorMessages.add(
+                                        String.format(
+                                                java.util.Locale.ROOT,
+                                                "Deserialization for CreateAzureBlobContentSourcePayload failed with `%s`.",
+                                                e.getMessage()));
+                                log.log(
+                                        Level.FINER,
+                                        "Input data does not match schema 'CreateAzureBlobContentSourcePayload'",
+                                        e);
+                            }
 
                             if (match == 1) {
                                 CreateContentSourcePayload ret = new CreateContentSourcePayload();
@@ -234,6 +346,10 @@ public class CreateContentSourcePayload extends AbstractOpenApiSchema {
         schemas.put(
                 "CreateGoogleDriveContentSourcePayload",
                 CreateGoogleDriveContentSourcePayload.class);
+        schemas.put("CreateS3ContentSourcePayload", CreateS3ContentSourcePayload.class);
+        schemas.put("CreateGcsContentSourcePayload", CreateGcsContentSourcePayload.class);
+        schemas.put(
+                "CreateAzureBlobContentSourcePayload", CreateAzureBlobContentSourcePayload.class);
     }
 
     @Override
@@ -244,7 +360,7 @@ public class CreateContentSourcePayload extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * CreateBoxContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateSharePointContentSourcePayload
+     * CreateAzureBlobContentSourcePayload, CreateBoxContentSourcePayload, CreateGcsContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateS3ContentSourcePayload, CreateSharePointContentSourcePayload
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -270,15 +386,30 @@ public class CreateContentSourcePayload extends AbstractOpenApiSchema {
             return;
         }
 
+        if (instance instanceof CreateS3ContentSourcePayload) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CreateGcsContentSourcePayload) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CreateAzureBlobContentSourcePayload) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         throw new RuntimeException(
-                "Invalid instance type. Must be CreateBoxContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateSharePointContentSourcePayload");
+                "Invalid instance type. Must be CreateAzureBlobContentSourcePayload, CreateBoxContentSourcePayload, CreateGcsContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateS3ContentSourcePayload, CreateSharePointContentSourcePayload");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * CreateBoxContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateSharePointContentSourcePayload
+     * CreateAzureBlobContentSourcePayload, CreateBoxContentSourcePayload, CreateGcsContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateS3ContentSourcePayload, CreateSharePointContentSourcePayload
      *
-     * @return The actual instance (CreateBoxContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateSharePointContentSourcePayload)
+     * @return The actual instance (CreateAzureBlobContentSourcePayload, CreateBoxContentSourcePayload, CreateGcsContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateS3ContentSourcePayload, CreateSharePointContentSourcePayload)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -323,6 +454,45 @@ public class CreateContentSourcePayload extends AbstractOpenApiSchema {
     public CreateGoogleDriveContentSourcePayload getCreateGoogleDriveContentSourcePayload()
             throws ClassCastException {
         return (CreateGoogleDriveContentSourcePayload) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CreateS3ContentSourcePayload`. If the actual instance is not `CreateS3ContentSourcePayload`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CreateS3ContentSourcePayload`
+     * @throws ClassCastException if the instance is not `CreateS3ContentSourcePayload`
+     */
+    @SuppressWarnings("unchecked")
+    public CreateS3ContentSourcePayload getCreateS3ContentSourcePayload()
+            throws ClassCastException {
+        return (CreateS3ContentSourcePayload) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CreateGcsContentSourcePayload`. If the actual instance is not `CreateGcsContentSourcePayload`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CreateGcsContentSourcePayload`
+     * @throws ClassCastException if the instance is not `CreateGcsContentSourcePayload`
+     */
+    @SuppressWarnings("unchecked")
+    public CreateGcsContentSourcePayload getCreateGcsContentSourcePayload()
+            throws ClassCastException {
+        return (CreateGcsContentSourcePayload) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CreateAzureBlobContentSourcePayload`. If the actual instance is not `CreateAzureBlobContentSourcePayload`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CreateAzureBlobContentSourcePayload`
+     * @throws ClassCastException if the instance is not `CreateAzureBlobContentSourcePayload`
+     */
+    @SuppressWarnings("unchecked")
+    public CreateAzureBlobContentSourcePayload getCreateAzureBlobContentSourcePayload()
+            throws ClassCastException {
+        return (CreateAzureBlobContentSourcePayload) super.getActualInstance();
     }
 
     /**
@@ -377,11 +547,50 @@ public class CreateContentSourcePayload extends AbstractOpenApiSchema {
                             e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with CreateS3ContentSourcePayload
+        try {
+            checkDiscriminator(jsonElement, "s3");
+            CreateS3ContentSourcePayload.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Deserialization for CreateS3ContentSourcePayload failed with `%s`.",
+                            e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CreateGcsContentSourcePayload
+        try {
+            checkDiscriminator(jsonElement, "gcs");
+            CreateGcsContentSourcePayload.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Deserialization for CreateGcsContentSourcePayload failed with `%s`.",
+                            e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CreateAzureBlobContentSourcePayload
+        try {
+            checkDiscriminator(jsonElement, "azure-blob");
+            CreateAzureBlobContentSourcePayload.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Deserialization for CreateAzureBlobContentSourcePayload failed with `%s`.",
+                            e.getMessage()));
+            // continue to the next one
+        }
         if (validCount != 1) {
             throw new IOException(
                     String.format(
                             java.util.Locale.ROOT,
-                            "The JSON string is invalid for CreateContentSourcePayload with oneOf schemas: CreateBoxContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateSharePointContentSourcePayload. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s",
+                            "The JSON string is invalid for CreateContentSourcePayload with oneOf schemas: CreateAzureBlobContentSourcePayload, CreateBoxContentSourcePayload, CreateGcsContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateS3ContentSourcePayload, CreateSharePointContentSourcePayload. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s",
                             validCount,
                             errorMessages,
                             jsonElement.toString()));
@@ -408,8 +617,11 @@ public class CreateContentSourcePayload extends AbstractOpenApiSchema {
         }
         switch (tag.getAsString()) {
             case "":
+            case "azure-blob":
             case "box":
+            case "gcs":
             case "google-drive":
+            case "s3":
             case "sharepoint":
                 return false;
             default:

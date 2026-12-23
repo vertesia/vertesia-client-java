@@ -240,13 +240,25 @@ public class JSON {
                                         Map<String, Class> classByDiscriminatorValue =
                                                 new HashMap<String, Class>();
                                         classByDiscriminatorValue.put(
+                                                "azure-blob",
+                                                io.vertesia.model
+                                                        .CreateAzureBlobContentSourcePayload.class);
+                                        classByDiscriminatorValue.put(
                                                 "box",
                                                 io.vertesia.model.CreateBoxContentSourcePayload
+                                                        .class);
+                                        classByDiscriminatorValue.put(
+                                                "gcs",
+                                                io.vertesia.model.CreateGcsContentSourcePayload
                                                         .class);
                                         classByDiscriminatorValue.put(
                                                 "google-drive",
                                                 io.vertesia.model
                                                         .CreateGoogleDriveContentSourcePayload
+                                                        .class);
+                                        classByDiscriminatorValue.put(
+                                                "s3",
+                                                io.vertesia.model.CreateS3ContentSourcePayload
                                                         .class);
                                         classByDiscriminatorValue.put(
                                                 "sharepoint",
@@ -387,6 +399,36 @@ public class JSON {
                                     }
                                 })
                         .registerTypeSelector(
+                                io.vertesia.model.DiscoverBucketFoldersPayload.class,
+                                new TypeSelector<io.vertesia.model.DiscoverBucketFoldersPayload>() {
+                                    @Override
+                                    public Class<
+                                                    ? extends
+                                                            io.vertesia.model
+                                                                    .DiscoverBucketFoldersPayload>
+                                            getClassForElement(JsonElement readElement) {
+                                        Map<String, Class> classByDiscriminatorValue =
+                                                new HashMap<String, Class>();
+                                        classByDiscriminatorValue.put(
+                                                "azure-blob",
+                                                io.vertesia.model.DiscoverAzureBlobFoldersPayload
+                                                        .class);
+                                        classByDiscriminatorValue.put(
+                                                "gcs",
+                                                io.vertesia.model.DiscoverGcsFoldersPayload.class);
+                                        classByDiscriminatorValue.put(
+                                                "s3",
+                                                io.vertesia.model.DiscoverS3FoldersPayload.class);
+                                        classByDiscriminatorValue.put(
+                                                "DiscoverBucketFoldersPayload",
+                                                io.vertesia.model.DiscoverBucketFoldersPayload
+                                                        .class);
+                                        return getClassByDiscriminator(
+                                                classByDiscriminatorValue,
+                                                getDiscriminatorValue(readElement, "type"));
+                                    }
+                                })
+                        .registerTypeSelector(
                                 io.vertesia.model.EmbeddingsApiInput.class,
                                 new TypeSelector<io.vertesia.model.EmbeddingsApiInput>() {
                                     @Override
@@ -492,10 +534,17 @@ public class JSON {
                                         Map<String, Class> classByDiscriminatorValue =
                                                 new HashMap<String, Class>();
                                         classByDiscriminatorValue.put(
+                                                "azure-blob",
+                                                io.vertesia.model.AzureBlobContentSource.class);
+                                        classByDiscriminatorValue.put(
                                                 "box", io.vertesia.model.BoxContentSource.class);
+                                        classByDiscriminatorValue.put(
+                                                "gcs", io.vertesia.model.GcsContentSource.class);
                                         classByDiscriminatorValue.put(
                                                 "google-drive",
                                                 io.vertesia.model.GoogleDriveContentSource.class);
+                                        classByDiscriminatorValue.put(
+                                                "s3", io.vertesia.model.S3ContentSource.class);
                                         classByDiscriminatorValue.put(
                                                 "sharepoint",
                                                 io.vertesia.model.SharePointContentSource.class);
@@ -1538,6 +1587,8 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.AwsConfiguration.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.AzureBlobContentSource.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.AzureBlockBlobUploadSession.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.AzureConfiguration.CustomTypeAdapterFactory());
@@ -1787,6 +1838,10 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ContentSourceContentTypeCount.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.ContentSourceCredentials.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.ContentSourceFederation.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ContentSourceFileDownload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ContentSourceFolder.CustomTypeAdapterFactory());
@@ -1920,6 +1975,9 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.CreateAppVersionLaunchResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.CreateAzureBlobContentSourcePayload
+                        .CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.CreateBoxContentSourcePayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.CreateCollectionPayload.CustomTypeAdapterFactory());
@@ -1950,6 +2008,8 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.CreateEventSubscriptionPayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.CreateGcsContentSourcePayload.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.CreateGoogleDriveContentSourcePayload
                         .CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
@@ -1969,6 +2029,8 @@ public class JSON {
                 new io.vertesia.model.CreateProcessTestSuitePayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.CreateRunPayload.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.CreateS3ContentSourcePayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.CreateSecretRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
@@ -2138,6 +2200,10 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.DeleteSecretResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.DiscoverAzureBlobFoldersPayload.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.DiscoverBucketFoldersPayload.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.DiscoverContentSourceFilePayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.DiscoverContentSourceFoldersPayload
@@ -2150,6 +2216,10 @@ public class JSON {
                         .CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.DiscoverContentSourceSitePayload.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.DiscoverGcsFoldersPayload.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.DiscoverS3FoldersPayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.DocAnalyzeRunStatusResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
@@ -2361,6 +2431,8 @@ public class JSON {
                 new io.vertesia.model.ForwardEmailRequestEmail.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ForwardEmailResponse.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.GcsContentSource.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.GcsResumableUploadSession.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
@@ -3137,6 +3209,8 @@ public class JSON {
                 new io.vertesia.model.RunSearchQuery.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.RunSource.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.S3ContentSource.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.S3MultipartUploadSession.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(

@@ -309,6 +309,7 @@ src/main/java/io/vertesia/model/AuthTokenResponse.java
 src/main/java/io/vertesia/model/AutonomousRunResponse.java
 src/main/java/io/vertesia/model/AvailableAIModel.java
 src/main/java/io/vertesia/model/AwsConfiguration.java
+src/main/java/io/vertesia/model/AzureBlobContentSource.java
 src/main/java/io/vertesia/model/AzureBlockBlobUploadSession.java
 src/main/java/io/vertesia/model/AzureConfiguration.java
 src/main/java/io/vertesia/model/AzureFoundryChatOptions.java
@@ -443,6 +444,8 @@ src/main/java/io/vertesia/model/ContentSourceColumn.java
 src/main/java/io/vertesia/model/ContentSourceColumnType.java
 src/main/java/io/vertesia/model/ContentSourceContentType.java
 src/main/java/io/vertesia/model/ContentSourceContentTypeCount.java
+src/main/java/io/vertesia/model/ContentSourceCredentials.java
+src/main/java/io/vertesia/model/ContentSourceFederation.java
 src/main/java/io/vertesia/model/ContentSourceFileDownload.java
 src/main/java/io/vertesia/model/ContentSourceFolder.java
 src/main/java/io/vertesia/model/ContentSourceFoldersDiscovery.java
@@ -507,6 +510,7 @@ src/main/java/io/vertesia/model/CreateApiKeyPayload.java
 src/main/java/io/vertesia/model/CreateAppRepoBranchRequest.java
 src/main/java/io/vertesia/model/CreateAppVersionLaunchRequest.java
 src/main/java/io/vertesia/model/CreateAppVersionLaunchResponse.java
+src/main/java/io/vertesia/model/CreateAzureBlobContentSourcePayload.java
 src/main/java/io/vertesia/model/CreateBoxContentSourcePayload.java
 src/main/java/io/vertesia/model/CreateCollectionPayload.java
 src/main/java/io/vertesia/model/CreateComparisonExperimentPayload.java
@@ -522,6 +526,7 @@ src/main/java/io/vertesia/model/CreateEmailRouteRequest.java
 src/main/java/io/vertesia/model/CreateEmailRouteResponse.java
 src/main/java/io/vertesia/model/CreateEventIngestChannelPayload.java
 src/main/java/io/vertesia/model/CreateEventSubscriptionPayload.java
+src/main/java/io/vertesia/model/CreateGcsContentSourcePayload.java
 src/main/java/io/vertesia/model/CreateGoogleDriveContentSourcePayload.java
 src/main/java/io/vertesia/model/CreateInferenceProfilePayload.java
 src/main/java/io/vertesia/model/CreateOAuthClientPayload.java
@@ -531,6 +536,7 @@ src/main/java/io/vertesia/model/CreateProcessRunByIdPayload.java
 src/main/java/io/vertesia/model/CreateProcessRunWithDefinitionPayload.java
 src/main/java/io/vertesia/model/CreateProcessTestSuitePayload.java
 src/main/java/io/vertesia/model/CreateRunPayload.java
+src/main/java/io/vertesia/model/CreateS3ContentSourcePayload.java
 src/main/java/io/vertesia/model/CreateSecretRequest.java
 src/main/java/io/vertesia/model/CreateSharePointContentSourcePayload.java
 src/main/java/io/vertesia/model/CreateSnapshotPayload.java
@@ -621,11 +627,15 @@ src/main/java/io/vertesia/model/DeleteCountResult.java
 src/main/java/io/vertesia/model/DeleteFileResult.java
 src/main/java/io/vertesia/model/DeleteOperationResult.java
 src/main/java/io/vertesia/model/DeleteSecretResponse.java
+src/main/java/io/vertesia/model/DiscoverAzureBlobFoldersPayload.java
+src/main/java/io/vertesia/model/DiscoverBucketFoldersPayload.java
 src/main/java/io/vertesia/model/DiscoverContentSourceFilePayload.java
 src/main/java/io/vertesia/model/DiscoverContentSourceFoldersPayload.java
 src/main/java/io/vertesia/model/DiscoverContentSourceSamplePayload.java
 src/main/java/io/vertesia/model/DiscoverContentSourceSchemaPayload.java
 src/main/java/io/vertesia/model/DiscoverContentSourceSitePayload.java
+src/main/java/io/vertesia/model/DiscoverGcsFoldersPayload.java
+src/main/java/io/vertesia/model/DiscoverS3FoldersPayload.java
 src/main/java/io/vertesia/model/DocAnalyzeRunStatusResponse.java
 src/main/java/io/vertesia/model/DocAnalyzerProgress.java
 src/main/java/io/vertesia/model/DocAnalyzerProgressStatus.java
@@ -751,6 +761,7 @@ src/main/java/io/vertesia/model/ForwardEmailRequest.java
 src/main/java/io/vertesia/model/ForwardEmailRequestAttachmentsInner.java
 src/main/java/io/vertesia/model/ForwardEmailRequestEmail.java
 src/main/java/io/vertesia/model/ForwardEmailResponse.java
+src/main/java/io/vertesia/model/GcsContentSource.java
 src/main/java/io/vertesia/model/GcsResumableUploadSession.java
 src/main/java/io/vertesia/model/GenerateTestDataPayload.java
 src/main/java/io/vertesia/model/GenerationRunMetadata.java
@@ -1200,6 +1211,7 @@ src/main/java/io/vertesia/model/RunSearchQuery.java
 src/main/java/io/vertesia/model/RunSource.java
 src/main/java/io/vertesia/model/RunSourceTypes.java
 src/main/java/io/vertesia/model/RunType.java
+src/main/java/io/vertesia/model/S3ContentSource.java
 src/main/java/io/vertesia/model/S3MultipartUploadSession.java
 src/main/java/io/vertesia/model/SchemaRef.java
 src/main/java/io/vertesia/model/ScoreAggregationTypes.java
