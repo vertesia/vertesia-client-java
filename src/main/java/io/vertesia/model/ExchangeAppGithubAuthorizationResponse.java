@@ -59,6 +59,16 @@ public class ExchangeAppGithubAuthorizationResponse {
     @jakarta.annotation.Nonnull
     private List<AppGithubAccount> accounts = new ArrayList<>();
 
+    public static final String SERIALIZED_NAME_USER_CONNECTION_ID = "user_connection_id";
+
+    @SerializedName(SERIALIZED_NAME_USER_CONNECTION_ID)
+    @jakarta.annotation.Nullable private String userConnectionId;
+
+    public static final String SERIALIZED_NAME_GITHUB_LOGIN = "github_login";
+
+    @SerializedName(SERIALIZED_NAME_GITHUB_LOGIN)
+    @jakarta.annotation.Nullable private String githubLogin;
+
     public ExchangeAppGithubAuthorizationResponse() {}
 
     public ExchangeAppGithubAuthorizationResponse connectionId(
@@ -136,6 +146,42 @@ public class ExchangeAppGithubAuthorizationResponse {
         this.accounts = accounts;
     }
 
+    public ExchangeAppGithubAuthorizationResponse userConnectionId(
+            @jakarta.annotation.Nullable String userConnectionId) {
+        this.userConnectionId = userConnectionId;
+        return this;
+    }
+
+    /**
+     * Get userConnectionId
+     * @return userConnectionId
+     */
+    @jakarta.annotation.Nullable public String getUserConnectionId() {
+        return userConnectionId;
+    }
+
+    public void setUserConnectionId(@jakarta.annotation.Nullable String userConnectionId) {
+        this.userConnectionId = userConnectionId;
+    }
+
+    public ExchangeAppGithubAuthorizationResponse githubLogin(
+            @jakarta.annotation.Nullable String githubLogin) {
+        this.githubLogin = githubLogin;
+        return this;
+    }
+
+    /**
+     * Get githubLogin
+     * @return githubLogin
+     */
+    @jakarta.annotation.Nullable public String getGithubLogin() {
+        return githubLogin;
+    }
+
+    public void setGithubLogin(@jakarta.annotation.Nullable String githubLogin) {
+        this.githubLogin = githubLogin;
+    }
+
     /**
      * A container for additional, undeclared properties.
      * This is a holder for any undeclared properties as specified with
@@ -197,13 +243,24 @@ public class ExchangeAppGithubAuthorizationResponse {
                         this.installations, exchangeAppGithubAuthorizationResponse.installations)
                 && Objects.equals(this.accounts, exchangeAppGithubAuthorizationResponse.accounts)
                 && Objects.equals(
+                        this.userConnectionId,
+                        exchangeAppGithubAuthorizationResponse.userConnectionId)
+                && Objects.equals(
+                        this.githubLogin, exchangeAppGithubAuthorizationResponse.githubLogin)
+                && Objects.equals(
                         this.additionalProperties,
                         exchangeAppGithubAuthorizationResponse.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(connectionId, installations, accounts, additionalProperties);
+        return Objects.hash(
+                connectionId,
+                installations,
+                accounts,
+                userConnectionId,
+                githubLogin,
+                additionalProperties);
     }
 
     @Override
@@ -213,6 +270,8 @@ public class ExchangeAppGithubAuthorizationResponse {
         sb.append("    connectionId: ").append(toIndentedString(connectionId)).append("\n");
         sb.append("    installations: ").append(toIndentedString(installations)).append("\n");
         sb.append("    accounts: ").append(toIndentedString(accounts)).append("\n");
+        sb.append("    userConnectionId: ").append(toIndentedString(userConnectionId)).append("\n");
+        sb.append("    githubLogin: ").append(toIndentedString(githubLogin)).append("\n");
         sb.append("    additionalProperties: ")
                 .append(toIndentedString(additionalProperties))
                 .append("\n");
@@ -234,7 +293,13 @@ public class ExchangeAppGithubAuthorizationResponse {
     static {
         // a set of all properties/fields (JSON key names)
         openapiFields =
-                new HashSet<String>(Arrays.asList("connection_id", "installations", "accounts"));
+                new HashSet<String>(
+                        Arrays.asList(
+                                "connection_id",
+                                "installations",
+                                "accounts",
+                                "user_connection_id",
+                                "github_login"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields =
@@ -306,6 +371,23 @@ public class ExchangeAppGithubAuthorizationResponse {
             for (int i = 0; i < jsonArrayaccounts.size(); i++) {
                 AppGithubAccount.validateJsonElement(jsonArrayaccounts.get(i));
             }
+        }
+        if ((jsonObj.get("user_connection_id") != null
+                        && !jsonObj.get("user_connection_id").isJsonNull())
+                && !jsonObj.get("user_connection_id").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `user_connection_id` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("user_connection_id").toString()));
+        }
+        if ((jsonObj.get("github_login") != null && !jsonObj.get("github_login").isJsonNull())
+                && !jsonObj.get("github_login").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `github_login` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("github_login").toString()));
         }
     }
 

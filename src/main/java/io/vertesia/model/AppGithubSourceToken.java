@@ -74,7 +74,7 @@ public class AppGithubSourceToken {
     }
 
     /**
-     * Secret GitHub installation token. Do not log or cache it.
+     * Secret repository-scoped GitHub App user token with contents:write and metadata:read permissions. Do not log or cache it.
      * @return token
      */
     @jakarta.annotation.Nonnull
@@ -92,7 +92,7 @@ public class AppGithubSourceToken {
     }
 
     /**
-     * Expiry supplied by GitHub, normally one hour after issuance.
+     * Expiry of the scoped credential supplied by GitHub. Use this timestamp when renewing.
      * @return expiresAt
      */
     @jakarta.annotation.Nonnull

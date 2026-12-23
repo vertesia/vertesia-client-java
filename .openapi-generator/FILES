@@ -193,12 +193,14 @@ src/main/java/io/vertesia/model/AppGitSourceProvider.java
 src/main/java/io/vertesia/model/AppGithubAccount.java
 src/main/java/io/vertesia/model/AppGithubBranchState.java
 src/main/java/io/vertesia/model/AppGithubConfiguration.java
+src/main/java/io/vertesia/model/AppGithubConnectionStatus.java
 src/main/java/io/vertesia/model/AppGithubInstallation.java
 src/main/java/io/vertesia/model/AppGithubRepository.java
 src/main/java/io/vertesia/model/AppGithubRepositoryCreation.java
 src/main/java/io/vertesia/model/AppGithubRepositoryList.java
 src/main/java/io/vertesia/model/AppGithubRepositorySetup.java
 src/main/java/io/vertesia/model/AppGithubSourceToken.java
+src/main/java/io/vertesia/model/AppGithubUserConnection.java
 src/main/java/io/vertesia/model/AppInspectionCapabilityReport.java
 src/main/java/io/vertesia/model/AppInspectionIssue.java
 src/main/java/io/vertesia/model/AppInspectionResult.java
@@ -1208,6 +1210,7 @@ src/main/java/io/vertesia/model/SearchEvidenceResponse.java
 src/main/java/io/vertesia/model/SearchEvidenceResponseUnavailableInner.java
 src/main/java/io/vertesia/model/SecretKind.java
 src/main/java/io/vertesia/model/SecretRecord.java
+src/main/java/io/vertesia/model/SelectAppGithubConnectionRequest.java
 src/main/java/io/vertesia/model/SemanticColumnType.java
 src/main/java/io/vertesia/model/SemanticConditionMode.java
 src/main/java/io/vertesia/model/SemanticConditionOnError.java

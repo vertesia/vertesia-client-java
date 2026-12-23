@@ -25,6 +25,7 @@ import io.vertesia.model.AppDeleteSummary;
 import io.vertesia.model.AppDevelopmentTaskDetails;
 import io.vertesia.model.AppDevelopmentTaskList;
 import io.vertesia.model.AppGithubConfiguration;
+import io.vertesia.model.AppGithubConnectionStatus;
 import io.vertesia.model.AppGithubRepositoryList;
 import io.vertesia.model.AppGithubRepositorySetup;
 import io.vertesia.model.AppGithubSourceToken;
@@ -60,6 +61,7 @@ import io.vertesia.model.McpApiKeyStatus;
 import io.vertesia.model.OAuthClient;
 import io.vertesia.model.ProjectRef;
 import io.vertesia.model.PromoteAppVersionResponse;
+import io.vertesia.model.SelectAppGithubConnectionRequest;
 import io.vertesia.model.SetAppVanityNamePayload;
 import io.vertesia.model.SetMcpApiKeyRequest;
 import io.vertesia.model.StartAppBuildRequest;
@@ -810,9 +812,9 @@ public class AppsApi {
          * <tr><td> 200 </td><td> Secret source credentials; never cache the response. </td><td>  -  </td></tr>
          * <tr><td> 403 </td><td> The principal cannot manage source in this app development project or account. </td><td>  -  </td></tr>
          * <tr><td> 404 </td><td> The app does not exist or has no GitHub source repository. </td><td>  -  </td></tr>
-         * <tr><td> 409 </td><td> The app is being deleted, its development project cannot be determined, its GitHub binding is invalid, or its source ownership changed during authorization. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> Select or reconnect a GitHub account in App Builder. Also returned when the app is being deleted, its development project or GitHub binding is invalid, or its source ownership changed during authorization. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
-         * <tr><td> 502 </td><td> GitHub refused the stored installation or returned invalid credentials. </td><td>  -  </td></tr>
+         * <tr><td> 502 </td><td> GitHub credential issuance or verification failed, including an invalid or unverifiable repository/permission scope or expiry. No original user token or installation-token fallback is returned. </td><td>  -  </td></tr>
          * <tr><td> 503 </td><td> The GitHub App is not configured or GitHub is temporarily unavailable. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -832,9 +834,9 @@ public class AppsApi {
          * <tr><td> 200 </td><td> Secret source credentials; never cache the response. </td><td>  -  </td></tr>
          * <tr><td> 403 </td><td> The principal cannot manage source in this app development project or account. </td><td>  -  </td></tr>
          * <tr><td> 404 </td><td> The app does not exist or has no GitHub source repository. </td><td>  -  </td></tr>
-         * <tr><td> 409 </td><td> The app is being deleted, its development project cannot be determined, its GitHub binding is invalid, or its source ownership changed during authorization. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> Select or reconnect a GitHub account in App Builder. Also returned when the app is being deleted, its development project or GitHub binding is invalid, or its source ownership changed during authorization. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
-         * <tr><td> 502 </td><td> GitHub refused the stored installation or returned invalid credentials. </td><td>  -  </td></tr>
+         * <tr><td> 502 </td><td> GitHub credential issuance or verification failed, including an invalid or unverifiable repository/permission scope or expiry. No original user token or installation-token fallback is returned. </td><td>  -  </td></tr>
          * <tr><td> 503 </td><td> The GitHub App is not configured or GitHub is temporarily unavailable. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -856,9 +858,9 @@ public class AppsApi {
          * <tr><td> 200 </td><td> Secret source credentials; never cache the response. </td><td>  -  </td></tr>
          * <tr><td> 403 </td><td> The principal cannot manage source in this app development project or account. </td><td>  -  </td></tr>
          * <tr><td> 404 </td><td> The app does not exist or has no GitHub source repository. </td><td>  -  </td></tr>
-         * <tr><td> 409 </td><td> The app is being deleted, its development project cannot be determined, its GitHub binding is invalid, or its source ownership changed during authorization. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> Select or reconnect a GitHub account in App Builder. Also returned when the app is being deleted, its development project or GitHub binding is invalid, or its source ownership changed during authorization. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
-         * <tr><td> 502 </td><td> GitHub refused the stored installation or returned invalid credentials. </td><td>  -  </td></tr>
+         * <tr><td> 502 </td><td> GitHub credential issuance or verification failed, including an invalid or unverifiable repository/permission scope or expiry. No original user token or installation-token fallback is returned. </td><td>  -  </td></tr>
          * <tr><td> 503 </td><td> The GitHub App is not configured or GitHub is temporarily unavailable. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -879,9 +881,9 @@ public class AppsApi {
          * <tr><td> 200 </td><td> Secret source credentials; never cache the response. </td><td>  -  </td></tr>
          * <tr><td> 403 </td><td> The principal cannot manage source in this app development project or account. </td><td>  -  </td></tr>
          * <tr><td> 404 </td><td> The app does not exist or has no GitHub source repository. </td><td>  -  </td></tr>
-         * <tr><td> 409 </td><td> The app is being deleted, its development project cannot be determined, its GitHub binding is invalid, or its source ownership changed during authorization. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> Select or reconnect a GitHub account in App Builder. Also returned when the app is being deleted, its development project or GitHub binding is invalid, or its source ownership changed during authorization. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
-         * <tr><td> 502 </td><td> GitHub refused the stored installation or returned invalid credentials. </td><td>  -  </td></tr>
+         * <tr><td> 502 </td><td> GitHub credential issuance or verification failed, including an invalid or unverifiable repository/permission scope or expiry. No original user token or installation-token fallback is returned. </td><td>  -  </td></tr>
          * <tr><td> 503 </td><td> The GitHub App is not configured or GitHub is temporarily unavailable. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -894,7 +896,7 @@ public class AppsApi {
 
     /**
      * Issue temporary GitHub source credentials for an app
-     * Requires app:manage in the app development project. Interactive users and their agents are checked against live target-project grants, regardless of the selected project. Other credentials remain project-bound. Delegated OAuth clients cannot receive source credentials. Returns a repository-scoped GitHub installation token with contents:write and metadata:read. Tokens normally expire after one hour; call again to reauthorize and issue a new token. There is no refresh token. Keep the response out of logs and agent transcripts.
+     * Requires app:manage in the app development project. Interactive users and their agents are checked against live target-project grants, regardless of the selected project. Other credentials remain project-bound. Delegated OAuth clients cannot receive source credentials. Returns a derived GitHub App user token restricted to the recorded repository, with contents:write and metadata:read, after checking the initiating user’s repository write access. The original user grant stays on the server. No deployment, administration, or workflow-file write permissions are included. Call again after expires_at; refresh credentials stay on the server. Keep tokens out of logs and agent transcripts.
      * @param id  (required)
      * @return APIcreateAppGithubSourceTokenRequest
      * @http.response.details
@@ -904,9 +906,9 @@ public class AppsApi {
      * <tr><td> 200 </td><td> Secret source credentials; never cache the response. </td><td>  -  </td></tr>
      * <tr><td> 403 </td><td> The principal cannot manage source in this app development project or account. </td><td>  -  </td></tr>
      * <tr><td> 404 </td><td> The app does not exist or has no GitHub source repository. </td><td>  -  </td></tr>
-     * <tr><td> 409 </td><td> The app is being deleted, its development project cannot be determined, its GitHub binding is invalid, or its source ownership changed during authorization. </td><td>  -  </td></tr>
+     * <tr><td> 409 </td><td> Select or reconnect a GitHub account in App Builder. Also returned when the app is being deleted, its development project or GitHub binding is invalid, or its source ownership changed during authorization. </td><td>  -  </td></tr>
      * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
-     * <tr><td> 502 </td><td> GitHub refused the stored installation or returned invalid credentials. </td><td>  -  </td></tr>
+     * <tr><td> 502 </td><td> GitHub credential issuance or verification failed, including an invalid or unverifiable repository/permission scope or expiry. No original user token or installation-token fallback is returned. </td><td>  -  </td></tr>
      * <tr><td> 503 </td><td> The GitHub App is not configured or GitHub is temporarily unavailable. </td><td>  -  </td></tr>
      * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
      * </table>
@@ -2367,9 +2369,198 @@ public class AppsApi {
         return new APIdeleteMcpCollectionApiKeyRequest(id, collectionId);
     }
 
+    private okhttp3.Call disconnectAppGithubConnectionCall(
+            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/apps/{id}/github-connection"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "DELETE",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call disconnectAppGithubConnectionValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling disconnectAppGithubConnection(Async)");
+        }
+
+        return disconnectAppGithubConnectionCall(id, _callback);
+    }
+
+    private ApiResponse<AppGithubConnectionStatus> disconnectAppGithubConnectionWithHttpInfo(
+            @jakarta.annotation.Nonnull String id) throws ApiException {
+        okhttp3.Call localVarCall = disconnectAppGithubConnectionValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<AppGithubConnectionStatus>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call disconnectAppGithubConnectionAsync(
+            @jakarta.annotation.Nonnull String id,
+            final ApiCallback<AppGithubConnectionStatus> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = disconnectAppGithubConnectionValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<AppGithubConnectionStatus>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdisconnectAppGithubConnectionRequest {
+        @jakarta.annotation.Nonnull private final String id;
+
+        private APIdisconnectAppGithubConnectionRequest(@jakarta.annotation.Nonnull String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for disconnectAppGithubConnection
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Remaining connected identities. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return disconnectAppGithubConnectionCall(id, _callback);
+        }
+
+        /**
+         * Execute disconnectAppGithubConnection request
+         * @return AppGithubConnectionStatus
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Remaining connected identities. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public AppGithubConnectionStatus execute() throws ApiException {
+            ApiResponse<AppGithubConnectionStatus> localVarResp =
+                    disconnectAppGithubConnectionWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute disconnectAppGithubConnection request with HTTP info returned
+         * @return ApiResponse&lt;AppGithubConnectionStatus&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Remaining connected identities. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<AppGithubConnectionStatus> executeWithHttpInfo() throws ApiException {
+            return disconnectAppGithubConnectionWithHttpInfo(id);
+        }
+
+        /**
+         * Execute disconnectAppGithubConnection request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Remaining connected identities. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AppGithubConnectionStatus> _callback)
+                throws ApiException {
+            return disconnectAppGithubConnectionAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Remove the selected GitHub authorization for the current user in this project
+     * Requires an interactive user session and live app:manage permission in the app’s development project, which may differ from the selected project. Also disconnects other apps using this same authorization in this project. Does not revoke GitHub App installation.
+     * @param id  (required)
+     * @return APIdisconnectAppGithubConnectionRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Remaining connected identities. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIdisconnectAppGithubConnectionRequest disconnectAppGithubConnection(
+            @jakarta.annotation.Nonnull String id) {
+        return new APIdisconnectAppGithubConnectionRequest(id);
+    }
+
     private okhttp3.Call exchangeAppGithubAuthorizationCall(
             @jakarta.annotation.Nonnull
                     ExchangeAppGithubAuthorizationRequest exchangeAppGithubAuthorizationRequest,
+            @jakarta.annotation.Nullable String appId,
             final ApiCallback _callback)
             throws ApiException {
         String basePath = null;
@@ -2395,6 +2586,10 @@ public class AppsApi {
         Map<String, String> localVarHeaderParams = new HashMap<String, String>();
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("app_id", appId));
+        }
 
         final String[] localVarAccepts = {"application/json"};
         final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
@@ -2428,6 +2623,7 @@ public class AppsApi {
     private okhttp3.Call exchangeAppGithubAuthorizationValidateBeforeCall(
             @jakarta.annotation.Nonnull
                     ExchangeAppGithubAuthorizationRequest exchangeAppGithubAuthorizationRequest,
+            @jakarta.annotation.Nullable String appId,
             final ApiCallback _callback)
             throws ApiException {
         // verify the required parameter 'exchangeAppGithubAuthorizationRequest' is set
@@ -2436,18 +2632,20 @@ public class AppsApi {
                     "Missing the required parameter 'exchangeAppGithubAuthorizationRequest' when calling exchangeAppGithubAuthorization(Async)");
         }
 
-        return exchangeAppGithubAuthorizationCall(exchangeAppGithubAuthorizationRequest, _callback);
+        return exchangeAppGithubAuthorizationCall(
+                exchangeAppGithubAuthorizationRequest, appId, _callback);
     }
 
     private ApiResponse<ExchangeAppGithubAuthorizationResponse>
             exchangeAppGithubAuthorizationWithHttpInfo(
                     @jakarta.annotation.Nonnull
                             ExchangeAppGithubAuthorizationRequest
-                                    exchangeAppGithubAuthorizationRequest)
+                                    exchangeAppGithubAuthorizationRequest,
+                    @jakarta.annotation.Nullable String appId)
                     throws ApiException {
         okhttp3.Call localVarCall =
                 exchangeAppGithubAuthorizationValidateBeforeCall(
-                        exchangeAppGithubAuthorizationRequest, null);
+                        exchangeAppGithubAuthorizationRequest, appId, null);
         Type localVarReturnType =
                 new TypeToken<ExchangeAppGithubAuthorizationResponse>() {}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -2456,12 +2654,13 @@ public class AppsApi {
     private okhttp3.Call exchangeAppGithubAuthorizationAsync(
             @jakarta.annotation.Nonnull
                     ExchangeAppGithubAuthorizationRequest exchangeAppGithubAuthorizationRequest,
+            @jakarta.annotation.Nullable String appId,
             final ApiCallback<ExchangeAppGithubAuthorizationResponse> _callback)
             throws ApiException {
 
         okhttp3.Call localVarCall =
                 exchangeAppGithubAuthorizationValidateBeforeCall(
-                        exchangeAppGithubAuthorizationRequest, _callback);
+                        exchangeAppGithubAuthorizationRequest, appId, _callback);
         Type localVarReturnType =
                 new TypeToken<ExchangeAppGithubAuthorizationResponse>() {}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
@@ -2472,11 +2671,24 @@ public class AppsApi {
         @jakarta.annotation.Nonnull
         private final ExchangeAppGithubAuthorizationRequest exchangeAppGithubAuthorizationRequest;
 
+        @jakarta.annotation.Nullable private String appId;
+
         private APIexchangeAppGithubAuthorizationRequest(
                 @jakarta.annotation.Nonnull
                         ExchangeAppGithubAuthorizationRequest
                                 exchangeAppGithubAuthorizationRequest) {
             this.exchangeAppGithubAuthorizationRequest = exchangeAppGithubAuthorizationRequest;
+        }
+
+        /**
+         * Set appId
+         * @param appId Existing app ID or name. Authorizes and stores the connection in its development project; omitted when creating a new app in the selected project. (optional)
+         * @return APIexchangeAppGithubAuthorizationRequest
+         */
+        public APIexchangeAppGithubAuthorizationRequest appId(
+                @jakarta.annotation.Nullable String appId) {
+            this.appId = appId;
+            return this;
         }
 
         /**
@@ -2496,7 +2708,7 @@ public class AppsApi {
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
             return exchangeAppGithubAuthorizationCall(
-                    exchangeAppGithubAuthorizationRequest, _callback);
+                    exchangeAppGithubAuthorizationRequest, appId, _callback);
         }
 
         /**
@@ -2516,7 +2728,7 @@ public class AppsApi {
         public ExchangeAppGithubAuthorizationResponse execute() throws ApiException {
             ApiResponse<ExchangeAppGithubAuthorizationResponse> localVarResp =
                     exchangeAppGithubAuthorizationWithHttpInfo(
-                            exchangeAppGithubAuthorizationRequest);
+                            exchangeAppGithubAuthorizationRequest, appId);
             return localVarResp.getData();
         }
 
@@ -2537,7 +2749,7 @@ public class AppsApi {
         public ApiResponse<ExchangeAppGithubAuthorizationResponse> executeWithHttpInfo()
                 throws ApiException {
             return exchangeAppGithubAuthorizationWithHttpInfo(
-                    exchangeAppGithubAuthorizationRequest);
+                    exchangeAppGithubAuthorizationRequest, appId);
         }
 
         /**
@@ -2559,13 +2771,13 @@ public class AppsApi {
                 final ApiCallback<ExchangeAppGithubAuthorizationResponse> _callback)
                 throws ApiException {
             return exchangeAppGithubAuthorizationAsync(
-                    exchangeAppGithubAuthorizationRequest, _callback);
+                    exchangeAppGithubAuthorizationRequest, appId, _callback);
         }
     }
 
     /**
      * Verify GitHub App installations visible to the current user
-     * **Required permissions:** &#x60;app:manage&#x60;
+     * Rechecks live app:manage in the authorization project. Pass the same app_id used to start authorization; the OAuth state must match this user, account and project.
      * @param exchangeAppGithubAuthorizationRequest  (required)
      * @return APIexchangeAppGithubAuthorizationRequest
      * @http.response.details
@@ -3190,6 +3402,194 @@ public class AppsApi {
      */
     public APIgetAppGithubConfigurationRequest getAppGithubConfiguration() {
         return new APIgetAppGithubConfigurationRequest();
+    }
+
+    private okhttp3.Call getAppGithubConnectionCall(
+            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/apps/{id}/github-connection"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAppGithubConnectionValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling getAppGithubConnection(Async)");
+        }
+
+        return getAppGithubConnectionCall(id, _callback);
+    }
+
+    private ApiResponse<AppGithubConnectionStatus> getAppGithubConnectionWithHttpInfo(
+            @jakarta.annotation.Nonnull String id) throws ApiException {
+        okhttp3.Call localVarCall = getAppGithubConnectionValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<AppGithubConnectionStatus>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAppGithubConnectionAsync(
+            @jakarta.annotation.Nonnull String id,
+            final ApiCallback<AppGithubConnectionStatus> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = getAppGithubConnectionValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<AppGithubConnectionStatus>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAppGithubConnectionRequest {
+        @jakarta.annotation.Nonnull private final String id;
+
+        private APIgetAppGithubConnectionRequest(@jakarta.annotation.Nonnull String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getAppGithubConnection
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Connected identities and current access. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAppGithubConnectionCall(id, _callback);
+        }
+
+        /**
+         * Execute getAppGithubConnection request
+         * @return AppGithubConnectionStatus
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Connected identities and current access. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public AppGithubConnectionStatus execute() throws ApiException {
+            ApiResponse<AppGithubConnectionStatus> localVarResp =
+                    getAppGithubConnectionWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAppGithubConnection request with HTTP info returned
+         * @return ApiResponse&lt;AppGithubConnectionStatus&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Connected identities and current access. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<AppGithubConnectionStatus> executeWithHttpInfo() throws ApiException {
+            return getAppGithubConnectionWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getAppGithubConnection request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Connected identities and current access. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AppGithubConnectionStatus> _callback)
+                throws ApiException {
+            return getAppGithubConnectionAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Check the current user’s GitHub connection and repository access
+     * Requires an interactive user session and live app:manage permission in the app’s development project, which may differ from the selected project.
+     * @param id  (required)
+     * @return APIgetAppGithubConnectionRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Connected identities and current access. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIgetAppGithubConnectionRequest getAppGithubConnection(
+            @jakarta.annotation.Nonnull String id) {
+        return new APIgetAppGithubConnectionRequest(id);
     }
 
     private okhttp3.Call getAppGithubRepositorySetupCall(
@@ -9819,6 +10219,225 @@ public class AppsApi {
         return new APIremoveAppVersionAliasRequest(id, alias);
     }
 
+    private okhttp3.Call selectAppGithubConnectionCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull
+                    SelectAppGithubConnectionRequest selectAppGithubConnectionRequest,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = selectAppGithubConnectionRequest;
+
+        // create path and map variables
+        String localVarPath =
+                "/apps/{id}/github-connection"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "PUT",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call selectAppGithubConnectionValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull
+                    SelectAppGithubConnectionRequest selectAppGithubConnectionRequest,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling selectAppGithubConnection(Async)");
+        }
+
+        // verify the required parameter 'selectAppGithubConnectionRequest' is set
+        if (selectAppGithubConnectionRequest == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'selectAppGithubConnectionRequest' when calling selectAppGithubConnection(Async)");
+        }
+
+        return selectAppGithubConnectionCall(id, selectAppGithubConnectionRequest, _callback);
+    }
+
+    private ApiResponse<AppGithubConnectionStatus> selectAppGithubConnectionWithHttpInfo(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull
+                    SelectAppGithubConnectionRequest selectAppGithubConnectionRequest)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                selectAppGithubConnectionValidateBeforeCall(
+                        id, selectAppGithubConnectionRequest, null);
+        Type localVarReturnType = new TypeToken<AppGithubConnectionStatus>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call selectAppGithubConnectionAsync(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull
+                    SelectAppGithubConnectionRequest selectAppGithubConnectionRequest,
+            final ApiCallback<AppGithubConnectionStatus> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                selectAppGithubConnectionValidateBeforeCall(
+                        id, selectAppGithubConnectionRequest, _callback);
+        Type localVarReturnType = new TypeToken<AppGithubConnectionStatus>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIselectAppGithubConnectionRequest {
+        @jakarta.annotation.Nonnull private final String id;
+
+        @jakarta.annotation.Nonnull
+        private final SelectAppGithubConnectionRequest selectAppGithubConnectionRequest;
+
+        private APIselectAppGithubConnectionRequest(
+                @jakarta.annotation.Nonnull String id,
+                @jakarta.annotation.Nonnull
+                        SelectAppGithubConnectionRequest selectAppGithubConnectionRequest) {
+            this.id = id;
+            this.selectAppGithubConnectionRequest = selectAppGithubConnectionRequest;
+        }
+
+        /**
+         * Build call for selectAppGithubConnection
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Selected identity and current access. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return selectAppGithubConnectionCall(id, selectAppGithubConnectionRequest, _callback);
+        }
+
+        /**
+         * Execute selectAppGithubConnection request
+         * @return AppGithubConnectionStatus
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Selected identity and current access. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public AppGithubConnectionStatus execute() throws ApiException {
+            ApiResponse<AppGithubConnectionStatus> localVarResp =
+                    selectAppGithubConnectionWithHttpInfo(id, selectAppGithubConnectionRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute selectAppGithubConnection request with HTTP info returned
+         * @return ApiResponse&lt;AppGithubConnectionStatus&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Selected identity and current access. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<AppGithubConnectionStatus> executeWithHttpInfo() throws ApiException {
+            return selectAppGithubConnectionWithHttpInfo(id, selectAppGithubConnectionRequest);
+        }
+
+        /**
+         * Execute selectAppGithubConnection request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Selected identity and current access. </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AppGithubConnectionStatus> _callback)
+                throws ApiException {
+            return selectAppGithubConnectionAsync(id, selectAppGithubConnectionRequest, _callback);
+        }
+    }
+
+    /**
+     * Choose the current user’s GitHub account for this app
+     * Requires an interactive user session and live app:manage permission in the app’s development project, which may differ from the selected project.
+     * @param id  (required)
+     * @param selectAppGithubConnectionRequest  (required)
+     * @return APIselectAppGithubConnectionRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Selected identity and current access. </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIselectAppGithubConnectionRequest selectAppGithubConnection(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull
+                    SelectAppGithubConnectionRequest selectAppGithubConnectionRequest) {
+        return new APIselectAppGithubConnectionRequest(id, selectAppGithubConnectionRequest);
+    }
+
     private okhttp3.Call setAppVanityNameCall(
             @jakarta.annotation.Nonnull String id,
             @jakarta.annotation.Nonnull String name,
@@ -10987,7 +11606,8 @@ public class AppsApi {
         return new APIstartAppDevelopmentTaskRequest(id, taskId, startAppDevelopmentTaskRequest);
     }
 
-    private okhttp3.Call startAppGithubAuthorizationCall(final ApiCallback _callback)
+    private okhttp3.Call startAppGithubAuthorizationCall(
+            @jakarta.annotation.Nullable String appId, final ApiCallback _callback)
             throws ApiException {
         String basePath = null;
         // Operation Servers
@@ -11012,6 +11632,10 @@ public class AppsApi {
         Map<String, String> localVarHeaderParams = new HashMap<String, String>();
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("app_id", appId));
+        }
 
         final String[] localVarAccepts = {"application/json"};
         final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
@@ -11042,30 +11666,46 @@ public class AppsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call startAppGithubAuthorizationValidateBeforeCall(final ApiCallback _callback)
+    private okhttp3.Call startAppGithubAuthorizationValidateBeforeCall(
+            @jakarta.annotation.Nullable String appId, final ApiCallback _callback)
             throws ApiException {
-        return startAppGithubAuthorizationCall(_callback);
+        return startAppGithubAuthorizationCall(appId, _callback);
     }
 
     private ApiResponse<StartAppGithubAuthorizationResponse>
-            startAppGithubAuthorizationWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = startAppGithubAuthorizationValidateBeforeCall(null);
+            startAppGithubAuthorizationWithHttpInfo(@jakarta.annotation.Nullable String appId)
+                    throws ApiException {
+        okhttp3.Call localVarCall = startAppGithubAuthorizationValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<StartAppGithubAuthorizationResponse>() {}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     private okhttp3.Call startAppGithubAuthorizationAsync(
-            final ApiCallback<StartAppGithubAuthorizationResponse> _callback) throws ApiException {
+            @jakarta.annotation.Nullable String appId,
+            final ApiCallback<StartAppGithubAuthorizationResponse> _callback)
+            throws ApiException {
 
-        okhttp3.Call localVarCall = startAppGithubAuthorizationValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = startAppGithubAuthorizationValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<StartAppGithubAuthorizationResponse>() {}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
 
     public class APIstartAppGithubAuthorizationRequest {
+        @jakarta.annotation.Nullable private String appId;
 
         private APIstartAppGithubAuthorizationRequest() {}
+
+        /**
+         * Set appId
+         * @param appId Existing app ID or name. Authorizes and stores the connection in its development project; omitted when creating a new app in the selected project. (optional)
+         * @return APIstartAppGithubAuthorizationRequest
+         */
+        public APIstartAppGithubAuthorizationRequest appId(
+                @jakarta.annotation.Nullable String appId) {
+            this.appId = appId;
+            return this;
+        }
 
         /**
          * Build call for startAppGithubAuthorization
@@ -11083,7 +11723,7 @@ public class AppsApi {
          * </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return startAppGithubAuthorizationCall(_callback);
+            return startAppGithubAuthorizationCall(appId, _callback);
         }
 
         /**
@@ -11102,7 +11742,7 @@ public class AppsApi {
          */
         public StartAppGithubAuthorizationResponse execute() throws ApiException {
             ApiResponse<StartAppGithubAuthorizationResponse> localVarResp =
-                    startAppGithubAuthorizationWithHttpInfo();
+                    startAppGithubAuthorizationWithHttpInfo(appId);
             return localVarResp.getData();
         }
 
@@ -11122,7 +11762,7 @@ public class AppsApi {
          */
         public ApiResponse<StartAppGithubAuthorizationResponse> executeWithHttpInfo()
                 throws ApiException {
-            return startAppGithubAuthorizationWithHttpInfo();
+            return startAppGithubAuthorizationWithHttpInfo(appId);
         }
 
         /**
@@ -11143,13 +11783,13 @@ public class AppsApi {
         public okhttp3.Call executeAsync(
                 final ApiCallback<StartAppGithubAuthorizationResponse> _callback)
                 throws ApiException {
-            return startAppGithubAuthorizationAsync(_callback);
+            return startAppGithubAuthorizationAsync(appId, _callback);
         }
     }
 
     /**
      * Start GitHub authorization for an App Builder source
-     * **Required permissions:** &#x60;app:manage&#x60;
+     * Requires an interactive user session and live app:manage permission in the target app’s development project, or the selected project when app_id is omitted.
      * @return APIstartAppGithubAuthorizationRequest
      * @http.response.details
      * <table border="1">
