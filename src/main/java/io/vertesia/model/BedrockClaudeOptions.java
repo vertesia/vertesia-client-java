@@ -125,7 +125,7 @@ public class BedrockClaudeOptions {
     @jakarta.annotation.Nullable private BigDecimal topK;
 
     /**
-     * Thinking mode override. Sonnet 5.5 supports between_tools at low, medium, or high effort. It omits display and budget fields; keep effort fixed during the conversation. When unset, existing model-specific thinking behavior is preserved.
+     * Thinking mode override. Only Sonnet 5.5 supports between_tools, at low, medium, or high effort. It omits display and budget fields; keep effort fixed during the conversation. When unset, existing model-specific thinking behavior is preserved.
      */
     @JsonAdapter(ThinkingModeEnum.Adapter.class)
     public enum ThinkingModeEnum {
@@ -455,7 +455,7 @@ public class BedrockClaudeOptions {
     }
 
     /**
-     * Thinking mode override. Sonnet 5.5 supports between_tools at low, medium, or high effort. It omits display and budget fields; keep effort fixed during the conversation. When unset, existing model-specific thinking behavior is preserved.
+     * Thinking mode override. Only Sonnet 5.5 supports between_tools, at low, medium, or high effort. It omits display and budget fields; keep effort fixed during the conversation. When unset, existing model-specific thinking behavior is preserved.
      * @return thinkingMode
      */
     @jakarta.annotation.Nullable public ThinkingModeEnum getThinkingMode() {
