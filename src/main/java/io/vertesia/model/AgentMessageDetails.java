@@ -368,6 +368,11 @@ public class AgentMessageDetails {
     @SerializedName(SERIALIZED_NAME_IS_FINAL)
     @jakarta.annotation.Nullable private Boolean isFinal;
 
+    public static final String SERIALIZED_NAME_IS_DISCARDED = "is_discarded";
+
+    @SerializedName(SERIALIZED_NAME_IS_DISCARDED)
+    @jakarta.annotation.Nullable private Boolean isDiscarded;
+
     public static final String SERIALIZED_NAME_OPTIMISTIC = "_optimistic";
 
     @SerializedName(SERIALIZED_NAME_OPTIMISTIC)
@@ -1012,6 +1017,23 @@ public class AgentMessageDetails {
         this.isFinal = isFinal;
     }
 
+    public AgentMessageDetails isDiscarded(@jakarta.annotation.Nullable Boolean isDiscarded) {
+        this.isDiscarded = isDiscarded;
+        return this;
+    }
+
+    /**
+     * True on the last chunk of an attempt that failed: drop every chunk received with this streaming_id.
+     * @return isDiscarded
+     */
+    @jakarta.annotation.Nullable public Boolean getIsDiscarded() {
+        return isDiscarded;
+    }
+
+    public void setIsDiscarded(@jakarta.annotation.Nullable Boolean isDiscarded) {
+        this.isDiscarded = isDiscarded;
+    }
+
     public AgentMessageDetails optimistic(@jakarta.annotation.Nullable Boolean optimistic) {
         this.optimistic = optimistic;
         return this;
@@ -1148,6 +1170,7 @@ public class AgentMessageDetails {
                 && Objects.equals(this.streamingIdScope, agentMessageDetails.streamingIdScope)
                 && Objects.equals(this.chunkIndex, agentMessageDetails.chunkIndex)
                 && Objects.equals(this.isFinal, agentMessageDetails.isFinal)
+                && Objects.equals(this.isDiscarded, agentMessageDetails.isDiscarded)
                 && Objects.equals(this.optimistic, agentMessageDetails.optimistic)
                 && Objects.equals(this.messageId, agentMessageDetails.messageId)
                 && Objects.equals(this.deliveryStatus, agentMessageDetails.deliveryStatus)
@@ -1197,6 +1220,7 @@ public class AgentMessageDetails {
                 streamingIdScope,
                 chunkIndex,
                 isFinal,
+                isDiscarded,
                 optimistic,
                 messageId,
                 deliveryStatus,
@@ -1246,6 +1270,7 @@ public class AgentMessageDetails {
         sb.append("    streamingIdScope: ").append(toIndentedString(streamingIdScope)).append("\n");
         sb.append("    chunkIndex: ").append(toIndentedString(chunkIndex)).append("\n");
         sb.append("    isFinal: ").append(toIndentedString(isFinal)).append("\n");
+        sb.append("    isDiscarded: ").append(toIndentedString(isDiscarded)).append("\n");
         sb.append("    optimistic: ").append(toIndentedString(optimistic)).append("\n");
         sb.append("    messageId: ").append(toIndentedString(messageId)).append("\n");
         sb.append("    deliveryStatus: ").append(toIndentedString(deliveryStatus)).append("\n");
@@ -1305,6 +1330,7 @@ public class AgentMessageDetails {
                                 "streaming_id_scope",
                                 "chunk_index",
                                 "is_final",
+                                "is_discarded",
                                 "_optimistic",
                                 "_messageId",
                                 "_deliveryStatus"));
