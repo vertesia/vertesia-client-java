@@ -752,6 +752,7 @@ src/main/java/io/vertesia/model/ExtractionValidationError.java
 src/main/java/io/vertesia/model/FacetSpec.java
 src/main/java/io/vertesia/model/FetchA2AAgentCardPayload.java
 src/main/java/io/vertesia/model/FileBucketResponse.java
+src/main/java/io/vertesia/model/FileListItem.java
 src/main/java/io/vertesia/model/FileListResponse.java
 src/main/java/io/vertesia/model/FileMetadataResponse.java
 src/main/java/io/vertesia/model/FileMetadataUpdateResult.java

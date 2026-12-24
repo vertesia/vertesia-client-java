@@ -13,6 +13,7 @@
 package io.vertesia.model;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.TypeAdapter;
@@ -39,12 +40,19 @@ import java.util.Objects;
 public class FileListResponse {
     public static final String SERIALIZED_NAME_FILES = "files";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_FILES)
     @jakarta.annotation.Nonnull
     private List<String> files = new ArrayList<>();
 
+    public static final String SERIALIZED_NAME_ITEMS = "items";
+
+    @SerializedName(SERIALIZED_NAME_ITEMS)
+    @jakarta.annotation.Nullable private List<FileListItem> items = new ArrayList<>();
+
     public FileListResponse() {}
 
+    @Deprecated
     public FileListResponse files(@jakarta.annotation.Nonnull List<String> files) {
         this.files = files;
         return this;
@@ -59,16 +67,44 @@ public class FileListResponse {
     }
 
     /**
-     * Get files
+     * Deprecated: use items, which gives each path with its version. Kept for older clients.
      * @return files
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nonnull
     public List<String> getFiles() {
         return files;
     }
 
+    @Deprecated
     public void setFiles(@jakarta.annotation.Nonnull List<String> files) {
         this.files = files;
+    }
+
+    public FileListResponse items(@jakarta.annotation.Nullable List<FileListItem> items) {
+        this.items = items;
+        return this;
+    }
+
+    public FileListResponse addItemsItem(FileListItem itemsItem) {
+        if (this.items == null) {
+            this.items = new ArrayList<>();
+        }
+        this.items.add(itemsItem);
+        return this;
+    }
+
+    /**
+     * The listed files, each with its version. An older server omits it; read files then.
+     * @return items
+     */
+    @jakarta.annotation.Nullable public List<FileListItem> getItems() {
+        return items;
+    }
+
+    public void setItems(@jakarta.annotation.Nullable List<FileListItem> items) {
+        this.items = items;
     }
 
     @Override
@@ -80,12 +116,13 @@ public class FileListResponse {
             return false;
         }
         FileListResponse fileListResponse = (FileListResponse) o;
-        return Objects.equals(this.files, fileListResponse.files);
+        return Objects.equals(this.files, fileListResponse.files)
+                && Objects.equals(this.items, fileListResponse.items);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(files);
+        return Objects.hash(files, items);
     }
 
     @Override
@@ -93,6 +130,7 @@ public class FileListResponse {
         StringBuilder sb = new StringBuilder();
         sb.append("class FileListResponse {\n");
         sb.append("    files: ").append(toIndentedString(files)).append("\n");
+        sb.append("    items: ").append(toIndentedString(items)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -110,7 +148,7 @@ public class FileListResponse {
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields = new HashSet<String>(Arrays.asList("files"));
+        openapiFields = new HashSet<String>(Arrays.asList("files", "items"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("files"));
@@ -156,6 +194,25 @@ public class FileListResponse {
                             java.util.Locale.ROOT,
                             "Expected the field `files` to be an array in the JSON string but got `%s`",
                             jsonObj.get("files").toString()));
+        }
+        if (jsonObj.get("items") != null && !jsonObj.get("items").isJsonNull()) {
+            JsonArray jsonArrayitems = jsonObj.getAsJsonArray("items");
+            if (jsonArrayitems != null) {
+                // ensure the json data is an array
+                if (!jsonObj.get("items").isJsonArray()) {
+                    throw new IllegalArgumentException(
+                            String.format(
+                                    java.util.Locale.ROOT,
+                                    "Expected the field `items` to be an array in the JSON string but got `%s`",
+                                    jsonObj.get("items").toString()));
+                }
+
+                // validate the optional field `items` (array)
+                for (int i = 0; i < jsonArrayitems.size(); i++) {
+                    FileListItem.validateJsonElement(jsonArrayitems.get(i));
+                }
+                ;
+            }
         }
     }
 
