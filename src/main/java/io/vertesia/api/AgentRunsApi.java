@@ -6494,7 +6494,12 @@ public class AgentRunsApi {
     }
 
     private okhttp3.Call streamAgentRunDetailsCall(
-            @jakarta.annotation.Nonnull String agentRunId, final ApiCallback _callback)
+            @jakarta.annotation.Nonnull String agentRunId,
+            @jakarta.annotation.Nullable Boolean skipHistory,
+            @jakarta.annotation.Nullable Boolean signalsOnly,
+            @jakarta.annotation.Nullable String mode,
+            @jakarta.annotation.Nullable String lastEventId,
+            final ApiCallback _callback)
             throws ApiException {
         String basePath = null;
         // Operation Servers
@@ -6523,6 +6528,25 @@ public class AgentRunsApi {
         Map<String, String> localVarHeaderParams = new HashMap<String, String>();
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (skipHistory != null) {
+            localVarQueryParams.addAll(
+                    localVarApiClient.parameterToPair("skip_history", skipHistory));
+        }
+
+        if (signalsOnly != null) {
+            localVarQueryParams.addAll(
+                    localVarApiClient.parameterToPair("signals_only", signalsOnly));
+        }
+
+        if (mode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("mode", mode));
+        }
+
+        if (lastEventId != null) {
+            localVarQueryParams.addAll(
+                    localVarApiClient.parameterToPair("last_event_id", lastEventId));
+        }
 
         final String[] localVarAccepts = {"text/event-stream", "application/json"};
         final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
@@ -6554,7 +6578,12 @@ public class AgentRunsApi {
 
     @SuppressWarnings("rawtypes")
     private okhttp3.Call streamAgentRunDetailsValidateBeforeCall(
-            @jakarta.annotation.Nonnull String agentRunId, final ApiCallback _callback)
+            @jakarta.annotation.Nonnull String agentRunId,
+            @jakarta.annotation.Nullable Boolean skipHistory,
+            @jakarta.annotation.Nullable Boolean signalsOnly,
+            @jakarta.annotation.Nullable String mode,
+            @jakarta.annotation.Nullable String lastEventId,
+            final ApiCallback _callback)
             throws ApiException {
         // verify the required parameter 'agentRunId' is set
         if (agentRunId == null) {
@@ -6562,21 +6591,36 @@ public class AgentRunsApi {
                     "Missing the required parameter 'agentRunId' when calling streamAgentRunDetails(Async)");
         }
 
-        return streamAgentRunDetailsCall(agentRunId, _callback);
+        return streamAgentRunDetailsCall(
+                agentRunId, skipHistory, signalsOnly, mode, lastEventId, _callback);
     }
 
     private ApiResponse<String> streamAgentRunDetailsWithHttpInfo(
-            @jakarta.annotation.Nonnull String agentRunId) throws ApiException {
-        okhttp3.Call localVarCall = streamAgentRunDetailsValidateBeforeCall(agentRunId, null);
+            @jakarta.annotation.Nonnull String agentRunId,
+            @jakarta.annotation.Nullable Boolean skipHistory,
+            @jakarta.annotation.Nullable Boolean signalsOnly,
+            @jakarta.annotation.Nullable String mode,
+            @jakarta.annotation.Nullable String lastEventId)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                streamAgentRunDetailsValidateBeforeCall(
+                        agentRunId, skipHistory, signalsOnly, mode, lastEventId, null);
         Type localVarReturnType = new TypeToken<String>() {}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     private okhttp3.Call streamAgentRunDetailsAsync(
-            @jakarta.annotation.Nonnull String agentRunId, final ApiCallback<String> _callback)
+            @jakarta.annotation.Nonnull String agentRunId,
+            @jakarta.annotation.Nullable Boolean skipHistory,
+            @jakarta.annotation.Nullable Boolean signalsOnly,
+            @jakarta.annotation.Nullable String mode,
+            @jakarta.annotation.Nullable String lastEventId,
+            final ApiCallback<String> _callback)
             throws ApiException {
 
-        okhttp3.Call localVarCall = streamAgentRunDetailsValidateBeforeCall(agentRunId, _callback);
+        okhttp3.Call localVarCall =
+                streamAgentRunDetailsValidateBeforeCall(
+                        agentRunId, skipHistory, signalsOnly, mode, lastEventId, _callback);
         Type localVarReturnType = new TypeToken<String>() {}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -6584,9 +6628,56 @@ public class AgentRunsApi {
 
     public class APIstreamAgentRunDetailsRequest {
         @jakarta.annotation.Nonnull private final String agentRunId;
+        @jakarta.annotation.Nullable private Boolean skipHistory;
+        @jakarta.annotation.Nullable private Boolean signalsOnly;
+        @jakarta.annotation.Nullable private String mode;
+        @jakarta.annotation.Nullable private String lastEventId;
 
         private APIstreamAgentRunDetailsRequest(@jakarta.annotation.Nonnull String agentRunId) {
             this.agentRunId = agentRunId;
+        }
+
+        /**
+         * Set skipHistory
+         * @param skipHistory Stream only the events recorded after the stream opened, without replaying the history of the run. A client that loaded a snapshot before should load it again once the stream is open: an event recorded between the two is in neither. Defaults to false. (optional)
+         * @return APIstreamAgentRunDetailsRequest
+         */
+        public APIstreamAgentRunDetailsRequest skipHistory(
+                @jakarta.annotation.Nullable Boolean skipHistory) {
+            this.skipHistory = skipHistory;
+            return this;
+        }
+
+        /**
+         * Set signalsOnly
+         * @param signalsOnly Send compact change notifications (event id, time and type) without decoded activity inputs and results. Defaults to false. (optional)
+         * @return APIstreamAgentRunDetailsRequest
+         */
+        public APIstreamAgentRunDetailsRequest signalsOnly(
+                @jakarta.annotation.Nullable Boolean signalsOnly) {
+            this.signalsOnly = signalsOnly;
+            return this;
+        }
+
+        /**
+         * Set mode
+         * @param mode &#x60;signals&#x60; is the same as &#x60;signals_only&#x3D;true&#x60;. (optional)
+         * @return APIstreamAgentRunDetailsRequest
+         */
+        public APIstreamAgentRunDetailsRequest mode(@jakarta.annotation.Nullable String mode) {
+            this.mode = mode;
+            return this;
+        }
+
+        /**
+         * Set lastEventId
+         * @param lastEventId Resume after this server-sent event id (&#x60;&lt;runId&gt;:&lt;eventId&gt;&#x60;): events up to it are not sent again. For clients that cannot set the standard &#x60;Last-Event-ID&#x60; header, such as a new browser EventSource; the header takes precedence. An id in another format is ignored. (optional)
+         * @return APIstreamAgentRunDetailsRequest
+         */
+        public APIstreamAgentRunDetailsRequest lastEventId(
+                @jakarta.annotation.Nullable String lastEventId) {
+            this.lastEventId = lastEventId;
+            return this;
         }
 
         /**
@@ -6604,7 +6695,8 @@ public class AgentRunsApi {
          * </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return streamAgentRunDetailsCall(agentRunId, _callback);
+            return streamAgentRunDetailsCall(
+                    agentRunId, skipHistory, signalsOnly, mode, lastEventId, _callback);
         }
 
         /**
@@ -6621,7 +6713,9 @@ public class AgentRunsApi {
          * </table>
          */
         public String execute() throws ApiException {
-            ApiResponse<String> localVarResp = streamAgentRunDetailsWithHttpInfo(agentRunId);
+            ApiResponse<String> localVarResp =
+                    streamAgentRunDetailsWithHttpInfo(
+                            agentRunId, skipHistory, signalsOnly, mode, lastEventId);
             return localVarResp.getData();
         }
 
@@ -6639,7 +6733,8 @@ public class AgentRunsApi {
          * </table>
          */
         public ApiResponse<String> executeWithHttpInfo() throws ApiException {
-            return streamAgentRunDetailsWithHttpInfo(agentRunId);
+            return streamAgentRunDetailsWithHttpInfo(
+                    agentRunId, skipHistory, signalsOnly, mode, lastEventId);
         }
 
         /**
@@ -6657,7 +6752,8 @@ public class AgentRunsApi {
          * </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<String> _callback) throws ApiException {
-            return streamAgentRunDetailsAsync(agentRunId, _callback);
+            return streamAgentRunDetailsAsync(
+                    agentRunId, skipHistory, signalsOnly, mode, lastEventId, _callback);
         }
     }
 
