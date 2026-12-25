@@ -25,6 +25,7 @@ import io.vertesia.model.ContentObjectTypeCatalogEntry;
 import io.vertesia.model.CreateApiKeyPayload;
 import io.vertesia.model.CreateCollectionPayload;
 import io.vertesia.model.CreateContentObjectTypePayload;
+import io.vertesia.model.CreateOAuthProviderPayload;
 import io.vertesia.model.DeleteByIdResult;
 import io.vertesia.model.DeleteCountResult;
 import io.vertesia.model.DeleteOperationResult;
@@ -114,6 +115,7 @@ class GeneratedContractLiveTest {
     private static final Queue<String> createdDataStoreIds = new ConcurrentLinkedQueue<>();
     private static final Queue<String> createdTaskIds = new ConcurrentLinkedQueue<>();
     private static final Queue<String> createdOAuthClientIds = new ConcurrentLinkedQueue<>();
+    private static final Queue<String> createdOAuthProviderIds = new ConcurrentLinkedQueue<>();
     private static final Queue<String> createdProcessDefinitionIds = new ConcurrentLinkedQueue<>();
     // Mirrors the TypeScript integration-test retry policy for live smoke-test API calls.
     private static final int RETRY_ATTEMPTS = 4;
@@ -549,7 +551,9 @@ class GeneratedContractLiveTest {
                         + ", apiKeys="
                         + createdApiKeyIds.size()
                         + ", oauthClients="
-                        + createdOAuthClientIds.size());
+                        + createdOAuthClientIds.size()
+                        + ", oauthProviders="
+                        + createdOAuthProviderIds.size());
         if (zenoClient != null) {
             ObjectsApi objectsApi = new ObjectsApi(zenoClient);
             String objectId;
@@ -628,6 +632,16 @@ class GeneratedContractLiveTest {
             while ((oauthClientId = createdOAuthClientIds.poll()) != null) {
                 try {
                     oauthClientsApi.deleteOAuthClient(oauthClientId).execute();
+                } catch (Exception ignored) {
+                    // Best-effort cleanup should not mask test failures.
+                }
+            }
+
+            OAuthProvidersApi oauthProvidersApi = new OAuthProvidersApi(studioClient);
+            String oauthProviderId;
+            while ((oauthProviderId = createdOAuthProviderIds.poll()) != null) {
+                try {
+                    oauthProvidersApi.deleteOAuthProvider(oauthProviderId).execute();
                 } catch (Exception ignored) {
                     // Best-effort cleanup should not mask test failures.
                 }
@@ -1271,20 +1285,7 @@ class GeneratedContractLiveTest {
                                 .listOAuthGrants()
                                 .limit(BigDecimal.valueOf(10))
                                 .execute());
-        OAuthProvidersApi providersApi = new OAuthProvidersApi(studioClient);
-        List<OAuthProvider> providers =
-                optionalApiCall(() -> providersApi.listOAuthProviders().execute());
-        if (providers != null && !providers.isEmpty() && providers.get(0).getId() != null) {
-            OAuthProvider provider =
-                    optionalApiCall(
-                            () ->
-                                    providersApi
-                                            .getOAuthProvider(providers.get(0).getId())
-                                            .execute());
-            assertNotNull(provider, "getOAuthProvider returned null");
-            optionalApiCall(
-                    () -> providersApi.getOAuthProviderStatus(providers.get(0).getId()).execute());
-        }
+        checkOAuthProviderCreatedByTest();
 
         if (installationRefs != null && !installationRefs.isEmpty()) {
             AppInstallation installation = installationRefs.get(0);
@@ -1296,6 +1297,54 @@ class GeneratedContractLiveTest {
                                         .execute());
             }
         }
+    }
+
+    private static void checkOAuthProviderCreatedByTest() throws ApiException {
+        // The live project is shared with other runs, so only read a provider this test created.
+        OAuthProvidersApi providersApi = new OAuthProvidersApi(studioClient);
+        String providerName = uniqueName("java-openapi-oauth-provider");
+        String providerClientId = uniqueName("java-openapi-oauth-provider-client");
+        OAuthProvider created;
+        try {
+            created =
+                    providersApi
+                            .createOAuthProvider(
+                                    new CreateOAuthProviderPayload()
+                                            .name(providerName)
+                                            .displayName(providerName)
+                                            .clientId(providerClientId))
+                            .execute();
+        } catch (ApiException e) {
+            // Creating a provider needs project:settings_write; skip these checks without it.
+            if (e.getCode() == 403) {
+                return;
+            }
+            throw e;
+        }
+        assertNotNull(created, "createOAuthProvider returned null");
+        assertNotNull(created.getId(), "createOAuthProvider returned no id");
+        createdOAuthProviderIds.add(created.getId());
+        log("created OAuth provider id=" + created.getId());
+
+        List<OAuthProvider> providers = providersApi.listOAuthProviders().execute();
+        assertNotNull(providers, "listOAuthProviders returned null");
+        assertTrue(
+                providers.stream().anyMatch(p -> created.getId().equals(p.getId())),
+                "listOAuthProviders did not include the created provider");
+
+        OAuthProvider provider = providersApi.getOAuthProvider(created.getId()).execute();
+        assertNotNull(provider, "getOAuthProvider returned null");
+        assertEquals(created.getId(), provider.getId(), "getOAuthProvider returned another id");
+        assertEquals(providerName, provider.getName(), "OAuth provider name mismatch");
+        assertEquals(
+                providerName, provider.getDisplayName(), "OAuth provider display_name mismatch");
+        assertEquals(providerClientId, provider.getClientId(), "OAuth provider client_id mismatch");
+        optionalApiCall(() -> providersApi.getOAuthProviderStatus(created.getId()).execute());
+
+        assertNotNull(
+                providersApi.deleteOAuthProvider(created.getId()).execute(),
+                "deleteOAuthProvider returned null");
+        createdOAuthProviderIds.remove(created.getId());
     }
 
     @Test
