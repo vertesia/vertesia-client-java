@@ -3229,6 +3229,8 @@ public class JSON {
                 new io.vertesia.model.SearchEvidenceResponseUnavailableInner
                         .CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.SearchMatchLocation.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.SecretRecord.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.SelectAppGithubConnectionRequest.CustomTypeAdapterFactory());

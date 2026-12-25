@@ -159,6 +159,11 @@ public class ContentObjectItemApiResponse {
     @SerializedName(SERIALIZED_NAME_SCORE)
     @jakarta.annotation.Nullable private BigDecimal score;
 
+    public static final String SERIALIZED_NAME_MATCHED_LOCATIONS = "matched_locations";
+
+    @SerializedName(SERIALIZED_NAME_MATCHED_LOCATIONS)
+    @jakarta.annotation.Nullable private List<SearchMatchLocation> matchedLocations = new ArrayList<>();
+
     public static final String SERIALIZED_NAME_USER_PERMISSIONS = "user_permissions";
 
     @SerializedName(SERIALIZED_NAME_USER_PERMISSIONS)
@@ -631,6 +636,34 @@ public class ContentObjectItemApiResponse {
         this.score = score;
     }
 
+    public ContentObjectItemApiResponse matchedLocations(
+            @jakarta.annotation.Nullable List<SearchMatchLocation> matchedLocations) {
+        this.matchedLocations = matchedLocations;
+        return this;
+    }
+
+    public ContentObjectItemApiResponse addMatchedLocationsItem(
+            SearchMatchLocation matchedLocationsItem) {
+        if (this.matchedLocations == null) {
+            this.matchedLocations = new ArrayList<>();
+        }
+        this.matchedLocations.add(matchedLocationsItem);
+        return this;
+    }
+
+    /**
+     * Optional location pointers (page, section, sheet, or timecode) where semantic sequence search matched, ordered by relevance. Never contains text snippets.
+     * @return matchedLocations
+     */
+    @jakarta.annotation.Nullable public List<SearchMatchLocation> getMatchedLocations() {
+        return matchedLocations;
+    }
+
+    public void setMatchedLocations(
+            @jakarta.annotation.Nullable List<SearchMatchLocation> matchedLocations) {
+        this.matchedLocations = matchedLocations;
+    }
+
     public ContentObjectItemApiResponse userPermissions(
             @jakarta.annotation.Nullable ContentObjectUserPermissions userPermissions) {
         this.userPermissions = userPermissions;
@@ -1016,6 +1049,8 @@ public class ContentObjectItemApiResponse {
                 && Objects.equals(this.isLocked, contentObjectItemApiResponse.isLocked)
                 && Objects.equals(this.score, contentObjectItemApiResponse.score)
                 && Objects.equals(
+                        this.matchedLocations, contentObjectItemApiResponse.matchedLocations)
+                && Objects.equals(
                         this.userPermissions, contentObjectItemApiResponse.userPermissions)
                 && Objects.equals(
                         this.searchTypeResult, contentObjectItemApiResponse.searchTypeResult)
@@ -1070,6 +1105,7 @@ public class ContentObjectItemApiResponse {
                 isDeleted,
                 isLocked,
                 score,
+                matchedLocations,
                 userPermissions,
                 searchTypeResult,
                 text,
@@ -1119,6 +1155,7 @@ public class ContentObjectItemApiResponse {
         sb.append("    isDeleted: ").append(toIndentedString(isDeleted)).append("\n");
         sb.append("    isLocked: ").append(toIndentedString(isLocked)).append("\n");
         sb.append("    score: ").append(toIndentedString(score)).append("\n");
+        sb.append("    matchedLocations: ").append(toIndentedString(matchedLocations)).append("\n");
         sb.append("    userPermissions: ").append(toIndentedString(userPermissions)).append("\n");
         sb.append("    searchTypeResult: ").append(toIndentedString(searchTypeResult)).append("\n");
         sb.append("    text: ").append(toIndentedString(text)).append("\n");
@@ -1182,6 +1219,7 @@ public class ContentObjectItemApiResponse {
                                 "is_deleted",
                                 "is_locked",
                                 "score",
+                                "matched_locations",
                                 "user_permissions",
                                 "searchTypeResult",
                                 "text",
@@ -1342,6 +1380,26 @@ public class ContentObjectItemApiResponse {
         }
         // validate the required field `revision`
         ContentObjectApiRevision.validateJsonElement(jsonObj.get("revision"));
+        if (jsonObj.get("matched_locations") != null
+                && !jsonObj.get("matched_locations").isJsonNull()) {
+            JsonArray jsonArraymatchedLocations = jsonObj.getAsJsonArray("matched_locations");
+            if (jsonArraymatchedLocations != null) {
+                // ensure the json data is an array
+                if (!jsonObj.get("matched_locations").isJsonArray()) {
+                    throw new IllegalArgumentException(
+                            String.format(
+                                    java.util.Locale.ROOT,
+                                    "Expected the field `matched_locations` to be an array in the JSON string but got `%s`",
+                                    jsonObj.get("matched_locations").toString()));
+                }
+
+                // validate the optional field `matched_locations` (array)
+                for (int i = 0; i < jsonArraymatchedLocations.size(); i++) {
+                    SearchMatchLocation.validateJsonElement(jsonArraymatchedLocations.get(i));
+                }
+                ;
+            }
+        }
         // validate the optional field `user_permissions`
         if (jsonObj.get("user_permissions") != null
                 && !jsonObj.get("user_permissions").isJsonNull()) {

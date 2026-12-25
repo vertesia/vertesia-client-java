@@ -54,6 +54,11 @@ public class SearchEvidencePayload {
     @SerializedName(SERIALIZED_NAME_LIMIT)
     @jakarta.annotation.Nullable private Integer limit;
 
+    public static final String SERIALIZED_NAME_PAGES = "pages";
+
+    @SerializedName(SERIALIZED_NAME_PAGES)
+    @jakarta.annotation.Nullable private List<Integer> pages = new ArrayList<>();
+
     public SearchEvidencePayload() {}
 
     public SearchEvidencePayload query(@jakarta.annotation.Nonnull String query) {
@@ -119,6 +124,31 @@ public class SearchEvidencePayload {
         this.limit = limit;
     }
 
+    public SearchEvidencePayload pages(@jakarta.annotation.Nullable List<Integer> pages) {
+        this.pages = pages;
+        return this;
+    }
+
+    public SearchEvidencePayload addPagesItem(Integer pagesItem) {
+        if (this.pages == null) {
+            this.pages = new ArrayList<>();
+        }
+        this.pages.add(pagesItem);
+        return this;
+    }
+
+    /**
+     * Optional 1-based page numbers to focus on (for example from search matched_locations). Omit to search all pages.
+     * @return pages
+     */
+    @jakarta.annotation.Nullable public List<Integer> getPages() {
+        return pages;
+    }
+
+    public void setPages(@jakarta.annotation.Nullable List<Integer> pages) {
+        this.pages = pages;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -130,12 +160,13 @@ public class SearchEvidencePayload {
         SearchEvidencePayload searchEvidencePayload = (SearchEvidencePayload) o;
         return Objects.equals(this.query, searchEvidencePayload.query)
                 && Objects.equals(this.objectIds, searchEvidencePayload.objectIds)
-                && Objects.equals(this.limit, searchEvidencePayload.limit);
+                && Objects.equals(this.limit, searchEvidencePayload.limit)
+                && Objects.equals(this.pages, searchEvidencePayload.pages);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(query, objectIds, limit);
+        return Objects.hash(query, objectIds, limit, pages);
     }
 
     @Override
@@ -145,6 +176,7 @@ public class SearchEvidencePayload {
         sb.append("    query: ").append(toIndentedString(query)).append("\n");
         sb.append("    objectIds: ").append(toIndentedString(objectIds)).append("\n");
         sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
+        sb.append("    pages: ").append(toIndentedString(pages)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -162,7 +194,7 @@ public class SearchEvidencePayload {
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields = new HashSet<String>(Arrays.asList("query", "object_ids", "limit"));
+        openapiFields = new HashSet<String>(Arrays.asList("query", "object_ids", "limit", "pages"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("query", "object_ids"));
@@ -215,6 +247,16 @@ public class SearchEvidencePayload {
                             java.util.Locale.ROOT,
                             "Expected the field `object_ids` to be an array in the JSON string but got `%s`",
                             jsonObj.get("object_ids").toString()));
+        }
+        // ensure the optional json data is an array if present
+        if (jsonObj.get("pages") != null
+                && !jsonObj.get("pages").isJsonNull()
+                && !jsonObj.get("pages").isJsonArray()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `pages` to be an array in the JSON string but got `%s`",
+                            jsonObj.get("pages").toString()));
         }
     }
 

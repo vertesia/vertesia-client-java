@@ -1221,6 +1221,8 @@ src/main/java/io/vertesia/model/SearchDiversity.java
 src/main/java/io/vertesia/model/SearchEvidencePayload.java
 src/main/java/io/vertesia/model/SearchEvidenceResponse.java
 src/main/java/io/vertesia/model/SearchEvidenceResponseUnavailableInner.java
+src/main/java/io/vertesia/model/SearchMatchLocation.java
+src/main/java/io/vertesia/model/SearchMatchLocationType.java
 src/main/java/io/vertesia/model/SecretKind.java
 src/main/java/io/vertesia/model/SecretRecord.java
 src/main/java/io/vertesia/model/SelectAppGithubConnectionRequest.java
