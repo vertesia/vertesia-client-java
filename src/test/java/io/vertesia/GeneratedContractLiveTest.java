@@ -1285,18 +1285,42 @@ class GeneratedContractLiveTest {
                                 .listOAuthGrants()
                                 .limit(BigDecimal.valueOf(10))
                                 .execute());
+        checkOAuthProviderCreatedByTest();
+
+        if (installationRefs != null && !installationRefs.isEmpty()) {
+            AppInstallation installation = installationRefs.get(0);
+            if (installation.getId() != null) {
+                optionalApiCall(
+                        () ->
+                                new RemoteMcpConnectionsApi(studioClient)
+                                        .listRemoteMcpConnectionStatuses(installation.getId())
+                                        .execute());
+            }
+        }
+    }
+
+    private static void checkOAuthProviderCreatedByTest() throws ApiException {
         // The live project is shared with other runs, so only read a provider this test created.
         OAuthProvidersApi providersApi = new OAuthProvidersApi(studioClient);
         String providerName = uniqueName("java-openapi-oauth-provider");
         String providerClientId = uniqueName("java-openapi-oauth-provider-client");
-        OAuthProvider created =
-                providersApi
-                        .createOAuthProvider(
-                                new CreateOAuthProviderPayload()
-                                        .name(providerName)
-                                        .displayName(providerName)
-                                        .clientId(providerClientId))
-                        .execute();
+        OAuthProvider created;
+        try {
+            created =
+                    providersApi
+                            .createOAuthProvider(
+                                    new CreateOAuthProviderPayload()
+                                            .name(providerName)
+                                            .displayName(providerName)
+                                            .clientId(providerClientId))
+                            .execute();
+        } catch (ApiException e) {
+            // Creating a provider needs project:settings_write; skip these checks without it.
+            if (e.getCode() == 403) {
+                return;
+            }
+            throw e;
+        }
         assertNotNull(created, "createOAuthProvider returned null");
         assertNotNull(created.getId(), "createOAuthProvider returned no id");
         createdOAuthProviderIds.add(created.getId());
@@ -1321,17 +1345,6 @@ class GeneratedContractLiveTest {
                 providersApi.deleteOAuthProvider(created.getId()).execute(),
                 "deleteOAuthProvider returned null");
         createdOAuthProviderIds.remove(created.getId());
-
-        if (installationRefs != null && !installationRefs.isEmpty()) {
-            AppInstallation installation = installationRefs.get(0);
-            if (installation.getId() != null) {
-                optionalApiCall(
-                        () ->
-                                new RemoteMcpConnectionsApi(studioClient)
-                                        .listRemoteMcpConnectionStatuses(installation.getId())
-                                        .execute());
-            }
-        }
     }
 
     @Test
