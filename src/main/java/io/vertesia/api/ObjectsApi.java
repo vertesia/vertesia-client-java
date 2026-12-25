@@ -3599,6 +3599,7 @@ public class ObjectsApi {
             @jakarta.annotation.Nullable Boolean generateIfMissing,
             @jakarta.annotation.Nullable BigDecimal maxHw,
             @jakarta.annotation.Nullable Boolean signUrl,
+            @jakarta.annotation.Nullable Boolean firstPageOnly,
             final ApiCallback _callback)
             throws ApiException {
         String basePath = null;
@@ -3650,6 +3651,11 @@ public class ObjectsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("sign_url", signUrl));
         }
 
+        if (firstPageOnly != null) {
+            localVarQueryParams.addAll(
+                    localVarApiClient.parameterToPair("first_page_only", firstPageOnly));
+        }
+
         final String[] localVarAccepts = {"application/json"};
         final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
         if (localVarAccept != null) {
@@ -3686,6 +3692,7 @@ public class ObjectsApi {
             @jakarta.annotation.Nullable Boolean generateIfMissing,
             @jakarta.annotation.Nullable BigDecimal maxHw,
             @jakarta.annotation.Nullable Boolean signUrl,
+            @jakarta.annotation.Nullable Boolean firstPageOnly,
             final ApiCallback _callback)
             throws ApiException {
         // verify the required parameter 'objectId' is set
@@ -3701,7 +3708,14 @@ public class ObjectsApi {
         }
 
         return getObjectRenditionCall(
-                objectId, format, blockOnGeneration, generateIfMissing, maxHw, signUrl, _callback);
+                objectId,
+                format,
+                blockOnGeneration,
+                generateIfMissing,
+                maxHw,
+                signUrl,
+                firstPageOnly,
+                _callback);
     }
 
     private ApiResponse<GetRenditionResponse> getObjectRenditionWithHttpInfo(
@@ -3710,7 +3724,8 @@ public class ObjectsApi {
             @jakarta.annotation.Nullable Boolean blockOnGeneration,
             @jakarta.annotation.Nullable Boolean generateIfMissing,
             @jakarta.annotation.Nullable BigDecimal maxHw,
-            @jakarta.annotation.Nullable Boolean signUrl)
+            @jakarta.annotation.Nullable Boolean signUrl,
+            @jakarta.annotation.Nullable Boolean firstPageOnly)
             throws ApiException {
         okhttp3.Call localVarCall =
                 getObjectRenditionValidateBeforeCall(
@@ -3720,6 +3735,7 @@ public class ObjectsApi {
                         generateIfMissing,
                         maxHw,
                         signUrl,
+                        firstPageOnly,
                         null);
         Type localVarReturnType = new TypeToken<GetRenditionResponse>() {}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -3732,6 +3748,7 @@ public class ObjectsApi {
             @jakarta.annotation.Nullable Boolean generateIfMissing,
             @jakarta.annotation.Nullable BigDecimal maxHw,
             @jakarta.annotation.Nullable Boolean signUrl,
+            @jakarta.annotation.Nullable Boolean firstPageOnly,
             final ApiCallback<GetRenditionResponse> _callback)
             throws ApiException {
 
@@ -3743,6 +3760,7 @@ public class ObjectsApi {
                         generateIfMissing,
                         maxHw,
                         signUrl,
+                        firstPageOnly,
                         _callback);
         Type localVarReturnType = new TypeToken<GetRenditionResponse>() {}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
@@ -3756,6 +3774,7 @@ public class ObjectsApi {
         @jakarta.annotation.Nullable private Boolean generateIfMissing;
         @jakarta.annotation.Nullable private BigDecimal maxHw;
         @jakarta.annotation.Nullable private Boolean signUrl;
+        @jakarta.annotation.Nullable private Boolean firstPageOnly;
 
         private APIgetObjectRenditionRequest(
                 @jakarta.annotation.Nonnull String objectId,
@@ -3807,6 +3826,17 @@ public class ObjectsApi {
         }
 
         /**
+         * Set firstPageOnly
+         * @param firstPageOnly For a PDF rendered to an image format, generate and return the first page only, as a thumbnail needs. Other content ignores it. Defaults to false: every page. (optional)
+         * @return APIgetObjectRenditionRequest
+         */
+        public APIgetObjectRenditionRequest firstPageOnly(
+                @jakarta.annotation.Nullable Boolean firstPageOnly) {
+            this.firstPageOnly = firstPageOnly;
+            return this;
+        }
+
+        /**
          * Build call for getObjectRendition
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -3830,6 +3860,7 @@ public class ObjectsApi {
                     generateIfMissing,
                     maxHw,
                     signUrl,
+                    firstPageOnly,
                     _callback);
         }
 
@@ -3851,7 +3882,13 @@ public class ObjectsApi {
         public GetRenditionResponse execute() throws ApiException {
             ApiResponse<GetRenditionResponse> localVarResp =
                     getObjectRenditionWithHttpInfo(
-                            objectId, format, blockOnGeneration, generateIfMissing, maxHw, signUrl);
+                            objectId,
+                            format,
+                            blockOnGeneration,
+                            generateIfMissing,
+                            maxHw,
+                            signUrl,
+                            firstPageOnly);
             return localVarResp.getData();
         }
 
@@ -3872,7 +3909,13 @@ public class ObjectsApi {
          */
         public ApiResponse<GetRenditionResponse> executeWithHttpInfo() throws ApiException {
             return getObjectRenditionWithHttpInfo(
-                    objectId, format, blockOnGeneration, generateIfMissing, maxHw, signUrl);
+                    objectId,
+                    format,
+                    blockOnGeneration,
+                    generateIfMissing,
+                    maxHw,
+                    signUrl,
+                    firstPageOnly);
         }
 
         /**
@@ -3900,6 +3943,7 @@ public class ObjectsApi {
                     generateIfMissing,
                     maxHw,
                     signUrl,
+                    firstPageOnly,
                     _callback);
         }
     }
