@@ -60,7 +60,7 @@ public class PostAgentRunUpdatePayload {
     public static final String SERIALIZED_NAME_DETAILS = "details";
 
     @SerializedName(SERIALIZED_NAME_DETAILS)
-    @jakarta.annotation.Nullable private AgentMessageDetails details;
+    @jakarta.annotation.Nullable private PostAgentRunUpdateDetails details;
 
     public static final String SERIALIZED_NAME_WORKSTREAM_ID = "workstream_id";
 
@@ -139,7 +139,7 @@ public class PostAgentRunUpdatePayload {
     }
 
     public PostAgentRunUpdatePayload details(
-            @jakarta.annotation.Nullable AgentMessageDetails details) {
+            @jakarta.annotation.Nullable PostAgentRunUpdateDetails details) {
         this.details = details;
         return this;
     }
@@ -148,11 +148,11 @@ public class PostAgentRunUpdatePayload {
      * Get details
      * @return details
      */
-    @jakarta.annotation.Nullable public AgentMessageDetails getDetails() {
+    @jakarta.annotation.Nullable public PostAgentRunUpdateDetails getDetails() {
         return details;
     }
 
-    public void setDetails(@jakarta.annotation.Nullable AgentMessageDetails details) {
+    public void setDetails(@jakarta.annotation.Nullable PostAgentRunUpdateDetails details) {
         this.details = details;
     }
 

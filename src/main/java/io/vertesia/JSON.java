@@ -64,6 +64,58 @@ public class JSON {
         GsonFireBuilder fireBuilder =
                 new GsonFireBuilder()
                         .registerTypeSelector(
+                                io.vertesia.model.AgentMessageEvent.class,
+                                new TypeSelector<io.vertesia.model.AgentMessageEvent>() {
+                                    @Override
+                                    public Class<? extends io.vertesia.model.AgentMessageEvent>
+                                            getClassForElement(JsonElement readElement) {
+                                        Map<String, Class> classByDiscriminatorValue =
+                                                new HashMap<String, Class>();
+                                        classByDiscriminatorValue.put(
+                                                "approval.decided",
+                                                io.vertesia.model.ApprovalDecidedEvent.class);
+                                        classByDiscriminatorValue.put(
+                                                "approval.requested",
+                                                io.vertesia.model.ApprovalRequestedEvent.class);
+                                        classByDiscriminatorValue.put(
+                                                "batch.progress",
+                                                io.vertesia.model.BatchProgressEvent.class);
+                                        classByDiscriminatorValue.put(
+                                                "files.updated",
+                                                io.vertesia.model.FilesUpdatedEvent.class);
+                                        classByDiscriminatorValue.put(
+                                                "input.answered",
+                                                io.vertesia.model.InputAnsweredEvent.class);
+                                        classByDiscriminatorValue.put(
+                                                "input.closed",
+                                                io.vertesia.model.InputClosedEvent.class);
+                                        classByDiscriminatorValue.put(
+                                                "input.requested",
+                                                io.vertesia.model.InputRequestedEvent.class);
+                                        classByDiscriminatorValue.put(
+                                                "plan.updated",
+                                                io.vertesia.model.PlanUpdatedEvent.class);
+                                        classByDiscriminatorValue.put(
+                                                "tool.completed",
+                                                io.vertesia.model.ToolCompletedEvent.class);
+                                        classByDiscriminatorValue.put(
+                                                "tool.failed",
+                                                io.vertesia.model.ToolFailedEvent.class);
+                                        classByDiscriminatorValue.put(
+                                                "tool.progress",
+                                                io.vertesia.model.ToolProgressEvent.class);
+                                        classByDiscriminatorValue.put(
+                                                "tool.started",
+                                                io.vertesia.model.ToolStartedEvent.class);
+                                        classByDiscriminatorValue.put(
+                                                "AgentMessageEvent",
+                                                io.vertesia.model.AgentMessageEvent.class);
+                                        return getClassByDiscriminator(
+                                                classByDiscriminatorValue,
+                                                getDiscriminatorValue(readElement, "type"));
+                                    }
+                                })
+                        .registerTypeSelector(
                                 io.vertesia.model.AgentRunResponse.class,
                                 new TypeSelector<io.vertesia.model.AgentRunResponse>() {
                                     @Override
@@ -1257,6 +1309,8 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.AgentMessageDetailsFilesInner.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.AgentMessageEvent.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.AgentProjectConfiguration.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.AgentResourceReference.CustomTypeAdapterFactory());
@@ -1494,6 +1548,14 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.AppWidgetInfo.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.ApprovalDecidedEvent.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.ApprovalDecidedEventEdit.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.ApprovalDecidedEventReviewer.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.ApprovalRequestedEvent.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ApproveA2AConnectionPayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ApproveSharePointLibraryPayload.CustomTypeAdapterFactory());
@@ -1594,6 +1656,10 @@ public class JSON {
                 new io.vertesia.model.AzureConfiguration.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.AzureFoundryChatOptions.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.BatchProgressEvent.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.BatchProgressEventItemsInner.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.BatchQueryPayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
@@ -2423,6 +2489,8 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.FileMetadataUpdateResult.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.FilesUpdatedEvent.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.FindPayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ForwardEmailRequest.CustomTypeAdapterFactory());
@@ -2548,6 +2616,12 @@ public class JSON {
                 new io.vertesia.model.InheritedPropertyMetadata.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.InitialToolCall.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.InputAnsweredEvent.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.InputClosedEvent.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.InputRequestedEvent.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.InspectContentSourceFilePayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
@@ -2902,6 +2976,12 @@ public class JSON {
                 new io.vertesia.model.Plan.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.PlanTask.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.PlanUpdatedEvent.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.PostAgentRunUpdateDetails.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.PostAgentRunUpdateDetailsEvent.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.PostAgentRunUpdatePayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
@@ -3426,9 +3506,15 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ToolCollectionObject.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.ToolCompletedEvent.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ToolDefinition.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.ToolFailedEvent.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ToolInspection.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.ToolProgressEvent.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ToolReference.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
@@ -3441,6 +3527,8 @@ public class JSON {
                 new io.vertesia.model.ToolSecretApprovalTargetsResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ToolSecretDetails.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.ToolStartedEvent.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.ToolTokenUsage.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(

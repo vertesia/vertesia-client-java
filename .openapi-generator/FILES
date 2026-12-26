@@ -111,6 +111,7 @@ src/main/java/io/vertesia/model/AgentDeliveryMatchMode.java
 src/main/java/io/vertesia/model/AgentEventDeliveryTarget.java
 src/main/java/io/vertesia/model/AgentMessageDetails.java
 src/main/java/io/vertesia/model/AgentMessageDetailsFilesInner.java
+src/main/java/io/vertesia/model/AgentMessageEvent.java
 src/main/java/io/vertesia/model/AgentMessageType.java
 src/main/java/io/vertesia/model/AgentProjectConfiguration.java
 src/main/java/io/vertesia/model/AgentResourceAction.java
@@ -258,6 +259,11 @@ src/main/java/io/vertesia/model/AppVersionStorage.java
 src/main/java/io/vertesia/model/AppVersionTarget.java
 src/main/java/io/vertesia/model/AppVersionUrls.java
 src/main/java/io/vertesia/model/AppWidgetInfo.java
+src/main/java/io/vertesia/model/ApprovalDecidedEvent.java
+src/main/java/io/vertesia/model/ApprovalDecidedEventEdit.java
+src/main/java/io/vertesia/model/ApprovalDecidedEventReviewer.java
+src/main/java/io/vertesia/model/ApprovalDecisionOutcome.java
+src/main/java/io/vertesia/model/ApprovalRequestedEvent.java
 src/main/java/io/vertesia/model/ApproveA2AConnectionPayload.java
 src/main/java/io/vertesia/model/ApproveSharePointLibraryPayload.java
 src/main/java/io/vertesia/model/ApproveSharePointLibraryPayloadAnyOf.java
@@ -313,6 +319,8 @@ src/main/java/io/vertesia/model/AzureBlobContentSource.java
 src/main/java/io/vertesia/model/AzureBlockBlobUploadSession.java
 src/main/java/io/vertesia/model/AzureConfiguration.java
 src/main/java/io/vertesia/model/AzureFoundryChatOptions.java
+src/main/java/io/vertesia/model/BatchProgressEvent.java
+src/main/java/io/vertesia/model/BatchProgressEventItemsInner.java
 src/main/java/io/vertesia/model/BatchQueryPayload.java
 src/main/java/io/vertesia/model/BatchQueryPayloadQueriesInner.java
 src/main/java/io/vertesia/model/BatchQueryResult.java
@@ -757,6 +765,7 @@ src/main/java/io/vertesia/model/FileListResponse.java
 src/main/java/io/vertesia/model/FileMetadataResponse.java
 src/main/java/io/vertesia/model/FileMetadataUpdateResult.java
 src/main/java/io/vertesia/model/FileProcessingStatus.java
+src/main/java/io/vertesia/model/FilesUpdatedEvent.java
 src/main/java/io/vertesia/model/FindPayload.java
 src/main/java/io/vertesia/model/ForwardEmailRequest.java
 src/main/java/io/vertesia/model/ForwardEmailRequestAttachmentsInner.java
@@ -825,6 +834,10 @@ src/main/java/io/vertesia/model/InferenceProfileUsage.java
 src/main/java/io/vertesia/model/InferenceProfileUsageEntry.java
 src/main/java/io/vertesia/model/InheritedPropertyMetadata.java
 src/main/java/io/vertesia/model/InitialToolCall.java
+src/main/java/io/vertesia/model/InputAnswerOutcome.java
+src/main/java/io/vertesia/model/InputAnsweredEvent.java
+src/main/java/io/vertesia/model/InputClosedEvent.java
+src/main/java/io/vertesia/model/InputRequestedEvent.java
 src/main/java/io/vertesia/model/InspectContentSourceFilePayload.java
 src/main/java/io/vertesia/model/InspectContentSourceFoldersPayload.java
 src/main/java/io/vertesia/model/InspectContentSourceSamplePayload.java
@@ -1036,6 +1049,9 @@ src/main/java/io/vertesia/model/PendingToolApprovalResults.java
 src/main/java/io/vertesia/model/Permission.java
 src/main/java/io/vertesia/model/Plan.java
 src/main/java/io/vertesia/model/PlanTask.java
+src/main/java/io/vertesia/model/PlanUpdatedEvent.java
+src/main/java/io/vertesia/model/PostAgentRunUpdateDetails.java
+src/main/java/io/vertesia/model/PostAgentRunUpdateDetailsEvent.java
 src/main/java/io/vertesia/model/PostAgentRunUpdatePayload.java
 src/main/java/io/vertesia/model/PostAgentRunUpdateResponse.java
 src/main/java/io/vertesia/model/PreviewViewExperienceRequest.java
@@ -1346,10 +1362,16 @@ src/main/java/io/vertesia/model/TimerTask.java
 src/main/java/io/vertesia/model/TokenUpgradeErrorResponse.java
 src/main/java/io/vertesia/model/TokenUpgradeResponse.java
 src/main/java/io/vertesia/model/ToolApprovalGrant.java
+src/main/java/io/vertesia/model/ToolApprovalOrigin.java
+src/main/java/io/vertesia/model/ToolApprovalReviewerOutcome.java
+src/main/java/io/vertesia/model/ToolApprovalRiskLevel.java
 src/main/java/io/vertesia/model/ToolCollectionAuthType.java
 src/main/java/io/vertesia/model/ToolCollectionObject.java
+src/main/java/io/vertesia/model/ToolCompletedEvent.java
 src/main/java/io/vertesia/model/ToolDefinition.java
+src/main/java/io/vertesia/model/ToolFailedEvent.java
 src/main/java/io/vertesia/model/ToolInspection.java
+src/main/java/io/vertesia/model/ToolProgressEvent.java
 src/main/java/io/vertesia/model/ToolReference.java
 src/main/java/io/vertesia/model/ToolResult.java
 src/main/java/io/vertesia/model/ToolResultMeta.java
@@ -1357,6 +1379,7 @@ src/main/java/io/vertesia/model/ToolSecretApprovalTarget.java
 src/main/java/io/vertesia/model/ToolSecretApprovalTargetsResponse.java
 src/main/java/io/vertesia/model/ToolSecretDetails.java
 src/main/java/io/vertesia/model/ToolSource.java
+src/main/java/io/vertesia/model/ToolStartedEvent.java
 src/main/java/io/vertesia/model/ToolTokenUsage.java
 src/main/java/io/vertesia/model/ToolUsage.java
 src/main/java/io/vertesia/model/ToolUse.java

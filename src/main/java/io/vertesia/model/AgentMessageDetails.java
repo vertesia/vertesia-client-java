@@ -45,6 +45,11 @@ import org.openapitools.jackson.nullable.JsonNullable;
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
         comments = "Generator version: 7.28.0")
 public class AgentMessageDetails {
+    public static final String SERIALIZED_NAME_EVENT = "event";
+
+    @SerializedName(SERIALIZED_NAME_EVENT)
+    @jakarta.annotation.Nullable private AgentMessageEvent event;
+
     public static final String SERIALIZED_NAME_ACK = "ack";
 
     @SerializedName(SERIALIZED_NAME_ACK)
@@ -448,6 +453,23 @@ public class AgentMessageDetails {
     @jakarta.annotation.Nullable private DeliveryStatusEnum deliveryStatus;
 
     public AgentMessageDetails() {}
+
+    public AgentMessageDetails event(@jakarta.annotation.Nullable AgentMessageEvent event) {
+        this.event = event;
+        return this;
+    }
+
+    /**
+     * Get event
+     * @return event
+     */
+    @jakarta.annotation.Nullable public AgentMessageEvent getEvent() {
+        return event;
+    }
+
+    public void setEvent(@jakarta.annotation.Nullable AgentMessageEvent event) {
+        this.event = event;
+    }
 
     public AgentMessageDetails ack(@jakarta.annotation.Nullable String ack) {
         this.ack = ack;
@@ -1140,7 +1162,8 @@ public class AgentMessageDetails {
             return false;
         }
         AgentMessageDetails agentMessageDetails = (AgentMessageDetails) o;
-        return Objects.equals(this.ack, agentMessageDetails.ack)
+        return Objects.equals(this.event, agentMessageDetails.event)
+                && Objects.equals(this.ack, agentMessageDetails.ack)
                 && Objects.equals(this.eventClass, agentMessageDetails.eventClass)
                 && Objects.equals(this.tool, agentMessageDetails.tool)
                 && Objects.equals(this.tools, agentMessageDetails.tools)
@@ -1190,6 +1213,7 @@ public class AgentMessageDetails {
     @Override
     public int hashCode() {
         return Objects.hash(
+                event,
                 ack,
                 eventClass,
                 tool,
@@ -1238,6 +1262,7 @@ public class AgentMessageDetails {
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class AgentMessageDetails {\n");
+        sb.append("    event: ").append(toIndentedString(event)).append("\n");
         sb.append("    ack: ").append(toIndentedString(ack)).append("\n");
         sb.append("    eventClass: ").append(toIndentedString(eventClass)).append("\n");
         sb.append("    tool: ").append(toIndentedString(tool)).append("\n");
@@ -1300,6 +1325,7 @@ public class AgentMessageDetails {
         openapiFields =
                 new HashSet<String>(
                         Arrays.asList(
+                                "event",
                                 "ack",
                                 "event_class",
                                 "tool",
@@ -1357,6 +1383,10 @@ public class AgentMessageDetails {
             }
         }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+        // validate the optional field `event`
+        if (jsonObj.get("event") != null && !jsonObj.get("event").isJsonNull()) {
+            AgentMessageEvent.validateJsonElement(jsonObj.get("event"));
+        }
         if ((jsonObj.get("ack") != null && !jsonObj.get("ack").isJsonNull())
                 && !jsonObj.get("ack").isJsonPrimitive()) {
             throw new IllegalArgumentException(
