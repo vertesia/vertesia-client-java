@@ -43,7 +43,6 @@ import io.vertesia.model.GetFileUrlPayload;
 import io.vertesia.model.GetFileUrlResponse;
 import io.vertesia.model.GetRenditionResponse;
 import io.vertesia.model.GetUploadUrlPayload;
-import io.vertesia.model.GroundedAssistantResponse;
 import io.vertesia.model.GroundedExtractionRequest;
 import io.vertesia.model.GroundedExtractionResultResponse;
 import io.vertesia.model.ListContentObjectExportsResponse;
@@ -3153,7 +3152,7 @@ public class ObjectsApi {
 
     /**
      * Get grounded extraction result
-     * Returns the extracted grounded data, trust verdict, verification breakdown, and artifact URL.  **Required permissions:** &#x60;content:read&#x60;
+     * Returns the extracted data, its trust verdict, the confidence and places of each field, and the artifact URL.  **Required permissions:** &#x60;content:read&#x60;
      * @param objectId  (required)
      * @return APIgetObjectDocumentGroundedExtractionResultRequest
      * @http.response.details
@@ -6537,7 +6536,7 @@ public class ObjectsApi {
 
     /**
      * Start grounded extraction
-     * Starts citation-grounded structured extraction for a content object. Poll /analyze/status for progress.  **Required permissions:** &#x60;content:write&#x60;
+     * Extracts structured data from a PDF, Word, PowerPoint or image object with Opton IDP: every value gets its place in the document and a confidence. Poll /analyze/status for progress.  **Required permissions:** &#x60;content:write&#x60;
      * @param objectId  (required)
      * @return APIstartObjectDocumentGroundedExtractionRequest
      * @http.response.details
@@ -6552,226 +6551,6 @@ public class ObjectsApi {
     public APIstartObjectDocumentGroundedExtractionRequest startObjectDocumentGroundedExtraction(
             @jakarta.annotation.Nonnull String objectId) {
         return new APIstartObjectDocumentGroundedExtractionRequest(objectId);
-    }
-
-    private okhttp3.Call startObjectGroundedExtractionAssistantCall(
-            @jakarta.annotation.Nonnull String objectId,
-            @jakarta.annotation.Nullable GroundedExtractionRequest groundedExtractionRequest,
-            final ApiCallback _callback)
-            throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {};
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null) {
-            basePath = localCustomBaseUrl;
-        } else if (localBasePaths.length > 0) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = groundedExtractionRequest;
-
-        // create path and map variables
-        String localVarPath =
-                "/objects/{objectId}/analyze/grounded/assistant"
-                        .replace(
-                                "{" + "objectId" + "}",
-                                localVarApiClient.escapeString(objectId.toString()));
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {"application/json"};
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {"application/json"};
-        final String localVarContentType =
-                localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
-        return localVarApiClient.buildCall(
-                basePath,
-                localVarPath,
-                "POST",
-                localVarQueryParams,
-                localVarCollectionQueryParams,
-                localVarPostBody,
-                localVarHeaderParams,
-                localVarCookieParams,
-                localVarFormParams,
-                localVarAuthNames,
-                _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call startObjectGroundedExtractionAssistantValidateBeforeCall(
-            @jakarta.annotation.Nonnull String objectId,
-            @jakarta.annotation.Nullable GroundedExtractionRequest groundedExtractionRequest,
-            final ApiCallback _callback)
-            throws ApiException {
-        // verify the required parameter 'objectId' is set
-        if (objectId == null) {
-            throw new ApiException(
-                    "Missing the required parameter 'objectId' when calling startObjectGroundedExtractionAssistant(Async)");
-        }
-
-        return startObjectGroundedExtractionAssistantCall(
-                objectId, groundedExtractionRequest, _callback);
-    }
-
-    private ApiResponse<GroundedAssistantResponse>
-            startObjectGroundedExtractionAssistantWithHttpInfo(
-                    @jakarta.annotation.Nonnull String objectId,
-                    @jakarta.annotation.Nullable GroundedExtractionRequest groundedExtractionRequest)
-                    throws ApiException {
-        okhttp3.Call localVarCall =
-                startObjectGroundedExtractionAssistantValidateBeforeCall(
-                        objectId, groundedExtractionRequest, null);
-        Type localVarReturnType = new TypeToken<GroundedAssistantResponse>() {}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    private okhttp3.Call startObjectGroundedExtractionAssistantAsync(
-            @jakarta.annotation.Nonnull String objectId,
-            @jakarta.annotation.Nullable GroundedExtractionRequest groundedExtractionRequest,
-            final ApiCallback<GroundedAssistantResponse> _callback)
-            throws ApiException {
-
-        okhttp3.Call localVarCall =
-                startObjectGroundedExtractionAssistantValidateBeforeCall(
-                        objectId, groundedExtractionRequest, _callback);
-        Type localVarReturnType = new TypeToken<GroundedAssistantResponse>() {}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-
-    public class APIstartObjectGroundedExtractionAssistantRequest {
-        @jakarta.annotation.Nonnull private final String objectId;
-        @jakarta.annotation.Nullable private GroundedExtractionRequest groundedExtractionRequest;
-
-        private APIstartObjectGroundedExtractionAssistantRequest(
-                @jakarta.annotation.Nonnull String objectId) {
-            this.objectId = objectId;
-        }
-
-        /**
-         * Set groundedExtractionRequest
-         * @param groundedExtractionRequest  (optional)
-         * @return APIstartObjectGroundedExtractionAssistantRequest
-         */
-        public APIstartObjectGroundedExtractionAssistantRequest groundedExtractionRequest(
-                @jakarta.annotation.Nullable GroundedExtractionRequest groundedExtractionRequest) {
-            this.groundedExtractionRequest = groundedExtractionRequest;
-            return this;
-        }
-
-        /**
-         * Build call for startObjectGroundedExtractionAssistant
-         * @param _callback ApiCallback API callback
-         * @return Call to execute
-         * @throws ApiException If fail to serialize the request body object
-         * @http.response.details
-         * <table border="1">
-         * <caption>Response Details</caption>
-         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-         * <tr><td> 200 </td><td> The launched assistant conversation. </td><td>  -  </td></tr>
-         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
-         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
-         * </table>
-         */
-        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return startObjectGroundedExtractionAssistantCall(
-                    objectId, groundedExtractionRequest, _callback);
-        }
-
-        /**
-         * Execute startObjectGroundedExtractionAssistant request
-         * @return GroundedAssistantResponse
-         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-         * @http.response.details
-         * <table border="1">
-         * <caption>Response Details</caption>
-         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-         * <tr><td> 200 </td><td> The launched assistant conversation. </td><td>  -  </td></tr>
-         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
-         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
-         * </table>
-         */
-        public GroundedAssistantResponse execute() throws ApiException {
-            ApiResponse<GroundedAssistantResponse> localVarResp =
-                    startObjectGroundedExtractionAssistantWithHttpInfo(
-                            objectId, groundedExtractionRequest);
-            return localVarResp.getData();
-        }
-
-        /**
-         * Execute startObjectGroundedExtractionAssistant request with HTTP info returned
-         * @return ApiResponse&lt;GroundedAssistantResponse&gt;
-         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-         * @http.response.details
-         * <table border="1">
-         * <caption>Response Details</caption>
-         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-         * <tr><td> 200 </td><td> The launched assistant conversation. </td><td>  -  </td></tr>
-         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
-         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
-         * </table>
-         */
-        public ApiResponse<GroundedAssistantResponse> executeWithHttpInfo() throws ApiException {
-            return startObjectGroundedExtractionAssistantWithHttpInfo(
-                    objectId, groundedExtractionRequest);
-        }
-
-        /**
-         * Execute startObjectGroundedExtractionAssistant request (asynchronously)
-         * @param _callback The callback to be executed when the API call finishes
-         * @return The request call
-         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-         * @http.response.details
-         * <table border="1">
-         * <caption>Response Details</caption>
-         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-         * <tr><td> 200 </td><td> The launched assistant conversation. </td><td>  -  </td></tr>
-         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
-         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
-         * </table>
-         */
-        public okhttp3.Call executeAsync(final ApiCallback<GroundedAssistantResponse> _callback)
-                throws ApiException {
-            return startObjectGroundedExtractionAssistantAsync(
-                    objectId, groundedExtractionRequest, _callback);
-        }
-    }
-
-    /**
-     * Start the interactive grounded extraction assistant
-     * Records an agent run, stages the document into the agent space, and launches an interactive assistant conversation that corrects the grounded extraction under operator direction. Returns the agent_run_id used to stream/render the conversation.  **Required permissions:** &#x60;content:write&#x60;
-     * @param objectId  (required)
-     * @return APIstartObjectGroundedExtractionAssistantRequest
-     * @http.response.details
-     * <table border="1">
-     * <caption>Response Details</caption>
-     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-     * <tr><td> 200 </td><td> The launched assistant conversation. </td><td>  -  </td></tr>
-     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
-     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
-     * </table>
-     */
-    public APIstartObjectGroundedExtractionAssistantRequest startObjectGroundedExtractionAssistant(
-            @jakarta.annotation.Nonnull String objectId) {
-        return new APIstartObjectGroundedExtractionAssistantRequest(objectId);
     }
 
     private okhttp3.Call updateObjectCall(

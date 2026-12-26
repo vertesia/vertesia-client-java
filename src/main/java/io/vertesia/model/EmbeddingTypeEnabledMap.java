@@ -47,6 +47,7 @@ public class EmbeddingTypeEnabledMap {
 
     public static final String SERIALIZED_NAME_PROPERTIES = "properties";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_PROPERTIES)
     @jakarta.annotation.Nullable private Boolean properties;
 
@@ -86,19 +87,23 @@ public class EmbeddingTypeEnabledMap {
         this.image = image;
     }
 
+    @Deprecated
     public EmbeddingTypeEnabledMap properties(@jakarta.annotation.Nullable Boolean properties) {
         this.properties = properties;
         return this;
     }
 
     /**
-     * Generate embeddings from extracted properties. False disables this step; true still requires property embeddings to be enabled in the project.
+     * Deprecated. Separate property embeddings are retired; non-null properties are embedded inside the Document Identity text vector.
      * @return properties
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public Boolean getProperties() {
         return properties;
     }
 
+    @Deprecated
     public void setProperties(@jakarta.annotation.Nullable Boolean properties) {
         this.properties = properties;
     }

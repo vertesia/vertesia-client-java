@@ -32,8 +32,10 @@ import java.util.HashSet;
 import java.util.Objects;
 
 /**
- * Review outcome, when a review pass ran.
+ * Deprecated. Outcome of the legacy review pass. Only documents extracted before Opton IDP have it.
+ * @deprecated
  */
+@Deprecated
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
         comments = "Generator version: 7.28.0")

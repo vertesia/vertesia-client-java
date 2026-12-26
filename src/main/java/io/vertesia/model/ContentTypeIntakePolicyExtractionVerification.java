@@ -32,8 +32,10 @@ import java.util.HashSet;
 import java.util.Objects;
 
 /**
- * Reserved verification configuration. Standard Intake currently implements grounding.review instead of this pass.
+ * Deprecated. Reserved verification configuration (not executed by Standard Intake; use Opton IDP grounding.confidence_threshold).
+ * @deprecated
  */
+@Deprecated
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
         comments = "Generator version: 7.28.0")

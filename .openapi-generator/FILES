@@ -485,6 +485,7 @@ src/main/java/io/vertesia/model/ContentTypeIntakePolicyExtractionVerification.ja
 src/main/java/io/vertesia/model/ContentTypeIntakePolicyExtractionVision.java
 src/main/java/io/vertesia/model/ContentTypeIntakePolicyIdentification.java
 src/main/java/io/vertesia/model/ContentTypeIntakePolicyLocate.java
+src/main/java/io/vertesia/model/ContentTypeIntakePolicyOpton.java
 src/main/java/io/vertesia/model/ContentTypeIntakePolicyTextConversion.java
 src/main/java/io/vertesia/model/ContentTypeIntakePolicyTextConversionCustom.java
 src/main/java/io/vertesia/model/ContentTypeIntakePolicyTextLayout.java
@@ -796,11 +797,13 @@ src/main/java/io/vertesia/model/GoogleDriveReader.java
 src/main/java/io/vertesia/model/GoogleDriveReaderConfig.java
 src/main/java/io/vertesia/model/GoogleDriveSelection.java
 src/main/java/io/vertesia/model/GroqOptions.java
-src/main/java/io/vertesia/model/GroundedAssistantResponse.java
+src/main/java/io/vertesia/model/GroundedExtractionField.java
 src/main/java/io/vertesia/model/GroundedExtractionRequest.java
 src/main/java/io/vertesia/model/GroundedExtractionResultResponse.java
 src/main/java/io/vertesia/model/GroundedExtractionResultResponseReview.java
 src/main/java/io/vertesia/model/GroundedExtractionVerdict.java
+src/main/java/io/vertesia/model/GroundedFieldEvidence.java
+src/main/java/io/vertesia/model/GroundedFieldProvenance.java
 src/main/java/io/vertesia/model/GroundedVerificationBreakdown.java
 src/main/java/io/vertesia/model/HeldMcpReconnect.java
 src/main/java/io/vertesia/model/HttpTimeoutOptions.java

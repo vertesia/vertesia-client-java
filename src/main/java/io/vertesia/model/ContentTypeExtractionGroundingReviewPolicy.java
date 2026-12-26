@@ -38,31 +38,37 @@ import java.util.Objects;
 public class ContentTypeExtractionGroundingReviewPolicy {
     public static final String SERIALIZED_NAME_ENABLED = "enabled";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_ENABLED)
     @jakarta.annotation.Nullable private Boolean enabled;
 
     public static final String SERIALIZED_NAME_CONFIG = "config";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_CONFIG)
     @jakarta.annotation.Nullable private InteractionExecutionConfiguration config;
 
     public static final String SERIALIZED_NAME_THRESHOLD = "threshold";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_THRESHOLD)
     @jakarta.annotation.Nullable private BigDecimal threshold;
 
     public static final String SERIALIZED_NAME_COVERAGE_THRESHOLD = "coverage_threshold";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_COVERAGE_THRESHOLD)
     @jakarta.annotation.Nullable private BigDecimal coverageThreshold;
 
     public static final String SERIALIZED_NAME_FORCE = "force";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_FORCE)
     @jakarta.annotation.Nullable private Boolean force;
 
     public ContentTypeExtractionGroundingReviewPolicy() {}
 
+    @Deprecated
     public ContentTypeExtractionGroundingReviewPolicy enabled(
             @jakarta.annotation.Nullable Boolean enabled) {
         this.enabled = enabled;
@@ -70,17 +76,21 @@ public class ContentTypeExtractionGroundingReviewPolicy {
     }
 
     /**
-     * Set false to disable an inherited grounding review pass for this type.
+     * Deprecated. Legacy review switch (ignored by Opton IDP, which verifies on its own).
      * @return enabled
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public Boolean getEnabled() {
         return enabled;
     }
 
+    @Deprecated
     public void setEnabled(@jakarta.annotation.Nullable Boolean enabled) {
         this.enabled = enabled;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingReviewPolicy config(
             @jakarta.annotation.Nullable InteractionExecutionConfiguration config) {
         this.config = config;
@@ -88,17 +98,21 @@ public class ContentTypeExtractionGroundingReviewPolicy {
     }
 
     /**
-     * Model execution configuration for the review interaction.
+     * Deprecated. Legacy review model configuration (ignored by Opton IDP).
      * @return config
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public InteractionExecutionConfiguration getConfig() {
         return config;
     }
 
+    @Deprecated
     public void setConfig(@jakarta.annotation.Nullable InteractionExecutionConfiguration config) {
         this.config = config;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingReviewPolicy threshold(
             @jakarta.annotation.Nullable BigDecimal threshold) {
         this.threshold = threshold;
@@ -106,19 +120,23 @@ public class ContentTypeExtractionGroundingReviewPolicy {
     }
 
     /**
-     * Hardness score at or above which review runs. Defaults to hardness_threshold.
+     * Deprecated. Legacy hardness threshold (ignored by Opton IDP; use grounding.confidence_threshold).
      * minimum: 0
      * maximum: 1
      * @return threshold
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public BigDecimal getThreshold() {
         return threshold;
     }
 
+    @Deprecated
     public void setThreshold(@jakarta.annotation.Nullable BigDecimal threshold) {
         this.threshold = threshold;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingReviewPolicy coverageThreshold(
             @jakarta.annotation.Nullable BigDecimal coverageThreshold) {
         this.coverageThreshold = coverageThreshold;
@@ -126,19 +144,23 @@ public class ContentTypeExtractionGroundingReviewPolicy {
     }
 
     /**
-     * Review also runs when any page&#39;s citation coverage falls below this floor (evidence of missed content). Default 0.2.
+     * Deprecated. Legacy page citation coverage floor (ignored by Opton IDP; use grounding.confidence_threshold).
      * minimum: 0
      * maximum: 1
      * @return coverageThreshold
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public BigDecimal getCoverageThreshold() {
         return coverageThreshold;
     }
 
+    @Deprecated
     public void setCoverageThreshold(@jakarta.annotation.Nullable BigDecimal coverageThreshold) {
         this.coverageThreshold = coverageThreshold;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingReviewPolicy force(
             @jakarta.annotation.Nullable Boolean force) {
         this.force = force;
@@ -146,13 +168,16 @@ public class ContentTypeExtractionGroundingReviewPolicy {
     }
 
     /**
-     * Run review regardless of hardness.
+     * Deprecated. Run legacy review regardless of hardness.
      * @return force
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public Boolean getForce() {
         return force;
     }
 
+    @Deprecated
     public void setForce(@jakarta.annotation.Nullable Boolean force) {
         this.force = force;
     }

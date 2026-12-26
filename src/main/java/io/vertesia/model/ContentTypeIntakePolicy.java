@@ -41,6 +41,11 @@ import java.util.Objects;
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
         comments = "Generator version: 7.28.0")
 public class ContentTypeIntakePolicy {
+    public static final String SERIALIZED_NAME_OPTON = "opton";
+
+    @SerializedName(SERIALIZED_NAME_OPTON)
+    @jakarta.annotation.Nullable private ContentTypeIntakePolicyOpton opton;
+
     public static final String SERIALIZED_NAME_MEDIA_ANALYSIS = "media_analysis";
 
     @SerializedName(SERIALIZED_NAME_MEDIA_ANALYSIS)
@@ -213,6 +218,24 @@ public class ContentTypeIntakePolicy {
     @jakarta.annotation.Nullable private DefaultViewEnum defaultView;
 
     public ContentTypeIntakePolicy() {}
+
+    public ContentTypeIntakePolicy opton(
+            @jakarta.annotation.Nullable ContentTypeIntakePolicyOpton opton) {
+        this.opton = opton;
+        return this;
+    }
+
+    /**
+     * Get opton
+     * @return opton
+     */
+    @jakarta.annotation.Nullable public ContentTypeIntakePolicyOpton getOpton() {
+        return opton;
+    }
+
+    public void setOpton(@jakarta.annotation.Nullable ContentTypeIntakePolicyOpton opton) {
+        this.opton = opton;
+    }
 
     public ContentTypeIntakePolicy mediaAnalysis(
             @jakarta.annotation.Nullable IntakeMediaAnalysisOverrides mediaAnalysis) {
@@ -469,7 +492,8 @@ public class ContentTypeIntakePolicy {
             return false;
         }
         ContentTypeIntakePolicy contentTypeIntakePolicy = (ContentTypeIntakePolicy) o;
-        return Objects.equals(this.mediaAnalysis, contentTypeIntakePolicy.mediaAnalysis)
+        return Objects.equals(this.opton, contentTypeIntakePolicy.opton)
+                && Objects.equals(this.mediaAnalysis, contentTypeIntakePolicy.mediaAnalysis)
                 && Objects.equals(this.mode, contentTypeIntakePolicy.mode)
                 && Objects.equals(this.identification, contentTypeIntakePolicy.identification)
                 && Objects.equals(this.locate, contentTypeIntakePolicy.locate)
@@ -487,6 +511,7 @@ public class ContentTypeIntakePolicy {
     @Override
     public int hashCode() {
         return Objects.hash(
+                opton,
                 mediaAnalysis,
                 mode,
                 identification,
@@ -505,6 +530,7 @@ public class ContentTypeIntakePolicy {
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class ContentTypeIntakePolicy {\n");
+        sb.append("    opton: ").append(toIndentedString(opton)).append("\n");
         sb.append("    mediaAnalysis: ").append(toIndentedString(mediaAnalysis)).append("\n");
         sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
         sb.append("    identification: ").append(toIndentedString(identification)).append("\n");
@@ -544,6 +570,7 @@ public class ContentTypeIntakePolicy {
         openapiFields =
                 new HashSet<String>(
                         Arrays.asList(
+                                "opton",
                                 "media_analysis",
                                 "mode",
                                 "identification",
@@ -578,6 +605,10 @@ public class ContentTypeIntakePolicy {
             }
         }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+        // validate the optional field `opton`
+        if (jsonObj.get("opton") != null && !jsonObj.get("opton").isJsonNull()) {
+            ContentTypeIntakePolicyOpton.validateJsonElement(jsonObj.get("opton"));
+        }
         // validate the optional field `media_analysis`
         if (jsonObj.get("media_analysis") != null && !jsonObj.get("media_analysis").isJsonNull()) {
             IntakeMediaAnalysisOverrides.validateJsonElement(jsonObj.get("media_analysis"));

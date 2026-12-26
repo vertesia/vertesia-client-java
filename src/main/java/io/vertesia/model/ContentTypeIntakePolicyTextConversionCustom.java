@@ -42,6 +42,7 @@ public class ContentTypeIntakePolicyTextConversionCustom {
 
     public static final String SERIALIZED_NAME_AGENT = "agent";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_AGENT)
     @jakarta.annotation.Nullable private String agent;
 
@@ -65,6 +66,7 @@ public class ContentTypeIntakePolicyTextConversionCustom {
         this.interaction = interaction;
     }
 
+    @Deprecated
     public ContentTypeIntakePolicyTextConversionCustom agent(
             @jakarta.annotation.Nullable String agent) {
         this.agent = agent;
@@ -72,13 +74,16 @@ public class ContentTypeIntakePolicyTextConversionCustom {
     }
 
     /**
-     * Reserved custom-agent conversion target. Standard Intake currently supports custom.interaction only.
+     * Deprecated. Reserved custom-agent conversion target (not implemented; use custom.interaction).
      * @return agent
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public String getAgent() {
         return agent;
     }
 
+    @Deprecated
     public void setAgent(@jakarta.annotation.Nullable String agent) {
         this.agent = agent;
     }

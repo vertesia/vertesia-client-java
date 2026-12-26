@@ -20,7 +20,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 
 /**
- * Document-level trust verdict for a grounded extraction. &#x60;good_to_go&#x60; means the extracted content (after any review corrections) can be used without a human check; &#x60;needs_review&#x60; means a human should verify it. This reflects content correctness, not how many citation boxes rendered.
+ * Document-level trust verdict for a grounded extraction. &#x60;good_to_go&#x60; means the extracted content can be used without a human check; &#x60;needs_review&#x60; means a human should verify it, for example because one field is below the confidence threshold. One uncertain field is enough: the verdict is not an average.
  */
 @JsonAdapter(GroundedExtractionVerdict.Adapter.class)
 public enum GroundedExtractionVerdict {

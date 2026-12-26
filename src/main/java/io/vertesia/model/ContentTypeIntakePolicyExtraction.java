@@ -145,6 +145,7 @@ public class ContentTypeIntakePolicyExtraction {
 
     public static final String SERIALIZED_NAME_VERIFICATION = "verification";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_VERIFICATION)
     @jakarta.annotation.Nullable private ContentTypeIntakePolicyExtractionVerification verification;
 
@@ -327,6 +328,7 @@ public class ContentTypeIntakePolicyExtraction {
         this.vision = vision;
     }
 
+    @Deprecated
     public ContentTypeIntakePolicyExtraction verification(
             @jakarta.annotation.Nullable ContentTypeIntakePolicyExtractionVerification verification) {
         this.verification = verification;
@@ -336,11 +338,14 @@ public class ContentTypeIntakePolicyExtraction {
     /**
      * Get verification
      * @return verification
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public ContentTypeIntakePolicyExtractionVerification getVerification() {
         return verification;
     }
 
+    @Deprecated
     public void setVerification(
             @jakarta.annotation.Nullable ContentTypeIntakePolicyExtractionVerification verification) {
         this.verification = verification;
@@ -353,7 +358,7 @@ public class ContentTypeIntakePolicyExtraction {
     }
 
     /**
-     * Controls PDF block-level citation grounding with annotated proof output.
+     * Extracts with Opton IDP: every value gets its place in the document and a confidence, and the document a verdict.
      * @return grounding
      */
     @jakarta.annotation.Nullable public ContentTypeExtractionGroundingPolicy getGrounding() {

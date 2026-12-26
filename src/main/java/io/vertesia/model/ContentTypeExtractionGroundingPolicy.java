@@ -43,8 +43,87 @@ public class ContentTypeExtractionGroundingPolicy {
     @SerializedName(SERIALIZED_NAME_ENABLED)
     @jakarta.annotation.Nullable private Boolean enabled;
 
+    /**
+     * Opton tier override for grounded IDP extraction (inherits top-level policy opton.tier when omitted).
+     */
+    @JsonAdapter(TierEnum.Adapter.class)
+    public enum TierEnum {
+        AUTO("auto"),
+
+        ECO("eco"),
+
+        STANDARD("standard"),
+
+        PLUS("plus"),
+
+        MINI("mini"),
+
+        SMALL("small"),
+
+        UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+        private String value;
+
+        TierEnum(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        public static TierEnum fromValue(String value) {
+            for (TierEnum b : TierEnum.values()) {
+                if (b.value.equals(value)) {
+                    return b;
+                }
+            }
+            return UNKNOWN_DEFAULT_OPEN_API;
+        }
+
+        public static class Adapter extends TypeAdapter<TierEnum> {
+            @Override
+            public void write(final JsonWriter jsonWriter, final TierEnum enumeration)
+                    throws IOException {
+                jsonWriter.value(enumeration.getValue());
+            }
+
+            @Override
+            public TierEnum read(final JsonReader jsonReader) throws IOException {
+                String value = jsonReader.nextString();
+                return TierEnum.fromValue(value);
+            }
+        }
+
+        public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+            String value = jsonElement.getAsString();
+            TierEnum.fromValue(value);
+        }
+    }
+
+    public static final String SERIALIZED_NAME_TIER = "tier";
+
+    @SerializedName(SERIALIZED_NAME_TIER)
+    @jakarta.annotation.Nullable private TierEnum tier;
+
+    public static final String SERIALIZED_NAME_SOVEREIGN = "sovereign";
+
+    @SerializedName(SERIALIZED_NAME_SOVEREIGN)
+    @jakarta.annotation.Nullable private Boolean sovereign;
+
+    public static final String SERIALIZED_NAME_CONFIDENCE_THRESHOLD = "confidence_threshold";
+
+    @SerializedName(SERIALIZED_NAME_CONFIDENCE_THRESHOLD)
+    @jakarta.annotation.Nullable private BigDecimal confidenceThreshold;
+
     public static final String SERIALIZED_NAME_INTERACTION = "interaction";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_INTERACTION)
     @jakarta.annotation.Nullable private String interaction;
 
@@ -55,16 +134,18 @@ public class ContentTypeExtractionGroundingPolicy {
 
     public static final String SERIALIZED_NAME_FORCE_OCR = "force_ocr";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_FORCE_OCR)
     @jakarta.annotation.Nullable private Boolean forceOcr;
 
     public static final String SERIALIZED_NAME_USE_VISION = "use_vision";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_USE_VISION)
     @jakarta.annotation.Nullable private Boolean useVision;
 
     /**
-     * How to read pages with no digital text layer (scans / image-only pages). &#39;vision&#39; (default): read them off the page image and skip OCR. &#39;ocr&#39;: legacy path — OCR those pages and block-ground on the (lossy) OCR text.
+     * Deprecated. Legacy scan handling mode (Opton grounds scans natively).
      */
     @JsonAdapter(RasterModeEnum.Adapter.class)
     public enum RasterModeEnum {
@@ -120,21 +201,25 @@ public class ContentTypeExtractionGroundingPolicy {
 
     public static final String SERIALIZED_NAME_RASTER_MODE = "raster_mode";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_RASTER_MODE)
     @jakarta.annotation.Nullable private RasterModeEnum rasterMode;
 
     public static final String SERIALIZED_NAME_GRID_CELL_PT = "grid_cell_pt";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_GRID_CELL_PT)
     @jakarta.annotation.Nullable private BigDecimal gridCellPt;
 
     public static final String SERIALIZED_NAME_OMIT_BLOCK_BOXES = "omit_block_boxes";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_OMIT_BLOCK_BOXES)
     @jakarta.annotation.Nullable private Boolean omitBlockBoxes;
 
     public static final String SERIALIZED_NAME_WINDOW_PAGES = "window_pages";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_WINDOW_PAGES)
     @jakarta.annotation.Nullable private Integer windowPages;
 
@@ -145,31 +230,37 @@ public class ContentTypeExtractionGroundingPolicy {
 
     public static final String SERIALIZED_NAME_CONFIG = "config";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_CONFIG)
     @jakarta.annotation.Nullable private InteractionExecutionConfiguration config;
 
     public static final String SERIALIZED_NAME_HARD_CONFIG = "hard_config";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_HARD_CONFIG)
     @jakarta.annotation.Nullable private InteractionExecutionConfiguration hardConfig;
 
     public static final String SERIALIZED_NAME_HARDNESS_THRESHOLD = "hardness_threshold";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_HARDNESS_THRESHOLD)
     @jakarta.annotation.Nullable private BigDecimal hardnessThreshold;
 
     public static final String SERIALIZED_NAME_MIN_CITATION_DENSITY = "min_citation_density";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_MIN_CITATION_DENSITY)
     @jakarta.annotation.Nullable private BigDecimal minCitationDensity;
 
     public static final String SERIALIZED_NAME_REFRESH_OCR = "refresh_ocr";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_REFRESH_OCR)
     @jakarta.annotation.Nullable private Boolean refreshOcr;
 
     public static final String SERIALIZED_NAME_REVIEW = "review";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_REVIEW)
     @jakarta.annotation.Nullable private ContentTypeExtractionGroundingReviewPolicy review;
 
@@ -182,7 +273,7 @@ public class ContentTypeExtractionGroundingPolicy {
     }
 
     /**
-     * Enable PDF block-level citation grounding for property extraction.
+     * Enable Opton IDP citation grounding and per-field confidence for property extraction.
      * @return enabled
      */
     @jakarta.annotation.Nullable public Boolean getEnabled() {
@@ -193,6 +284,63 @@ public class ContentTypeExtractionGroundingPolicy {
         this.enabled = enabled;
     }
 
+    public ContentTypeExtractionGroundingPolicy tier(@jakarta.annotation.Nullable TierEnum tier) {
+        this.tier = tier;
+        return this;
+    }
+
+    /**
+     * Opton tier override for grounded IDP extraction (inherits top-level policy opton.tier when omitted).
+     * @return tier
+     */
+    @jakarta.annotation.Nullable public TierEnum getTier() {
+        return tier;
+    }
+
+    public void setTier(@jakarta.annotation.Nullable TierEnum tier) {
+        this.tier = tier;
+    }
+
+    public ContentTypeExtractionGroundingPolicy sovereign(
+            @jakarta.annotation.Nullable Boolean sovereign) {
+        this.sovereign = sovereign;
+        return this;
+    }
+
+    /**
+     * Require sovereign in-region execution for Opton IDP extraction (inherits top-level policy opton.sovereign when omitted).
+     * @return sovereign
+     */
+    @jakarta.annotation.Nullable public Boolean getSovereign() {
+        return sovereign;
+    }
+
+    public void setSovereign(@jakarta.annotation.Nullable Boolean sovereign) {
+        this.sovereign = sovereign;
+    }
+
+    public ContentTypeExtractionGroundingPolicy confidenceThreshold(
+            @jakarta.annotation.Nullable BigDecimal confidenceThreshold) {
+        this.confidenceThreshold = confidenceThreshold;
+        return this;
+    }
+
+    /**
+     * Per-field calibrated confidence floor (0..1, default 0.8). Any required or non-null field below this threshold sets the document verdict to needs_review.
+     * minimum: 0
+     * maximum: 1
+     * @return confidenceThreshold
+     */
+    @jakarta.annotation.Nullable public BigDecimal getConfidenceThreshold() {
+        return confidenceThreshold;
+    }
+
+    public void setConfidenceThreshold(
+            @jakarta.annotation.Nullable BigDecimal confidenceThreshold) {
+        this.confidenceThreshold = confidenceThreshold;
+    }
+
+    @Deprecated
     public ContentTypeExtractionGroundingPolicy interaction(
             @jakarta.annotation.Nullable String interaction) {
         this.interaction = interaction;
@@ -200,13 +348,16 @@ public class ContentTypeExtractionGroundingPolicy {
     }
 
     /**
-     * Grounded extraction interaction. Defaults to the system grounded extractor.
+     * Deprecated. Legacy grounded extraction interaction (ignored by Opton IDP).
      * @return interaction
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public String getInteraction() {
         return interaction;
     }
 
+    @Deprecated
     public void setInteraction(@jakarta.annotation.Nullable String interaction) {
         this.interaction = interaction;
     }
@@ -231,6 +382,7 @@ public class ContentTypeExtractionGroundingPolicy {
         this.maxPages = maxPages;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingPolicy forceOcr(
             @jakarta.annotation.Nullable Boolean forceOcr) {
         this.forceOcr = forceOcr;
@@ -238,17 +390,21 @@ public class ContentTypeExtractionGroundingPolicy {
     }
 
     /**
-     * Run OCR on every page even when a text layer exists.
+     * Deprecated. Legacy OCR override (Opton auto-detects digital vs scanned pages).
      * @return forceOcr
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public Boolean getForceOcr() {
         return forceOcr;
     }
 
+    @Deprecated
     public void setForceOcr(@jakarta.annotation.Nullable Boolean forceOcr) {
         this.forceOcr = forceOcr;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingPolicy useVision(
             @jakarta.annotation.Nullable Boolean useVision) {
         this.useVision = useVision;
@@ -256,17 +412,21 @@ public class ContentTypeExtractionGroundingPolicy {
     }
 
     /**
-     * Attach instrumented page images to the grounded extraction prompt.
+     * Deprecated. Legacy vision prompt flag (Opton is vision-first by default).
      * @return useVision
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public Boolean getUseVision() {
         return useVision;
     }
 
+    @Deprecated
     public void setUseVision(@jakarta.annotation.Nullable Boolean useVision) {
         this.useVision = useVision;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingPolicy rasterMode(
             @jakarta.annotation.Nullable RasterModeEnum rasterMode) {
         this.rasterMode = rasterMode;
@@ -274,17 +434,21 @@ public class ContentTypeExtractionGroundingPolicy {
     }
 
     /**
-     * How to read pages with no digital text layer (scans / image-only pages). &#39;vision&#39; (default): read them off the page image and skip OCR. &#39;ocr&#39;: legacy path — OCR those pages and block-ground on the (lossy) OCR text.
+     * Deprecated. Legacy scan handling mode (Opton grounds scans natively).
      * @return rasterMode
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public RasterModeEnum getRasterMode() {
         return rasterMode;
     }
 
+    @Deprecated
     public void setRasterMode(@jakarta.annotation.Nullable RasterModeEnum rasterMode) {
         this.rasterMode = rasterMode;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingPolicy gridCellPt(
             @jakarta.annotation.Nullable BigDecimal gridCellPt) {
         this.gridCellPt = gridCellPt;
@@ -292,18 +456,22 @@ public class ContentTypeExtractionGroundingPolicy {
     }
 
     /**
-     * A1 locate-grid cell size in PDF points for vision pages. Smaller &#x3D; finer grid (more cells, tighter boxes) but can trip weaker models into over-reading; tune per the model in &#x60;config&#x60;. Default 15.
+     * Deprecated. Legacy A1 locate-grid cell size in PDF points.
      * minimum: 1
      * @return gridCellPt
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public BigDecimal getGridCellPt() {
         return gridCellPt;
     }
 
+    @Deprecated
     public void setGridCellPt(@jakarta.annotation.Nullable BigDecimal gridCellPt) {
         this.gridCellPt = gridCellPt;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingPolicy omitBlockBoxes(
             @jakarta.annotation.Nullable Boolean omitBlockBoxes) {
         this.omitBlockBoxes = omitBlockBoxes;
@@ -311,17 +479,21 @@ public class ContentTypeExtractionGroundingPolicy {
     }
 
     /**
-     * Drop block bounding boxes from the extraction prompt. Only sound with use_vision (layout comes from the image).
+     * Deprecated. Legacy block-box prompt flag.
      * @return omitBlockBoxes
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public Boolean getOmitBlockBoxes() {
         return omitBlockBoxes;
     }
 
+    @Deprecated
     public void setOmitBlockBoxes(@jakarta.annotation.Nullable Boolean omitBlockBoxes) {
         this.omitBlockBoxes = omitBlockBoxes;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingPolicy windowPages(
             @jakarta.annotation.Nullable Integer windowPages) {
         this.windowPages = windowPages;
@@ -329,15 +501,18 @@ public class ContentTypeExtractionGroundingPolicy {
     }
 
     /**
-     * Maximum pages per grounded extraction call before windowing.
+     * Deprecated. Legacy windowed extraction size.
      * minimum: 1
      * maximum: 2147483647
      * @return windowPages
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public Integer getWindowPages() {
         return windowPages;
     }
 
+    @Deprecated
     public void setWindowPages(@jakarta.annotation.Nullable Integer windowPages) {
         this.windowPages = windowPages;
     }
@@ -360,6 +535,7 @@ public class ContentTypeExtractionGroundingPolicy {
         this.updateProperties = updateProperties;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingPolicy config(
             @jakarta.annotation.Nullable InteractionExecutionConfiguration config) {
         this.config = config;
@@ -367,17 +543,21 @@ public class ContentTypeExtractionGroundingPolicy {
     }
 
     /**
-     * Model execution configuration for the main grounded extraction interaction.
+     * Deprecated for Opton IDP. Model execution configuration for legacy grounded extraction.
      * @return config
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public InteractionExecutionConfiguration getConfig() {
         return config;
     }
 
+    @Deprecated
     public void setConfig(@jakarta.annotation.Nullable InteractionExecutionConfiguration config) {
         this.config = config;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingPolicy hardConfig(
             @jakarta.annotation.Nullable InteractionExecutionConfiguration hardConfig) {
         this.hardConfig = hardConfig;
@@ -385,18 +565,22 @@ public class ContentTypeExtractionGroundingPolicy {
     }
 
     /**
-     * Model execution configuration used for hard-to-read content.
+     * Deprecated for Opton IDP. Legacy escalation model configuration for hard-to-read content.
      * @return hardConfig
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public InteractionExecutionConfiguration getHardConfig() {
         return hardConfig;
     }
 
+    @Deprecated
     public void setHardConfig(
             @jakarta.annotation.Nullable InteractionExecutionConfiguration hardConfig) {
         this.hardConfig = hardConfig;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingPolicy hardnessThreshold(
             @jakarta.annotation.Nullable BigDecimal hardnessThreshold) {
         this.hardnessThreshold = hardnessThreshold;
@@ -404,19 +588,23 @@ public class ContentTypeExtractionGroundingPolicy {
     }
 
     /**
-     * Hardness score at or above which hard_config is used. Default 0.5.
+     * Deprecated for Opton IDP. Legacy hardness threshold for hard_config escalation.
      * minimum: 0
      * maximum: 1
      * @return hardnessThreshold
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public BigDecimal getHardnessThreshold() {
         return hardnessThreshold;
     }
 
+    @Deprecated
     public void setHardnessThreshold(@jakarta.annotation.Nullable BigDecimal hardnessThreshold) {
         this.hardnessThreshold = hardnessThreshold;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingPolicy minCitationDensity(
             @jakarta.annotation.Nullable BigDecimal minCitationDensity) {
         this.minCitationDensity = minCitationDensity;
@@ -424,19 +612,23 @@ public class ContentTypeExtractionGroundingPolicy {
     }
 
     /**
-     * Minimum citations-per-leaf-value ratio; completions below it retry with escalation. Default 0.3.
+     * Deprecated. Legacy citation density floor (unused by Opton IDP).
      * minimum: 0
      * maximum: 1
      * @return minCitationDensity
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public BigDecimal getMinCitationDensity() {
         return minCitationDensity;
     }
 
+    @Deprecated
     public void setMinCitationDensity(@jakarta.annotation.Nullable BigDecimal minCitationDensity) {
         this.minCitationDensity = minCitationDensity;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingPolicy refreshOcr(
             @jakarta.annotation.Nullable Boolean refreshOcr) {
         this.refreshOcr = refreshOcr;
@@ -444,17 +636,21 @@ public class ContentTypeExtractionGroundingPolicy {
     }
 
     /**
-     * Re-run OCR instead of restoring durable OCR artifacts (stale pipeline output).
+     * Deprecated. Legacy OCR cache bypass flag.
      * @return refreshOcr
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public Boolean getRefreshOcr() {
         return refreshOcr;
     }
 
+    @Deprecated
     public void setRefreshOcr(@jakarta.annotation.Nullable Boolean refreshOcr) {
         this.refreshOcr = refreshOcr;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingPolicy review(
             @jakarta.annotation.Nullable ContentTypeExtractionGroundingReviewPolicy review) {
         this.review = review;
@@ -462,13 +658,16 @@ public class ContentTypeExtractionGroundingPolicy {
     }
 
     /**
-     * Optional post-extraction review pass.
+     * Deprecated. Legacy post-extraction review pass (ignored by Opton IDP).
      * @return review
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public ContentTypeExtractionGroundingReviewPolicy getReview() {
         return review;
     }
 
+    @Deprecated
     public void setReview(
             @jakarta.annotation.Nullable ContentTypeExtractionGroundingReviewPolicy review) {
         this.review = review;
@@ -485,6 +684,11 @@ public class ContentTypeExtractionGroundingPolicy {
         ContentTypeExtractionGroundingPolicy contentTypeExtractionGroundingPolicy =
                 (ContentTypeExtractionGroundingPolicy) o;
         return Objects.equals(this.enabled, contentTypeExtractionGroundingPolicy.enabled)
+                && Objects.equals(this.tier, contentTypeExtractionGroundingPolicy.tier)
+                && Objects.equals(this.sovereign, contentTypeExtractionGroundingPolicy.sovereign)
+                && Objects.equals(
+                        this.confidenceThreshold,
+                        contentTypeExtractionGroundingPolicy.confidenceThreshold)
                 && Objects.equals(
                         this.interaction, contentTypeExtractionGroundingPolicy.interaction)
                 && Objects.equals(this.maxPages, contentTypeExtractionGroundingPolicy.maxPages)
@@ -515,6 +719,9 @@ public class ContentTypeExtractionGroundingPolicy {
     public int hashCode() {
         return Objects.hash(
                 enabled,
+                tier,
+                sovereign,
+                confidenceThreshold,
                 interaction,
                 maxPages,
                 forceOcr,
@@ -537,6 +744,11 @@ public class ContentTypeExtractionGroundingPolicy {
         StringBuilder sb = new StringBuilder();
         sb.append("class ContentTypeExtractionGroundingPolicy {\n");
         sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+        sb.append("    tier: ").append(toIndentedString(tier)).append("\n");
+        sb.append("    sovereign: ").append(toIndentedString(sovereign)).append("\n");
+        sb.append("    confidenceThreshold: ")
+                .append(toIndentedString(confidenceThreshold))
+                .append("\n");
         sb.append("    interaction: ").append(toIndentedString(interaction)).append("\n");
         sb.append("    maxPages: ").append(toIndentedString(maxPages)).append("\n");
         sb.append("    forceOcr: ").append(toIndentedString(forceOcr)).append("\n");
@@ -580,6 +792,9 @@ public class ContentTypeExtractionGroundingPolicy {
                 new HashSet<String>(
                         Arrays.asList(
                                 "enabled",
+                                "tier",
+                                "sovereign",
+                                "confidence_threshold",
                                 "interaction",
                                 "max_pages",
                                 "force_ocr",
@@ -619,6 +834,18 @@ public class ContentTypeExtractionGroundingPolicy {
             }
         }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+        if ((jsonObj.get("tier") != null && !jsonObj.get("tier").isJsonNull())
+                && !jsonObj.get("tier").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `tier` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("tier").toString()));
+        }
+        // validate the optional field `tier`
+        if (jsonObj.get("tier") != null && !jsonObj.get("tier").isJsonNull()) {
+            TierEnum.validateJsonElement(jsonObj.get("tier"));
+        }
         if ((jsonObj.get("interaction") != null && !jsonObj.get("interaction").isJsonNull())
                 && !jsonObj.get("interaction").isJsonPrimitive()) {
             throw new IllegalArgumentException(

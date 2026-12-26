@@ -30,7 +30,7 @@ import java.util.HashSet;
 import java.util.Objects;
 
 /**
- * How each extracted value was verified. Two kinds, both trustworthy: digitally verified (matched the document&#39;s text — digital layer or OCR) and AI verified (the reviewer confirmed it against the page image — the primary signal for scanned or handwritten content, which has no text layer to match).
+ * How each extracted value was verified. Two kinds, both trustworthy: digitally verified (matched the document&#39;s text — digital layer or OCR) and AI verified (a second model confirmed it against the page image — the primary signal for scanned or handwritten content, which has no text layer to match).
  */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
@@ -68,7 +68,7 @@ public class GroundedVerificationBreakdown {
     }
 
     /**
-     * Total number of cited values.
+     * Number of extracted values. Fields left empty do not count.
      * @return total
      */
     @jakarta.annotation.Nonnull
@@ -87,7 +87,7 @@ public class GroundedVerificationBreakdown {
     }
 
     /**
-     * Values matched verbatim against the document&#39;s text (digital layer or OCR).
+     * Values matched against the document&#39;s text (digital layer or OCR), or set by a person in the review.
      * @return digitallyVerified
      */
     @jakarta.annotation.Nonnull
@@ -106,7 +106,7 @@ public class GroundedVerificationBreakdown {
     }
 
     /**
-     * Values the reviewer model confirmed against the page image.
+     * Values a second model confirmed against the page image.
      * @return aiVerified
      */
     @jakarta.annotation.Nonnull
@@ -125,7 +125,7 @@ public class GroundedVerificationBreakdown {
     }
 
     /**
-     * Values read from the image but neither text-matched nor reviewer-confirmed.
+     * Values read from the document but neither text-matched nor confirmed.
      * @return unverified
      */
     @jakarta.annotation.Nonnull
