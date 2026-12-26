@@ -133,6 +133,11 @@ public class UserTokenRequest {
     @SerializedName(SERIALIZED_NAME_ON_BEHALF_OF)
     @jakarta.annotation.Nullable private String onBehalfOf;
 
+    public static final String SERIALIZED_NAME_PROJECT_SELECTION = "project_selection";
+
+    @SerializedName(SERIALIZED_NAME_PROJECT_SELECTION)
+    @jakarta.annotation.Nullable private Boolean projectSelection;
+
     public UserTokenRequest() {}
 
     public UserTokenRequest type(@jakarta.annotation.Nonnull TypeEnum type) {
@@ -272,6 +277,24 @@ public class UserTokenRequest {
         this.onBehalfOf = onBehalfOf;
     }
 
+    public UserTokenRequest projectSelection(
+            @jakarta.annotation.Nullable Boolean projectSelection) {
+        this.projectSelection = projectSelection;
+        return this;
+    }
+
+    /**
+     * Set by a sign-in page that can ask the user to choose a project. When the project to open is unavailable or not decided, the answer lists the projects the user can open instead of choosing one. Applies to a sign-in with an identity provider token, and is ignored on a renewal.
+     * @return projectSelection
+     */
+    @jakarta.annotation.Nullable public Boolean getProjectSelection() {
+        return projectSelection;
+    }
+
+    public void setProjectSelection(@jakarta.annotation.Nullable Boolean projectSelection) {
+        this.projectSelection = projectSelection;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -288,13 +311,22 @@ public class UserTokenRequest {
                 && Objects.equals(this.accountId, userTokenRequest.accountId)
                 && Objects.equals(this.projectId, userTokenRequest.projectId)
                 && Objects.equals(this.expiresAt, userTokenRequest.expiresAt)
-                && Objects.equals(this.onBehalfOf, userTokenRequest.onBehalfOf);
+                && Objects.equals(this.onBehalfOf, userTokenRequest.onBehalfOf)
+                && Objects.equals(this.projectSelection, userTokenRequest.projectSelection);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                type, audience, algorithm, userId, accountId, projectId, expiresAt, onBehalfOf);
+                type,
+                audience,
+                algorithm,
+                userId,
+                accountId,
+                projectId,
+                expiresAt,
+                onBehalfOf,
+                projectSelection);
     }
 
     @Override
@@ -309,6 +341,7 @@ public class UserTokenRequest {
         sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
         sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
         sb.append("    onBehalfOf: ").append(toIndentedString(onBehalfOf)).append("\n");
+        sb.append("    projectSelection: ").append(toIndentedString(projectSelection)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -339,7 +372,8 @@ public class UserTokenRequest {
                                 "account_id",
                                 "project_id",
                                 "expires_at",
-                                "on_behalf_of"));
+                                "on_behalf_of",
+                                "project_selection"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("type"));

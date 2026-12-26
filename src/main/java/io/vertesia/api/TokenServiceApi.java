@@ -176,6 +176,7 @@ public class TokenServiceApi {
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The issued token and expiry metadata. </td><td>  -  </td></tr>
          * <tr><td> 403 </td><td> The authenticated identity cannot use the requested scope or environment. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> The user can open several projects and the request names none, which is only sent to a sign-in that set &#x60;project_selection&#x60;. Or the login identifier matches several users. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 503 </td><td> Token signing is temporarily unavailable. Retryable; honor the Retry-After header. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
@@ -195,6 +196,7 @@ public class TokenServiceApi {
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The issued token and expiry metadata. </td><td>  -  </td></tr>
          * <tr><td> 403 </td><td> The authenticated identity cannot use the requested scope or environment. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> The user can open several projects and the request names none, which is only sent to a sign-in that set &#x60;project_selection&#x60;. Or the login identifier matches several users. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 503 </td><td> Token signing is temporarily unavailable. Retryable; honor the Retry-After header. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
@@ -216,6 +218,7 @@ public class TokenServiceApi {
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The issued token and expiry metadata. </td><td>  -  </td></tr>
          * <tr><td> 403 </td><td> The authenticated identity cannot use the requested scope or environment. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> The user can open several projects and the request names none, which is only sent to a sign-in that set &#x60;project_selection&#x60;. Or the login identifier matches several users. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 503 </td><td> Token signing is temporarily unavailable. Retryable; honor the Retry-After header. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
@@ -236,6 +239,7 @@ public class TokenServiceApi {
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The issued token and expiry metadata. </td><td>  -  </td></tr>
          * <tr><td> 403 </td><td> The authenticated identity cannot use the requested scope or environment. </td><td>  -  </td></tr>
+         * <tr><td> 409 </td><td> The user can open several projects and the request names none, which is only sent to a sign-in that set &#x60;project_selection&#x60;. Or the login identifier matches several users. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 503 </td><td> Token signing is temporarily unavailable. Retryable; honor the Retry-After header. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
@@ -257,6 +261,7 @@ public class TokenServiceApi {
      * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
      * <tr><td> 200 </td><td> The issued token and expiry metadata. </td><td>  -  </td></tr>
      * <tr><td> 403 </td><td> The authenticated identity cannot use the requested scope or environment. </td><td>  -  </td></tr>
+     * <tr><td> 409 </td><td> The user can open several projects and the request names none, which is only sent to a sign-in that set &#x60;project_selection&#x60;. Or the login identifier matches several users. </td><td>  -  </td></tr>
      * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      * <tr><td> 503 </td><td> Token signing is temporarily unavailable. Retryable; honor the Retry-After header. </td><td>  -  </td></tr>
      * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>

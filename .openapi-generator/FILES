@@ -893,6 +893,7 @@ src/main/java/io/vertesia/model/InviteAcceptanceResponse.java
 src/main/java/io/vertesia/model/InviteDeclineResponse.java
 src/main/java/io/vertesia/model/InviteUserRequestPayload.java
 src/main/java/io/vertesia/model/InviteUserResponsePayload.java
+src/main/java/io/vertesia/model/IssueTokenConflictResponse.java
 src/main/java/io/vertesia/model/IssueTokenForbiddenResponse.java
 src/main/java/io/vertesia/model/IssueTokenRequest.java
 src/main/java/io/vertesia/model/IssueTokenResponse.java
@@ -1134,6 +1135,7 @@ src/main/java/io/vertesia/model/ProjectRef.java
 src/main/java/io/vertesia/model/ProjectSearchPropertyMapping.java
 src/main/java/io/vertesia/model/ProjectSearchPropertyType.java
 src/main/java/io/vertesia/model/ProjectSearchTier.java
+src/main/java/io/vertesia/model/ProjectSelection.java
 src/main/java/io/vertesia/model/ProjectSharePointLibraryResponse.java
 src/main/java/io/vertesia/model/ProjectTokenRequest.java
 src/main/java/io/vertesia/model/ProjectToolInfo.java
@@ -1242,6 +1244,8 @@ src/main/java/io/vertesia/model/SearchMatchLocationType.java
 src/main/java/io/vertesia/model/SecretKind.java
 src/main/java/io/vertesia/model/SecretRecord.java
 src/main/java/io/vertesia/model/SelectAppGithubConnectionRequest.java
+src/main/java/io/vertesia/model/SelectableAccount.java
+src/main/java/io/vertesia/model/SelectableProject.java
 src/main/java/io/vertesia/model/SemanticColumnType.java
 src/main/java/io/vertesia/model/SemanticConditionMode.java
 src/main/java/io/vertesia/model/SemanticConditionOnError.java

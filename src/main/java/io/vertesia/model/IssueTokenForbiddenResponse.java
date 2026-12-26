@@ -114,6 +114,11 @@ public class IssueTokenForbiddenResponse {
     @jakarta.annotation.Nonnull
     private ErrorCodeEnum errorCode;
 
+    public static final String SERIALIZED_NAME_PROJECT_SELECTION = "project_selection";
+
+    @SerializedName(SERIALIZED_NAME_PROJECT_SELECTION)
+    @jakarta.annotation.Nullable private ProjectSelection projectSelection;
+
     public IssueTokenForbiddenResponse() {}
 
     public IssueTokenForbiddenResponse error(@jakarta.annotation.Nonnull String error) {
@@ -171,6 +176,25 @@ public class IssueTokenForbiddenResponse {
         this.errorCode = errorCode;
     }
 
+    public IssueTokenForbiddenResponse projectSelection(
+            @jakarta.annotation.Nullable ProjectSelection projectSelection) {
+        this.projectSelection = projectSelection;
+        return this;
+    }
+
+    /**
+     * Get projectSelection
+     * @return projectSelection
+     */
+    @jakarta.annotation.Nullable public ProjectSelection getProjectSelection() {
+        return projectSelection;
+    }
+
+    public void setProjectSelection(
+            @jakarta.annotation.Nullable ProjectSelection projectSelection) {
+        this.projectSelection = projectSelection;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -182,12 +206,14 @@ public class IssueTokenForbiddenResponse {
         IssueTokenForbiddenResponse issueTokenForbiddenResponse = (IssueTokenForbiddenResponse) o;
         return Objects.equals(this.error, issueTokenForbiddenResponse.error)
                 && Objects.equals(this.message, issueTokenForbiddenResponse.message)
-                && Objects.equals(this.errorCode, issueTokenForbiddenResponse.errorCode);
+                && Objects.equals(this.errorCode, issueTokenForbiddenResponse.errorCode)
+                && Objects.equals(
+                        this.projectSelection, issueTokenForbiddenResponse.projectSelection);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(error, message, errorCode);
+        return Objects.hash(error, message, errorCode, projectSelection);
     }
 
     @Override
@@ -197,6 +223,7 @@ public class IssueTokenForbiddenResponse {
         sb.append("    error: ").append(toIndentedString(error)).append("\n");
         sb.append("    message: ").append(toIndentedString(message)).append("\n");
         sb.append("    errorCode: ").append(toIndentedString(errorCode)).append("\n");
+        sb.append("    projectSelection: ").append(toIndentedString(projectSelection)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -217,7 +244,9 @@ public class IssueTokenForbiddenResponse {
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields = new HashSet<String>(Arrays.asList("error", "message", "errorCode"));
+        openapiFields =
+                new HashSet<String>(
+                        Arrays.asList("error", "message", "errorCode", "project_selection"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("error", "message", "errorCode"));
@@ -276,6 +305,11 @@ public class IssueTokenForbiddenResponse {
         }
         // validate the required field `errorCode`
         ErrorCodeEnum.validateJsonElement(jsonObj.get("errorCode"));
+        // validate the optional field `project_selection`
+        if (jsonObj.get("project_selection") != null
+                && !jsonObj.get("project_selection").isJsonNull()) {
+            ProjectSelection.validateJsonElement(jsonObj.get("project_selection"));
+        }
     }
 
     public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
