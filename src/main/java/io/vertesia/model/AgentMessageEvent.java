@@ -67,6 +67,8 @@ public class AgentMessageEvent extends AbstractOpenApiSchema {
                     gson.getDelegateAdapter(this, TypeToken.get(BatchProgressEvent.class));
             final TypeAdapter<FilesUpdatedEvent> adapterFilesUpdatedEvent =
                     gson.getDelegateAdapter(this, TypeToken.get(FilesUpdatedEvent.class));
+            final TypeAdapter<WorkstreamCancelingEvent> adapterWorkstreamCancelingEvent =
+                    gson.getDelegateAdapter(this, TypeToken.get(WorkstreamCancelingEvent.class));
 
             return (TypeAdapter<T>)
                     new TypeAdapter<AgentMessageEvent>() {
@@ -186,13 +188,24 @@ public class AgentMessageEvent extends AbstractOpenApiSchema {
                                         out, elementAdapter, element, value.getActualInstance());
                                 return;
                             }
+                            // check if the actual instance is of the type
+                            // `WorkstreamCancelingEvent`
+                            if (value.getActualInstance() instanceof WorkstreamCancelingEvent) {
+                                JsonElement element =
+                                        adapterWorkstreamCancelingEvent.toJsonTree(
+                                                (WorkstreamCancelingEvent)
+                                                        value.getActualInstance());
+                                JsonOutput.writeModel(
+                                        out, elementAdapter, element, value.getActualInstance());
+                                return;
+                            }
                             if (value.getActualInstance() instanceof JsonElement) {
                                 JsonElement raw = (JsonElement) value.getActualInstance();
                                 JsonOutput.writeKeepingNulls(out, elementAdapter, raw);
                                 return;
                             }
                             throw new IOException(
-                                    "Failed to serialize as the type doesn't match oneOf schemas: ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent");
+                                    "Failed to serialize as the type doesn't match oneOf schemas: ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent, WorkstreamCancelingEvent");
                         }
 
                         @Override
@@ -471,6 +484,28 @@ public class AgentMessageEvent extends AbstractOpenApiSchema {
                                         "Input data does not match schema 'FilesUpdatedEvent'",
                                         e);
                             }
+                            // deserialize WorkstreamCancelingEvent
+                            try {
+                                // validate the JSON object to see if any exception is thrown
+                                checkDiscriminator(jsonElement, "workstream.canceling");
+                                WorkstreamCancelingEvent.validateJsonElement(jsonElement);
+                                actualAdapter = adapterWorkstreamCancelingEvent;
+                                match++;
+                                log.log(
+                                        Level.FINER,
+                                        "Input data matches schema 'WorkstreamCancelingEvent'");
+                            } catch (Exception e) {
+                                // deserialization failed, continue
+                                errorMessages.add(
+                                        String.format(
+                                                java.util.Locale.ROOT,
+                                                "Deserialization for WorkstreamCancelingEvent failed with `%s`.",
+                                                e.getMessage()));
+                                log.log(
+                                        Level.FINER,
+                                        "Input data does not match schema 'WorkstreamCancelingEvent'",
+                                        e);
+                            }
 
                             if (match == 1) {
                                 AgentMessageEvent ret = new AgentMessageEvent();
@@ -516,6 +551,7 @@ public class AgentMessageEvent extends AbstractOpenApiSchema {
         schemas.put("PlanUpdatedEvent", PlanUpdatedEvent.class);
         schemas.put("BatchProgressEvent", BatchProgressEvent.class);
         schemas.put("FilesUpdatedEvent", FilesUpdatedEvent.class);
+        schemas.put("WorkstreamCancelingEvent", WorkstreamCancelingEvent.class);
     }
 
     @Override
@@ -526,7 +562,7 @@ public class AgentMessageEvent extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent
+     * ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent, WorkstreamCancelingEvent
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -597,15 +633,20 @@ public class AgentMessageEvent extends AbstractOpenApiSchema {
             return;
         }
 
+        if (instance instanceof WorkstreamCancelingEvent) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         throw new RuntimeException(
-                "Invalid instance type. Must be ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent");
+                "Invalid instance type. Must be ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent, WorkstreamCancelingEvent");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent
+     * ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent, WorkstreamCancelingEvent
      *
-     * @return The actual instance (ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent)
+     * @return The actual instance (ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent, WorkstreamCancelingEvent)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -755,6 +796,18 @@ public class AgentMessageEvent extends AbstractOpenApiSchema {
     @SuppressWarnings("unchecked")
     public FilesUpdatedEvent getFilesUpdatedEvent() throws ClassCastException {
         return (FilesUpdatedEvent) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `WorkstreamCancelingEvent`. If the actual instance is not `WorkstreamCancelingEvent`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `WorkstreamCancelingEvent`
+     * @throws ClassCastException if the instance is not `WorkstreamCancelingEvent`
+     */
+    @SuppressWarnings("unchecked")
+    public WorkstreamCancelingEvent getWorkstreamCancelingEvent() throws ClassCastException {
+        return (WorkstreamCancelingEvent) super.getActualInstance();
     }
 
     /**
@@ -926,11 +979,24 @@ public class AgentMessageEvent extends AbstractOpenApiSchema {
                             e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with WorkstreamCancelingEvent
+        try {
+            checkDiscriminator(jsonElement, "workstream.canceling");
+            WorkstreamCancelingEvent.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Deserialization for WorkstreamCancelingEvent failed with `%s`.",
+                            e.getMessage()));
+            // continue to the next one
+        }
         if (validCount != 1) {
             throw new IOException(
                     String.format(
                             java.util.Locale.ROOT,
-                            "The JSON string is invalid for AgentMessageEvent with oneOf schemas: ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s",
+                            "The JSON string is invalid for AgentMessageEvent with oneOf schemas: ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent, WorkstreamCancelingEvent. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s",
                             validCount,
                             errorMessages,
                             jsonElement.toString()));
@@ -969,6 +1035,7 @@ public class AgentMessageEvent extends AbstractOpenApiSchema {
             case "tool.failed":
             case "tool.progress":
             case "tool.started":
+            case "workstream.canceling":
                 return false;
             default:
                 return true;

@@ -1592,4 +1592,5 @@ src/main/java/io/vertesia/model/WorkflowUsageClassBacklog.java
 src/main/java/io/vertesia/model/WorkflowUsageClassOccupancy.java
 src/main/java/io/vertesia/model/WorkflowUsageClassStartWindow.java
 src/main/java/io/vertesia/model/WorkflowUsageStanding.java
+src/main/java/io/vertesia/model/WorkstreamCancelingEvent.java
 src/main/java/io/vertesia/model/XAIGrokImageOptions.java

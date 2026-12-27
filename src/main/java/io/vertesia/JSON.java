@@ -108,6 +108,9 @@ public class JSON {
                                                 "tool.started",
                                                 io.vertesia.model.ToolStartedEvent.class);
                                         classByDiscriminatorValue.put(
+                                                "workstream.canceling",
+                                                io.vertesia.model.WorkstreamCancelingEvent.class);
+                                        classByDiscriminatorValue.put(
                                                 "AgentMessageEvent",
                                                 io.vertesia.model.AgentMessageEvent.class);
                                         return getClassByDiscriminator(
@@ -3921,6 +3924,8 @@ public class JSON {
                 new io.vertesia.model.WorkflowUsageClassStartWindow.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.WorkflowUsageStanding.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.WorkstreamCancelingEvent.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.XAIGrokImageOptions.CustomTypeAdapterFactory());
         gson = gsonBuilder.create();

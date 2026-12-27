@@ -298,6 +298,26 @@ public class PostAgentRunUpdateDetails {
     @SerializedName(SERIALIZED_NAME_RESOURCES)
     @jakarta.annotation.Nullable private List<AgentResourceReference> resources = new ArrayList<>();
 
+    public static final String SERIALIZED_NAME_LAUNCH_TOOL_USE_ID = "launch_tool_use_id";
+
+    @SerializedName(SERIALIZED_NAME_LAUNCH_TOOL_USE_ID)
+    @jakarta.annotation.Nullable private String launchToolUseId;
+
+    public static final String SERIALIZED_NAME_RESUME_COUNT = "resume_count";
+
+    @SerializedName(SERIALIZED_NAME_RESUME_COUNT)
+    @jakarta.annotation.Nullable private BigDecimal resumeCount;
+
+    public static final String SERIALIZED_NAME_DEADLINE_MS = "deadline_ms";
+
+    @SerializedName(SERIALIZED_NAME_DEADLINE_MS)
+    @jakarta.annotation.Nullable private BigDecimal deadlineMs;
+
+    public static final String SERIALIZED_NAME_REPORTS_END = "reports_end";
+
+    @SerializedName(SERIALIZED_NAME_REPORTS_END)
+    @jakarta.annotation.Nullable private Boolean reportsEnd;
+
     public static final String SERIALIZED_NAME_STREAMING_ID = "streaming_id";
 
     @SerializedName(SERIALIZED_NAME_STREAMING_ID)
@@ -977,6 +997,77 @@ public class PostAgentRunUpdateDetails {
         this.resources = resources;
     }
 
+    public PostAgentRunUpdateDetails launchToolUseId(
+            @jakarta.annotation.Nullable String launchToolUseId) {
+        this.launchToolUseId = launchToolUseId;
+        return this;
+    }
+
+    /**
+     * On a message about the launch, resume or end of a sub-agent: the tool call that launched or resumed it. An error with it and no &#x60;launch_id&#x60; says that the launch failed.
+     * @return launchToolUseId
+     */
+    @jakarta.annotation.Nullable public String getLaunchToolUseId() {
+        return launchToolUseId;
+    }
+
+    public void setLaunchToolUseId(@jakarta.annotation.Nullable String launchToolUseId) {
+        this.launchToolUseId = launchToolUseId;
+    }
+
+    public PostAgentRunUpdateDetails resumeCount(
+            @jakarta.annotation.Nullable BigDecimal resumeCount) {
+        this.resumeCount = resumeCount;
+        return this;
+    }
+
+    /**
+     * On a message about the launch, resume or end of a sub-agent: how many times it was resumed. It keeps its &#x60;launch_id&#x60;, so the highest count is the current one. Absent on its first run.
+     * @return resumeCount
+     */
+    @jakarta.annotation.Nullable public BigDecimal getResumeCount() {
+        return resumeCount;
+    }
+
+    public void setResumeCount(@jakarta.annotation.Nullable BigDecimal resumeCount) {
+        this.resumeCount = resumeCount;
+    }
+
+    public PostAgentRunUpdateDetails deadlineMs(
+            @jakarta.annotation.Nullable BigDecimal deadlineMs) {
+        this.deadlineMs = deadlineMs;
+        return this;
+    }
+
+    /**
+     * On a message about the launch, resume or end of a sub-agent: how long it may run, in milliseconds from that launch or resume.
+     * @return deadlineMs
+     */
+    @jakarta.annotation.Nullable public BigDecimal getDeadlineMs() {
+        return deadlineMs;
+    }
+
+    public void setDeadlineMs(@jakarta.annotation.Nullable BigDecimal deadlineMs) {
+        this.deadlineMs = deadlineMs;
+    }
+
+    public PostAgentRunUpdateDetails reportsEnd(@jakarta.annotation.Nullable Boolean reportsEnd) {
+        this.reportsEnd = reportsEnd;
+        return this;
+    }
+
+    /**
+     * On the launch of a sub-agent: its end is posted when it happens, not once the agent reads it, so there is no need to poll for it.
+     * @return reportsEnd
+     */
+    @jakarta.annotation.Nullable public Boolean getReportsEnd() {
+        return reportsEnd;
+    }
+
+    public void setReportsEnd(@jakarta.annotation.Nullable Boolean reportsEnd) {
+        this.reportsEnd = reportsEnd;
+    }
+
     public PostAgentRunUpdateDetails streamingId(@jakarta.annotation.Nullable String streamingId) {
         this.streamingId = streamingId;
         return this;
@@ -1199,6 +1290,10 @@ public class PostAgentRunUpdateDetails {
                 && Objects.equals(this.files, postAgentRunUpdateDetails.files)
                 && Objects.equals(this.plan, postAgentRunUpdateDetails.plan)
                 && Objects.equals(this.resources, postAgentRunUpdateDetails.resources)
+                && Objects.equals(this.launchToolUseId, postAgentRunUpdateDetails.launchToolUseId)
+                && Objects.equals(this.resumeCount, postAgentRunUpdateDetails.resumeCount)
+                && Objects.equals(this.deadlineMs, postAgentRunUpdateDetails.deadlineMs)
+                && Objects.equals(this.reportsEnd, postAgentRunUpdateDetails.reportsEnd)
                 && Objects.equals(this.streamingId, postAgentRunUpdateDetails.streamingId)
                 && Objects.equals(this.streamingIdScope, postAgentRunUpdateDetails.streamingIdScope)
                 && Objects.equals(this.chunkIndex, postAgentRunUpdateDetails.chunkIndex)
@@ -1250,6 +1345,10 @@ public class PostAgentRunUpdateDetails {
                 files,
                 plan,
                 resources,
+                launchToolUseId,
+                resumeCount,
+                deadlineMs,
+                reportsEnd,
                 streamingId,
                 streamingIdScope,
                 chunkIndex,
@@ -1301,6 +1400,10 @@ public class PostAgentRunUpdateDetails {
         sb.append("    files: ").append(toIndentedString(files)).append("\n");
         sb.append("    plan: ").append(toIndentedString(plan)).append("\n");
         sb.append("    resources: ").append(toIndentedString(resources)).append("\n");
+        sb.append("    launchToolUseId: ").append(toIndentedString(launchToolUseId)).append("\n");
+        sb.append("    resumeCount: ").append(toIndentedString(resumeCount)).append("\n");
+        sb.append("    deadlineMs: ").append(toIndentedString(deadlineMs)).append("\n");
+        sb.append("    reportsEnd: ").append(toIndentedString(reportsEnd)).append("\n");
         sb.append("    streamingId: ").append(toIndentedString(streamingId)).append("\n");
         sb.append("    streamingIdScope: ").append(toIndentedString(streamingIdScope)).append("\n");
         sb.append("    chunkIndex: ").append(toIndentedString(chunkIndex)).append("\n");
@@ -1362,6 +1465,10 @@ public class PostAgentRunUpdateDetails {
                                 "files",
                                 "plan",
                                 "resources",
+                                "launch_tool_use_id",
+                                "resume_count",
+                                "deadline_ms",
+                                "reports_end",
                                 "streaming_id",
                                 "streaming_id_scope",
                                 "chunk_index",
@@ -1606,6 +1713,15 @@ public class PostAgentRunUpdateDetails {
                 }
                 ;
             }
+        }
+        if ((jsonObj.get("launch_tool_use_id") != null
+                        && !jsonObj.get("launch_tool_use_id").isJsonNull())
+                && !jsonObj.get("launch_tool_use_id").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `launch_tool_use_id` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("launch_tool_use_id").toString()));
         }
         if ((jsonObj.get("streaming_id") != null && !jsonObj.get("streaming_id").isJsonNull())
                 && !jsonObj.get("streaming_id").isJsonPrimitive()) {
