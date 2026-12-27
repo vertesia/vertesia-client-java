@@ -45,6 +45,7 @@ src/main/java/io/vertesia/api/OAuthGrantsApi.java
 src/main/java/io/vertesia/api/OAuthProvidersApi.java
 src/main/java/io/vertesia/api/ObjectsApi.java
 src/main/java/io/vertesia/api/OidcFederationApi.java
+src/main/java/io/vertesia/api/OntologyApi.java
 src/main/java/io/vertesia/api/PendingAsksApi.java
 src/main/java/io/vertesia/api/ProcessesApi.java
 src/main/java/io/vertesia/api/ProjectsApi.java
@@ -385,6 +386,7 @@ src/main/java/io/vertesia/model/ComparisonExperimentScorecard.java
 src/main/java/io/vertesia/model/ComparisonRunMetrics.java
 src/main/java/io/vertesia/model/ComparisonVerdictOutcome.java
 src/main/java/io/vertesia/model/ComparisonVerdictRecord.java
+src/main/java/io/vertesia/model/CompartmentDefinition.java
 src/main/java/io/vertesia/model/CompleteInteractiveSharePointLinkPayload.java
 src/main/java/io/vertesia/model/CompleteSharePointOrganizationLinkPayload.java
 src/main/java/io/vertesia/model/CompleteTaskPayload.java
@@ -1023,6 +1025,15 @@ src/main/java/io/vertesia/model/ObjectSearchResponse.java
 src/main/java/io/vertesia/model/OidcFederationConnection.java
 src/main/java/io/vertesia/model/OidcFederationConnectionPayload.java
 src/main/java/io/vertesia/model/OnboardingProgress.java
+src/main/java/io/vertesia/model/OntologyDocumentCounts.java
+src/main/java/io/vertesia/model/OntologyDocumentCountsBySensitivityInner.java
+src/main/java/io/vertesia/model/OntologyFieldKnownValues.java
+src/main/java/io/vertesia/model/OntologyKnownValue.java
+src/main/java/io/vertesia/model/OntologyKnownValuesResponse.java
+src/main/java/io/vertesia/model/OntologyMode.java
+src/main/java/io/vertesia/model/OntologySummaryClassification.java
+src/main/java/io/vertesia/model/OntologySummaryResponse.java
+src/main/java/io/vertesia/model/OntologySummaryType.java
 src/main/java/io/vertesia/model/OpenAICompatibleApi.java
 src/main/java/io/vertesia/model/OpenAiAudioOptions.java
 src/main/java/io/vertesia/model/OpenAiDalleOptions.java
@@ -1257,6 +1268,7 @@ src/main/java/io/vertesia/model/SemanticEvaluationStatus.java
 src/main/java/io/vertesia/model/SemanticEvaluator.java
 src/main/java/io/vertesia/model/SendEmailRequest.java
 src/main/java/io/vertesia/model/SendEmailResponse.java
+src/main/java/io/vertesia/model/SensitivityLevelDefinition.java
 src/main/java/io/vertesia/model/SerperConfiguration.java
 src/main/java/io/vertesia/model/SerperConfigurationInput.java
 src/main/java/io/vertesia/model/ServiceAccountTokenRequest.java
