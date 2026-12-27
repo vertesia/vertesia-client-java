@@ -446,6 +446,7 @@ src/main/java/io/vertesia/model/ContentObjectTypeStatus.java
 src/main/java/io/vertesia/model/ContentObjectUserPermissions.java
 src/main/java/io/vertesia/model/ContentQueryPayload.java
 src/main/java/io/vertesia/model/ContentQueryPayloadDsl.java
+src/main/java/io/vertesia/model/ContentQueryPayloadDslSource.java
 src/main/java/io/vertesia/model/ContentQueryResult.java
 src/main/java/io/vertesia/model/ContentQueryResultColumnsInner.java
 src/main/java/io/vertesia/model/ContentQueryResultHitsInner.java

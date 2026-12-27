@@ -35,7 +35,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Exactly one of &#x60;sql&#x60;, &#x60;esql&#x60; or &#x60;dsl&#x60;. An empty &#x60;sql&#x60; or &#x60;esql&#x60; counts as absent.
+ * Query the project content index. Provide &#x60;dsl&#x60; (recommended Elasticsearch Query DSL subset), or the deprecated &#x60;sql&#x60; or &#x60;esql&#x60; string. Exactly one of &#x60;dsl&#x60;, &#x60;sql&#x60;, or &#x60;esql&#x60; must be provided; an empty &#x60;sql&#x60; or &#x60;esql&#x60; counts as absent.
  */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
@@ -43,11 +43,13 @@ import java.util.Objects;
 public class ContentQueryPayload {
     public static final String SERIALIZED_NAME_SQL = "sql";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_SQL)
     @jakarta.annotation.Nullable private String sql;
 
     public static final String SERIALIZED_NAME_ESQL = "esql";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_ESQL)
     @jakarta.annotation.Nullable private String esql;
 
@@ -57,7 +59,7 @@ public class ContentQueryPayload {
     @jakarta.annotation.Nullable private ContentQueryPayloadDsl dsl;
 
     /**
-     * Gets or Sets format
+     * Deprecated and ignored by the server.
      */
     @JsonAdapter(FormatEnum.Adapter.class)
     public enum FormatEnum {
@@ -115,6 +117,7 @@ public class ContentQueryPayload {
 
     public static final String SERIALIZED_NAME_FORMAT = "format";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_FORMAT)
     @jakarta.annotation.Nullable private FormatEnum format;
 
@@ -123,38 +126,51 @@ public class ContentQueryPayload {
     @SerializedName(SERIALIZED_NAME_COLLECTION_ID)
     @jakarta.annotation.Nullable private String collectionId;
 
+    public static final String SERIALIZED_NAME_ALL_REVISIONS = "all_revisions";
+
+    @SerializedName(SERIALIZED_NAME_ALL_REVISIONS)
+    @jakarta.annotation.Nullable private Boolean allRevisions;
+
     public ContentQueryPayload() {}
 
+    @Deprecated
     public ContentQueryPayload sql(@jakarta.annotation.Nullable String sql) {
         this.sql = sql;
         return this;
     }
 
     /**
-     * Get sql
+     * Deprecated. SQL query against the project index (&#x60;FROM content&#x60;). Prefer &#x60;dsl&#x60;.
      * @return sql
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public String getSql() {
         return sql;
     }
 
+    @Deprecated
     public void setSql(@jakarta.annotation.Nullable String sql) {
         this.sql = sql;
     }
 
+    @Deprecated
     public ContentQueryPayload esql(@jakarta.annotation.Nullable String esql) {
         this.esql = esql;
         return this;
     }
 
     /**
-     * Get esql
+     * Deprecated. ES|QL query against the project index (&#x60;FROM content&#x60;). Prefer &#x60;dsl&#x60;.
      * @return esql
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public String getEsql() {
         return esql;
     }
 
+    @Deprecated
     public void setEsql(@jakarta.annotation.Nullable String esql) {
         this.esql = esql;
     }
@@ -176,19 +192,23 @@ public class ContentQueryPayload {
         this.dsl = dsl;
     }
 
+    @Deprecated
     public ContentQueryPayload format(@jakarta.annotation.Nullable FormatEnum format) {
         this.format = format;
         return this;
     }
 
     /**
-     * Get format
+     * Deprecated and ignored by the server.
      * @return format
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public FormatEnum getFormat() {
         return format;
     }
 
+    @Deprecated
     public void setFormat(@jakarta.annotation.Nullable FormatEnum format) {
         this.format = format;
     }
@@ -208,6 +228,23 @@ public class ContentQueryPayload {
 
     public void setCollectionId(@jakarta.annotation.Nullable String collectionId) {
         this.collectionId = collectionId;
+    }
+
+    public ContentQueryPayload allRevisions(@jakarta.annotation.Nullable Boolean allRevisions) {
+        this.allRevisions = allRevisions;
+        return this;
+    }
+
+    /**
+     * Include superseded document revisions across all query modes. Defaults to false (head revisions only).
+     * @return allRevisions
+     */
+    @jakarta.annotation.Nullable public Boolean getAllRevisions() {
+        return allRevisions;
+    }
+
+    public void setAllRevisions(@jakarta.annotation.Nullable Boolean allRevisions) {
+        this.allRevisions = allRevisions;
     }
 
     /**
@@ -269,13 +306,15 @@ public class ContentQueryPayload {
                 && Objects.equals(this.dsl, contentQueryPayload.dsl)
                 && Objects.equals(this.format, contentQueryPayload.format)
                 && Objects.equals(this.collectionId, contentQueryPayload.collectionId)
+                && Objects.equals(this.allRevisions, contentQueryPayload.allRevisions)
                 && Objects.equals(
                         this.additionalProperties, contentQueryPayload.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(sql, esql, dsl, format, collectionId, additionalProperties);
+        return Objects.hash(
+                sql, esql, dsl, format, collectionId, allRevisions, additionalProperties);
     }
 
     @Override
@@ -287,6 +326,7 @@ public class ContentQueryPayload {
         sb.append("    dsl: ").append(toIndentedString(dsl)).append("\n");
         sb.append("    format: ").append(toIndentedString(format)).append("\n");
         sb.append("    collectionId: ").append(toIndentedString(collectionId)).append("\n");
+        sb.append("    allRevisions: ").append(toIndentedString(allRevisions)).append("\n");
         sb.append("    additionalProperties: ")
                 .append(toIndentedString(additionalProperties))
                 .append("\n");
@@ -311,7 +351,9 @@ public class ContentQueryPayload {
     static {
         // a set of all properties/fields (JSON key names)
         openapiFields =
-                new HashSet<String>(Arrays.asList("sql", "esql", "dsl", "format", "collection_id"));
+                new HashSet<String>(
+                        Arrays.asList(
+                                "sql", "esql", "dsl", "format", "collection_id", "all_revisions"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(0);

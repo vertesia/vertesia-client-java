@@ -135,8 +135,14 @@ public class ContentQueryResult {
 
     public static final String SERIALIZED_NAME_CURSOR = "cursor";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_CURSOR)
     @jakarta.annotation.Nullable private String cursor;
+
+    public static final String SERIALIZED_NAME_TRUNCATED = "truncated";
+
+    @SerializedName(SERIALIZED_NAME_TRUNCATED)
+    @jakarta.annotation.Nullable private Boolean truncated;
 
     public static final String SERIALIZED_NAME_TOOK = "took";
 
@@ -284,21 +290,42 @@ public class ContentQueryResult {
         this.aggregations = aggregations;
     }
 
+    @Deprecated
     public ContentQueryResult cursor(@jakarta.annotation.Nullable String cursor) {
         this.cursor = cursor;
         return this;
     }
 
     /**
-     * Get cursor
+     * Deprecated. No longer populated; check &#x60;truncated&#x60; instead.
      * @return cursor
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public String getCursor() {
         return cursor;
     }
 
+    @Deprecated
     public void setCursor(@jakarta.annotation.Nullable String cursor) {
         this.cursor = cursor;
+    }
+
+    public ContentQueryResult truncated(@jakarta.annotation.Nullable Boolean truncated) {
+        this.truncated = truncated;
+        return this;
+    }
+
+    /**
+     * True when the backend truncated tabular results before returning (for example SQL fetch_size or ES|QL is_partial).
+     * @return truncated
+     */
+    @jakarta.annotation.Nullable public Boolean getTruncated() {
+        return truncated;
+    }
+
+    public void setTruncated(@jakarta.annotation.Nullable Boolean truncated) {
+        this.truncated = truncated;
     }
 
     public ContentQueryResult took(@jakarta.annotation.Nullable BigDecimal took) {
@@ -379,6 +406,7 @@ public class ContentQueryResult {
                 && Objects.equals(this.total, contentQueryResult.total)
                 && Objects.equals(this.aggregations, contentQueryResult.aggregations)
                 && Objects.equals(this.cursor, contentQueryResult.cursor)
+                && Objects.equals(this.truncated, contentQueryResult.truncated)
                 && Objects.equals(this.took, contentQueryResult.took)
                 && Objects.equals(
                         this.additionalProperties, contentQueryResult.additionalProperties);
@@ -396,7 +424,16 @@ public class ContentQueryResult {
     @Override
     public int hashCode() {
         return Objects.hash(
-                type, columns, rows, hits, total, aggregations, cursor, took, additionalProperties);
+                type,
+                columns,
+                rows,
+                hits,
+                total,
+                aggregations,
+                cursor,
+                truncated,
+                took,
+                additionalProperties);
     }
 
     private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -417,6 +454,7 @@ public class ContentQueryResult {
         sb.append("    total: ").append(toIndentedString(total)).append("\n");
         sb.append("    aggregations: ").append(toIndentedString(aggregations)).append("\n");
         sb.append("    cursor: ").append(toIndentedString(cursor)).append("\n");
+        sb.append("    truncated: ").append(toIndentedString(truncated)).append("\n");
         sb.append("    took: ").append(toIndentedString(took)).append("\n");
         sb.append("    additionalProperties: ")
                 .append(toIndentedString(additionalProperties))
@@ -451,6 +489,7 @@ public class ContentQueryResult {
                                 "total",
                                 "aggregations",
                                 "cursor",
+                                "truncated",
                                 "took"));
 
         // a set of required properties/fields (JSON key names)

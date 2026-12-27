@@ -32,10 +32,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
- * ContentQueryPayloadDsl
+ * Elasticsearch Query DSL subset supporting &#x60;query&#x60;, &#x60;aggs&#x60;, &#x60;size&#x60;, &#x60;from&#x60;, &#x60;sort&#x60;, and &#x60;_source&#x60;.
  */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
@@ -44,12 +43,12 @@ public class ContentQueryPayloadDsl {
     public static final String SERIALIZED_NAME_QUERY = "query";
 
     @SerializedName(SERIALIZED_NAME_QUERY)
-    @jakarta.annotation.Nullable private Map<String, Object> query;
+    @jakarta.annotation.Nullable private Map<String, Object> query = new HashMap<>();
 
     public static final String SERIALIZED_NAME_AGGS = "aggs";
 
     @SerializedName(SERIALIZED_NAME_AGGS)
-    @jakarta.annotation.Nullable private Map<String, Object> aggs;
+    @jakarta.annotation.Nullable private Map<String, Object> aggs = new HashMap<>();
 
     public static final String SERIALIZED_NAME_SIZE = "size";
 
@@ -65,6 +64,11 @@ public class ContentQueryPayloadDsl {
 
     @SerializedName(SERIALIZED_NAME_SORT)
     @jakarta.annotation.Nullable private List<Map<String, Object>> sort = new ArrayList<>();
+
+    public static final String SERIALIZED_NAME_SOURCE = "_source";
+
+    @SerializedName(SERIALIZED_NAME_SOURCE)
+    @jakarta.annotation.Nullable private ContentQueryPayloadDslSource source;
 
     public ContentQueryPayloadDsl() {}
 
@@ -82,7 +86,7 @@ public class ContentQueryPayloadDsl {
     }
 
     /**
-     * Get query
+     * Elasticsearch query clause (for example &#x60;{ \&quot;match_all\&quot;: {} }&#x60;).
      * @return query
      */
     @jakarta.annotation.Nullable public Map<String, Object> getQuery() {
@@ -107,7 +111,7 @@ public class ContentQueryPayloadDsl {
     }
 
     /**
-     * Get aggs
+     * Elasticsearch aggregations object.
      * @return aggs
      */
     @jakarta.annotation.Nullable public Map<String, Object> getAggs() {
@@ -124,7 +128,7 @@ public class ContentQueryPayloadDsl {
     }
 
     /**
-     * Get size
+     * Maximum number of hits to return (default 100). &#x60;from + size&#x60; must be at most 10000.
      * @return size
      */
     @jakarta.annotation.Nullable public BigDecimal getSize() {
@@ -141,7 +145,7 @@ public class ContentQueryPayloadDsl {
     }
 
     /**
-     * Get from
+     * Pagination offset (default 0). &#x60;from + size&#x60; must be at most 10000.
      * @return from
      */
     @jakarta.annotation.Nullable public BigDecimal getFrom() {
@@ -167,7 +171,7 @@ public class ContentQueryPayloadDsl {
     }
 
     /**
-     * Get sort
+     * Sort clauses (for example &#x60;[{ \&quot;created_at\&quot;: \&quot;desc\&quot; }]&#x60;).
      * @return sort
      */
     @jakarta.annotation.Nullable public List<Map<String, Object>> getSort() {
@@ -176,6 +180,24 @@ public class ContentQueryPayloadDsl {
 
     public void setSort(@jakarta.annotation.Nullable List<Map<String, Object>> sort) {
         this.sort = sort;
+    }
+
+    public ContentQueryPayloadDsl source(
+            @jakarta.annotation.Nullable ContentQueryPayloadDslSource source) {
+        this.source = source;
+        return this;
+    }
+
+    /**
+     * Get source
+     * @return source
+     */
+    @jakarta.annotation.Nullable public ContentQueryPayloadDslSource getSource() {
+        return source;
+    }
+
+    public void setSource(@jakarta.annotation.Nullable ContentQueryPayloadDslSource source) {
+        this.source = source;
     }
 
     @Override
@@ -191,28 +213,13 @@ public class ContentQueryPayloadDsl {
                 && Objects.equals(this.aggs, contentQueryPayloadDsl.aggs)
                 && Objects.equals(this.size, contentQueryPayloadDsl.size)
                 && Objects.equals(this.from, contentQueryPayloadDsl.from)
-                && Objects.equals(this.sort, contentQueryPayloadDsl.sort);
-    }
-
-    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-        return a == b
-                || (a != null
-                        && b != null
-                        && a.isPresent()
-                        && b.isPresent()
-                        && Objects.deepEquals(a.get(), b.get()));
+                && Objects.equals(this.sort, contentQueryPayloadDsl.sort)
+                && Objects.equals(this.source, contentQueryPayloadDsl.source);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(query, aggs, size, from, sort);
-    }
-
-    private static <T> int hashCodeNullable(JsonNullable<T> a) {
-        if (a == null) {
-            return 1;
-        }
-        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
+        return Objects.hash(query, aggs, size, from, sort, source);
     }
 
     @Override
@@ -224,6 +231,7 @@ public class ContentQueryPayloadDsl {
         sb.append("    size: ").append(toIndentedString(size)).append("\n");
         sb.append("    from: ").append(toIndentedString(from)).append("\n");
         sb.append("    sort: ").append(toIndentedString(sort)).append("\n");
+        sb.append("    source: ").append(toIndentedString(source)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -241,7 +249,9 @@ public class ContentQueryPayloadDsl {
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields = new HashSet<String>(Arrays.asList("query", "aggs", "size", "from", "sort"));
+        openapiFields =
+                new HashSet<String>(
+                        Arrays.asList("query", "aggs", "size", "from", "sort", "_source"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(0);
@@ -274,6 +284,10 @@ public class ContentQueryPayloadDsl {
                             java.util.Locale.ROOT,
                             "Expected the field `sort` to be an array in the JSON string but got `%s`",
                             jsonObj.get("sort").toString()));
+        }
+        // validate the optional field `_source`
+        if (jsonObj.get("_source") != null && !jsonObj.get("_source").isJsonNull()) {
+            ContentQueryPayloadDslSource.validateJsonElement(jsonObj.get("_source"));
         }
     }
 
