@@ -448,7 +448,7 @@ public class TasksApi {
 
     /**
      * Complete a task
-     * Completes a durable task and signals the backing agent or process workflow with the submitted result. Answers 409 when the task was already given a different answer or its run has ended. A tool approval task (&#x60;source.node: tool_approval&#x60;) takes &#x60;{ decision, feedback? }&#x60; where decision is &#x60;allow_once&#x60;, &#x60;allow_for_run&#x60;, &#x60;deny&#x60; or &#x60;deny_with_feedback&#x60; (which needs feedback); completing it again with the same decision returns the task without signalling the run twice.
+     * Completes a durable task and signals the backing agent or process workflow with the submitted result. Answers 409 when the task was already given a different answer or its run has ended. A tool approval task (&#x60;source.node: tool_approval&#x60;) takes &#x60;{ decision, feedback? }&#x60; where decision is &#x60;allow_once&#x60;, &#x60;allow_for_run&#x60;, &#x60;deny&#x60; or &#x60;deny_with_feedback&#x60; (which needs feedback); completing it again with the same decision returns the task without signalling the run twice. The token of an agent run or a service account cannot complete it (403): a person decides.
      * @param taskId The task ID, as 24 hexadecimal characters. (required)
      * @param completeTaskPayload  (required)
      * @return APIcompleteTaskRequest

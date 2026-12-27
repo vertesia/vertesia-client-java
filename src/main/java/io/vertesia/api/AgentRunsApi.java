@@ -6174,7 +6174,7 @@ public class AgentRunsApi {
 
     /**
      * Signal an agent run
-     * Sends a named signal to an agent run.  **Required permissions:** &#x60;workflow:run&#x60;
+     * Sends a named signal to an agent run. Input sent with the token of an agent run or a service account never answers a tool approval. Such a token cannot change the tool approval mode (403).  **Required permissions:** &#x60;workflow:run&#x60;
      * @param agentRunId The agent run ID, as 24 hexadecimal characters. (required)
      * @param signalName  (required)
      * @return APIsignalAgentRunRequest

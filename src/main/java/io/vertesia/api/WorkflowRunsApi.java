@@ -2334,7 +2334,7 @@ public class WorkflowRunsApi {
 
     /**
      * Signal a workflow run
-     * Sends a named signal to a running workflow.  **Required permissions:** &#x60;workflow:run&#x60;
+     * Sends a named signal to a running workflow. Input sent with the token of an agent run or a service account never answers a tool approval. Such a token cannot change the tool approval mode (403).  **Required permissions:** &#x60;workflow:run&#x60;
      * @param workflowId  (required)
      * @param runId  (required)
      * @param signalName  (required)
