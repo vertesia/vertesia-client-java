@@ -58,11 +58,6 @@ public class GroundedExtractionField {
     @jakarta.annotation.Nonnull
     private GroundedFieldProvenance provenance;
 
-    public static final String SERIALIZED_NAME_NEEDS_REVIEW = "needs_review";
-
-    @SerializedName(SERIALIZED_NAME_NEEDS_REVIEW)
-    @jakarta.annotation.Nullable private Boolean needsReview;
-
     public static final String SERIALIZED_NAME_DISPUTED = "disputed";
 
     @SerializedName(SERIALIZED_NAME_DISPUTED)
@@ -134,23 +129,6 @@ public class GroundedExtractionField {
 
     public void setProvenance(@jakarta.annotation.Nonnull GroundedFieldProvenance provenance) {
         this.provenance = provenance;
-    }
-
-    public GroundedExtractionField needsReview(@jakarta.annotation.Nullable Boolean needsReview) {
-        this.needsReview = needsReview;
-        return this;
-    }
-
-    /**
-     * True when a person should check this field.
-     * @return needsReview
-     */
-    @jakarta.annotation.Nullable public Boolean getNeedsReview() {
-        return needsReview;
-    }
-
-    public void setNeedsReview(@jakarta.annotation.Nullable Boolean needsReview) {
-        this.needsReview = needsReview;
     }
 
     public GroundedExtractionField disputed(@jakarta.annotation.Nullable Boolean disputed) {
@@ -226,7 +204,6 @@ public class GroundedExtractionField {
         return Objects.equals(this.path, groundedExtractionField.path)
                 && Objects.equals(this.confidence, groundedExtractionField.confidence)
                 && Objects.equals(this.provenance, groundedExtractionField.provenance)
-                && Objects.equals(this.needsReview, groundedExtractionField.needsReview)
                 && Objects.equals(this.disputed, groundedExtractionField.disputed)
                 && Objects.equals(this.reviewed, groundedExtractionField.reviewed)
                 && Objects.equals(this.evidence, groundedExtractionField.evidence);
@@ -234,8 +211,7 @@ public class GroundedExtractionField {
 
     @Override
     public int hashCode() {
-        return Objects.hash(
-                path, confidence, provenance, needsReview, disputed, reviewed, evidence);
+        return Objects.hash(path, confidence, provenance, disputed, reviewed, evidence);
     }
 
     @Override
@@ -245,7 +221,6 @@ public class GroundedExtractionField {
         sb.append("    path: ").append(toIndentedString(path)).append("\n");
         sb.append("    confidence: ").append(toIndentedString(confidence)).append("\n");
         sb.append("    provenance: ").append(toIndentedString(provenance)).append("\n");
-        sb.append("    needsReview: ").append(toIndentedString(needsReview)).append("\n");
         sb.append("    disputed: ").append(toIndentedString(disputed)).append("\n");
         sb.append("    reviewed: ").append(toIndentedString(reviewed)).append("\n");
         sb.append("    evidence: ").append(toIndentedString(evidence)).append("\n");
@@ -275,7 +250,6 @@ public class GroundedExtractionField {
                                 "path",
                                 "confidence",
                                 "provenance",
-                                "needs_review",
                                 "disputed",
                                 "reviewed",
                                 "evidence"));

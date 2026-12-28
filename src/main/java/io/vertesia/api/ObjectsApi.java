@@ -3152,7 +3152,7 @@ public class ObjectsApi {
 
     /**
      * Get grounded extraction result
-     * Returns the extracted data, its trust verdict, the confidence and places of each field, and the artifact URL.  **Required permissions:** &#x60;content:read&#x60;
+     * Returns the extracted data, per-field calibrated confidence and document places, and the artifact URL.  **Required permissions:** &#x60;content:read&#x60;
      * @param objectId  (required)
      * @return APIgetObjectDocumentGroundedExtractionResultRequest
      * @http.response.details

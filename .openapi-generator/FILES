@@ -806,7 +806,6 @@ src/main/java/io/vertesia/model/GroundedExtractionField.java
 src/main/java/io/vertesia/model/GroundedExtractionRequest.java
 src/main/java/io/vertesia/model/GroundedExtractionResultResponse.java
 src/main/java/io/vertesia/model/GroundedExtractionResultResponseReview.java
-src/main/java/io/vertesia/model/GroundedExtractionVerdict.java
 src/main/java/io/vertesia/model/GroundedFieldEvidence.java
 src/main/java/io/vertesia/model/GroundedFieldProvenance.java
 src/main/java/io/vertesia/model/GroundedVerificationBreakdown.java

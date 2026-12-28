@@ -32,7 +32,7 @@ import java.util.HashSet;
 import java.util.Objects;
 
 /**
- * Deprecated. Reserved verification configuration (not executed by Standard Intake; use Opton IDP grounding.confidence_threshold).
+ * Deprecated. Reserved verification configuration (not executed by Standard Intake).
  * @deprecated
  */
 @Deprecated

@@ -120,7 +120,7 @@ public class ContentTypeExtractionGroundingReviewPolicy {
     }
 
     /**
-     * Deprecated. Legacy hardness threshold (ignored by Opton IDP; use grounding.confidence_threshold).
+     * Deprecated. Legacy hardness threshold (ignored by Opton IDP).
      * minimum: 0
      * maximum: 1
      * @return threshold
@@ -144,7 +144,7 @@ public class ContentTypeExtractionGroundingReviewPolicy {
     }
 
     /**
-     * Deprecated. Legacy page citation coverage floor (ignored by Opton IDP; use grounding.confidence_threshold).
+     * Deprecated. Legacy page citation coverage floor (ignored by Opton IDP).
      * minimum: 0
      * maximum: 1
      * @return coverageThreshold

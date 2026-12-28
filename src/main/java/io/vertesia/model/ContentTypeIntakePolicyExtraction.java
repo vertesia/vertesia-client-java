@@ -358,7 +358,7 @@ public class ContentTypeIntakePolicyExtraction {
     }
 
     /**
-     * Extracts with Opton IDP: every value gets its place in the document and a confidence, and the document a verdict.
+     * Extracts with Opton IDP: every value gets its place in the document and a calibrated confidence score.
      * @return grounding
      */
     @jakarta.annotation.Nullable public ContentTypeExtractionGroundingPolicy getGrounding() {

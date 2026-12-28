@@ -24,11 +24,9 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.vertesia.JSON;
 import io.vertesia.JsonOutput;
-import io.vertesia.UnknownEnumValues;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -38,7 +36,7 @@ import java.util.Objects;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
- * Completed grounded extraction result: the extracted data with its trust verdict, the confidence and places of each field, and a download URL for the full artifact.
+ * Completed grounded extraction result: the extracted data, per-field calibrated confidence and document places, and a download URL for the full artifact.
  */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
@@ -56,25 +54,20 @@ public class GroundedExtractionResultResponse {
     @jakarta.annotation.Nonnull
     private Map<String, Object> data = new HashMap<>();
 
-    public static final String SERIALIZED_NAME_VERDICT = "verdict";
-
-    @SerializedName(SERIALIZED_NAME_VERDICT)
-    @jakarta.annotation.Nullable private GroundedExtractionVerdict verdict;
-
-    public static final String SERIALIZED_NAME_VERDICT_REASON = "verdict_reason";
-
-    @SerializedName(SERIALIZED_NAME_VERDICT_REASON)
-    @jakarta.annotation.Nullable private String verdictReason;
-
     public static final String SERIALIZED_NAME_CONFIDENCE = "confidence";
 
     @SerializedName(SERIALIZED_NAME_CONFIDENCE)
     @jakarta.annotation.Nullable private BigDecimal confidence;
 
-    public static final String SERIALIZED_NAME_CONFIDENCE_THRESHOLD = "confidence_threshold";
+    public static final String SERIALIZED_NAME_MIN_CONFIDENCE = "min_confidence";
 
-    @SerializedName(SERIALIZED_NAME_CONFIDENCE_THRESHOLD)
-    @jakarta.annotation.Nullable private BigDecimal confidenceThreshold;
+    @SerializedName(SERIALIZED_NAME_MIN_CONFIDENCE)
+    @jakarta.annotation.Nullable private BigDecimal minConfidence;
+
+    public static final String SERIALIZED_NAME_DISPUTED_COUNT = "disputed_count";
+
+    @SerializedName(SERIALIZED_NAME_DISPUTED_COUNT)
+    @jakarta.annotation.Nullable private Integer disputedCount;
 
     public static final String SERIALIZED_NAME_TIER = "tier";
 
@@ -85,11 +78,6 @@ public class GroundedExtractionResultResponse {
 
     @SerializedName(SERIALIZED_NAME_GENERATED_AT)
     @jakarta.annotation.Nullable private OffsetDateTime generatedAt;
-
-    public static final String SERIALIZED_NAME_REVIEW_FIELDS = "review_fields";
-
-    @SerializedName(SERIALIZED_NAME_REVIEW_FIELDS)
-    @jakarta.annotation.Nullable private List<String> reviewFields = new ArrayList<>();
 
     public static final String SERIALIZED_NAME_FIELDS = "fields";
 
@@ -160,42 +148,6 @@ public class GroundedExtractionResultResponse {
         this.data = data;
     }
 
-    public GroundedExtractionResultResponse verdict(
-            @jakarta.annotation.Nullable GroundedExtractionVerdict verdict) {
-        this.verdict = verdict;
-        return this;
-    }
-
-    /**
-     * Document-level trust verdict.
-     * @return verdict
-     */
-    @jakarta.annotation.Nullable public GroundedExtractionVerdict getVerdict() {
-        return verdict;
-    }
-
-    public void setVerdict(@jakarta.annotation.Nullable GroundedExtractionVerdict verdict) {
-        this.verdict = verdict;
-    }
-
-    public GroundedExtractionResultResponse verdictReason(
-            @jakarta.annotation.Nullable String verdictReason) {
-        this.verdictReason = verdictReason;
-        return this;
-    }
-
-    /**
-     * One-sentence rationale for the verdict.
-     * @return verdictReason
-     */
-    @jakarta.annotation.Nullable public String getVerdictReason() {
-        return verdictReason;
-    }
-
-    public void setVerdictReason(@jakarta.annotation.Nullable String verdictReason) {
-        this.verdictReason = verdictReason;
-    }
-
     public GroundedExtractionResultResponse confidence(
             @jakarta.annotation.Nullable BigDecimal confidence) {
         this.confidence = confidence;
@@ -203,7 +155,7 @@ public class GroundedExtractionResultResponse {
     }
 
     /**
-     * Mean confidence of the fields in [0,1].
+     * Mean calibrated confidence of the fields in [0,1].
      * @return confidence
      */
     @jakarta.annotation.Nullable public BigDecimal getConfidence() {
@@ -214,23 +166,42 @@ public class GroundedExtractionResultResponse {
         this.confidence = confidence;
     }
 
-    public GroundedExtractionResultResponse confidenceThreshold(
-            @jakarta.annotation.Nullable BigDecimal confidenceThreshold) {
-        this.confidenceThreshold = confidenceThreshold;
+    public GroundedExtractionResultResponse minConfidence(
+            @jakarta.annotation.Nullable BigDecimal minConfidence) {
+        this.minConfidence = minConfidence;
         return this;
     }
 
     /**
-     * Confidence below which a field needs a review.
-     * @return confidenceThreshold
+     * Lowest calibrated confidence across populated (non-blank) fields in [0,1].
+     * @return minConfidence
      */
-    @jakarta.annotation.Nullable public BigDecimal getConfidenceThreshold() {
-        return confidenceThreshold;
+    @jakarta.annotation.Nullable public BigDecimal getMinConfidence() {
+        return minConfidence;
     }
 
-    public void setConfidenceThreshold(
-            @jakarta.annotation.Nullable BigDecimal confidenceThreshold) {
-        this.confidenceThreshold = confidenceThreshold;
+    public void setMinConfidence(@jakarta.annotation.Nullable BigDecimal minConfidence) {
+        this.minConfidence = minConfidence;
+    }
+
+    public GroundedExtractionResultResponse disputedCount(
+            @jakarta.annotation.Nullable Integer disputedCount) {
+        this.disputedCount = disputedCount;
+        return this;
+    }
+
+    /**
+     * Number of fields where dual-draft or verifier readings disagreed.
+     * minimum: 0
+     * maximum: 2147483647
+     * @return disputedCount
+     */
+    @jakarta.annotation.Nullable public Integer getDisputedCount() {
+        return disputedCount;
+    }
+
+    public void setDisputedCount(@jakarta.annotation.Nullable Integer disputedCount) {
+        this.disputedCount = disputedCount;
     }
 
     public GroundedExtractionResultResponse tier(@jakarta.annotation.Nullable String tier) {
@@ -266,32 +237,6 @@ public class GroundedExtractionResultResponse {
 
     public void setGeneratedAt(@jakarta.annotation.Nullable OffsetDateTime generatedAt) {
         this.generatedAt = generatedAt;
-    }
-
-    public GroundedExtractionResultResponse reviewFields(
-            @jakarta.annotation.Nullable List<String> reviewFields) {
-        this.reviewFields = reviewFields;
-        return this;
-    }
-
-    public GroundedExtractionResultResponse addReviewFieldsItem(String reviewFieldsItem) {
-        if (this.reviewFields == null) {
-            this.reviewFields = new ArrayList<>();
-        }
-        this.reviewFields.add(reviewFieldsItem);
-        return this;
-    }
-
-    /**
-     * JSON pointers (RFC 6901) of the fields to review, including required fields the document did not give.
-     * @return reviewFields
-     */
-    @jakarta.annotation.Nullable public List<String> getReviewFields() {
-        return reviewFields;
-    }
-
-    public void setReviewFields(@jakarta.annotation.Nullable List<String> reviewFields) {
-        this.reviewFields = reviewFields;
     }
 
     public GroundedExtractionResultResponse fields(
@@ -440,16 +385,13 @@ public class GroundedExtractionResultResponse {
                 (GroundedExtractionResultResponse) o;
         return Objects.equals(this.objectId, groundedExtractionResultResponse.objectId)
                 && Objects.equals(this.data, groundedExtractionResultResponse.data)
-                && Objects.equals(this.verdict, groundedExtractionResultResponse.verdict)
-                && Objects.equals(
-                        this.verdictReason, groundedExtractionResultResponse.verdictReason)
                 && Objects.equals(this.confidence, groundedExtractionResultResponse.confidence)
                 && Objects.equals(
-                        this.confidenceThreshold,
-                        groundedExtractionResultResponse.confidenceThreshold)
+                        this.minConfidence, groundedExtractionResultResponse.minConfidence)
+                && Objects.equals(
+                        this.disputedCount, groundedExtractionResultResponse.disputedCount)
                 && Objects.equals(this.tier, groundedExtractionResultResponse.tier)
                 && Objects.equals(this.generatedAt, groundedExtractionResultResponse.generatedAt)
-                && Objects.equals(this.reviewFields, groundedExtractionResultResponse.reviewFields)
                 && Objects.equals(this.fields, groundedExtractionResultResponse.fields)
                 && Objects.equals(this.verification, groundedExtractionResultResponse.verification)
                 && Objects.equals(this.review, groundedExtractionResultResponse.review)
@@ -473,13 +415,11 @@ public class GroundedExtractionResultResponse {
         return Objects.hash(
                 objectId,
                 data,
-                verdict,
-                verdictReason,
                 confidence,
-                confidenceThreshold,
+                minConfidence,
+                disputedCount,
                 tier,
                 generatedAt,
-                reviewFields,
                 fields,
                 verification,
                 review,
@@ -500,15 +440,11 @@ public class GroundedExtractionResultResponse {
         sb.append("class GroundedExtractionResultResponse {\n");
         sb.append("    objectId: ").append(toIndentedString(objectId)).append("\n");
         sb.append("    data: ").append(toIndentedString(data)).append("\n");
-        sb.append("    verdict: ").append(toIndentedString(verdict)).append("\n");
-        sb.append("    verdictReason: ").append(toIndentedString(verdictReason)).append("\n");
         sb.append("    confidence: ").append(toIndentedString(confidence)).append("\n");
-        sb.append("    confidenceThreshold: ")
-                .append(toIndentedString(confidenceThreshold))
-                .append("\n");
+        sb.append("    minConfidence: ").append(toIndentedString(minConfidence)).append("\n");
+        sb.append("    disputedCount: ").append(toIndentedString(disputedCount)).append("\n");
         sb.append("    tier: ").append(toIndentedString(tier)).append("\n");
         sb.append("    generatedAt: ").append(toIndentedString(generatedAt)).append("\n");
-        sb.append("    reviewFields: ").append(toIndentedString(reviewFields)).append("\n");
         sb.append("    fields: ").append(toIndentedString(fields)).append("\n");
         sb.append("    verification: ").append(toIndentedString(verification)).append("\n");
         sb.append("    review: ").append(toIndentedString(review)).append("\n");
@@ -528,9 +464,6 @@ public class GroundedExtractionResultResponse {
         return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
-    // The values received for the enum properties that this client version does not know.
-    private transient Object receivedEnumValues;
-
     public static HashSet<String> openapiFields;
     public static HashSet<String> openapiRequiredFields;
 
@@ -541,13 +474,11 @@ public class GroundedExtractionResultResponse {
                         Arrays.asList(
                                 "object_id",
                                 "data",
-                                "verdict",
-                                "verdict_reason",
                                 "confidence",
-                                "confidence_threshold",
+                                "min_confidence",
+                                "disputed_count",
                                 "tier",
                                 "generated_at",
-                                "review_fields",
                                 "fields",
                                 "verification",
                                 "review",
@@ -595,18 +526,6 @@ public class GroundedExtractionResultResponse {
                             "Expected the field `object_id` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("object_id").toString()));
         }
-        // validate the optional field `verdict`
-        if (jsonObj.get("verdict") != null && !jsonObj.get("verdict").isJsonNull()) {
-            GroundedExtractionVerdict.validateJsonElement(jsonObj.get("verdict"));
-        }
-        if ((jsonObj.get("verdict_reason") != null && !jsonObj.get("verdict_reason").isJsonNull())
-                && !jsonObj.get("verdict_reason").isJsonPrimitive()) {
-            throw new IllegalArgumentException(
-                    String.format(
-                            java.util.Locale.ROOT,
-                            "Expected the field `verdict_reason` to be a primitive type in the JSON string but got `%s`",
-                            jsonObj.get("verdict_reason").toString()));
-        }
         if ((jsonObj.get("tier") != null && !jsonObj.get("tier").isJsonNull())
                 && !jsonObj.get("tier").isJsonPrimitive()) {
             throw new IllegalArgumentException(
@@ -614,16 +533,6 @@ public class GroundedExtractionResultResponse {
                             java.util.Locale.ROOT,
                             "Expected the field `tier` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("tier").toString()));
-        }
-        // ensure the optional json data is an array if present
-        if (jsonObj.get("review_fields") != null
-                && !jsonObj.get("review_fields").isJsonNull()
-                && !jsonObj.get("review_fields").isJsonArray()) {
-            throw new IllegalArgumentException(
-                    String.format(
-                            java.util.Locale.ROOT,
-                            "Expected the field `review_fields` to be an array in the JSON string but got `%s`",
-                            jsonObj.get("review_fields").toString()));
         }
         // validate the required field `verification`
         GroundedVerificationBreakdown.validateJsonElement(jsonObj.get("verification"));
@@ -698,7 +607,6 @@ public class GroundedExtractionResultResponse {
                             // store additional fields in the deserialized instance
                             GroundedExtractionResultResponse instance =
                                     thisAdapter.fromJsonTree(jsonObj);
-                            UnknownEnumValues.keep(jsonObj, instance);
                             for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                                 if (!openapiFields.contains(entry.getKey())) {
                                     if (entry.getValue().isJsonPrimitive()) { // primitive type

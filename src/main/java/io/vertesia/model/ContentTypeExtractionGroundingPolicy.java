@@ -118,6 +118,7 @@ public class ContentTypeExtractionGroundingPolicy {
 
     public static final String SERIALIZED_NAME_CONFIDENCE_THRESHOLD = "confidence_threshold";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_CONFIDENCE_THRESHOLD)
     @jakarta.annotation.Nullable private BigDecimal confidenceThreshold;
 
@@ -319,6 +320,7 @@ public class ContentTypeExtractionGroundingPolicy {
         this.sovereign = sovereign;
     }
 
+    @Deprecated
     public ContentTypeExtractionGroundingPolicy confidenceThreshold(
             @jakarta.annotation.Nullable BigDecimal confidenceThreshold) {
         this.confidenceThreshold = confidenceThreshold;
@@ -326,15 +328,18 @@ public class ContentTypeExtractionGroundingPolicy {
     }
 
     /**
-     * Per-field calibrated confidence floor (0..1, default 0.8). Any required or non-null field below this threshold sets the document verdict to needs_review.
+     * Deprecated and ignored by Opton IDP. Opton emits calibrated per-field confidence; apply thresholds in your UI, ProcessDefinition, or Event Bus rules.
      * minimum: 0
      * maximum: 1
      * @return confidenceThreshold
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public BigDecimal getConfidenceThreshold() {
         return confidenceThreshold;
     }
 
+    @Deprecated
     public void setConfidenceThreshold(
             @jakarta.annotation.Nullable BigDecimal confidenceThreshold) {
         this.confidenceThreshold = confidenceThreshold;

@@ -298,11 +298,6 @@ public class GroundedExtractionRequest {
     @SerializedName(SERIALIZED_NAME_SOVEREIGN)
     @jakarta.annotation.Nullable private Boolean sovereign;
 
-    public static final String SERIALIZED_NAME_CONFIDENCE_THRESHOLD = "confidence_threshold";
-
-    @SerializedName(SERIALIZED_NAME_CONFIDENCE_THRESHOLD)
-    @jakarta.annotation.Nullable private BigDecimal confidenceThreshold;
-
     public GroundedExtractionRequest() {}
 
     public GroundedExtractionRequest schema(
@@ -631,7 +626,7 @@ public class GroundedExtractionRequest {
     }
 
     /**
-     * Deprecated and ignored: use confidence_threshold.
+     * Deprecated and ignored: Opton IDP routes models automatically.
      * @return hardnessThreshold
      * @deprecated
      */
@@ -676,7 +671,7 @@ public class GroundedExtractionRequest {
     }
 
     /**
-     * Deprecated and ignored: use confidence_threshold.
+     * Deprecated and ignored: apply confidence thresholds in your app or UI.
      * @return reviewThreshold
      * @deprecated
      */
@@ -698,7 +693,7 @@ public class GroundedExtractionRequest {
     }
 
     /**
-     * Deprecated and ignored: use confidence_threshold.
+     * Deprecated and ignored: apply confidence thresholds in your app or UI.
      * @return coverageReviewThreshold
      * @deprecated
      */
@@ -808,27 +803,6 @@ public class GroundedExtractionRequest {
         this.sovereign = sovereign;
     }
 
-    public GroundedExtractionRequest confidenceThreshold(
-            @jakarta.annotation.Nullable BigDecimal confidenceThreshold) {
-        this.confidenceThreshold = confidenceThreshold;
-        return this;
-    }
-
-    /**
-     * Per-field calibrated confidence floor (0..1, default 0.8) below which the document verdict becomes needs_review.
-     * minimum: 0
-     * maximum: 1
-     * @return confidenceThreshold
-     */
-    @jakarta.annotation.Nullable public BigDecimal getConfidenceThreshold() {
-        return confidenceThreshold;
-    }
-
-    public void setConfidenceThreshold(
-            @jakarta.annotation.Nullable BigDecimal confidenceThreshold) {
-        this.confidenceThreshold = confidenceThreshold;
-    }
-
     /**
      * A container for additional, undeclared properties.
      * This is a holder for any undeclared properties as specified with
@@ -913,8 +887,6 @@ public class GroundedExtractionRequest {
                 && Objects.equals(this.optonTier, groundedExtractionRequest.optonTier)
                 && Objects.equals(this.sovereign, groundedExtractionRequest.sovereign)
                 && Objects.equals(
-                        this.confidenceThreshold, groundedExtractionRequest.confidenceThreshold)
-                && Objects.equals(
                         this.additionalProperties, groundedExtractionRequest.additionalProperties);
     }
 
@@ -945,7 +917,6 @@ public class GroundedExtractionRequest {
                 userPrompt,
                 optonTier,
                 sovereign,
-                confidenceThreshold,
                 additionalProperties);
     }
 
@@ -985,9 +956,6 @@ public class GroundedExtractionRequest {
         sb.append("    userPrompt: ").append(toIndentedString(userPrompt)).append("\n");
         sb.append("    optonTier: ").append(toIndentedString(optonTier)).append("\n");
         sb.append("    sovereign: ").append(toIndentedString(sovereign)).append("\n");
-        sb.append("    confidenceThreshold: ")
-                .append(toIndentedString(confidenceThreshold))
-                .append("\n");
         sb.append("    additionalProperties: ")
                 .append(toIndentedString(additionalProperties))
                 .append("\n");
@@ -1037,8 +1005,7 @@ public class GroundedExtractionRequest {
                                 "operator_instructions",
                                 "user_prompt",
                                 "opton_tier",
-                                "sovereign",
-                                "confidence_threshold"));
+                                "sovereign"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(0);
