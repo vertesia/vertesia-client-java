@@ -18,14 +18,12 @@ import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.google.gson.TypeAdapter;
 import com.google.gson.TypeAdapterFactory;
-import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.vertesia.JSON;
 import io.vertesia.JsonOutput;
-import io.vertesia.UnknownEnumValues;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -35,91 +33,17 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Query the project content index. Provide &#x60;dsl&#x60; (recommended Elasticsearch Query DSL subset), or the deprecated &#x60;sql&#x60; or &#x60;esql&#x60; string. Exactly one of &#x60;dsl&#x60;, &#x60;sql&#x60;, or &#x60;esql&#x60; must be provided; an empty &#x60;sql&#x60; or &#x60;esql&#x60; counts as absent.
+ * Query the project content index using Vertesia Elasticsearch Query DSL (&#x60;dsl&#x60;).
  */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
         comments = "Generator version: 7.28.0")
 public class ContentQueryPayload {
-    public static final String SERIALIZED_NAME_SQL = "sql";
-
-    @Deprecated
-    @SerializedName(SERIALIZED_NAME_SQL)
-    @jakarta.annotation.Nullable private String sql;
-
-    public static final String SERIALIZED_NAME_ESQL = "esql";
-
-    @Deprecated
-    @SerializedName(SERIALIZED_NAME_ESQL)
-    @jakarta.annotation.Nullable private String esql;
-
     public static final String SERIALIZED_NAME_DSL = "dsl";
 
     @SerializedName(SERIALIZED_NAME_DSL)
-    @jakarta.annotation.Nullable private ContentQueryPayloadDsl dsl;
-
-    /**
-     * Deprecated and ignored by the server.
-     */
-    @JsonAdapter(FormatEnum.Adapter.class)
-    public enum FormatEnum {
-        JSON("json"),
-
-        CSV("csv"),
-
-        TABLE("table"),
-
-        UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
-
-        private String value;
-
-        FormatEnum(String value) {
-            this.value = value;
-        }
-
-        public String getValue() {
-            return value;
-        }
-
-        @Override
-        public String toString() {
-            return String.valueOf(value);
-        }
-
-        public static FormatEnum fromValue(String value) {
-            for (FormatEnum b : FormatEnum.values()) {
-                if (b.value.equals(value)) {
-                    return b;
-                }
-            }
-            return UNKNOWN_DEFAULT_OPEN_API;
-        }
-
-        public static class Adapter extends TypeAdapter<FormatEnum> {
-            @Override
-            public void write(final JsonWriter jsonWriter, final FormatEnum enumeration)
-                    throws IOException {
-                jsonWriter.value(enumeration.getValue());
-            }
-
-            @Override
-            public FormatEnum read(final JsonReader jsonReader) throws IOException {
-                String value = jsonReader.nextString();
-                return FormatEnum.fromValue(value);
-            }
-        }
-
-        public static void validateJsonElement(JsonElement jsonElement) throws IOException {
-            String value = jsonElement.getAsString();
-            FormatEnum.fromValue(value);
-        }
-    }
-
-    public static final String SERIALIZED_NAME_FORMAT = "format";
-
-    @Deprecated
-    @SerializedName(SERIALIZED_NAME_FORMAT)
-    @jakarta.annotation.Nullable private FormatEnum format;
+    @jakarta.annotation.Nonnull
+    private ContentQueryPayloadDsl dsl;
 
     public static final String SERIALIZED_NAME_COLLECTION_ID = "collection_id";
 
@@ -133,49 +57,7 @@ public class ContentQueryPayload {
 
     public ContentQueryPayload() {}
 
-    @Deprecated
-    public ContentQueryPayload sql(@jakarta.annotation.Nullable String sql) {
-        this.sql = sql;
-        return this;
-    }
-
-    /**
-     * Deprecated. SQL query against the project index (&#x60;FROM content&#x60;). Prefer &#x60;dsl&#x60;.
-     * @return sql
-     * @deprecated
-     */
-    @Deprecated
-    @jakarta.annotation.Nullable public String getSql() {
-        return sql;
-    }
-
-    @Deprecated
-    public void setSql(@jakarta.annotation.Nullable String sql) {
-        this.sql = sql;
-    }
-
-    @Deprecated
-    public ContentQueryPayload esql(@jakarta.annotation.Nullable String esql) {
-        this.esql = esql;
-        return this;
-    }
-
-    /**
-     * Deprecated. ES|QL query against the project index (&#x60;FROM content&#x60;). Prefer &#x60;dsl&#x60;.
-     * @return esql
-     * @deprecated
-     */
-    @Deprecated
-    @jakarta.annotation.Nullable public String getEsql() {
-        return esql;
-    }
-
-    @Deprecated
-    public void setEsql(@jakarta.annotation.Nullable String esql) {
-        this.esql = esql;
-    }
-
-    public ContentQueryPayload dsl(@jakarta.annotation.Nullable ContentQueryPayloadDsl dsl) {
+    public ContentQueryPayload dsl(@jakarta.annotation.Nonnull ContentQueryPayloadDsl dsl) {
         this.dsl = dsl;
         return this;
     }
@@ -184,33 +66,13 @@ public class ContentQueryPayload {
      * Get dsl
      * @return dsl
      */
-    @jakarta.annotation.Nullable public ContentQueryPayloadDsl getDsl() {
+    @jakarta.annotation.Nonnull
+    public ContentQueryPayloadDsl getDsl() {
         return dsl;
     }
 
-    public void setDsl(@jakarta.annotation.Nullable ContentQueryPayloadDsl dsl) {
+    public void setDsl(@jakarta.annotation.Nonnull ContentQueryPayloadDsl dsl) {
         this.dsl = dsl;
-    }
-
-    @Deprecated
-    public ContentQueryPayload format(@jakarta.annotation.Nullable FormatEnum format) {
-        this.format = format;
-        return this;
-    }
-
-    /**
-     * Deprecated and ignored by the server.
-     * @return format
-     * @deprecated
-     */
-    @Deprecated
-    @jakarta.annotation.Nullable public FormatEnum getFormat() {
-        return format;
-    }
-
-    @Deprecated
-    public void setFormat(@jakarta.annotation.Nullable FormatEnum format) {
-        this.format = format;
     }
 
     public ContentQueryPayload collectionId(@jakarta.annotation.Nullable String collectionId) {
@@ -236,7 +98,7 @@ public class ContentQueryPayload {
     }
 
     /**
-     * Include superseded document revisions across all query modes. Defaults to false (head revisions only).
+     * Include superseded document revisions. Defaults to false (head revisions only).
      * @return allRevisions
      */
     @jakarta.annotation.Nullable public Boolean getAllRevisions() {
@@ -301,10 +163,7 @@ public class ContentQueryPayload {
             return false;
         }
         ContentQueryPayload contentQueryPayload = (ContentQueryPayload) o;
-        return Objects.equals(this.sql, contentQueryPayload.sql)
-                && Objects.equals(this.esql, contentQueryPayload.esql)
-                && Objects.equals(this.dsl, contentQueryPayload.dsl)
-                && Objects.equals(this.format, contentQueryPayload.format)
+        return Objects.equals(this.dsl, contentQueryPayload.dsl)
                 && Objects.equals(this.collectionId, contentQueryPayload.collectionId)
                 && Objects.equals(this.allRevisions, contentQueryPayload.allRevisions)
                 && Objects.equals(
@@ -313,18 +172,14 @@ public class ContentQueryPayload {
 
     @Override
     public int hashCode() {
-        return Objects.hash(
-                sql, esql, dsl, format, collectionId, allRevisions, additionalProperties);
+        return Objects.hash(dsl, collectionId, allRevisions, additionalProperties);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class ContentQueryPayload {\n");
-        sb.append("    sql: ").append(toIndentedString(sql)).append("\n");
-        sb.append("    esql: ").append(toIndentedString(esql)).append("\n");
         sb.append("    dsl: ").append(toIndentedString(dsl)).append("\n");
-        sb.append("    format: ").append(toIndentedString(format)).append("\n");
         sb.append("    collectionId: ").append(toIndentedString(collectionId)).append("\n");
         sb.append("    allRevisions: ").append(toIndentedString(allRevisions)).append("\n");
         sb.append("    additionalProperties: ")
@@ -342,21 +197,15 @@ public class ContentQueryPayload {
         return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
-    // The values received for the enum properties that this client version does not know.
-    private transient Object receivedEnumValues;
-
     public static HashSet<String> openapiFields;
     public static HashSet<String> openapiRequiredFields;
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields =
-                new HashSet<String>(
-                        Arrays.asList(
-                                "sql", "esql", "dsl", "format", "collection_id", "all_revisions"));
+        openapiFields = new HashSet<String>(Arrays.asList("dsl", "collection_id", "all_revisions"));
 
         // a set of required properties/fields (JSON key names)
-        openapiRequiredFields = new HashSet<String>(0);
+        openapiRequiredFields = new HashSet<String>(Arrays.asList("dsl"));
     }
 
     /**
@@ -376,39 +225,21 @@ public class ContentQueryPayload {
                                 ContentQueryPayload.openapiRequiredFields.toString()));
             }
         }
+
+        // check to make sure all required properties/fields are present in the JSON string
+        for (String requiredField : ContentQueryPayload.openapiRequiredFields) {
+            if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+                throw new IllegalArgumentException(
+                        String.format(
+                                java.util.Locale.ROOT,
+                                "The required field `%s` is not found in the JSON string: %s",
+                                requiredField,
+                                jsonElement.toString()));
+            }
+        }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-        if ((jsonObj.get("sql") != null && !jsonObj.get("sql").isJsonNull())
-                && !jsonObj.get("sql").isJsonPrimitive()) {
-            throw new IllegalArgumentException(
-                    String.format(
-                            java.util.Locale.ROOT,
-                            "Expected the field `sql` to be a primitive type in the JSON string but got `%s`",
-                            jsonObj.get("sql").toString()));
-        }
-        if ((jsonObj.get("esql") != null && !jsonObj.get("esql").isJsonNull())
-                && !jsonObj.get("esql").isJsonPrimitive()) {
-            throw new IllegalArgumentException(
-                    String.format(
-                            java.util.Locale.ROOT,
-                            "Expected the field `esql` to be a primitive type in the JSON string but got `%s`",
-                            jsonObj.get("esql").toString()));
-        }
-        // validate the optional field `dsl`
-        if (jsonObj.get("dsl") != null && !jsonObj.get("dsl").isJsonNull()) {
-            ContentQueryPayloadDsl.validateJsonElement(jsonObj.get("dsl"));
-        }
-        if ((jsonObj.get("format") != null && !jsonObj.get("format").isJsonNull())
-                && !jsonObj.get("format").isJsonPrimitive()) {
-            throw new IllegalArgumentException(
-                    String.format(
-                            java.util.Locale.ROOT,
-                            "Expected the field `format` to be a primitive type in the JSON string but got `%s`",
-                            jsonObj.get("format").toString()));
-        }
-        // validate the optional field `format`
-        if (jsonObj.get("format") != null && !jsonObj.get("format").isJsonNull()) {
-            FormatEnum.validateJsonElement(jsonObj.get("format"));
-        }
+        // validate the required field `dsl`
+        ContentQueryPayloadDsl.validateJsonElement(jsonObj.get("dsl"));
         if ((jsonObj.get("collection_id") != null && !jsonObj.get("collection_id").isJsonNull())
                 && !jsonObj.get("collection_id").isJsonPrimitive()) {
             throw new IllegalArgumentException(
@@ -472,7 +303,6 @@ public class ContentQueryPayload {
                             JsonObject jsonObj = jsonElement.getAsJsonObject();
                             // store additional fields in the deserialized instance
                             ContentQueryPayload instance = thisAdapter.fromJsonTree(jsonObj);
-                            UnknownEnumValues.keep(jsonObj, instance);
                             for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                                 if (!openapiFields.contains(entry.getKey())) {
                                     if (entry.getValue().isJsonPrimitive()) { // primitive type

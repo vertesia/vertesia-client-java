@@ -50,10 +50,6 @@ public class ContentQueryResult {
      */
     @JsonAdapter(TypeEnum.Adapter.class)
     public enum TypeEnum {
-        SQL("sql"),
-
-        ESQL("esql"),
-
         DSL("dsl"),
 
         UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
@@ -108,16 +104,6 @@ public class ContentQueryResult {
     @jakarta.annotation.Nonnull
     private TypeEnum type;
 
-    public static final String SERIALIZED_NAME_COLUMNS = "columns";
-
-    @SerializedName(SERIALIZED_NAME_COLUMNS)
-    @jakarta.annotation.Nullable private List<ContentQueryResultColumnsInner> columns = new ArrayList<>();
-
-    public static final String SERIALIZED_NAME_ROWS = "rows";
-
-    @SerializedName(SERIALIZED_NAME_ROWS)
-    @jakarta.annotation.Nullable private List<List<Object>> rows = new ArrayList<>();
-
     public static final String SERIALIZED_NAME_HITS = "hits";
 
     @SerializedName(SERIALIZED_NAME_HITS)
@@ -132,17 +118,6 @@ public class ContentQueryResult {
 
     @SerializedName(SERIALIZED_NAME_AGGREGATIONS)
     @jakarta.annotation.Nullable private Map<String, Object> aggregations;
-
-    public static final String SERIALIZED_NAME_CURSOR = "cursor";
-
-    @Deprecated
-    @SerializedName(SERIALIZED_NAME_CURSOR)
-    @jakarta.annotation.Nullable private String cursor;
-
-    public static final String SERIALIZED_NAME_TRUNCATED = "truncated";
-
-    @SerializedName(SERIALIZED_NAME_TRUNCATED)
-    @jakarta.annotation.Nullable private Boolean truncated;
 
     public static final String SERIALIZED_NAME_TOOK = "took";
 
@@ -167,58 +142,6 @@ public class ContentQueryResult {
 
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
-    }
-
-    public ContentQueryResult columns(
-            @jakarta.annotation.Nullable List<ContentQueryResultColumnsInner> columns) {
-        this.columns = columns;
-        return this;
-    }
-
-    public ContentQueryResult addColumnsItem(ContentQueryResultColumnsInner columnsItem) {
-        if (this.columns == null) {
-            this.columns = new ArrayList<>();
-        }
-        this.columns.add(columnsItem);
-        return this;
-    }
-
-    /**
-     * Get columns
-     * @return columns
-     */
-    @jakarta.annotation.Nullable public List<ContentQueryResultColumnsInner> getColumns() {
-        return columns;
-    }
-
-    public void setColumns(
-            @jakarta.annotation.Nullable List<ContentQueryResultColumnsInner> columns) {
-        this.columns = columns;
-    }
-
-    public ContentQueryResult rows(@jakarta.annotation.Nullable List<List<Object>> rows) {
-        this.rows = rows;
-        return this;
-    }
-
-    public ContentQueryResult addRowsItem(List<Object> rowsItem) {
-        if (this.rows == null) {
-            this.rows = new ArrayList<>();
-        }
-        this.rows.add(rowsItem);
-        return this;
-    }
-
-    /**
-     * Get rows
-     * @return rows
-     */
-    @jakarta.annotation.Nullable public List<List<Object>> getRows() {
-        return rows;
-    }
-
-    public void setRows(@jakarta.annotation.Nullable List<List<Object>> rows) {
-        this.rows = rows;
     }
 
     public ContentQueryResult hits(
@@ -288,44 +211,6 @@ public class ContentQueryResult {
 
     public void setAggregations(@jakarta.annotation.Nullable Map<String, Object> aggregations) {
         this.aggregations = aggregations;
-    }
-
-    @Deprecated
-    public ContentQueryResult cursor(@jakarta.annotation.Nullable String cursor) {
-        this.cursor = cursor;
-        return this;
-    }
-
-    /**
-     * Deprecated. No longer populated; check &#x60;truncated&#x60; instead.
-     * @return cursor
-     * @deprecated
-     */
-    @Deprecated
-    @jakarta.annotation.Nullable public String getCursor() {
-        return cursor;
-    }
-
-    @Deprecated
-    public void setCursor(@jakarta.annotation.Nullable String cursor) {
-        this.cursor = cursor;
-    }
-
-    public ContentQueryResult truncated(@jakarta.annotation.Nullable Boolean truncated) {
-        this.truncated = truncated;
-        return this;
-    }
-
-    /**
-     * True when the backend truncated tabular results before returning (for example SQL fetch_size or ES|QL is_partial).
-     * @return truncated
-     */
-    @jakarta.annotation.Nullable public Boolean getTruncated() {
-        return truncated;
-    }
-
-    public void setTruncated(@jakarta.annotation.Nullable Boolean truncated) {
-        this.truncated = truncated;
     }
 
     public ContentQueryResult took(@jakarta.annotation.Nullable BigDecimal took) {
@@ -400,13 +285,9 @@ public class ContentQueryResult {
         }
         ContentQueryResult contentQueryResult = (ContentQueryResult) o;
         return Objects.equals(this.type, contentQueryResult.type)
-                && Objects.equals(this.columns, contentQueryResult.columns)
-                && Objects.equals(this.rows, contentQueryResult.rows)
                 && Objects.equals(this.hits, contentQueryResult.hits)
                 && Objects.equals(this.total, contentQueryResult.total)
                 && Objects.equals(this.aggregations, contentQueryResult.aggregations)
-                && Objects.equals(this.cursor, contentQueryResult.cursor)
-                && Objects.equals(this.truncated, contentQueryResult.truncated)
                 && Objects.equals(this.took, contentQueryResult.took)
                 && Objects.equals(
                         this.additionalProperties, contentQueryResult.additionalProperties);
@@ -423,17 +304,7 @@ public class ContentQueryResult {
 
     @Override
     public int hashCode() {
-        return Objects.hash(
-                type,
-                columns,
-                rows,
-                hits,
-                total,
-                aggregations,
-                cursor,
-                truncated,
-                took,
-                additionalProperties);
+        return Objects.hash(type, hits, total, aggregations, took, additionalProperties);
     }
 
     private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -448,13 +319,9 @@ public class ContentQueryResult {
         StringBuilder sb = new StringBuilder();
         sb.append("class ContentQueryResult {\n");
         sb.append("    type: ").append(toIndentedString(type)).append("\n");
-        sb.append("    columns: ").append(toIndentedString(columns)).append("\n");
-        sb.append("    rows: ").append(toIndentedString(rows)).append("\n");
         sb.append("    hits: ").append(toIndentedString(hits)).append("\n");
         sb.append("    total: ").append(toIndentedString(total)).append("\n");
         sb.append("    aggregations: ").append(toIndentedString(aggregations)).append("\n");
-        sb.append("    cursor: ").append(toIndentedString(cursor)).append("\n");
-        sb.append("    truncated: ").append(toIndentedString(truncated)).append("\n");
         sb.append("    took: ").append(toIndentedString(took)).append("\n");
         sb.append("    additionalProperties: ")
                 .append(toIndentedString(additionalProperties))
@@ -480,17 +347,7 @@ public class ContentQueryResult {
     static {
         // a set of all properties/fields (JSON key names)
         openapiFields =
-                new HashSet<String>(
-                        Arrays.asList(
-                                "type",
-                                "columns",
-                                "rows",
-                                "hits",
-                                "total",
-                                "aggregations",
-                                "cursor",
-                                "truncated",
-                                "took"));
+                new HashSet<String>(Arrays.asList("type", "hits", "total", "aggregations", "took"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("type"));
@@ -535,35 +392,6 @@ public class ContentQueryResult {
         }
         // validate the required field `type`
         TypeEnum.validateJsonElement(jsonObj.get("type"));
-        if (jsonObj.get("columns") != null && !jsonObj.get("columns").isJsonNull()) {
-            JsonArray jsonArraycolumns = jsonObj.getAsJsonArray("columns");
-            if (jsonArraycolumns != null) {
-                // ensure the json data is an array
-                if (!jsonObj.get("columns").isJsonArray()) {
-                    throw new IllegalArgumentException(
-                            String.format(
-                                    java.util.Locale.ROOT,
-                                    "Expected the field `columns` to be an array in the JSON string but got `%s`",
-                                    jsonObj.get("columns").toString()));
-                }
-
-                // validate the optional field `columns` (array)
-                for (int i = 0; i < jsonArraycolumns.size(); i++) {
-                    ContentQueryResultColumnsInner.validateJsonElement(jsonArraycolumns.get(i));
-                }
-                ;
-            }
-        }
-        // ensure the optional json data is an array if present
-        if (jsonObj.get("rows") != null
-                && !jsonObj.get("rows").isJsonNull()
-                && !jsonObj.get("rows").isJsonArray()) {
-            throw new IllegalArgumentException(
-                    String.format(
-                            java.util.Locale.ROOT,
-                            "Expected the field `rows` to be an array in the JSON string but got `%s`",
-                            jsonObj.get("rows").toString()));
-        }
         if (jsonObj.get("hits") != null && !jsonObj.get("hits").isJsonNull()) {
             JsonArray jsonArrayhits = jsonObj.getAsJsonArray("hits");
             if (jsonArrayhits != null) {
@@ -582,14 +410,6 @@ public class ContentQueryResult {
                 }
                 ;
             }
-        }
-        if ((jsonObj.get("cursor") != null && !jsonObj.get("cursor").isJsonNull())
-                && !jsonObj.get("cursor").isJsonPrimitive()) {
-            throw new IllegalArgumentException(
-                    String.format(
-                            java.util.Locale.ROOT,
-                            "Expected the field `cursor` to be a primitive type in the JSON string but got `%s`",
-                            jsonObj.get("cursor").toString()));
         }
     }
 

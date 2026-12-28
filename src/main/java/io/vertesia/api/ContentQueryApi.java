@@ -238,8 +238,8 @@ public class ContentQueryApi {
     }
 
     /**
-     * Execute a SQL, ES|QL, or Elasticsearch DSL content query
-     * Execute a query against the project&#39;s Elasticsearch index  Security filtering is automatically applied based on the authenticated user&#39;s principals. SQL and ES|QL may only read the project index (&#x60;FROM content&#x60;). For DSL, a filter clause is added.  **Required permissions:** &#x60;content:read&#x60;
+     * Execute an Elasticsearch DSL content query
+     * Execute an Elasticsearch DSL query against the project&#39;s content index.  Security filtering is automatically applied based on the authenticated user&#39;s principals.  **Required permissions:** &#x60;content:read&#x60;
      * @param contentQueryPayload  (required)
      * @return APIexecuteContentQueryRequest
      * @http.response.details

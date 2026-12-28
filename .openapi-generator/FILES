@@ -450,7 +450,6 @@ src/main/java/io/vertesia/model/ContentQueryPayload.java
 src/main/java/io/vertesia/model/ContentQueryPayloadDsl.java
 src/main/java/io/vertesia/model/ContentQueryPayloadDslSource.java
 src/main/java/io/vertesia/model/ContentQueryResult.java
-src/main/java/io/vertesia/model/ContentQueryResultColumnsInner.java
 src/main/java/io/vertesia/model/ContentQueryResultHitsInner.java
 src/main/java/io/vertesia/model/ContentSource.java
 src/main/java/io/vertesia/model/ContentSourceColumn.java
