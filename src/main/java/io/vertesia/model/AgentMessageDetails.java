@@ -393,10 +393,25 @@ public class AgentMessageDetails {
     @SerializedName(SERIALIZED_NAME_STREAMING_ID_SCOPE)
     @jakarta.annotation.Nullable private StreamingIdScopeEnum streamingIdScope;
 
+    public static final String SERIALIZED_NAME_REASONING_STREAMING_ID = "reasoning_streaming_id";
+
+    @SerializedName(SERIALIZED_NAME_REASONING_STREAMING_ID)
+    @jakarta.annotation.Nullable private String reasoningStreamingId;
+
     public static final String SERIALIZED_NAME_CHUNK_INDEX = "chunk_index";
 
     @SerializedName(SERIALIZED_NAME_CHUNK_INDEX)
     @jakarta.annotation.Nullable private BigDecimal chunkIndex;
+
+    public static final String SERIALIZED_NAME_PART_ID = "part_id";
+
+    @SerializedName(SERIALIZED_NAME_PART_ID)
+    @jakarta.annotation.Nullable private String partId;
+
+    public static final String SERIALIZED_NAME_PART_TYPE = "part_type";
+
+    @SerializedName(SERIALIZED_NAME_PART_TYPE)
+    @jakarta.annotation.Nullable private String partType;
 
     public static final String SERIALIZED_NAME_IS_FINAL = "is_final";
 
@@ -1168,13 +1183,31 @@ public class AgentMessageDetails {
         this.streamingIdScope = streamingIdScope;
     }
 
+    public AgentMessageDetails reasoningStreamingId(
+            @jakarta.annotation.Nullable String reasoningStreamingId) {
+        this.reasoningStreamingId = reasoningStreamingId;
+        return this;
+    }
+
+    /**
+     * On the stored reasoning of an answer: the streaming_id its chunks had. It replaces only the &#x60;reasoning&#x60; parts of that stream, whose text stays until the answer itself is stored.
+     * @return reasoningStreamingId
+     */
+    @jakarta.annotation.Nullable public String getReasoningStreamingId() {
+        return reasoningStreamingId;
+    }
+
+    public void setReasoningStreamingId(@jakarta.annotation.Nullable String reasoningStreamingId) {
+        this.reasoningStreamingId = reasoningStreamingId;
+    }
+
     public AgentMessageDetails chunkIndex(@jakarta.annotation.Nullable BigDecimal chunkIndex) {
         this.chunkIndex = chunkIndex;
         return this;
     }
 
     /**
-     * Get chunkIndex
+     * On a streaming chunk: its position among the chunks of its streaming_id, from 0. A chunk at or below the last position received was already delivered.
      * @return chunkIndex
      */
     @jakarta.annotation.Nullable public BigDecimal getChunkIndex() {
@@ -1183,6 +1216,40 @@ public class AgentMessageDetails {
 
     public void setChunkIndex(@jakarta.annotation.Nullable BigDecimal chunkIndex) {
         this.chunkIndex = chunkIndex;
+    }
+
+    public AgentMessageDetails partId(@jakarta.annotation.Nullable String partId) {
+        this.partId = partId;
+        return this;
+    }
+
+    /**
+     * On a streaming chunk: the part of the generated message it extends, unique within its streaming_id. Absent from servers that do not separate the parts.
+     * @return partId
+     */
+    @jakarta.annotation.Nullable public String getPartId() {
+        return partId;
+    }
+
+    public void setPartId(@jakarta.annotation.Nullable String partId) {
+        this.partId = partId;
+    }
+
+    public AgentMessageDetails partType(@jakarta.annotation.Nullable String partType) {
+        this.partType = partType;
+        return this;
+    }
+
+    /**
+     * On a streaming chunk: what its part holds. &#x60;text&#x60; is the answer, &#x60;reasoning&#x60; is what the model thinks before or between it. Ignore a part whose type you do not know.
+     * @return partType
+     */
+    @jakarta.annotation.Nullable public String getPartType() {
+        return partType;
+    }
+
+    public void setPartType(@jakarta.annotation.Nullable String partType) {
+        this.partType = partType;
     }
 
     public AgentMessageDetails isFinal(@jakarta.annotation.Nullable Boolean isFinal) {
@@ -1471,7 +1538,11 @@ public class AgentMessageDetails {
                 && Objects.equals(this.reportsEnd, agentMessageDetails.reportsEnd)
                 && Objects.equals(this.streamingId, agentMessageDetails.streamingId)
                 && Objects.equals(this.streamingIdScope, agentMessageDetails.streamingIdScope)
+                && Objects.equals(
+                        this.reasoningStreamingId, agentMessageDetails.reasoningStreamingId)
                 && Objects.equals(this.chunkIndex, agentMessageDetails.chunkIndex)
+                && Objects.equals(this.partId, agentMessageDetails.partId)
+                && Objects.equals(this.partType, agentMessageDetails.partType)
                 && Objects.equals(this.isFinal, agentMessageDetails.isFinal)
                 && Objects.equals(this.isDiscarded, agentMessageDetails.isDiscarded)
                 && Objects.equals(this.statusReason, agentMessageDetails.statusReason)
@@ -1534,7 +1605,10 @@ public class AgentMessageDetails {
                 reportsEnd,
                 streamingId,
                 streamingIdScope,
+                reasoningStreamingId,
                 chunkIndex,
+                partId,
+                partType,
                 isFinal,
                 isDiscarded,
                 statusReason,
@@ -1597,7 +1671,12 @@ public class AgentMessageDetails {
         sb.append("    reportsEnd: ").append(toIndentedString(reportsEnd)).append("\n");
         sb.append("    streamingId: ").append(toIndentedString(streamingId)).append("\n");
         sb.append("    streamingIdScope: ").append(toIndentedString(streamingIdScope)).append("\n");
+        sb.append("    reasoningStreamingId: ")
+                .append(toIndentedString(reasoningStreamingId))
+                .append("\n");
         sb.append("    chunkIndex: ").append(toIndentedString(chunkIndex)).append("\n");
+        sb.append("    partId: ").append(toIndentedString(partId)).append("\n");
+        sb.append("    partType: ").append(toIndentedString(partType)).append("\n");
         sb.append("    isFinal: ").append(toIndentedString(isFinal)).append("\n");
         sb.append("    isDiscarded: ").append(toIndentedString(isDiscarded)).append("\n");
         sb.append("    statusReason: ").append(toIndentedString(statusReason)).append("\n");
@@ -1670,7 +1749,10 @@ public class AgentMessageDetails {
                                 "reports_end",
                                 "streaming_id",
                                 "streaming_id_scope",
+                                "reasoning_streaming_id",
                                 "chunk_index",
+                                "part_id",
+                                "part_type",
                                 "is_final",
                                 "is_discarded",
                                 "status_reason",
@@ -1953,6 +2035,31 @@ public class AgentMessageDetails {
         if (jsonObj.get("streaming_id_scope") != null
                 && !jsonObj.get("streaming_id_scope").isJsonNull()) {
             StreamingIdScopeEnum.validateJsonElement(jsonObj.get("streaming_id_scope"));
+        }
+        if ((jsonObj.get("reasoning_streaming_id") != null
+                        && !jsonObj.get("reasoning_streaming_id").isJsonNull())
+                && !jsonObj.get("reasoning_streaming_id").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `reasoning_streaming_id` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("reasoning_streaming_id").toString()));
+        }
+        if ((jsonObj.get("part_id") != null && !jsonObj.get("part_id").isJsonNull())
+                && !jsonObj.get("part_id").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `part_id` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("part_id").toString()));
+        }
+        if ((jsonObj.get("part_type") != null && !jsonObj.get("part_type").isJsonNull())
+                && !jsonObj.get("part_type").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `part_type` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("part_type").toString()));
         }
         if ((jsonObj.get("status_reason") != null && !jsonObj.get("status_reason").isJsonNull())
                 && !jsonObj.get("status_reason").isJsonPrimitive()) {
