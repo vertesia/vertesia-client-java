@@ -113,6 +113,7 @@ src/main/java/io/vertesia/model/AgentEventDeliveryTarget.java
 src/main/java/io/vertesia/model/AgentMessageDetails.java
 src/main/java/io/vertesia/model/AgentMessageDetailsFilesInner.java
 src/main/java/io/vertesia/model/AgentMessageEvent.java
+src/main/java/io/vertesia/model/AgentMessageOutcome.java
 src/main/java/io/vertesia/model/AgentMessageType.java
 src/main/java/io/vertesia/model/AgentProjectConfiguration.java
 src/main/java/io/vertesia/model/AgentResourceAction.java
@@ -145,6 +146,7 @@ src/main/java/io/vertesia/model/AgentSemanticEvaluator.java
 src/main/java/io/vertesia/model/AgentTask.java
 src/main/java/io/vertesia/model/AgentTaskError.java
 src/main/java/io/vertesia/model/AgentTokenRequest.java
+src/main/java/io/vertesia/model/AgentTokenUsage.java
 src/main/java/io/vertesia/model/AgentToolApprovalClass.java
 src/main/java/io/vertesia/model/AgentToolApprovalMode.java
 src/main/java/io/vertesia/model/AgentToolDefinition.java

@@ -398,6 +398,36 @@ public class AgentMessageDetails {
     @SerializedName(SERIALIZED_NAME_IS_DISCARDED)
     @jakarta.annotation.Nullable private Boolean isDiscarded;
 
+    public static final String SERIALIZED_NAME_STATUS_REASON = "status_reason";
+
+    @SerializedName(SERIALIZED_NAME_STATUS_REASON)
+    @jakarta.annotation.Nullable private String statusReason;
+
+    public static final String SERIALIZED_NAME_OUTCOME = "outcome";
+
+    @SerializedName(SERIALIZED_NAME_OUTCOME)
+    @jakarta.annotation.Nullable private AgentMessageOutcome outcome;
+
+    public static final String SERIALIZED_NAME_ERROR_CODE = "error_code";
+
+    @SerializedName(SERIALIZED_NAME_ERROR_CODE)
+    @jakarta.annotation.Nullable private String errorCode;
+
+    public static final String SERIALIZED_NAME_ERROR_MESSAGE = "error_message";
+
+    @SerializedName(SERIALIZED_NAME_ERROR_MESSAGE)
+    @jakarta.annotation.Nullable private String errorMessage;
+
+    public static final String SERIALIZED_NAME_RETRYABLE = "retryable";
+
+    @SerializedName(SERIALIZED_NAME_RETRYABLE)
+    @jakarta.annotation.Nullable private Boolean retryable;
+
+    public static final String SERIALIZED_NAME_TURN_USAGE = "turn_usage";
+
+    @SerializedName(SERIALIZED_NAME_TURN_USAGE)
+    @jakarta.annotation.Nullable private List<AgentTokenUsage> turnUsage = new ArrayList<>();
+
     public static final String SERIALIZED_NAME_OPTIMISTIC = "_optimistic";
 
     @SerializedName(SERIALIZED_NAME_OPTIMISTIC)
@@ -1145,6 +1175,117 @@ public class AgentMessageDetails {
         this.isDiscarded = isDiscarded;
     }
 
+    public AgentMessageDetails statusReason(@jakarta.annotation.Nullable String statusReason) {
+        this.statusReason = statusReason;
+        return this;
+    }
+
+    /**
+     * Why the run posted this status, such as &#x60;user_stopped&#x60; or &#x60;awaiting_budget&#x60;.
+     * @return statusReason
+     */
+    @jakarta.annotation.Nullable public String getStatusReason() {
+        return statusReason;
+    }
+
+    public void setStatusReason(@jakarta.annotation.Nullable String statusReason) {
+        this.statusReason = statusReason;
+    }
+
+    public AgentMessageDetails outcome(@jakarta.annotation.Nullable AgentMessageOutcome outcome) {
+        this.outcome = outcome;
+        return this;
+    }
+
+    /**
+     * How it ended. On IDLE and REQUEST_INPUT it describes the turn; on COMPLETE and TERMINATED, the run. Absent means unknown, not success.
+     * @return outcome
+     */
+    @jakarta.annotation.Nullable public AgentMessageOutcome getOutcome() {
+        return outcome;
+    }
+
+    public void setOutcome(@jakarta.annotation.Nullable AgentMessageOutcome outcome) {
+        this.outcome = outcome;
+    }
+
+    public AgentMessageDetails errorCode(@jakarta.annotation.Nullable String errorCode) {
+        this.errorCode = errorCode;
+        return this;
+    }
+
+    /**
+     * Why the turn or run failed. An open list; expect new values. Known: &#x60;rate_limit&#x60;, &#x60;timeout&#x60;, &#x60;sandbox_unavailable&#x60;, &#x60;provider_unavailable&#x60;, &#x60;provider_rejected&#x60;, &#x60;permission&#x60;, &#x60;not_found&#x60;, &#x60;validation&#x60;, &#x60;contract_rejection&#x60;, &#x60;context_too_long&#x60;, &#x60;output_limit&#x60;, &#x60;max_iterations&#x60;, &#x60;budget_exhausted&#x60;, &#x60;tool_loop&#x60;, &#x60;invalid_tools&#x60;, &#x60;tool_failure_budget&#x60;, &#x60;content_filter&#x60;, &#x60;agent_failure&#x60;, &#x60;tool_runtime&#x60;, &#x60;unknown&#x60;.
+     * @return errorCode
+     */
+    @jakarta.annotation.Nullable public String getErrorCode() {
+        return errorCode;
+    }
+
+    public void setErrorCode(@jakarta.annotation.Nullable String errorCode) {
+        this.errorCode = errorCode;
+    }
+
+    public AgentMessageDetails errorMessage(@jakarta.annotation.Nullable String errorMessage) {
+        this.errorMessage = errorMessage;
+        return this;
+    }
+
+    /**
+     * A description of the failure that is safe to show to anyone. It never contains the raw cause, which &#x60;message&#x60;, &#x60;original_error&#x60; and &#x60;root_cause&#x60; may.
+     * @return errorMessage
+     */
+    @jakarta.annotation.Nullable public String getErrorMessage() {
+        return errorMessage;
+    }
+
+    public void setErrorMessage(@jakarta.annotation.Nullable String errorMessage) {
+        this.errorMessage = errorMessage;
+    }
+
+    public AgentMessageDetails retryable(@jakarta.annotation.Nullable Boolean retryable) {
+        this.retryable = retryable;
+        return this;
+    }
+
+    /**
+     * Whether the same request, sent again unchanged, may succeed. Absent when it is not known.
+     * @return retryable
+     */
+    @jakarta.annotation.Nullable public Boolean getRetryable() {
+        return retryable;
+    }
+
+    public void setRetryable(@jakarta.annotation.Nullable Boolean retryable) {
+        this.retryable = retryable;
+    }
+
+    public AgentMessageDetails turnUsage(
+            @jakarta.annotation.Nullable List<AgentTokenUsage> turnUsage) {
+        this.turnUsage = turnUsage;
+        return this;
+    }
+
+    public AgentMessageDetails addTurnUsageItem(AgentTokenUsage turnUsageItem) {
+        if (this.turnUsage == null) {
+            this.turnUsage = new ArrayList<>();
+        }
+        this.turnUsage.add(turnUsageItem);
+        return this;
+    }
+
+    /**
+     * Tokens used since the previous turn ended, one entry per provider and model. Work delegated to another workstream is reported there. &#x60;token_usage&#x60; is the last model call only.
+     * @return turnUsage
+     */
+    @jakarta.annotation.Nullable public List<AgentTokenUsage> getTurnUsage() {
+        return turnUsage;
+    }
+
+    public void setTurnUsage(@jakarta.annotation.Nullable List<AgentTokenUsage> turnUsage) {
+        this.turnUsage = turnUsage;
+    }
+
     public AgentMessageDetails optimistic(@jakarta.annotation.Nullable Boolean optimistic) {
         this.optimistic = optimistic;
         return this;
@@ -1287,6 +1428,12 @@ public class AgentMessageDetails {
                 && Objects.equals(this.chunkIndex, agentMessageDetails.chunkIndex)
                 && Objects.equals(this.isFinal, agentMessageDetails.isFinal)
                 && Objects.equals(this.isDiscarded, agentMessageDetails.isDiscarded)
+                && Objects.equals(this.statusReason, agentMessageDetails.statusReason)
+                && Objects.equals(this.outcome, agentMessageDetails.outcome)
+                && Objects.equals(this.errorCode, agentMessageDetails.errorCode)
+                && Objects.equals(this.errorMessage, agentMessageDetails.errorMessage)
+                && Objects.equals(this.retryable, agentMessageDetails.retryable)
+                && Objects.equals(this.turnUsage, agentMessageDetails.turnUsage)
                 && Objects.equals(this.optimistic, agentMessageDetails.optimistic)
                 && Objects.equals(this.messageId, agentMessageDetails.messageId)
                 && Objects.equals(this.deliveryStatus, agentMessageDetails.deliveryStatus)
@@ -1342,6 +1489,12 @@ public class AgentMessageDetails {
                 chunkIndex,
                 isFinal,
                 isDiscarded,
+                statusReason,
+                outcome,
+                errorCode,
+                errorMessage,
+                retryable,
+                turnUsage,
                 optimistic,
                 messageId,
                 deliveryStatus,
@@ -1397,6 +1550,12 @@ public class AgentMessageDetails {
         sb.append("    chunkIndex: ").append(toIndentedString(chunkIndex)).append("\n");
         sb.append("    isFinal: ").append(toIndentedString(isFinal)).append("\n");
         sb.append("    isDiscarded: ").append(toIndentedString(isDiscarded)).append("\n");
+        sb.append("    statusReason: ").append(toIndentedString(statusReason)).append("\n");
+        sb.append("    outcome: ").append(toIndentedString(outcome)).append("\n");
+        sb.append("    errorCode: ").append(toIndentedString(errorCode)).append("\n");
+        sb.append("    errorMessage: ").append(toIndentedString(errorMessage)).append("\n");
+        sb.append("    retryable: ").append(toIndentedString(retryable)).append("\n");
+        sb.append("    turnUsage: ").append(toIndentedString(turnUsage)).append("\n");
         sb.append("    optimistic: ").append(toIndentedString(optimistic)).append("\n");
         sb.append("    messageId: ").append(toIndentedString(messageId)).append("\n");
         sb.append("    deliveryStatus: ").append(toIndentedString(deliveryStatus)).append("\n");
@@ -1462,6 +1621,12 @@ public class AgentMessageDetails {
                                 "chunk_index",
                                 "is_final",
                                 "is_discarded",
+                                "status_reason",
+                                "outcome",
+                                "error_code",
+                                "error_message",
+                                "retryable",
+                                "turn_usage",
                                 "_optimistic",
                                 "_messageId",
                                 "_deliveryStatus"));
@@ -1736,6 +1901,44 @@ public class AgentMessageDetails {
         if (jsonObj.get("streaming_id_scope") != null
                 && !jsonObj.get("streaming_id_scope").isJsonNull()) {
             StreamingIdScopeEnum.validateJsonElement(jsonObj.get("streaming_id_scope"));
+        }
+        if ((jsonObj.get("status_reason") != null && !jsonObj.get("status_reason").isJsonNull())
+                && !jsonObj.get("status_reason").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `status_reason` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("status_reason").toString()));
+        }
+        // validate the optional field `outcome`
+        if (jsonObj.get("outcome") != null && !jsonObj.get("outcome").isJsonNull()) {
+            AgentMessageOutcome.validateJsonElement(jsonObj.get("outcome"));
+        }
+        if ((jsonObj.get("error_code") != null && !jsonObj.get("error_code").isJsonNull())
+                && !jsonObj.get("error_code").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `error_code` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("error_code").toString()));
+        }
+        if ((jsonObj.get("error_message") != null && !jsonObj.get("error_message").isJsonNull())
+                && !jsonObj.get("error_message").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `error_message` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("error_message").toString()));
+        }
+        // ensure the optional json data is an array if present
+        if (jsonObj.get("turn_usage") != null
+                && !jsonObj.get("turn_usage").isJsonNull()
+                && !jsonObj.get("turn_usage").isJsonArray()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `turn_usage` to be an array in the JSON string but got `%s`",
+                            jsonObj.get("turn_usage").toString()));
         }
         if ((jsonObj.get("_messageId") != null && !jsonObj.get("_messageId").isJsonNull())
                 && !jsonObj.get("_messageId").isJsonPrimitive()) {
