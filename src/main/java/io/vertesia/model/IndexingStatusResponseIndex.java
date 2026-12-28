@@ -77,6 +77,16 @@ public class IndexingStatusResponseIndex {
     @jakarta.annotation.Nonnull
     private BigDecimal sizeBytes;
 
+    public static final String SERIALIZED_NAME_FIELD_COUNT = "field_count";
+
+    @SerializedName(SERIALIZED_NAME_FIELD_COUNT)
+    @jakarta.annotation.Nullable private BigDecimal fieldCount;
+
+    public static final String SERIALIZED_NAME_FIELD_LIMIT = "field_limit";
+
+    @SerializedName(SERIALIZED_NAME_FIELD_LIMIT)
+    @jakarta.annotation.Nullable private BigDecimal fieldLimit;
+
     public IndexingStatusResponseIndex() {}
 
     public IndexingStatusResponseIndex exists(@jakarta.annotation.Nonnull Boolean exists) {
@@ -205,6 +215,42 @@ public class IndexingStatusResponseIndex {
         this.sizeBytes = sizeBytes;
     }
 
+    public IndexingStatusResponseIndex fieldCount(
+            @jakarta.annotation.Nullable BigDecimal fieldCount) {
+        this.fieldCount = fieldCount;
+        return this;
+    }
+
+    /**
+     * Number of mapped fields currently defined in the index
+     * @return fieldCount
+     */
+    @jakarta.annotation.Nullable public BigDecimal getFieldCount() {
+        return fieldCount;
+    }
+
+    public void setFieldCount(@jakarta.annotation.Nullable BigDecimal fieldCount) {
+        this.fieldCount = fieldCount;
+    }
+
+    public IndexingStatusResponseIndex fieldLimit(
+            @jakarta.annotation.Nullable BigDecimal fieldLimit) {
+        this.fieldLimit = fieldLimit;
+        return this;
+    }
+
+    /**
+     * Configured Elasticsearch total_fields limit for the index
+     * @return fieldLimit
+     */
+    @jakarta.annotation.Nullable public BigDecimal getFieldLimit() {
+        return fieldLimit;
+    }
+
+    public void setFieldLimit(@jakarta.annotation.Nullable BigDecimal fieldLimit) {
+        this.fieldLimit = fieldLimit;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -220,13 +266,23 @@ public class IndexingStatusResponseIndex {
                 && Objects.equals(this.version, indexingStatusResponseIndex.version)
                 && Objects.equals(this.createdAt, indexingStatusResponseIndex.createdAt)
                 && Objects.equals(this.documentCount, indexingStatusResponseIndex.documentCount)
-                && Objects.equals(this.sizeBytes, indexingStatusResponseIndex.sizeBytes);
+                && Objects.equals(this.sizeBytes, indexingStatusResponseIndex.sizeBytes)
+                && Objects.equals(this.fieldCount, indexingStatusResponseIndex.fieldCount)
+                && Objects.equals(this.fieldLimit, indexingStatusResponseIndex.fieldLimit);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                exists, aliasName, indexName, version, createdAt, documentCount, sizeBytes);
+                exists,
+                aliasName,
+                indexName,
+                version,
+                createdAt,
+                documentCount,
+                sizeBytes,
+                fieldCount,
+                fieldLimit);
     }
 
     @Override
@@ -240,6 +296,8 @@ public class IndexingStatusResponseIndex {
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    documentCount: ").append(toIndentedString(documentCount)).append("\n");
         sb.append("    sizeBytes: ").append(toIndentedString(sizeBytes)).append("\n");
+        sb.append("    fieldCount: ").append(toIndentedString(fieldCount)).append("\n");
+        sb.append("    fieldLimit: ").append(toIndentedString(fieldLimit)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -266,7 +324,9 @@ public class IndexingStatusResponseIndex {
                                 "version",
                                 "created_at",
                                 "document_count",
-                                "size_bytes"));
+                                "size_bytes",
+                                "field_count",
+                                "field_limit"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields =
