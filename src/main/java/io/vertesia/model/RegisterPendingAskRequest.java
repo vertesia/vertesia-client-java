@@ -79,6 +79,11 @@ public class RegisterPendingAskRequest {
     @SerializedName(SERIALIZED_NAME_TASK_FIELDS)
     @jakarta.annotation.Nullable private List<TaskField> taskFields = new ArrayList<>();
 
+    public static final String SERIALIZED_NAME_RESPONSE_SCHEMA = "responseSchema";
+
+    @SerializedName(SERIALIZED_NAME_RESPONSE_SCHEMA)
+    @jakarta.annotation.Nullable private JSONSchema responseSchema;
+
     public static final String SERIALIZED_NAME_REQUEST_ID = "requestId";
 
     @SerializedName(SERIALIZED_NAME_REQUEST_ID)
@@ -238,6 +243,24 @@ public class RegisterPendingAskRequest {
         this.taskFields = taskFields;
     }
 
+    public RegisterPendingAskRequest responseSchema(
+            @jakarta.annotation.Nullable JSONSchema responseSchema) {
+        this.responseSchema = responseSchema;
+        return this;
+    }
+
+    /**
+     * The form that describes the answer: a JSON Schema for one flat object, with the keywords of an MCP elicitation form. Each property is a string (&#x60;minLength&#x60;, &#x60;maxLength&#x60;, &#x60;format&#x60; of email, uri, date or date-time), a number or integer (&#x60;minimum&#x60;, &#x60;maximum&#x60;), a boolean, one choice (&#x60;enum&#x60;, or &#x60;oneOf&#x60; of &#x60;{const, title}&#x60;) or several (an array whose &#x60;items&#x60; have &#x60;enum&#x60; or &#x60;anyOf&#x60;, with &#x60;minItems&#x60; and &#x60;maxItems&#x60;). Any other keyword is refused.
+     * @return responseSchema
+     */
+    @jakarta.annotation.Nullable public JSONSchema getResponseSchema() {
+        return responseSchema;
+    }
+
+    public void setResponseSchema(@jakarta.annotation.Nullable JSONSchema responseSchema) {
+        this.responseSchema = responseSchema;
+    }
+
     public RegisterPendingAskRequest requestId(@jakarta.annotation.Nullable String requestId) {
         this.requestId = requestId;
         return this;
@@ -271,6 +294,7 @@ public class RegisterPendingAskRequest {
                 && Objects.equals(this.timeoutHours, registerPendingAskRequest.timeoutHours)
                 && Objects.equals(this.userChannels, registerPendingAskRequest.userChannels)
                 && Objects.equals(this.taskFields, registerPendingAskRequest.taskFields)
+                && Objects.equals(this.responseSchema, registerPendingAskRequest.responseSchema)
                 && Objects.equals(this.requestId, registerPendingAskRequest.requestId);
     }
 
@@ -284,6 +308,7 @@ public class RegisterPendingAskRequest {
                 timeoutHours,
                 userChannels,
                 taskFields,
+                responseSchema,
                 requestId);
     }
 
@@ -298,6 +323,7 @@ public class RegisterPendingAskRequest {
         sb.append("    timeoutHours: ").append(toIndentedString(timeoutHours)).append("\n");
         sb.append("    userChannels: ").append(toIndentedString(userChannels)).append("\n");
         sb.append("    taskFields: ").append(toIndentedString(taskFields)).append("\n");
+        sb.append("    responseSchema: ").append(toIndentedString(responseSchema)).append("\n");
         sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -326,6 +352,7 @@ public class RegisterPendingAskRequest {
                                 "timeoutHours",
                                 "userChannels",
                                 "taskFields",
+                                "responseSchema",
                                 "requestId"));
 
         // a set of required properties/fields (JSON key names)

@@ -14,6 +14,7 @@ package io.vertesia.model;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.google.gson.TypeAdapter;
 import com.google.gson.TypeAdapterFactory;
@@ -26,7 +27,10 @@ import io.vertesia.JsonOutput;
 import io.vertesia.UnknownEnumValues;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -42,6 +46,16 @@ public class ResolvePendingAskRequest {
     @jakarta.annotation.Nonnull
     private String response;
 
+    public static final String SERIALIZED_NAME_ACTION = "action";
+
+    @SerializedName(SERIALIZED_NAME_ACTION)
+    @jakarta.annotation.Nullable private ResponseAction action;
+
+    public static final String SERIALIZED_NAME_CONTENT = "content";
+
+    @SerializedName(SERIALIZED_NAME_CONTENT)
+    @jakarta.annotation.Nullable private Map<String, Object> content = new HashMap<>();
+
     public static final String SERIALIZED_NAME_DELIVERY = "delivery";
 
     @SerializedName(SERIALIZED_NAME_DELIVERY)
@@ -55,7 +69,7 @@ public class ResolvePendingAskRequest {
     }
 
     /**
-     * Get response
+     * The answer as text. With &#x60;content&#x60; or a declined question it can be empty: the server then writes the text itself.
      * @return response
      */
     @jakarta.annotation.Nonnull
@@ -65,6 +79,49 @@ public class ResolvePendingAskRequest {
 
     public void setResponse(@jakarta.annotation.Nonnull String response) {
         this.response = response;
+    }
+
+    public ResolvePendingAskRequest action(@jakarta.annotation.Nullable ResponseAction action) {
+        this.action = action;
+        return this;
+    }
+
+    /**
+     * Get action
+     * @return action
+     */
+    @jakarta.annotation.Nullable public ResponseAction getAction() {
+        return action;
+    }
+
+    public void setAction(@jakarta.annotation.Nullable ResponseAction action) {
+        this.action = action;
+    }
+
+    public ResolvePendingAskRequest content(
+            @jakarta.annotation.Nullable Map<String, Object> content) {
+        this.content = content;
+        return this;
+    }
+
+    public ResolvePendingAskRequest putContentItem(String key, Object contentItem) {
+        if (this.content == null) {
+            this.content = new HashMap<>();
+        }
+        this.content.put(key, contentItem);
+        return this;
+    }
+
+    /**
+     * The answer as the response schema of the question describes it. Refused for a question without one.
+     * @return content
+     */
+    @jakarta.annotation.Nullable public Map<String, Object> getContent() {
+        return content;
+    }
+
+    public void setContent(@jakarta.annotation.Nullable Map<String, Object> content) {
+        this.content = content;
     }
 
     public ResolvePendingAskRequest delivery(
@@ -85,6 +142,51 @@ public class ResolvePendingAskRequest {
         this.delivery = delivery;
     }
 
+    /**
+     * A container for additional, undeclared properties.
+     * This is a holder for any undeclared properties as specified with
+     * the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value.
+     * If the property does not already exist, create it otherwise replace it.
+     *
+     * @param key name of the property
+     * @param value value of the property
+     * @return the ResolvePendingAskRequest instance itself
+     */
+    public ResolvePendingAskRequest putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) property.
+     *
+     * @return a map of objects
+     */
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key name of the property
+     * @return an object
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -95,12 +197,16 @@ public class ResolvePendingAskRequest {
         }
         ResolvePendingAskRequest resolvePendingAskRequest = (ResolvePendingAskRequest) o;
         return Objects.equals(this.response, resolvePendingAskRequest.response)
-                && Objects.equals(this.delivery, resolvePendingAskRequest.delivery);
+                && Objects.equals(this.action, resolvePendingAskRequest.action)
+                && Objects.equals(this.content, resolvePendingAskRequest.content)
+                && Objects.equals(this.delivery, resolvePendingAskRequest.delivery)
+                && Objects.equals(
+                        this.additionalProperties, resolvePendingAskRequest.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(response, delivery);
+        return Objects.hash(response, action, content, delivery, additionalProperties);
     }
 
     @Override
@@ -108,7 +214,12 @@ public class ResolvePendingAskRequest {
         StringBuilder sb = new StringBuilder();
         sb.append("class ResolvePendingAskRequest {\n");
         sb.append("    response: ").append(toIndentedString(response)).append("\n");
+        sb.append("    action: ").append(toIndentedString(action)).append("\n");
+        sb.append("    content: ").append(toIndentedString(content)).append("\n");
         sb.append("    delivery: ").append(toIndentedString(delivery)).append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -129,7 +240,8 @@ public class ResolvePendingAskRequest {
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields = new HashSet<String>(Arrays.asList("response", "delivery"));
+        openapiFields =
+                new HashSet<String>(Arrays.asList("response", "action", "content", "delivery"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("response"));
@@ -172,6 +284,10 @@ public class ResolvePendingAskRequest {
                             "Expected the field `response` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("response").toString()));
         }
+        // validate the optional field `action`
+        if (jsonObj.get("action") != null && !jsonObj.get("action").isJsonNull()) {
+            ResponseAction.validateJsonElement(jsonObj.get("action"));
+        }
         // validate the optional field `delivery`
         if (jsonObj.get("delivery") != null && !jsonObj.get("delivery").isJsonNull()) {
             PendingAskDelivery.validateJsonElement(jsonObj.get("delivery"));
@@ -196,6 +312,32 @@ public class ResolvePendingAskRequest {
                         public void write(JsonWriter out, ResolvePendingAskRequest value)
                                 throws IOException {
                             JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
+                            obj.remove("additionalProperties");
+                            // serialize additional properties
+                            if (value.getAdditionalProperties() != null) {
+                                for (Map.Entry<String, Object> entry :
+                                        value.getAdditionalProperties().entrySet()) {
+                                    if (entry.getValue() instanceof String)
+                                        obj.addProperty(entry.getKey(), (String) entry.getValue());
+                                    else if (entry.getValue() instanceof Number)
+                                        obj.addProperty(entry.getKey(), (Number) entry.getValue());
+                                    else if (entry.getValue() instanceof Boolean)
+                                        obj.addProperty(entry.getKey(), (Boolean) entry.getValue());
+                                    else if (entry.getValue() instanceof Character)
+                                        obj.addProperty(
+                                                entry.getKey(), (Character) entry.getValue());
+                                    else {
+                                        JsonElement jsonElement = gson.toJsonTree(entry.getValue());
+                                        if (jsonElement.isJsonNull()) {
+                                            obj.add(entry.getKey(), JsonNull.INSTANCE);
+                                        } else if (jsonElement.isJsonArray()) {
+                                            obj.add(entry.getKey(), jsonElement.getAsJsonArray());
+                                        } else {
+                                            obj.add(entry.getKey(), jsonElement.getAsJsonObject());
+                                        }
+                                    }
+                                }
+                            }
                             JsonOutput.writeModel(out, elementAdapter, obj, value);
                         }
 
@@ -203,8 +345,42 @@ public class ResolvePendingAskRequest {
                         public ResolvePendingAskRequest read(JsonReader in) throws IOException {
                             JsonElement jsonElement = elementAdapter.read(in);
                             validateJsonElement(jsonElement);
-                            return UnknownEnumValues.keep(
-                                    jsonElement, thisAdapter.fromJsonTree(jsonElement));
+                            JsonObject jsonObj = jsonElement.getAsJsonObject();
+                            // store additional fields in the deserialized instance
+                            ResolvePendingAskRequest instance = thisAdapter.fromJsonTree(jsonObj);
+                            UnknownEnumValues.keep(jsonObj, instance);
+                            for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
+                                if (!openapiFields.contains(entry.getKey())) {
+                                    if (entry.getValue().isJsonPrimitive()) { // primitive type
+                                        if (entry.getValue().getAsJsonPrimitive().isString())
+                                            instance.putAdditionalProperty(
+                                                    entry.getKey(), entry.getValue().getAsString());
+                                        else if (entry.getValue().getAsJsonPrimitive().isNumber())
+                                            instance.putAdditionalProperty(
+                                                    entry.getKey(), entry.getValue().getAsNumber());
+                                        else if (entry.getValue().getAsJsonPrimitive().isBoolean())
+                                            instance.putAdditionalProperty(
+                                                    entry.getKey(),
+                                                    entry.getValue().getAsBoolean());
+                                        else
+                                            throw new IllegalArgumentException(
+                                                    String.format(
+                                                            java.util.Locale.ROOT,
+                                                            "The field `%s` has unknown primitive type. Value: %s",
+                                                            entry.getKey(),
+                                                            entry.getValue().toString()));
+                                    } else if (entry.getValue().isJsonArray()) {
+                                        instance.putAdditionalProperty(
+                                                entry.getKey(),
+                                                gson.fromJson(entry.getValue(), List.class));
+                                    } else { // JSON object
+                                        instance.putAdditionalProperty(
+                                                entry.getKey(),
+                                                gson.fromJson(entry.getValue(), HashMap.class));
+                                    }
+                                }
+                            }
+                            return instance;
                         }
                     }.nullSafe();
         }

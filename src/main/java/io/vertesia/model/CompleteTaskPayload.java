@@ -18,12 +18,14 @@ import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.google.gson.TypeAdapter;
 import com.google.gson.TypeAdapterFactory;
+import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.vertesia.JSON;
 import io.vertesia.JsonOutput;
+import io.vertesia.UnknownEnumValues;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -43,6 +45,66 @@ public class CompleteTaskPayload {
 
     @SerializedName(SERIALIZED_NAME_RESULT)
     @jakarta.annotation.Nullable private Map<String, Object> result;
+
+    /**
+     * For a task with a &#x60;response_schema&#x60;: &#x60;decline&#x60; tells the agent that the person refuses to answer, and &#x60;result&#x60; is then ignored. Defaults to &#x60;accept&#x60;.
+     */
+    @JsonAdapter(ActionEnum.Adapter.class)
+    public enum ActionEnum {
+        ACCEPT("accept"),
+
+        DECLINE("decline"),
+
+        UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+        private String value;
+
+        ActionEnum(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        public static ActionEnum fromValue(String value) {
+            for (ActionEnum b : ActionEnum.values()) {
+                if (b.value.equals(value)) {
+                    return b;
+                }
+            }
+            return UNKNOWN_DEFAULT_OPEN_API;
+        }
+
+        public static class Adapter extends TypeAdapter<ActionEnum> {
+            @Override
+            public void write(final JsonWriter jsonWriter, final ActionEnum enumeration)
+                    throws IOException {
+                jsonWriter.value(enumeration.getValue());
+            }
+
+            @Override
+            public ActionEnum read(final JsonReader jsonReader) throws IOException {
+                String value = jsonReader.nextString();
+                return ActionEnum.fromValue(value);
+            }
+        }
+
+        public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+            String value = jsonElement.getAsString();
+            ActionEnum.fromValue(value);
+        }
+    }
+
+    public static final String SERIALIZED_NAME_ACTION = "action";
+
+    @SerializedName(SERIALIZED_NAME_ACTION)
+    @jakarta.annotation.Nullable private ActionEnum action;
 
     public CompleteTaskPayload() {}
 
@@ -69,6 +131,23 @@ public class CompleteTaskPayload {
 
     public void setResult(@jakarta.annotation.Nullable Map<String, Object> result) {
         this.result = result;
+    }
+
+    public CompleteTaskPayload action(@jakarta.annotation.Nullable ActionEnum action) {
+        this.action = action;
+        return this;
+    }
+
+    /**
+     * For a task with a &#x60;response_schema&#x60;: &#x60;decline&#x60; tells the agent that the person refuses to answer, and &#x60;result&#x60; is then ignored. Defaults to &#x60;accept&#x60;.
+     * @return action
+     */
+    @jakarta.annotation.Nullable public ActionEnum getAction() {
+        return action;
+    }
+
+    public void setAction(@jakarta.annotation.Nullable ActionEnum action) {
+        this.action = action;
     }
 
     /**
@@ -126,13 +205,14 @@ public class CompleteTaskPayload {
         }
         CompleteTaskPayload completeTaskPayload = (CompleteTaskPayload) o;
         return Objects.equals(this.result, completeTaskPayload.result)
+                && Objects.equals(this.action, completeTaskPayload.action)
                 && Objects.equals(
                         this.additionalProperties, completeTaskPayload.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(result, additionalProperties);
+        return Objects.hash(result, action, additionalProperties);
     }
 
     @Override
@@ -140,6 +220,7 @@ public class CompleteTaskPayload {
         StringBuilder sb = new StringBuilder();
         sb.append("class CompleteTaskPayload {\n");
         sb.append("    result: ").append(toIndentedString(result)).append("\n");
+        sb.append("    action: ").append(toIndentedString(action)).append("\n");
         sb.append("    additionalProperties: ")
                 .append(toIndentedString(additionalProperties))
                 .append("\n");
@@ -155,12 +236,15 @@ public class CompleteTaskPayload {
         return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
+    // The values received for the enum properties that this client version does not know.
+    private transient Object receivedEnumValues;
+
     public static HashSet<String> openapiFields;
     public static HashSet<String> openapiRequiredFields;
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields = new HashSet<String>(Arrays.asList("result"));
+        openapiFields = new HashSet<String>(Arrays.asList("result", "action"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("result"));
@@ -196,6 +280,18 @@ public class CompleteTaskPayload {
             }
         }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+        if ((jsonObj.get("action") != null && !jsonObj.get("action").isJsonNull())
+                && !jsonObj.get("action").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `action` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("action").toString()));
+        }
+        // validate the optional field `action`
+        if (jsonObj.get("action") != null && !jsonObj.get("action").isJsonNull()) {
+            ActionEnum.validateJsonElement(jsonObj.get("action"));
+        }
     }
 
     public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
@@ -251,6 +347,7 @@ public class CompleteTaskPayload {
                             JsonObject jsonObj = jsonElement.getAsJsonObject();
                             // store additional fields in the deserialized instance
                             CompleteTaskPayload instance = thisAdapter.fromJsonTree(jsonObj);
+                            UnknownEnumValues.keep(jsonObj, instance);
                             for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                                 if (!openapiFields.contains(entry.getKey())) {
                                     if (entry.getValue().isJsonPrimitive()) { // primitive type

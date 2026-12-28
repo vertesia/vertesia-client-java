@@ -90,6 +90,11 @@ public class Task {
     @jakarta.annotation.Nonnull
     private List<TaskField> fields = new ArrayList<>();
 
+    public static final String SERIALIZED_NAME_RESPONSE_SCHEMA = "response_schema";
+
+    @SerializedName(SERIALIZED_NAME_RESPONSE_SCHEMA)
+    @jakarta.annotation.Nullable private JSONSchema responseSchema;
+
     public static final String SERIALIZED_NAME_RESULT = "result";
 
     @SerializedName(SERIALIZED_NAME_RESULT)
@@ -282,6 +287,23 @@ public class Task {
 
     public void setFields(@jakarta.annotation.Nonnull List<TaskField> fields) {
         this.fields = fields;
+    }
+
+    public Task responseSchema(@jakarta.annotation.Nullable JSONSchema responseSchema) {
+        this.responseSchema = responseSchema;
+        return this;
+    }
+
+    /**
+     * The JSON Schema the result must match, for the question of an agent that described its answer. &#x60;fields&#x60; holds the closest field list, for clients that do not read it.
+     * @return responseSchema
+     */
+    @jakarta.annotation.Nullable public JSONSchema getResponseSchema() {
+        return responseSchema;
+    }
+
+    public void setResponseSchema(@jakarta.annotation.Nullable JSONSchema responseSchema) {
+        this.responseSchema = responseSchema;
     }
 
     public Task result(@jakarta.annotation.Nullable Map<String, Object> result) {
@@ -494,6 +516,7 @@ public class Task {
                 && Objects.equals(this.status, task.status)
                 && Objects.equals(this.assignee, task.assignee)
                 && Objects.equals(this.fields, task.fields)
+                && Objects.equals(this.responseSchema, task.responseSchema)
                 && Objects.equals(this.result, task.result)
                 && Objects.equals(this.source, task.source)
                 && Objects.equals(this.dueAt, task.dueAt)
@@ -525,6 +548,7 @@ public class Task {
                 status,
                 assignee,
                 fields,
+                responseSchema,
                 result,
                 source,
                 dueAt,
@@ -555,6 +579,7 @@ public class Task {
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    assignee: ").append(toIndentedString(assignee)).append("\n");
         sb.append("    fields: ").append(toIndentedString(fields)).append("\n");
+        sb.append("    responseSchema: ").append(toIndentedString(responseSchema)).append("\n");
         sb.append("    result: ").append(toIndentedString(result)).append("\n");
         sb.append("    source: ").append(toIndentedString(source)).append("\n");
         sb.append("    dueAt: ").append(toIndentedString(dueAt)).append("\n");
@@ -597,6 +622,7 @@ public class Task {
                                 "status",
                                 "assignee",
                                 "fields",
+                                "response_schema",
                                 "result",
                                 "source",
                                 "due_at",
