@@ -60,6 +60,34 @@ public class EnvironmentSpendStatus {
     @SerializedName(SERIALIZED_NAME_MONTHLY_LIMIT_USD)
     @jakarta.annotation.Nullable private BigDecimal monthlyLimitUsd;
 
+    public static final String SERIALIZED_NAME_MONTHLY_LIMIT_MODE = "monthly_limit_mode";
+
+    @SerializedName(SERIALIZED_NAME_MONTHLY_LIMIT_MODE)
+    @jakarta.annotation.Nullable private EnvironmentSpendLimitMode monthlyLimitMode;
+
+    public static final String SERIALIZED_NAME_MONTHLY_LIMIT_EXCEEDED = "monthly_limit_exceeded";
+
+    @SerializedName(SERIALIZED_NAME_MONTHLY_LIMIT_EXCEEDED)
+    @jakarta.annotation.Nullable private Boolean monthlyLimitExceeded;
+
+    public static final String SERIALIZED_NAME_PLATFORM_MONTHLY_LIMIT_USD =
+            "platform_monthly_limit_usd";
+
+    @SerializedName(SERIALIZED_NAME_PLATFORM_MONTHLY_LIMIT_USD)
+    @jakarta.annotation.Nullable private BigDecimal platformMonthlyLimitUsd;
+
+    public static final String SERIALIZED_NAME_PLATFORM_MONTHLY_LIMIT_MODE =
+            "platform_monthly_limit_mode";
+
+    @SerializedName(SERIALIZED_NAME_PLATFORM_MONTHLY_LIMIT_MODE)
+    @jakarta.annotation.Nullable private EnvironmentSpendLimitMode platformMonthlyLimitMode;
+
+    public static final String SERIALIZED_NAME_PLATFORM_MONTHLY_LIMIT_EXCEEDED =
+            "platform_monthly_limit_exceeded";
+
+    @SerializedName(SERIALIZED_NAME_PLATFORM_MONTHLY_LIMIT_EXCEEDED)
+    @jakarta.annotation.Nullable private Boolean platformMonthlyLimitExceeded;
+
     public static final String SERIALIZED_NAME_VERTESIA_LIMIT = "vertesia_limit";
 
     @SerializedName(SERIALIZED_NAME_VERTESIA_LIMIT)
@@ -81,6 +109,11 @@ public class EnvironmentSpendStatus {
 
     @SerializedName(SERIALIZED_NAME_REACHED_LIMIT)
     @jakarta.annotation.Nullable private EnvironmentSpendLimitReason reachedLimit;
+
+    public static final String SERIALIZED_NAME_SOFT_LIMIT_REACHED = "soft_limit_reached";
+
+    @SerializedName(SERIALIZED_NAME_SOFT_LIMIT_REACHED)
+    @jakarta.annotation.Nullable private Boolean softLimitReached;
 
     public EnvironmentSpendStatus() {}
 
@@ -146,7 +179,7 @@ public class EnvironmentSpendStatus {
     }
 
     /**
-     * The monthly limit, when one is set.
+     * The account&#39;s monthly limit, when one is set.
      * @return monthlyLimitUsd
      */
     @jakarta.annotation.Nullable public BigDecimal getMonthlyLimitUsd() {
@@ -155,6 +188,100 @@ public class EnvironmentSpendStatus {
 
     public void setMonthlyLimitUsd(@jakarta.annotation.Nullable BigDecimal monthlyLimitUsd) {
         this.monthlyLimitUsd = monthlyLimitUsd;
+    }
+
+    public EnvironmentSpendStatus monthlyLimitMode(
+            @jakarta.annotation.Nullable EnvironmentSpendLimitMode monthlyLimitMode) {
+        this.monthlyLimitMode = monthlyLimitMode;
+        return this;
+    }
+
+    /**
+     * Enforcement mode of the account&#39;s monthly limit (&#x60;hard&#x60; blocks, &#x60;soft&#x60; warns only).
+     * @return monthlyLimitMode
+     */
+    @jakarta.annotation.Nullable public EnvironmentSpendLimitMode getMonthlyLimitMode() {
+        return monthlyLimitMode;
+    }
+
+    public void setMonthlyLimitMode(
+            @jakarta.annotation.Nullable EnvironmentSpendLimitMode monthlyLimitMode) {
+        this.monthlyLimitMode = monthlyLimitMode;
+    }
+
+    public EnvironmentSpendStatus monthlyLimitExceeded(
+            @jakarta.annotation.Nullable Boolean monthlyLimitExceeded) {
+        this.monthlyLimitExceeded = monthlyLimitExceeded;
+        return this;
+    }
+
+    /**
+     * True when this month&#39;s spend has reached the account&#39;s monthly limit.
+     * @return monthlyLimitExceeded
+     */
+    @jakarta.annotation.Nullable public Boolean getMonthlyLimitExceeded() {
+        return monthlyLimitExceeded;
+    }
+
+    public void setMonthlyLimitExceeded(@jakarta.annotation.Nullable Boolean monthlyLimitExceeded) {
+        this.monthlyLimitExceeded = monthlyLimitExceeded;
+    }
+
+    public EnvironmentSpendStatus platformMonthlyLimitUsd(
+            @jakarta.annotation.Nullable BigDecimal platformMonthlyLimitUsd) {
+        this.platformMonthlyLimitUsd = platformMonthlyLimitUsd;
+        return this;
+    }
+
+    /**
+     * Platform monthly postpaid credit ceiling on a Vertesia-managed Stripe environment, when active.
+     * @return platformMonthlyLimitUsd
+     */
+    @jakarta.annotation.Nullable public BigDecimal getPlatformMonthlyLimitUsd() {
+        return platformMonthlyLimitUsd;
+    }
+
+    public void setPlatformMonthlyLimitUsd(
+            @jakarta.annotation.Nullable BigDecimal platformMonthlyLimitUsd) {
+        this.platformMonthlyLimitUsd = platformMonthlyLimitUsd;
+    }
+
+    public EnvironmentSpendStatus platformMonthlyLimitMode(
+            @jakarta.annotation.Nullable EnvironmentSpendLimitMode platformMonthlyLimitMode) {
+        this.platformMonthlyLimitMode = platformMonthlyLimitMode;
+        return this;
+    }
+
+    /**
+     * Enforcement mode of the platform monthly credit ceiling (&#x60;hard&#x60; blocks, &#x60;soft&#x60; warns only).
+     * @return platformMonthlyLimitMode
+     */
+    @jakarta.annotation.Nullable public EnvironmentSpendLimitMode getPlatformMonthlyLimitMode() {
+        return platformMonthlyLimitMode;
+    }
+
+    public void setPlatformMonthlyLimitMode(
+            @jakarta.annotation.Nullable EnvironmentSpendLimitMode platformMonthlyLimitMode) {
+        this.platformMonthlyLimitMode = platformMonthlyLimitMode;
+    }
+
+    public EnvironmentSpendStatus platformMonthlyLimitExceeded(
+            @jakarta.annotation.Nullable Boolean platformMonthlyLimitExceeded) {
+        this.platformMonthlyLimitExceeded = platformMonthlyLimitExceeded;
+        return this;
+    }
+
+    /**
+     * True when this month&#39;s spend has reached the platform monthly credit ceiling.
+     * @return platformMonthlyLimitExceeded
+     */
+    @jakarta.annotation.Nullable public Boolean getPlatformMonthlyLimitExceeded() {
+        return platformMonthlyLimitExceeded;
+    }
+
+    public void setPlatformMonthlyLimitExceeded(
+            @jakarta.annotation.Nullable Boolean platformMonthlyLimitExceeded) {
+        this.platformMonthlyLimitExceeded = platformMonthlyLimitExceeded;
     }
 
     public EnvironmentSpendStatus vertesiaLimit(
@@ -202,7 +329,7 @@ public class EnvironmentSpendStatus {
     }
 
     /**
-     * True when inference on the environment is refused.
+     * True when a hard limit refuses inference on the environment.
      * @return limitReached
      */
     @jakarta.annotation.Nonnull
@@ -233,6 +360,24 @@ public class EnvironmentSpendStatus {
         this.reachedLimit = reachedLimit;
     }
 
+    public EnvironmentSpendStatus softLimitReached(
+            @jakarta.annotation.Nullable Boolean softLimitReached) {
+        this.softLimitReached = softLimitReached;
+        return this;
+    }
+
+    /**
+     * True when a soft spend limit has been exceeded while inference remains allowed.
+     * @return softLimitReached
+     */
+    @jakarta.annotation.Nullable public Boolean getSoftLimitReached() {
+        return softLimitReached;
+    }
+
+    public void setSoftLimitReached(@jakarta.annotation.Nullable Boolean softLimitReached) {
+        this.softLimitReached = softLimitReached;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -246,10 +391,23 @@ public class EnvironmentSpendStatus {
                 && Objects.equals(this.month, environmentSpendStatus.month)
                 && Objects.equals(this.monthSpentUsd, environmentSpendStatus.monthSpentUsd)
                 && Objects.equals(this.monthlyLimitUsd, environmentSpendStatus.monthlyLimitUsd)
+                && Objects.equals(this.monthlyLimitMode, environmentSpendStatus.monthlyLimitMode)
+                && Objects.equals(
+                        this.monthlyLimitExceeded, environmentSpendStatus.monthlyLimitExceeded)
+                && Objects.equals(
+                        this.platformMonthlyLimitUsd,
+                        environmentSpendStatus.platformMonthlyLimitUsd)
+                && Objects.equals(
+                        this.platformMonthlyLimitMode,
+                        environmentSpendStatus.platformMonthlyLimitMode)
+                && Objects.equals(
+                        this.platformMonthlyLimitExceeded,
+                        environmentSpendStatus.platformMonthlyLimitExceeded)
                 && Objects.equals(this.vertesiaLimit, environmentSpendStatus.vertesiaLimit)
                 && Objects.equals(this.unpricedCalls, environmentSpendStatus.unpricedCalls)
                 && Objects.equals(this.limitReached, environmentSpendStatus.limitReached)
-                && Objects.equals(this.reachedLimit, environmentSpendStatus.reachedLimit);
+                && Objects.equals(this.reachedLimit, environmentSpendStatus.reachedLimit)
+                && Objects.equals(this.softLimitReached, environmentSpendStatus.softLimitReached);
     }
 
     @Override
@@ -259,10 +417,16 @@ public class EnvironmentSpendStatus {
                 month,
                 monthSpentUsd,
                 monthlyLimitUsd,
+                monthlyLimitMode,
+                monthlyLimitExceeded,
+                platformMonthlyLimitUsd,
+                platformMonthlyLimitMode,
+                platformMonthlyLimitExceeded,
                 vertesiaLimit,
                 unpricedCalls,
                 limitReached,
-                reachedLimit);
+                reachedLimit,
+                softLimitReached);
     }
 
     @Override
@@ -273,10 +437,24 @@ public class EnvironmentSpendStatus {
         sb.append("    month: ").append(toIndentedString(month)).append("\n");
         sb.append("    monthSpentUsd: ").append(toIndentedString(monthSpentUsd)).append("\n");
         sb.append("    monthlyLimitUsd: ").append(toIndentedString(monthlyLimitUsd)).append("\n");
+        sb.append("    monthlyLimitMode: ").append(toIndentedString(monthlyLimitMode)).append("\n");
+        sb.append("    monthlyLimitExceeded: ")
+                .append(toIndentedString(monthlyLimitExceeded))
+                .append("\n");
+        sb.append("    platformMonthlyLimitUsd: ")
+                .append(toIndentedString(platformMonthlyLimitUsd))
+                .append("\n");
+        sb.append("    platformMonthlyLimitMode: ")
+                .append(toIndentedString(platformMonthlyLimitMode))
+                .append("\n");
+        sb.append("    platformMonthlyLimitExceeded: ")
+                .append(toIndentedString(platformMonthlyLimitExceeded))
+                .append("\n");
         sb.append("    vertesiaLimit: ").append(toIndentedString(vertesiaLimit)).append("\n");
         sb.append("    unpricedCalls: ").append(toIndentedString(unpricedCalls)).append("\n");
         sb.append("    limitReached: ").append(toIndentedString(limitReached)).append("\n");
         sb.append("    reachedLimit: ").append(toIndentedString(reachedLimit)).append("\n");
+        sb.append("    softLimitReached: ").append(toIndentedString(softLimitReached)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -304,10 +482,16 @@ public class EnvironmentSpendStatus {
                                 "month",
                                 "month_spent_usd",
                                 "monthly_limit_usd",
+                                "monthly_limit_mode",
+                                "monthly_limit_exceeded",
+                                "platform_monthly_limit_usd",
+                                "platform_monthly_limit_mode",
+                                "platform_monthly_limit_exceeded",
                                 "vertesia_limit",
                                 "unpriced_calls",
                                 "limit_reached",
-                                "reached_limit"));
+                                "reached_limit",
+                                "soft_limit_reached"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields =
@@ -363,6 +547,17 @@ public class EnvironmentSpendStatus {
                             java.util.Locale.ROOT,
                             "Expected the field `month` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("month").toString()));
+        }
+        // validate the optional field `monthly_limit_mode`
+        if (jsonObj.get("monthly_limit_mode") != null
+                && !jsonObj.get("monthly_limit_mode").isJsonNull()) {
+            EnvironmentSpendLimitMode.validateJsonElement(jsonObj.get("monthly_limit_mode"));
+        }
+        // validate the optional field `platform_monthly_limit_mode`
+        if (jsonObj.get("platform_monthly_limit_mode") != null
+                && !jsonObj.get("platform_monthly_limit_mode").isJsonNull()) {
+            EnvironmentSpendLimitMode.validateJsonElement(
+                    jsonObj.get("platform_monthly_limit_mode"));
         }
         // validate the optional field `vertesia_limit`
         if (jsonObj.get("vertesia_limit") != null && !jsonObj.get("vertesia_limit").isJsonNull()) {

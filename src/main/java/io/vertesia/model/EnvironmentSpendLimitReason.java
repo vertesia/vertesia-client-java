@@ -20,7 +20,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 
 /**
- * Which limit stops inference: &#x60;monthly&#x60;, the limit set by the account; &#x60;vertesia&#x60;, the limit Vertesia set on a managed environment; &#x60;expired&#x60;, the end date of that limit.
+ * Which hard limit stops inference: &#x60;monthly&#x60;, the limit set by the account; &#x60;vertesia&#x60;, the limit or postpaid credit ceiling Vertesia set on a managed environment; &#x60;expired&#x60;, the end date of that limit.
  */
 @JsonAdapter(EnvironmentSpendLimitReason.Adapter.class)
 public enum EnvironmentSpendLimitReason {

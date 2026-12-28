@@ -30,6 +30,8 @@ public enum AccountType {
 
     FREE("free"),
 
+    ONDEMAND("ondemand"),
+
     CUSTOMER("customer"),
 
     PROSPECT("prospect"),

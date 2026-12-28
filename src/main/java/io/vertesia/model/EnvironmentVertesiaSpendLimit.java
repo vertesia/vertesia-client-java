@@ -23,6 +23,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.vertesia.JSON;
 import io.vertesia.JsonOutput;
+import io.vertesia.UnknownEnumValues;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
@@ -48,6 +49,11 @@ public class EnvironmentVertesiaSpendLimit {
     @SerializedName(SERIALIZED_NAME_SPENT_USD)
     @jakarta.annotation.Nonnull
     private BigDecimal spentUsd;
+
+    public static final String SERIALIZED_NAME_MODE = "mode";
+
+    @SerializedName(SERIALIZED_NAME_MODE)
+    @jakarta.annotation.Nullable private EnvironmentSpendLimitMode mode;
 
     public static final String SERIALIZED_NAME_EXPIRES_AT = "expires_at";
 
@@ -92,6 +98,24 @@ public class EnvironmentVertesiaSpendLimit {
         this.spentUsd = spentUsd;
     }
 
+    public EnvironmentVertesiaSpendLimit mode(
+            @jakarta.annotation.Nullable EnvironmentSpendLimitMode mode) {
+        this.mode = mode;
+        return this;
+    }
+
+    /**
+     * Get mode
+     * @return mode
+     */
+    @jakarta.annotation.Nullable public EnvironmentSpendLimitMode getMode() {
+        return mode;
+    }
+
+    public void setMode(@jakarta.annotation.Nullable EnvironmentSpendLimitMode mode) {
+        this.mode = mode;
+    }
+
     public EnvironmentVertesiaSpendLimit expiresAt(
             @jakarta.annotation.Nullable OffsetDateTime expiresAt) {
         this.expiresAt = expiresAt;
@@ -122,12 +146,13 @@ public class EnvironmentVertesiaSpendLimit {
                 (EnvironmentVertesiaSpendLimit) o;
         return Objects.equals(this.limitUsd, environmentVertesiaSpendLimit.limitUsd)
                 && Objects.equals(this.spentUsd, environmentVertesiaSpendLimit.spentUsd)
+                && Objects.equals(this.mode, environmentVertesiaSpendLimit.mode)
                 && Objects.equals(this.expiresAt, environmentVertesiaSpendLimit.expiresAt);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(limitUsd, spentUsd, expiresAt);
+        return Objects.hash(limitUsd, spentUsd, mode, expiresAt);
     }
 
     @Override
@@ -136,6 +161,7 @@ public class EnvironmentVertesiaSpendLimit {
         sb.append("class EnvironmentVertesiaSpendLimit {\n");
         sb.append("    limitUsd: ").append(toIndentedString(limitUsd)).append("\n");
         sb.append("    spentUsd: ").append(toIndentedString(spentUsd)).append("\n");
+        sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
         sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -149,12 +175,16 @@ public class EnvironmentVertesiaSpendLimit {
         return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
+    // The values received for the enum properties that this client version does not know.
+    private transient Object receivedEnumValues;
+
     public static HashSet<String> openapiFields;
     public static HashSet<String> openapiRequiredFields;
 
     static {
         // a set of all properties/fields (JSON key names)
-        openapiFields = new HashSet<String>(Arrays.asList("limit_usd", "spent_usd", "expires_at"));
+        openapiFields =
+                new HashSet<String>(Arrays.asList("limit_usd", "spent_usd", "mode", "expires_at"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("limit_usd", "spent_usd"));
@@ -190,6 +220,10 @@ public class EnvironmentVertesiaSpendLimit {
             }
         }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+        // validate the optional field `mode`
+        if (jsonObj.get("mode") != null && !jsonObj.get("mode").isJsonNull()) {
+            EnvironmentSpendLimitMode.validateJsonElement(jsonObj.get("mode"));
+        }
     }
 
     public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
@@ -219,7 +253,8 @@ public class EnvironmentVertesiaSpendLimit {
                                 throws IOException {
                             JsonElement jsonElement = elementAdapter.read(in);
                             validateJsonElement(jsonElement);
-                            return thisAdapter.fromJsonTree(jsonElement);
+                            return UnknownEnumValues.keep(
+                                    jsonElement, thisAdapter.fromJsonTree(jsonElement));
                         }
                     }.nullSafe();
         }

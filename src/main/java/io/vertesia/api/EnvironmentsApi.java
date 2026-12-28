@@ -1674,7 +1674,7 @@ public class EnvironmentsApi {
 
     /**
      * Get an environment&#39;s spend and spend limits
-     * Spend this month, counted from the moment a limit first applied to the environment: each call&#39;s cost as the provider reported it, else its estimate at list price. Calls with neither are counted in &#x60;unpriced_calls&#x60;. Also returns the monthly limit set by the account and any limit Vertesia set on a managed environment. Inference is refused with HTTP 402 (&#x60;inference_spend_limit_reached&#x60;) once one is reached.  **Required permissions:** Any of &#x60;environment:admin&#x60;, &#x60;billing:read&#x60;, &#x60;account:billing&#x60;
+     * Spend this month, counted from the moment a limit first applied to the environment: each call&#39;s cost as the provider reported it, else its estimate at list price. Calls with neither are counted in &#x60;unpriced_calls&#x60;. Returns the monthly limit set by the account, any Vertesia platform credit ceiling or managed budget, and whether each limit is &#x60;hard&#x60; (blocks with HTTP 402 &#x60;inference_spend_limit_reached&#x60;) or &#x60;soft&#x60; (warns without blocking).  **Required permissions:** Any of &#x60;environment:admin&#x60;, &#x60;billing:read&#x60;, &#x60;account:billing&#x60;
      * @param envId  (required)
      * @return APIgetEnvironmentSpendRequest
      * @http.response.details
@@ -2989,7 +2989,7 @@ public class EnvironmentsApi {
 
     /**
      * Set an environment&#39;s monthly spend limit
-     * Inference on the environment is refused with HTTP 402 (&#x60;inference_spend_limit_reached&#x60;) once its estimated spend in the calendar month (UTC) reaches the limit. Spend is counted from the moment a limit first applies. On a limited environment, models without a known price and batch embedding jobs are refused, since their cost could not be counted. Also allowed on a managed environment.  **Required permissions:** &#x60;environment:admin&#x60;
+     * Sets the account monthly spend limit (UTC) and optional enforcement &#x60;mode&#x60; (&#x60;hard&#x60; or &#x60;soft&#x60;, defaulting to &#x60;hard&#x60; when omitted on a new limit). Spend is counted from the moment a limit first applies. When &#x60;mode&#x60; is &#x60;hard&#x60;, inference is refused with HTTP 402 (&#x60;inference_spend_limit_reached&#x60;) once reached, and models without a known price or batch embedding jobs are refused. When &#x60;mode&#x60; is &#x60;soft&#x60;, spend is tracked and warnings are surfaced without blocking inference. Also allowed on a managed environment.  **Required permissions:** &#x60;environment:admin&#x60;
      * @param envId  (required)
      * @param environmentSpendLimitPayload  (required)
      * @return APIsetEnvironmentSpendLimitRequest
