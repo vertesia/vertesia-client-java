@@ -233,6 +233,16 @@ public class PostAgentRunUpdateDetails {
     @SerializedName(SERIALIZED_NAME_TOOL_STATUS)
     @jakarta.annotation.Nullable private ToolStatusEnum toolStatus;
 
+    public static final String SERIALIZED_NAME_INPUT = "input";
+
+    @SerializedName(SERIALIZED_NAME_INPUT)
+    @jakarta.annotation.Nullable private Object input = null;
+
+    public static final String SERIALIZED_NAME_INPUT_TRUNCATED = "input_truncated";
+
+    @SerializedName(SERIALIZED_NAME_INPUT_TRUNCATED)
+    @jakarta.annotation.Nullable private Boolean inputTruncated;
+
     public static final String SERIALIZED_NAME_TOOL_ITERATION = "tool_iteration";
 
     @SerializedName(SERIALIZED_NAME_TOOL_ITERATION)
@@ -752,6 +762,41 @@ public class PostAgentRunUpdateDetails {
 
     public void setToolStatus(@jakarta.annotation.Nullable ToolStatusEnum toolStatus) {
         this.toolStatus = toolStatus;
+    }
+
+    public PostAgentRunUpdateDetails input(@jakarta.annotation.Nullable Object input) {
+        this.input = input;
+        return this;
+    }
+
+    /**
+     * The arguments of the tool call. Sent for a call that was refused, and for every call when the project setting &#x60;agent.show_tool_arguments&#x60; is on. Common secrets are redacted, not all of them.
+     * @return input
+     */
+    @jakarta.annotation.Nullable public Object getInput() {
+        return input;
+    }
+
+    public void setInput(@jakarta.annotation.Nullable Object input) {
+        this.input = input;
+    }
+
+    public PostAgentRunUpdateDetails inputTruncated(
+            @jakarta.annotation.Nullable Boolean inputTruncated) {
+        this.inputTruncated = inputTruncated;
+        return this;
+    }
+
+    /**
+     * Some arguments are shortened in &#x60;input&#x60;, or &#x60;input&#x60; is left out as too large.
+     * @return inputTruncated
+     */
+    @jakarta.annotation.Nullable public Boolean getInputTruncated() {
+        return inputTruncated;
+    }
+
+    public void setInputTruncated(@jakarta.annotation.Nullable Boolean inputTruncated) {
+        this.inputTruncated = inputTruncated;
     }
 
     public PostAgentRunUpdateDetails toolIteration(
@@ -1419,6 +1464,8 @@ public class PostAgentRunUpdateDetails {
                 && Objects.equals(this.toolRunId, postAgentRunUpdateDetails.toolRunId)
                 && Objects.equals(this.toolUseId, postAgentRunUpdateDetails.toolUseId)
                 && Objects.equals(this.toolStatus, postAgentRunUpdateDetails.toolStatus)
+                && Objects.equals(this.input, postAgentRunUpdateDetails.input)
+                && Objects.equals(this.inputTruncated, postAgentRunUpdateDetails.inputTruncated)
                 && Objects.equals(this.toolIteration, postAgentRunUpdateDetails.toolIteration)
                 && Objects.equals(this.messageToHuman, postAgentRunUpdateDetails.messageToHuman)
                 && Objects.equals(this.durationMs, postAgentRunUpdateDetails.durationMs)
@@ -1481,6 +1528,8 @@ public class PostAgentRunUpdateDetails {
                 toolRunId,
                 toolUseId,
                 toolStatus,
+                input,
+                inputTruncated,
                 toolIteration,
                 messageToHuman,
                 durationMs,
@@ -1540,6 +1589,8 @@ public class PostAgentRunUpdateDetails {
         sb.append("    toolRunId: ").append(toIndentedString(toolRunId)).append("\n");
         sb.append("    toolUseId: ").append(toIndentedString(toolUseId)).append("\n");
         sb.append("    toolStatus: ").append(toIndentedString(toolStatus)).append("\n");
+        sb.append("    input: ").append(toIndentedString(input)).append("\n");
+        sb.append("    inputTruncated: ").append(toIndentedString(inputTruncated)).append("\n");
         sb.append("    toolIteration: ").append(toIndentedString(toolIteration)).append("\n");
         sb.append("    messageToHuman: ").append(toIndentedString(messageToHuman)).append("\n");
         sb.append("    durationMs: ").append(toIndentedString(durationMs)).append("\n");
@@ -1613,6 +1664,8 @@ public class PostAgentRunUpdateDetails {
                                 "tool_run_id",
                                 "tool_use_id",
                                 "tool_status",
+                                "input",
+                                "input_truncated",
                                 "tool_iteration",
                                 "message_to_human",
                                 "duration_ms",

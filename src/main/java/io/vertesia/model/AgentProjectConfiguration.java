@@ -99,6 +99,11 @@ public class AgentProjectConfiguration {
     @SerializedName(SERIALIZED_NAME_EVALUATION_POLICY)
     @jakarta.annotation.Nullable private EvaluationPolicyEnum evaluationPolicy;
 
+    public static final String SERIALIZED_NAME_SHOW_TOOL_ARGUMENTS = "show_tool_arguments";
+
+    @SerializedName(SERIALIZED_NAME_SHOW_TOOL_ARGUMENTS)
+    @jakarta.annotation.Nullable private Boolean showToolArguments;
+
     public static final String SERIALIZED_NAME_CHECKPOINT = "checkpoint";
 
     @SerializedName(SERIALIZED_NAME_CHECKPOINT)
@@ -128,6 +133,24 @@ public class AgentProjectConfiguration {
     public void setEvaluationPolicy(
             @jakarta.annotation.Nullable EvaluationPolicyEnum evaluationPolicy) {
         this.evaluationPolicy = evaluationPolicy;
+    }
+
+    public AgentProjectConfiguration showToolArguments(
+            @jakarta.annotation.Nullable Boolean showToolArguments) {
+        this.showToolArguments = showToolArguments;
+        return this;
+    }
+
+    /**
+     * Show the arguments of every tool call to everyone who can read the conversation. Off when omitted: arguments can hold personal data and document text, and only common secrets are redacted. Applies to runs started after the change.
+     * @return showToolArguments
+     */
+    @jakarta.annotation.Nullable public Boolean getShowToolArguments() {
+        return showToolArguments;
+    }
+
+    public void setShowToolArguments(@jakarta.annotation.Nullable Boolean showToolArguments) {
+        this.showToolArguments = showToolArguments;
     }
 
     public AgentProjectConfiguration checkpoint(
@@ -177,13 +200,15 @@ public class AgentProjectConfiguration {
         }
         AgentProjectConfiguration agentProjectConfiguration = (AgentProjectConfiguration) o;
         return Objects.equals(this.evaluationPolicy, agentProjectConfiguration.evaluationPolicy)
+                && Objects.equals(
+                        this.showToolArguments, agentProjectConfiguration.showToolArguments)
                 && Objects.equals(this.checkpoint, agentProjectConfiguration.checkpoint)
                 && Objects.equals(this.budget, agentProjectConfiguration.budget);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(evaluationPolicy, checkpoint, budget);
+        return Objects.hash(evaluationPolicy, showToolArguments, checkpoint, budget);
     }
 
     @Override
@@ -191,6 +216,9 @@ public class AgentProjectConfiguration {
         StringBuilder sb = new StringBuilder();
         sb.append("class AgentProjectConfiguration {\n");
         sb.append("    evaluationPolicy: ").append(toIndentedString(evaluationPolicy)).append("\n");
+        sb.append("    showToolArguments: ")
+                .append(toIndentedString(showToolArguments))
+                .append("\n");
         sb.append("    checkpoint: ").append(toIndentedString(checkpoint)).append("\n");
         sb.append("    budget: ").append(toIndentedString(budget)).append("\n");
         sb.append("}");
@@ -214,7 +242,12 @@ public class AgentProjectConfiguration {
     static {
         // a set of all properties/fields (JSON key names)
         openapiFields =
-                new HashSet<String>(Arrays.asList("evaluation_policy", "checkpoint", "budget"));
+                new HashSet<String>(
+                        Arrays.asList(
+                                "evaluation_policy",
+                                "show_tool_arguments",
+                                "checkpoint",
+                                "budget"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(0);
