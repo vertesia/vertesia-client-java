@@ -120,6 +120,20 @@ public enum Permission {
 
     TASK_MANAGE("task:manage"),
 
+    RECORDS_PROPOSE("records:propose"),
+
+    RECORDS_MANAGE("records:manage"),
+
+    RECORDS_CLASSIFY("records:classify"),
+
+    RECORDS_DISPOSE("records:dispose"),
+
+    RECORDS_PURGE("records:purge"),
+
+    RECORDS_EXPORT("records:export"),
+
+    HOLD_MANAGE("hold:manage"),
+
     IAM_IMPERSONATE("iam:impersonate"),
 
     STUDIO_ACCESS("studio:access"),
