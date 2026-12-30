@@ -1508,7 +1508,7 @@ public class InteractionRunsApi {
 
     /**
      * Stream a run
-     * Opens a Server-Sent Events stream for an existing run. The stream is authenticated with the &#x60;access_token&#x60; query parameter and emits execution chunks and completion events as the run progresses. No x-api-version header is required because native EventSource cannot send custom headers.  **Required permissions:** &#x60;run:read&#x60;
+     * Starts a run that was created to be streamed, and follows it with Server-Sent Events. A run that has already begun answers 400. The stream is authenticated with the &#x60;access_token&#x60; query parameter and emits execution chunks and completion events as the run progresses. No x-api-version header is required because native EventSource cannot send custom headers.  **Required permissions:** &#x60;run:read&#x60;, and &#x60;interaction:execute&#x60;
      * @param runId  (required)
      * @return APIstreamRunRequest
      * @http.response.details
