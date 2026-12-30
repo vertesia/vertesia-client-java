@@ -872,6 +872,27 @@ public class JSON {
                                     }
                                 })
                         .registerTypeSelector(
+                                io.vertesia.model.ScheduleRunAs.class,
+                                new TypeSelector<io.vertesia.model.ScheduleRunAs>() {
+                                    @Override
+                                    public Class<? extends io.vertesia.model.ScheduleRunAs>
+                                            getClassForElement(JsonElement readElement) {
+                                        Map<String, Class> classByDiscriminatorValue =
+                                                new HashMap<String, Class>();
+                                        classByDiscriminatorValue.put(
+                                                "creator",
+                                                io.vertesia.model.ScheduleRunAsCreator.class);
+                                        classByDiscriminatorValue.put(
+                                                "user", io.vertesia.model.ScheduleRunAsUser.class);
+                                        classByDiscriminatorValue.put(
+                                                "ScheduleRunAs",
+                                                io.vertesia.model.ScheduleRunAs.class);
+                                        return getClassByDiscriminator(
+                                                classByDiscriminatorValue,
+                                                getDiscriminatorValue(readElement, "mode"));
+                                    }
+                                })
+                        .registerTypeSelector(
                                 io.vertesia.model.SemanticEvaluator.class,
                                 new TypeSelector<io.vertesia.model.SemanticEvaluator>() {
                                     @Override
@@ -3327,6 +3348,14 @@ public class JSON {
                 new io.vertesia.model.S3ContentSource.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.S3MultipartUploadSession.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.ScheduleListItem.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.ScheduleRunAs.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.ScheduleRunAsCreator.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new io.vertesia.model.ScheduleRunAsUser.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new io.vertesia.model.SchemaRef.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(

@@ -54,6 +54,7 @@ src/main/java/io/vertesia/api/QuotaApi.java
 src/main/java/io/vertesia/api/RemoteMcpConnectionsApi.java
 src/main/java/io/vertesia/api/RenderingApi.java
 src/main/java/io/vertesia/api/RolesApi.java
+src/main/java/io/vertesia/api/SchedulesApi.java
 src/main/java/io/vertesia/api/SecretsApi.java
 src/main/java/io/vertesia/api/SharePointOnboardingApi.java
 src/main/java/io/vertesia/api/TasksApi.java
@@ -1249,6 +1250,11 @@ src/main/java/io/vertesia/model/RunSourceTypes.java
 src/main/java/io/vertesia/model/RunType.java
 src/main/java/io/vertesia/model/S3ContentSource.java
 src/main/java/io/vertesia/model/S3MultipartUploadSession.java
+src/main/java/io/vertesia/model/ScheduleListItem.java
+src/main/java/io/vertesia/model/ScheduleRunAs.java
+src/main/java/io/vertesia/model/ScheduleRunAsCreator.java
+src/main/java/io/vertesia/model/ScheduleRunAsUser.java
+src/main/java/io/vertesia/model/ScheduleTarget.java
 src/main/java/io/vertesia/model/SchemaRef.java
 src/main/java/io/vertesia/model/ScoreAggregationTypes.java
 src/main/java/io/vertesia/model/SearchAgentRunsResponse.java
