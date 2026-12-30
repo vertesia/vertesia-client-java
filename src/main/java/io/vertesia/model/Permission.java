@@ -104,6 +104,16 @@ public enum Permission {
 
     CONTENT_SUPERADMIN("content:superadmin"),
 
+    CONTENT_ANNOTATE("content:annotate"),
+
+    CONTENT_REDACT("content:redact"),
+
+    CONTENT_READ_UNREDACTED("content:read_unredacted"),
+
+    CONTENT_PRINT("content:print"),
+
+    CONTENT_DOWNLOAD("content:download"),
+
     CONTENT_SOURCE_MANAGE("content_source:manage"),
 
     WORKFLOW_READ("workflow:read"),
