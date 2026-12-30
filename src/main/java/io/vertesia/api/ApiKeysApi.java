@@ -804,7 +804,7 @@ public class ApiKeysApi {
 
     /**
      * Get an API key token
-     * Returns a generated auth token derived from a retrievable API key value.  **Required permissions:** &#x60;api_key:secret_read&#x60;
+     * Returns a generated auth token derived from a retrievable API key value. The caller must be allowed to grant the project roles and the security attributes of the key.  **Required permissions:** &#x60;api_key:secret_read&#x60;
      * @param keyId  (required)
      * @return APIgetApiKeyTokenRequest
      * @http.response.details

@@ -846,7 +846,7 @@ public class PromptTemplatesApi {
 
     /**
      * Fork a prompt
-     * Creates a draft copy of a prompt template, optionally in another accessible project.  **Required permissions:** &#x60;interaction:write&#x60;
+     * Creates a draft copy of a prompt template, optionally in another project where the caller can also write interactions.  **Required permissions:** &#x60;interaction:write&#x60;
      * @param ptId  (required)
      * @return APIforkPromptRequest
      * @http.response.details

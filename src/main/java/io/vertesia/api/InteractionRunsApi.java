@@ -1718,7 +1718,7 @@ public class InteractionRunsApi {
 
     /**
      * Update a run
-     * Updates mutable fields on an execution run. Use this for run metadata or status updates rather than starting or resuming execution.  **Required permissions:** &#x60;run:write&#x60;
+     * Updates mutable fields on an execution run. Use this for run metadata or status updates rather than starting or resuming execution. The environment, interaction, prompt and result schema of the execution are not changed: they are accepted and ignored.  **Required permissions:** &#x60;run:write&#x60;
      * @param runId  (required)
      * @param updateExecutionRunPayload  (required)
      * @return APIupdateRunRequest
