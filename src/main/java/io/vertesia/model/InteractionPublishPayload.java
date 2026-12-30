@@ -40,6 +40,7 @@ import java.util.Objects;
 public class InteractionPublishPayload {
     public static final String SERIALIZED_NAME_VISIBILITY = "visibility";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_VISIBILITY)
     @jakarta.annotation.Nullable private InteractionVisibility visibility;
 
@@ -50,6 +51,7 @@ public class InteractionPublishPayload {
 
     public InteractionPublishPayload() {}
 
+    @Deprecated
     public InteractionPublishPayload visibility(
             @jakarta.annotation.Nullable InteractionVisibility visibility) {
         this.visibility = visibility;
@@ -57,13 +59,16 @@ public class InteractionPublishPayload {
     }
 
     /**
-     * Get visibility
+     * Deprecated: Interaction visibility is deprecated; all interactions are private to their project.
      * @return visibility
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public InteractionVisibility getVisibility() {
         return visibility;
     }
 
+    @Deprecated
     public void setVisibility(@jakarta.annotation.Nullable InteractionVisibility visibility) {
         this.visibility = visibility;
     }

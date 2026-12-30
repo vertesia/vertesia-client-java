@@ -82,6 +82,7 @@ public class InteractionRefWithSchema {
 
     public static final String SERIALIZED_NAME_VISIBILITY = "visibility";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_VISIBILITY)
     @jakarta.annotation.Nullable private InteractionVisibility visibility;
 
@@ -243,6 +244,7 @@ public class InteractionRefWithSchema {
         this.status = status;
     }
 
+    @Deprecated
     public InteractionRefWithSchema visibility(
             @jakarta.annotation.Nullable InteractionVisibility visibility) {
         this.visibility = visibility;
@@ -250,13 +252,16 @@ public class InteractionRefWithSchema {
     }
 
     /**
-     * Get visibility
+     * Deprecated: Interaction visibility is deprecated; all interactions are private to their project.
      * @return visibility
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable public InteractionVisibility getVisibility() {
         return visibility;
     }
 
+    @Deprecated
     public void setVisibility(@jakarta.annotation.Nullable InteractionVisibility visibility) {
         this.visibility = visibility;
     }

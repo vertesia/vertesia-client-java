@@ -144,6 +144,7 @@ public class Interaction {
 
     public static final String SERIALIZED_NAME_VISIBILITY = "visibility";
 
+    @Deprecated
     @SerializedName(SERIALIZED_NAME_VISIBILITY)
     @jakarta.annotation.Nonnull
     private InteractionVisibility visibility;
@@ -537,20 +538,24 @@ public class Interaction {
         this.parent = parent;
     }
 
+    @Deprecated
     public Interaction visibility(@jakarta.annotation.Nonnull InteractionVisibility visibility) {
         this.visibility = visibility;
         return this;
     }
 
     /**
-     * Get visibility
+     * Deprecated: Interaction visibility is deprecated; all interactions are private to their project.
      * @return visibility
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nonnull
     public InteractionVisibility getVisibility() {
         return visibility;
     }
 
+    @Deprecated
     public void setVisibility(@jakarta.annotation.Nonnull InteractionVisibility visibility) {
         this.visibility = visibility;
     }
