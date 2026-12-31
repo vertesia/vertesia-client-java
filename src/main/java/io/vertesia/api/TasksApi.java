@@ -575,6 +575,7 @@ public class TasksApi {
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The existing task created earlier for the same &#x60;source.request_key&#x60;. </td><td>  -  </td></tr>
          * <tr><td> 201 </td><td> The created task. </td><td>  -  </td></tr>
+         * <tr><td> 422 </td><td> The &#x60;source.request_key&#x60; belongs to the task of another run, which the caller cannot read. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -593,6 +594,7 @@ public class TasksApi {
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The existing task created earlier for the same &#x60;source.request_key&#x60;. </td><td>  -  </td></tr>
          * <tr><td> 201 </td><td> The created task. </td><td>  -  </td></tr>
+         * <tr><td> 422 </td><td> The &#x60;source.request_key&#x60; belongs to the task of another run, which the caller cannot read. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -612,6 +614,7 @@ public class TasksApi {
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The existing task created earlier for the same &#x60;source.request_key&#x60;. </td><td>  -  </td></tr>
          * <tr><td> 201 </td><td> The created task. </td><td>  -  </td></tr>
+         * <tr><td> 422 </td><td> The &#x60;source.request_key&#x60; belongs to the task of another run, which the caller cannot read. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -631,6 +634,7 @@ public class TasksApi {
          * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
          * <tr><td> 200 </td><td> The existing task created earlier for the same &#x60;source.request_key&#x60;. </td><td>  -  </td></tr>
          * <tr><td> 201 </td><td> The created task. </td><td>  -  </td></tr>
+         * <tr><td> 422 </td><td> The &#x60;source.request_key&#x60; belongs to the task of another run, which the caller cannot read. </td><td>  -  </td></tr>
          * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
          * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
          * </table>
@@ -642,7 +646,7 @@ public class TasksApi {
 
     /**
      * Create a task
-     * Creates a durable human task for a process or agent run. Callers must have &#x60;workflow:run&#x60; or &#x60;task:manage&#x60;. A &#x60;source.request_key&#x60; makes the call idempotent: when a task with that key already exists in the project it is returned with status 200 instead of creating another.
+     * Creates a durable human task for a process or agent run. Callers must have &#x60;workflow:run&#x60; or &#x60;task:manage&#x60;. A &#x60;source.request_key&#x60; makes the call idempotent: when a task with that key already exists in the project it is returned with status 200 instead of creating another, when the caller may read it or names its run. The caller also needs access to the run that the request names, when that run has a record.
      * @param createTaskPayload  (required)
      * @return APIcreateTaskRequest
      * @http.response.details
@@ -651,6 +655,7 @@ public class TasksApi {
      * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
      * <tr><td> 200 </td><td> The existing task created earlier for the same &#x60;source.request_key&#x60;. </td><td>  -  </td></tr>
      * <tr><td> 201 </td><td> The created task. </td><td>  -  </td></tr>
+     * <tr><td> 422 </td><td> The &#x60;source.request_key&#x60; belongs to the task of another run, which the caller cannot read. </td><td>  -  </td></tr>
      * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
      * </table>
