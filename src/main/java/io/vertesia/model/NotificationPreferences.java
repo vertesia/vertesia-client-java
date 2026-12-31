@@ -72,7 +72,7 @@ public class NotificationPreferences {
     }
 
     /**
-     * Per-category inbox preferences for &#x60;actions&#x60;, &#x60;failures&#x60;, &#x60;results&#x60;, and &#x60;billing&#x60;.
+     * Per-category inbox preferences for &#x60;actions&#x60;, &#x60;failures&#x60;, &#x60;results&#x60;, &#x60;billing&#x60;, and &#x60;comments&#x60;.
      * @return categories
      */
     @jakarta.annotation.Nonnull

@@ -61,6 +61,11 @@ public class NotificationPayload {
     @SerializedName(SERIALIZED_NAME_OBJECT_NAME)
     @jakarta.annotation.Nullable private String objectName;
 
+    public static final String SERIALIZED_NAME_ACTOR_NAME = "actor_name";
+
+    @SerializedName(SERIALIZED_NAME_ACTOR_NAME)
+    @jakarta.annotation.Nullable private String actorName;
+
     public NotificationPayload() {}
 
     public NotificationPayload title(@jakarta.annotation.Nonnull String title) {
@@ -149,6 +154,23 @@ public class NotificationPayload {
         this.objectName = objectName;
     }
 
+    public NotificationPayload actorName(@jakarta.annotation.Nullable String actorName) {
+        this.actorName = actorName;
+        return this;
+    }
+
+    /**
+     * Name of the &#x60;actor&#x60; of the notification.
+     * @return actorName
+     */
+    @jakarta.annotation.Nullable public String getActorName() {
+        return actorName;
+    }
+
+    public void setActorName(@jakarta.annotation.Nullable String actorName) {
+        this.actorName = actorName;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -162,12 +184,13 @@ public class NotificationPayload {
                 && Objects.equals(this.body, notificationPayload.body)
                 && Objects.equals(this.status, notificationPayload.status)
                 && Objects.equals(this.agentName, notificationPayload.agentName)
-                && Objects.equals(this.objectName, notificationPayload.objectName);
+                && Objects.equals(this.objectName, notificationPayload.objectName)
+                && Objects.equals(this.actorName, notificationPayload.actorName);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(title, body, status, agentName, objectName);
+        return Objects.hash(title, body, status, agentName, objectName, actorName);
     }
 
     @Override
@@ -179,6 +202,7 @@ public class NotificationPayload {
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    agentName: ").append(toIndentedString(agentName)).append("\n");
         sb.append("    objectName: ").append(toIndentedString(objectName)).append("\n");
+        sb.append("    actorName: ").append(toIndentedString(actorName)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -198,7 +222,13 @@ public class NotificationPayload {
         // a set of all properties/fields (JSON key names)
         openapiFields =
                 new HashSet<String>(
-                        Arrays.asList("title", "body", "status", "agent_name", "object_name"));
+                        Arrays.asList(
+                                "title",
+                                "body",
+                                "status",
+                                "agent_name",
+                                "object_name",
+                                "actor_name"));
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>(Arrays.asList("title"));
@@ -272,6 +302,14 @@ public class NotificationPayload {
                             java.util.Locale.ROOT,
                             "Expected the field `object_name` to be a primitive type in the JSON string but got `%s`",
                             jsonObj.get("object_name").toString()));
+        }
+        if ((jsonObj.get("actor_name") != null && !jsonObj.get("actor_name").isJsonNull())
+                && !jsonObj.get("actor_name").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "Expected the field `actor_name` to be a primitive type in the JSON string but got `%s`",
+                            jsonObj.get("actor_name").toString()));
         }
     }
 

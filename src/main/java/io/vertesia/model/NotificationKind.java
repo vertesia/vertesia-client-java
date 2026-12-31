@@ -38,6 +38,10 @@ public enum NotificationKind {
 
     INFERENCE_BUDGET_EXCEEDED("inference_budget.exceeded"),
 
+    ANNOTATION_MENTIONED("annotation.mentioned"),
+
+    ANNOTATION_REPLIED("annotation.replied"),
+
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;

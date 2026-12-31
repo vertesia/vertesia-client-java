@@ -61,7 +61,7 @@ public class NotificationOccurrenceAck {
     }
 
     /**
-     * The occurrence type: agent_request, task, agent_run_end, agent_turn, object, inference_budget.
+     * The occurrence type: agent_request, task, agent_run_end, agent_turn, object, inference_budget, annotation.
      * @return type
      */
     @jakarta.annotation.Nonnull
@@ -97,7 +97,7 @@ public class NotificationOccurrenceAck {
     }
 
     /**
-     * For an occurrence that happens again (&#x60;agent_turn&#x60;, &#x60;object&#x60;): the version the client displayed. Only notifications that occurred by then are read, now or when written later. Defaults to now.
+     * For an occurrence that happens again (&#x60;agent_turn&#x60;, &#x60;object&#x60;, &#x60;annotation&#x60;): the version the client displayed. Only notifications that occurred by then are read, now or when written later. Defaults to now.
      * @return asOf
      */
     @jakarta.annotation.Nullable public OffsetDateTime getAsOf() {

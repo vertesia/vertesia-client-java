@@ -20,7 +20,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 
 /**
- * Preference group of a notification: &#x60;actions&#x60; need the user (questions, approvals, tasks), &#x60;failures&#x60; report failed runs or intakes, &#x60;results&#x60; report successful ones, and &#x60;billing&#x60; reports budget alerts.
+ * Preference group of a notification: &#x60;actions&#x60; need the user (questions, approvals, tasks), &#x60;failures&#x60; report failed runs or intakes, &#x60;results&#x60; report successful ones, &#x60;billing&#x60; reports budget alerts, and &#x60;comments&#x60; report comments on documents that mention the user or answer them.
  */
 @JsonAdapter(NotificationCategory.Adapter.class)
 public enum NotificationCategory {
@@ -31,6 +31,8 @@ public enum NotificationCategory {
     RESULTS("results"),
 
     BILLING("billing"),
+
+    COMMENTS("comments"),
 
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
