@@ -2506,7 +2506,7 @@ public class InteractionsApi {
 
     /**
      * Generate interaction test data
-     * Uses a system interaction to generate synthetic input data for the selected interaction.  **Required permissions:** &#x60;interaction:read&#x60;
+     * Uses a system interaction to generate synthetic input data for the selected interaction.  **Required permissions:** Any of &#x60;interaction:execute&#x60;, &#x60;interaction:write&#x60;
      * @param interactionId  (required)
      * @param generateTestDataPayload  (required)
      * @return APIgenerateInteractionTestDataRequest

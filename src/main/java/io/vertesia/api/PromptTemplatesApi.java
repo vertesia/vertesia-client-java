@@ -1038,7 +1038,7 @@ public class PromptTemplatesApi {
 
     /**
      * Retrieve a prompt
-     * Retrieves a prompt template by ID, including content, role, content type, status, and version metadata.
+     * Retrieves a prompt template by ID, including content, role, content type, status, and version metadata.  **Required permissions:** &#x60;interaction:read&#x60;
      * @param ptId  (required)
      * @return APIgetPromptRequest
      * @http.response.details
@@ -1226,7 +1226,7 @@ public class PromptTemplatesApi {
 
     /**
      * List prompt forks
-     * Lists draft prompt templates forked from the selected prompt template.
+     * Lists draft prompt templates forked from the selected prompt template.  **Required permissions:** &#x60;interaction:read&#x60;
      * @param ptId  (required)
      * @return APIlistPromptForksRequest
      * @http.response.details
