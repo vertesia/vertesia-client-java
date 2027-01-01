@@ -2324,7 +2324,7 @@ public class CommandsApi {
 
     /**
      * Reindex agent runs
-     * Rebuilds the current project agent-run Elasticsearch index directly from MongoDB. By default it rebuilds into a new index and swaps searches to it once filled, so searches keep working during the rebuild.  **Required permissions:** &#x60;content:admin&#x60;
+     * Rebuilds the current project agent-run Elasticsearch index directly from MongoDB. By default it rebuilds into a new index and swaps searches to it once filled, so searches keep working during the rebuild. A limit then leaves the other runs out of searches, so a limited rebuild into a new index also requires project:settings_write. With recreate_index set to false, a limited run repairs the current index in place and does not require it.  **Required permissions:** &#x60;content:admin&#x60;
      * @return APIreindexAgentRunsRequest
      * @http.response.details
      * <table border="1">
