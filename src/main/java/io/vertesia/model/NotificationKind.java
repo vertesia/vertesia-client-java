@@ -42,6 +42,8 @@ public enum NotificationKind {
 
     ANNOTATION_REPLIED("annotation.replied"),
 
+    ANNOTATION_ASSIGNED("annotation.assigned"),
+
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
