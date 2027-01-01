@@ -1554,7 +1554,7 @@ public class CommandsApi {
 
     /**
      * Get indexing drift analysis status
-     * Returns the latest drift-analysis workflow state, including progress or final results for the current project.  **Required permissions:** &#x60;content:admin&#x60;
+     * Returns the latest drift-analysis workflow state, including progress or final results for the current project.  **Required permissions:** &#x60;content:admin&#x60;, and &#x60;project:settings_write&#x60;
      * @return APIgetIndexDriftAnalysisRequest
      * @http.response.details
      * <table border="1">
@@ -2706,7 +2706,7 @@ public class CommandsApi {
 
     /**
      * Start indexing drift analysis
-     * Starts a workflow that compares MongoDB content objects with Elasticsearch documents to detect missing or stale indexed content.  **Required permissions:** &#x60;content:admin&#x60;
+     * Starts a workflow that compares MongoDB content objects with Elasticsearch documents to detect missing or stale indexed content.  **Required permissions:** &#x60;content:admin&#x60;, and &#x60;project:settings_write&#x60;
      * @return APIstartIndexDriftAnalysisRequest
      * @http.response.details
      * <table border="1">
