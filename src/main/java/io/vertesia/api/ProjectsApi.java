@@ -629,7 +629,7 @@ public class ProjectsApi {
 
     /**
      * Retrieve a project
-     * Retrieves a project by ID.
+     * Retrieves a project by ID.  **Required permissions:** &#x60;account:member&#x60;
      * @param projectId  (required)
      * @return APIgetProjectRequest
      * @http.response.details

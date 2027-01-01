@@ -1274,7 +1274,7 @@ public class EnvironmentsApi {
 
     /**
      * Retrieve an environment
-     * Retrieves an execution environment by ID. API keys are masked and never returned in raw form.
+     * Retrieves an execution environment by ID. API keys are masked and never returned in raw form.  **Required permissions:** &#x60;account:member&#x60;
      * @param envId  (required)
      * @return APIgetEnvironmentRequest
      * @http.response.details
