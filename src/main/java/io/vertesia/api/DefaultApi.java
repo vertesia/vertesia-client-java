@@ -25,12 +25,19 @@ import io.vertesia.model.AccountApiKey;
 import io.vertesia.model.AccountApiKeyWithValue;
 import io.vertesia.model.ApproveA2AConnectionPayload;
 import io.vertesia.model.CreateAccountApiKeyPayload;
+import io.vertesia.model.CreateServiceAccountConnectionPayload;
+import io.vertesia.model.CreateServiceAccountPayload;
 import io.vertesia.model.CustomRoleDefinition;
 import io.vertesia.model.DeleteOperationResult;
 import io.vertesia.model.FetchA2AAgentCardPayload;
 import io.vertesia.model.Permission;
+import io.vertesia.model.ServiceAccount;
+import io.vertesia.model.ServiceAccountConnection;
+import io.vertesia.model.SuccessResponse;
 import io.vertesia.model.UpdateAccountApiKeyPayload;
 import io.vertesia.model.UpdateCustomRolePayload;
+import io.vertesia.model.UpdateServiceAccountConnectionPayload;
+import io.vertesia.model.UpdateServiceAccountPayload;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -692,6 +699,446 @@ public class DefaultApi {
         return new APIcreateCustomRoleRequest(body);
     }
 
+    private okhttp3.Call createServiceAccountCall(
+            @jakarta.annotation.Nonnull CreateServiceAccountPayload createServiceAccountPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createServiceAccountPayload;
+
+        // create path and map variables
+        String localVarPath = "/service-accounts";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "POST",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createServiceAccountValidateBeforeCall(
+            @jakarta.annotation.Nonnull CreateServiceAccountPayload createServiceAccountPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'createServiceAccountPayload' is set
+        if (createServiceAccountPayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'createServiceAccountPayload' when calling createServiceAccount(Async)");
+        }
+
+        return createServiceAccountCall(createServiceAccountPayload, _callback);
+    }
+
+    private ApiResponse<ServiceAccount> createServiceAccountWithHttpInfo(
+            @jakarta.annotation.Nonnull CreateServiceAccountPayload createServiceAccountPayload)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                createServiceAccountValidateBeforeCall(createServiceAccountPayload, null);
+        Type localVarReturnType = new TypeToken<ServiceAccount>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createServiceAccountAsync(
+            @jakarta.annotation.Nonnull CreateServiceAccountPayload createServiceAccountPayload,
+            final ApiCallback<ServiceAccount> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                createServiceAccountValidateBeforeCall(createServiceAccountPayload, _callback);
+        Type localVarReturnType = new TypeToken<ServiceAccount>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateServiceAccountRequest {
+        @jakarta.annotation.Nonnull
+        private final CreateServiceAccountPayload createServiceAccountPayload;
+
+        private APIcreateServiceAccountRequest(
+                @jakarta.annotation.Nonnull
+                        CreateServiceAccountPayload createServiceAccountPayload) {
+            this.createServiceAccountPayload = createServiceAccountPayload;
+        }
+
+        /**
+         * Build call for createServiceAccount
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> A project is missing or belongs to another organization. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createServiceAccountCall(createServiceAccountPayload, _callback);
+        }
+
+        /**
+         * Execute createServiceAccount request
+         * @return ServiceAccount
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> A project is missing or belongs to another organization. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ServiceAccount execute() throws ApiException {
+            ApiResponse<ServiceAccount> localVarResp =
+                    createServiceAccountWithHttpInfo(createServiceAccountPayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createServiceAccount request with HTTP info returned
+         * @return ApiResponse&lt;ServiceAccount&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> A project is missing or belongs to another organization. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<ServiceAccount> executeWithHttpInfo() throws ApiException {
+            return createServiceAccountWithHttpInfo(createServiceAccountPayload);
+        }
+
+        /**
+         * Execute createServiceAccount request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> A project is missing or belongs to another organization. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ServiceAccount> _callback)
+                throws ApiException {
+            return createServiceAccountAsync(createServiceAccountPayload, _callback);
+        }
+    }
+
+    /**
+     * Create a service account
+     * Creates the identity of a service that calls the API as itself. Add a connection so that it can sign in. Requires an organization administrator who is signed in to Studio: an API key cannot create one.  **Required permissions:** &#x60;account:admin&#x60;
+     * @param createServiceAccountPayload  (required)
+     * @return APIcreateServiceAccountRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 400 </td><td> A project is missing or belongs to another organization. </td><td>  -  </td></tr>
+     * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIcreateServiceAccountRequest createServiceAccount(
+            @jakarta.annotation.Nonnull CreateServiceAccountPayload createServiceAccountPayload) {
+        return new APIcreateServiceAccountRequest(createServiceAccountPayload);
+    }
+
+    private okhttp3.Call createServiceAccountConnectionCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull
+                    CreateServiceAccountConnectionPayload createServiceAccountConnectionPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createServiceAccountConnectionPayload;
+
+        // create path and map variables
+        String localVarPath =
+                "/service-accounts/{id}/connections"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "POST",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createServiceAccountConnectionValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull
+                    CreateServiceAccountConnectionPayload createServiceAccountConnectionPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling createServiceAccountConnection(Async)");
+        }
+
+        // verify the required parameter 'createServiceAccountConnectionPayload' is set
+        if (createServiceAccountConnectionPayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'createServiceAccountConnectionPayload' when calling createServiceAccountConnection(Async)");
+        }
+
+        return createServiceAccountConnectionCall(
+                id, createServiceAccountConnectionPayload, _callback);
+    }
+
+    private ApiResponse<ServiceAccountConnection> createServiceAccountConnectionWithHttpInfo(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull
+                    CreateServiceAccountConnectionPayload createServiceAccountConnectionPayload)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                createServiceAccountConnectionValidateBeforeCall(
+                        id, createServiceAccountConnectionPayload, null);
+        Type localVarReturnType = new TypeToken<ServiceAccountConnection>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createServiceAccountConnectionAsync(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull
+                    CreateServiceAccountConnectionPayload createServiceAccountConnectionPayload,
+            final ApiCallback<ServiceAccountConnection> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                createServiceAccountConnectionValidateBeforeCall(
+                        id, createServiceAccountConnectionPayload, _callback);
+        Type localVarReturnType = new TypeToken<ServiceAccountConnection>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateServiceAccountConnectionRequest {
+        @jakarta.annotation.Nonnull private final String id;
+
+        @jakarta.annotation.Nonnull
+        private final CreateServiceAccountConnectionPayload createServiceAccountConnectionPayload;
+
+        private APIcreateServiceAccountConnectionRequest(
+                @jakarta.annotation.Nonnull String id,
+                @jakarta.annotation.Nonnull
+                        CreateServiceAccountConnectionPayload
+                                createServiceAccountConnectionPayload) {
+            this.id = id;
+            this.createServiceAccountConnectionPayload = createServiceAccountConnectionPayload;
+        }
+
+        /**
+         * Build call for createServiceAccountConnection
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> The issuer or a URL is not accepted. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createServiceAccountConnectionCall(
+                    id, createServiceAccountConnectionPayload, _callback);
+        }
+
+        /**
+         * Execute createServiceAccountConnection request
+         * @return ServiceAccountConnection
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> The issuer or a URL is not accepted. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ServiceAccountConnection execute() throws ApiException {
+            ApiResponse<ServiceAccountConnection> localVarResp =
+                    createServiceAccountConnectionWithHttpInfo(
+                            id, createServiceAccountConnectionPayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createServiceAccountConnection request with HTTP info returned
+         * @return ApiResponse&lt;ServiceAccountConnection&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> The issuer or a URL is not accepted. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<ServiceAccountConnection> executeWithHttpInfo() throws ApiException {
+            return createServiceAccountConnectionWithHttpInfo(
+                    id, createServiceAccountConnectionPayload);
+        }
+
+        /**
+         * Execute createServiceAccountConnection request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> The issuer or a URL is not accepted. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ServiceAccountConnection> _callback)
+                throws ApiException {
+            return createServiceAccountConnectionAsync(
+                    id, createServiceAccountConnectionPayload, _callback);
+        }
+    }
+
+    /**
+     * Create a connection of a service account
+     * Lets a service sign in with the token of its own identity provider: &#x60;issuer&#x60;, &#x60;external_id_claim&#x60; and &#x60;subject&#x60; name exactly one service. GitHub Actions, GitLab.com and Google issuers also require an immutable signed tenant or application claim in &#x60;required_claims&#x60;, such as &#x60;repository_id&#x60;, &#x60;namespace_id&#x60; or &#x60;azp&#x60;.  **Required permissions:** &#x60;account:admin&#x60;
+     * @param id  (required)
+     * @param createServiceAccountConnectionPayload  (required)
+     * @return APIcreateServiceAccountConnectionRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 400 </td><td> The issuer or a URL is not accepted. </td><td>  -  </td></tr>
+     * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIcreateServiceAccountConnectionRequest createServiceAccountConnection(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull
+                    CreateServiceAccountConnectionPayload createServiceAccountConnectionPayload) {
+        return new APIcreateServiceAccountConnectionRequest(
+                id, createServiceAccountConnectionPayload);
+    }
+
     private okhttp3.Call deleteAccountApiKeyCall(
             @jakarta.annotation.Nonnull String keyId, final ApiCallback _callback)
             throws ApiException {
@@ -1068,6 +1515,413 @@ public class DefaultApi {
      */
     public APIdeleteCustomRoleRequest deleteCustomRole(@jakarta.annotation.Nonnull String name) {
         return new APIdeleteCustomRoleRequest(name);
+    }
+
+    private okhttp3.Call deleteServiceAccountCall(
+            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/service-accounts/{id}"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "DELETE",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteServiceAccountValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling deleteServiceAccount(Async)");
+        }
+
+        return deleteServiceAccountCall(id, _callback);
+    }
+
+    private ApiResponse<SuccessResponse> deleteServiceAccountWithHttpInfo(
+            @jakarta.annotation.Nonnull String id) throws ApiException {
+        okhttp3.Call localVarCall = deleteServiceAccountValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<SuccessResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteServiceAccountAsync(
+            @jakarta.annotation.Nonnull String id, final ApiCallback<SuccessResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = deleteServiceAccountValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<SuccessResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteServiceAccountRequest {
+        @jakarta.annotation.Nonnull private final String id;
+
+        private APIdeleteServiceAccountRequest(@jakarta.annotation.Nonnull String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteServiceAccount
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteServiceAccountCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteServiceAccount request
+         * @return SuccessResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public SuccessResponse execute() throws ApiException {
+            ApiResponse<SuccessResponse> localVarResp = deleteServiceAccountWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteServiceAccount request with HTTP info returned
+         * @return ApiResponse&lt;SuccessResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<SuccessResponse> executeWithHttpInfo() throws ApiException {
+            return deleteServiceAccountWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteServiceAccount request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SuccessResponse> _callback)
+                throws ApiException {
+            return deleteServiceAccountAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Delete a service account and its connections
+     * **Required permissions:** &#x60;account:admin&#x60;
+     * @param id  (required)
+     * @return APIdeleteServiceAccountRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIdeleteServiceAccountRequest deleteServiceAccount(
+            @jakarta.annotation.Nonnull String id) {
+        return new APIdeleteServiceAccountRequest(id);
+    }
+
+    private okhttp3.Call deleteServiceAccountConnectionCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String connectionId,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/service-accounts/{id}/connections/{connection_id}"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()))
+                        .replace(
+                                "{" + "connection_id" + "}",
+                                localVarApiClient.escapeString(connectionId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "DELETE",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteServiceAccountConnectionValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String connectionId,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling deleteServiceAccountConnection(Async)");
+        }
+
+        // verify the required parameter 'connectionId' is set
+        if (connectionId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'connectionId' when calling deleteServiceAccountConnection(Async)");
+        }
+
+        return deleteServiceAccountConnectionCall(id, connectionId, _callback);
+    }
+
+    private ApiResponse<SuccessResponse> deleteServiceAccountConnectionWithHttpInfo(
+            @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull String connectionId)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                deleteServiceAccountConnectionValidateBeforeCall(id, connectionId, null);
+        Type localVarReturnType = new TypeToken<SuccessResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteServiceAccountConnectionAsync(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String connectionId,
+            final ApiCallback<SuccessResponse> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                deleteServiceAccountConnectionValidateBeforeCall(id, connectionId, _callback);
+        Type localVarReturnType = new TypeToken<SuccessResponse>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteServiceAccountConnectionRequest {
+        @jakarta.annotation.Nonnull private final String id;
+        @jakarta.annotation.Nonnull private final String connectionId;
+
+        private APIdeleteServiceAccountConnectionRequest(
+                @jakarta.annotation.Nonnull String id,
+                @jakarta.annotation.Nonnull String connectionId) {
+            this.id = id;
+            this.connectionId = connectionId;
+        }
+
+        /**
+         * Build call for deleteServiceAccountConnection
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteServiceAccountConnectionCall(id, connectionId, _callback);
+        }
+
+        /**
+         * Execute deleteServiceAccountConnection request
+         * @return SuccessResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public SuccessResponse execute() throws ApiException {
+            ApiResponse<SuccessResponse> localVarResp =
+                    deleteServiceAccountConnectionWithHttpInfo(id, connectionId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteServiceAccountConnection request with HTTP info returned
+         * @return ApiResponse&lt;SuccessResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<SuccessResponse> executeWithHttpInfo() throws ApiException {
+            return deleteServiceAccountConnectionWithHttpInfo(id, connectionId);
+        }
+
+        /**
+         * Execute deleteServiceAccountConnection request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SuccessResponse> _callback)
+                throws ApiException {
+            return deleteServiceAccountConnectionAsync(id, connectionId, _callback);
+        }
+    }
+
+    /**
+     * Delete a connection of a service account
+     * **Required permissions:** &#x60;account:admin&#x60;
+     * @param id  (required)
+     * @param connectionId  (required)
+     * @return APIdeleteServiceAccountConnectionRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIdeleteServiceAccountConnectionRequest deleteServiceAccountConnection(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String connectionId) {
+        return new APIdeleteServiceAccountConnectionRequest(id, connectionId);
     }
 
     private okhttp3.Call fetchA2AAgentCardCall(
@@ -1447,6 +2301,191 @@ public class DefaultApi {
      */
     public APIgetAccountApiKeyRequest getAccountApiKey(@jakarta.annotation.Nonnull String keyId) {
         return new APIgetAccountApiKeyRequest(keyId);
+    }
+
+    private okhttp3.Call getServiceAccountCall(
+            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/service-accounts/{id}"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getServiceAccountValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling getServiceAccount(Async)");
+        }
+
+        return getServiceAccountCall(id, _callback);
+    }
+
+    private ApiResponse<ServiceAccount> getServiceAccountWithHttpInfo(
+            @jakarta.annotation.Nonnull String id) throws ApiException {
+        okhttp3.Call localVarCall = getServiceAccountValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<ServiceAccount>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getServiceAccountAsync(
+            @jakarta.annotation.Nonnull String id, final ApiCallback<ServiceAccount> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = getServiceAccountValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<ServiceAccount>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetServiceAccountRequest {
+        @jakarta.annotation.Nonnull private final String id;
+
+        private APIgetServiceAccountRequest(@jakarta.annotation.Nonnull String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getServiceAccount
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getServiceAccountCall(id, _callback);
+        }
+
+        /**
+         * Execute getServiceAccount request
+         * @return ServiceAccount
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ServiceAccount execute() throws ApiException {
+            ApiResponse<ServiceAccount> localVarResp = getServiceAccountWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getServiceAccount request with HTTP info returned
+         * @return ApiResponse&lt;ServiceAccount&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<ServiceAccount> executeWithHttpInfo() throws ApiException {
+            return getServiceAccountWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getServiceAccount request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ServiceAccount> _callback)
+                throws ApiException {
+            return getServiceAccountAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Get a service account
+     * **Required permissions:** &#x60;account:admin&#x60;
+     * @param id  (required)
+     * @return APIgetServiceAccountRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIgetServiceAccountRequest getServiceAccount(@jakarta.annotation.Nonnull String id) {
+        return new APIgetServiceAccountRequest(id);
     }
 
     private okhttp3.Call listA2AConnectionsCall(
@@ -2146,6 +3185,364 @@ public class DefaultApi {
         return new APIlistCustomRolesRequest();
     }
 
+    private okhttp3.Call listServiceAccountConnectionsCall(
+            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath =
+                "/service-accounts/{id}/connections"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listServiceAccountConnectionsValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id, final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling listServiceAccountConnections(Async)");
+        }
+
+        return listServiceAccountConnectionsCall(id, _callback);
+    }
+
+    private ApiResponse<List<ServiceAccountConnection>> listServiceAccountConnectionsWithHttpInfo(
+            @jakarta.annotation.Nonnull String id) throws ApiException {
+        okhttp3.Call localVarCall = listServiceAccountConnectionsValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<List<ServiceAccountConnection>>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listServiceAccountConnectionsAsync(
+            @jakarta.annotation.Nonnull String id,
+            final ApiCallback<List<ServiceAccountConnection>> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = listServiceAccountConnectionsValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<List<ServiceAccountConnection>>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistServiceAccountConnectionsRequest {
+        @jakarta.annotation.Nonnull private final String id;
+
+        private APIlistServiceAccountConnectionsRequest(@jakarta.annotation.Nonnull String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for listServiceAccountConnections
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listServiceAccountConnectionsCall(id, _callback);
+        }
+
+        /**
+         * Execute listServiceAccountConnections request
+         * @return List&lt;ServiceAccountConnection&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public List<ServiceAccountConnection> execute() throws ApiException {
+            ApiResponse<List<ServiceAccountConnection>> localVarResp =
+                    listServiceAccountConnectionsWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listServiceAccountConnections request with HTTP info returned
+         * @return ApiResponse&lt;List&lt;ServiceAccountConnection&gt;&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<List<ServiceAccountConnection>> executeWithHttpInfo()
+                throws ApiException {
+            return listServiceAccountConnectionsWithHttpInfo(id);
+        }
+
+        /**
+         * Execute listServiceAccountConnections request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(
+                final ApiCallback<List<ServiceAccountConnection>> _callback) throws ApiException {
+            return listServiceAccountConnectionsAsync(id, _callback);
+        }
+    }
+
+    /**
+     * List the connections of a service account
+     * **Required permissions:** &#x60;account:admin&#x60;
+     * @param id  (required)
+     * @return APIlistServiceAccountConnectionsRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIlistServiceAccountConnectionsRequest listServiceAccountConnections(
+            @jakarta.annotation.Nonnull String id) {
+        return new APIlistServiceAccountConnectionsRequest(id);
+    }
+
+    private okhttp3.Call listServiceAccountsCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/service-accounts";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listServiceAccountsValidateBeforeCall(final ApiCallback _callback)
+            throws ApiException {
+        return listServiceAccountsCall(_callback);
+    }
+
+    private ApiResponse<List<ServiceAccount>> listServiceAccountsWithHttpInfo()
+            throws ApiException {
+        okhttp3.Call localVarCall = listServiceAccountsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<List<ServiceAccount>>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listServiceAccountsAsync(final ApiCallback<List<ServiceAccount>> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall = listServiceAccountsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<List<ServiceAccount>>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistServiceAccountsRequest {
+
+        private APIlistServiceAccountsRequest() {}
+
+        /**
+         * Build call for listServiceAccounts
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listServiceAccountsCall(_callback);
+        }
+
+        /**
+         * Execute listServiceAccounts request
+         * @return List&lt;ServiceAccount&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public List<ServiceAccount> execute() throws ApiException {
+            ApiResponse<List<ServiceAccount>> localVarResp = listServiceAccountsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listServiceAccounts request with HTTP info returned
+         * @return ApiResponse&lt;List&lt;ServiceAccount&gt;&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<List<ServiceAccount>> executeWithHttpInfo() throws ApiException {
+            return listServiceAccountsWithHttpInfo();
+        }
+
+        /**
+         * Execute listServiceAccounts request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<List<ServiceAccount>> _callback)
+                throws ApiException {
+            return listServiceAccountsAsync(_callback);
+        }
+    }
+
+    /**
+     * List service accounts
+     * **Required permissions:** &#x60;account:admin&#x60;
+     * @return APIlistServiceAccountsRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIlistServiceAccountsRequest listServiceAccounts() {
+        return new APIlistServiceAccountsRequest();
+    }
+
     private okhttp3.Call revokeA2AConnectionCall(
             @jakarta.annotation.Nonnull String appInstallId,
             @jakarta.annotation.Nonnull String collectionId,
@@ -2782,5 +4179,481 @@ public class DefaultApi {
             @jakarta.annotation.Nonnull String name,
             @jakarta.annotation.Nonnull UpdateCustomRolePayload updateCustomRolePayload) {
         return new APIupdateCustomRoleRequest(name, updateCustomRolePayload);
+    }
+
+    private okhttp3.Call updateServiceAccountCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull UpdateServiceAccountPayload updateServiceAccountPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateServiceAccountPayload;
+
+        // create path and map variables
+        String localVarPath =
+                "/service-accounts/{id}"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "PUT",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateServiceAccountValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull UpdateServiceAccountPayload updateServiceAccountPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling updateServiceAccount(Async)");
+        }
+
+        // verify the required parameter 'updateServiceAccountPayload' is set
+        if (updateServiceAccountPayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'updateServiceAccountPayload' when calling updateServiceAccount(Async)");
+        }
+
+        return updateServiceAccountCall(id, updateServiceAccountPayload, _callback);
+    }
+
+    private ApiResponse<ServiceAccount> updateServiceAccountWithHttpInfo(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull UpdateServiceAccountPayload updateServiceAccountPayload)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                updateServiceAccountValidateBeforeCall(id, updateServiceAccountPayload, null);
+        Type localVarReturnType = new TypeToken<ServiceAccount>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateServiceAccountAsync(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull UpdateServiceAccountPayload updateServiceAccountPayload,
+            final ApiCallback<ServiceAccount> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                updateServiceAccountValidateBeforeCall(id, updateServiceAccountPayload, _callback);
+        Type localVarReturnType = new TypeToken<ServiceAccount>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateServiceAccountRequest {
+        @jakarta.annotation.Nonnull private final String id;
+
+        @jakarta.annotation.Nonnull
+        private final UpdateServiceAccountPayload updateServiceAccountPayload;
+
+        private APIupdateServiceAccountRequest(
+                @jakarta.annotation.Nonnull String id,
+                @jakarta.annotation.Nonnull
+                        UpdateServiceAccountPayload updateServiceAccountPayload) {
+            this.id = id;
+            this.updateServiceAccountPayload = updateServiceAccountPayload;
+        }
+
+        /**
+         * Build call for updateServiceAccount
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> A project is missing or belongs to another organization. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateServiceAccountCall(id, updateServiceAccountPayload, _callback);
+        }
+
+        /**
+         * Execute updateServiceAccount request
+         * @return ServiceAccount
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> A project is missing or belongs to another organization. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ServiceAccount execute() throws ApiException {
+            ApiResponse<ServiceAccount> localVarResp =
+                    updateServiceAccountWithHttpInfo(id, updateServiceAccountPayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateServiceAccount request with HTTP info returned
+         * @return ApiResponse&lt;ServiceAccount&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> A project is missing or belongs to another organization. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<ServiceAccount> executeWithHttpInfo() throws ApiException {
+            return updateServiceAccountWithHttpInfo(id, updateServiceAccountPayload);
+        }
+
+        /**
+         * Execute updateServiceAccount request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> A project is missing or belongs to another organization. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ServiceAccount> _callback)
+                throws ApiException {
+            return updateServiceAccountAsync(id, updateServiceAccountPayload, _callback);
+        }
+    }
+
+    /**
+     * Replace the settings of a service account
+     * Set &#x60;status&#x60; to &#x60;disabled&#x60; to stop it: it gets no new token, and the ones it has end within 5 minutes.  **Required permissions:** &#x60;account:admin&#x60;
+     * @param id  (required)
+     * @param updateServiceAccountPayload  (required)
+     * @return APIupdateServiceAccountRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 400 </td><td> A project is missing or belongs to another organization. </td><td>  -  </td></tr>
+     * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIupdateServiceAccountRequest updateServiceAccount(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull UpdateServiceAccountPayload updateServiceAccountPayload) {
+        return new APIupdateServiceAccountRequest(id, updateServiceAccountPayload);
+    }
+
+    private okhttp3.Call updateServiceAccountConnectionCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String connectionId,
+            @jakarta.annotation.Nonnull
+                    UpdateServiceAccountConnectionPayload updateServiceAccountConnectionPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateServiceAccountConnectionPayload;
+
+        // create path and map variables
+        String localVarPath =
+                "/service-accounts/{id}/connections/{connection_id}"
+                        .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()))
+                        .replace(
+                                "{" + "connection_id" + "}",
+                                localVarApiClient.escapeString(connectionId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {"OAuth2", "bearerAuth"};
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "PUT",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames,
+                _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateServiceAccountConnectionValidateBeforeCall(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String connectionId,
+            @jakarta.annotation.Nonnull
+                    UpdateServiceAccountConnectionPayload updateServiceAccountConnectionPayload,
+            final ApiCallback _callback)
+            throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'id' when calling updateServiceAccountConnection(Async)");
+        }
+
+        // verify the required parameter 'connectionId' is set
+        if (connectionId == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'connectionId' when calling updateServiceAccountConnection(Async)");
+        }
+
+        // verify the required parameter 'updateServiceAccountConnectionPayload' is set
+        if (updateServiceAccountConnectionPayload == null) {
+            throw new ApiException(
+                    "Missing the required parameter 'updateServiceAccountConnectionPayload' when calling updateServiceAccountConnection(Async)");
+        }
+
+        return updateServiceAccountConnectionCall(
+                id, connectionId, updateServiceAccountConnectionPayload, _callback);
+    }
+
+    private ApiResponse<ServiceAccountConnection> updateServiceAccountConnectionWithHttpInfo(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String connectionId,
+            @jakarta.annotation.Nonnull
+                    UpdateServiceAccountConnectionPayload updateServiceAccountConnectionPayload)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                updateServiceAccountConnectionValidateBeforeCall(
+                        id, connectionId, updateServiceAccountConnectionPayload, null);
+        Type localVarReturnType = new TypeToken<ServiceAccountConnection>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateServiceAccountConnectionAsync(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String connectionId,
+            @jakarta.annotation.Nonnull
+                    UpdateServiceAccountConnectionPayload updateServiceAccountConnectionPayload,
+            final ApiCallback<ServiceAccountConnection> _callback)
+            throws ApiException {
+
+        okhttp3.Call localVarCall =
+                updateServiceAccountConnectionValidateBeforeCall(
+                        id, connectionId, updateServiceAccountConnectionPayload, _callback);
+        Type localVarReturnType = new TypeToken<ServiceAccountConnection>() {}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateServiceAccountConnectionRequest {
+        @jakarta.annotation.Nonnull private final String id;
+        @jakarta.annotation.Nonnull private final String connectionId;
+
+        @jakarta.annotation.Nonnull
+        private final UpdateServiceAccountConnectionPayload updateServiceAccountConnectionPayload;
+
+        private APIupdateServiceAccountConnectionRequest(
+                @jakarta.annotation.Nonnull String id,
+                @jakarta.annotation.Nonnull String connectionId,
+                @jakarta.annotation.Nonnull
+                        UpdateServiceAccountConnectionPayload
+                                updateServiceAccountConnectionPayload) {
+            this.id = id;
+            this.connectionId = connectionId;
+            this.updateServiceAccountConnectionPayload = updateServiceAccountConnectionPayload;
+        }
+
+        /**
+         * Build call for updateServiceAccountConnection
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> The issuer or a URL is not accepted. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateServiceAccountConnectionCall(
+                    id, connectionId, updateServiceAccountConnectionPayload, _callback);
+        }
+
+        /**
+         * Execute updateServiceAccountConnection request
+         * @return ServiceAccountConnection
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> The issuer or a URL is not accepted. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ServiceAccountConnection execute() throws ApiException {
+            ApiResponse<ServiceAccountConnection> localVarResp =
+                    updateServiceAccountConnectionWithHttpInfo(
+                            id, connectionId, updateServiceAccountConnectionPayload);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateServiceAccountConnection request with HTTP info returned
+         * @return ApiResponse&lt;ServiceAccountConnection&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> The issuer or a URL is not accepted. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public ApiResponse<ServiceAccountConnection> executeWithHttpInfo() throws ApiException {
+            return updateServiceAccountConnectionWithHttpInfo(
+                    id, connectionId, updateServiceAccountConnectionPayload);
+        }
+
+        /**
+         * Execute updateServiceAccountConnection request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         * <table border="1">
+         * <caption>Response Details</caption>
+         * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+         * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 400 </td><td> The issuer or a URL is not accepted. </td><td>  -  </td></tr>
+         * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+         * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+         * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+         * </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ServiceAccountConnection> _callback)
+                throws ApiException {
+            return updateServiceAccountConnectionAsync(
+                    id, connectionId, updateServiceAccountConnectionPayload, _callback);
+        }
+    }
+
+    /**
+     * Replace the settings of a connection of a service account
+     * Its issuer, claim and subject cannot change: create another connection instead.  **Required permissions:** &#x60;account:admin&#x60;
+     * @param id  (required)
+     * @param connectionId  (required)
+     * @param updateServiceAccountConnectionPayload  (required)
+     * @return APIupdateServiceAccountConnectionRequest
+     * @http.response.details
+     * <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 400 </td><td> The issuer or a URL is not accepted. </td><td>  -  </td></tr>
+     * <tr><td> 403 </td><td> Success </td><td>  -  </td></tr>
+     * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+     * <tr><td> 4XX </td><td> Client error. </td><td>  -  </td></tr>
+     * </table>
+     */
+    public APIupdateServiceAccountConnectionRequest updateServiceAccountConnection(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String connectionId,
+            @jakarta.annotation.Nonnull
+                    UpdateServiceAccountConnectionPayload updateServiceAccountConnectionPayload) {
+        return new APIupdateServiceAccountConnectionRequest(
+                id, connectionId, updateServiceAccountConnectionPayload);
     }
 }

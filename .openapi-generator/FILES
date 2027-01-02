@@ -555,6 +555,8 @@ src/main/java/io/vertesia/model/CreateProcessTestSuitePayload.java
 src/main/java/io/vertesia/model/CreateRunPayload.java
 src/main/java/io/vertesia/model/CreateS3ContentSourcePayload.java
 src/main/java/io/vertesia/model/CreateSecretRequest.java
+src/main/java/io/vertesia/model/CreateServiceAccountConnectionPayload.java
+src/main/java/io/vertesia/model/CreateServiceAccountPayload.java
 src/main/java/io/vertesia/model/CreateSharePointContentSourcePayload.java
 src/main/java/io/vertesia/model/CreateSnapshotPayload.java
 src/main/java/io/vertesia/model/CreateTablePayload.java
@@ -1329,6 +1331,9 @@ src/main/java/io/vertesia/model/SendEmailResponse.java
 src/main/java/io/vertesia/model/SensitivityLevelDefinition.java
 src/main/java/io/vertesia/model/SerperConfiguration.java
 src/main/java/io/vertesia/model/SerperConfigurationInput.java
+src/main/java/io/vertesia/model/ServiceAccount.java
+src/main/java/io/vertesia/model/ServiceAccountAccess.java
+src/main/java/io/vertesia/model/ServiceAccountConnection.java
 src/main/java/io/vertesia/model/ServiceAccountTokenRequest.java
 src/main/java/io/vertesia/model/SetAppVanityNamePayload.java
 src/main/java/io/vertesia/model/SetFileMetadataPayload.java
@@ -1509,6 +1514,8 @@ src/main/java/io/vertesia/model/UpdateProjectPayload.java
 src/main/java/io/vertesia/model/UpdateRecordsSettingsPayload.java
 src/main/java/io/vertesia/model/UpdateSchemaPayload.java
 src/main/java/io/vertesia/model/UpdateSecretRequest.java
+src/main/java/io/vertesia/model/UpdateServiceAccountConnectionPayload.java
+src/main/java/io/vertesia/model/UpdateServiceAccountPayload.java
 src/main/java/io/vertesia/model/UpdateTaskPayload.java
 src/main/java/io/vertesia/model/UpdateToolSecret.java
 src/main/java/io/vertesia/model/UpdateUserGroupPayload.java
